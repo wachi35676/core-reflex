@@ -119,6 +119,7 @@ def main(argv=None) -> int:
 
     from . import arms as core_arms
     from .config import param_hash
+    from .config_v2 import param_hash_v2
 
     trialrun.LANE.clear()
     trialrun.LANE.update(lane)
@@ -144,7 +145,8 @@ def main(argv=None) -> int:
     todo = [(g, k) for g in groups for k in range(a.k) if (g, k) not in done]
     log(f"arm {a.arm}: {len(done)} done, {len(todo)} to do")
     arm_rec = {"arm": a.arm, "launches": [], "lane": lane, "contract": "1.4", "frozen_coach": frozen_coach.hashes(),
-               "param_hash": param_hash(), "code_hashes": code_hashes(), "started": time.strftime("%F %T"),
+               "param_hash": param_hash(), "param_hash_v2": param_hash_v2(),
+               "reflex_version": a.arm.rsplit("_", 1)[-1] if a.arm.endswith(("_v1", "_v2")) else "v1", "code_hashes": code_hashes(), "started": time.strftime("%F %T"),
                "obsguard": "not used", "relaunches": 0, "launch_seed": a.launch_seed, "tmp": a.tmp}
     if (out / "arm.json").exists():
         old = json.loads((out / "arm.json").read_text(encoding="utf-8"))

@@ -19,7 +19,10 @@ from typing import Any, Mapping
 from oq_trial.arms_base import CoachArm, TrialArm, make_coach
 
 from .config import CONFIGS
-from .reflex import ProgrammedReflex
+from .config_v2 import CONFIGS_V2
+from .reflex import ProgrammedReflex as HookedReflex       # v1 plus inert diagnosis hooks, used only by the diag arm
+from .reflex_v1 import ProgrammedReflex as FrozenV1Reflex   # byte copy of the tagged v1 reflex.py
+from .reflex_v2 import ProgrammedReflexV2
 
 LAUNCH_SEED = 3881309
 HANDOVER_HOLD = 6
@@ -48,12 +51,15 @@ def view_group(c, r):
 
 class _CoreArm(TrialArm):
     aim_version = "1.0"
+    reflex_cls = FrozenV1Reflex          # unsuffixed arm names and *_v1 are the frozen v1 reflex
+    cfgs = CONFIGS
+    reflex_version = "v1"
 
     def __init__(self, game: str = "open_quartz") -> None:
         super().__init__()
         self.game = game
         self.env = None
-        self.reflex: ProgrammedReflex | None = None
+        self.reflex = None
         self.coach = None
         self.dead_run = 0
 
@@ -62,7 +68,7 @@ class _CoreArm(TrialArm):
 
     def bind(self, env: Any, caps: Mapping[str, Any]) -> None:
         self.env = env
-        self.reflex = ProgrammedReflex(CONFIGS[self.game], caps)
+        self.reflex = self.reflex_cls(self.cfgs[self.game], caps)
         self.counters = self._fresh()
 
     def reset(self, seed: int) -> None:
@@ -220,7 +226,25 @@ class HandoverArm(_MixCore):
         return out
 
 
+def with_version(arm: _CoreArm, version: str) -> _CoreArm:
+    """Select the reflex version of an arm. v1 is the frozen copy, v2 is ProgrammedReflexV2. The arm name gets the
+    version suffix so that v1 and v2 results never share a folder or a name."""
+    if version == "v2":
+        arm.reflex_cls, arm.cfgs, arm.reflex_version = ProgrammedReflexV2, CONFIGS_V2, "v2"
+    elif version != "v1":
+        raise ValueError(version)
+    arm.name = f"{arm.name}_{version}"
+    return arm
+
+
 def make_arm(name: str, launch_seed: int = LAUNCH_SEED, game: str = "open_quartz"):
+    """Arm names: reflex coach fix025.. fixall025.. handover, built with the frozen v1 reflex (unchanged), and the same
+    names with a _v1 or _v2 suffix (reflex_v1, reflex_v2, fix050_v2, handover_v2, ...)."""
+    if name.endswith("_v1") or name.endswith("_v2"):
+        arm = make_arm(name[:-3], launch_seed, game)
+        if isinstance(arm, CoachArm):
+            raise ValueError("the coach has no reflex version")
+        return with_version(arm, name[-2:])
     if name == "coach":
         return CoachArm()
     if name == "reflex":
@@ -237,4 +261,5 @@ def make_arm(name: str, launch_seed: int = LAUNCH_SEED, game: str = "open_quartz
     return arm
 
 
+ARMS_V2 = tuple(a + "_v2" for a in ("reflex", "fix025", "fix050", "fix075", "fixall025", "fixall050", "fixall075", "handover"))
 ARMS = ("reflex", "coach", "fix025", "fix050", "fix075", "fixall025", "fixall050", "fixall075", "handover")
