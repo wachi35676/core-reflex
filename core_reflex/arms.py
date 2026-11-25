@@ -20,9 +20,11 @@ from oq_trial.arms_base import CoachArm, TrialArm, make_coach
 
 from .config import CONFIGS
 from .config_v2 import CONFIGS_V2
+from .config_v3 import CONFIGS_V3
 from .reflex import ProgrammedReflex as HookedReflex       # v1 plus inert diagnosis hooks, used only by the diag arm
 from .reflex_v1 import ProgrammedReflex as FrozenV1Reflex   # byte copy of the tagged v1 reflex.py
 from .reflex_v2 import ProgrammedReflexV2
+from .reflex_v3 import ProgrammedReflexV3
 
 LAUNCH_SEED = 3881309
 HANDOVER_HOLD = 6
@@ -54,7 +56,7 @@ class _CoreArm(TrialArm):
     reflex_cls = FrozenV1Reflex          # unsuffixed arm names and *_v1 are the frozen v1 reflex
     cfgs = CONFIGS
     reflex_version = "v1"
-    reflex_params = None                 # v2 only: a ReflexParamsV2 override for iterations (default PARAMS_V2)
+    reflex_params = None                 # v2 and v3 only: a params override for iterations (default PARAMS_V2 or PARAMS_V3)
 
     def __init__(self, game: str = "open_quartz") -> None:
         super().__init__()
@@ -83,7 +85,7 @@ class _CoreArm(TrialArm):
 
     def _own(self, move: bool, view: bool) -> None:
         """Tell a v2 reflex which parts of this step it will actually drive (see ProgrammedReflexV2.own_now_*)."""
-        if self.reflex_version == "v2":
+        if self.reflex_version in ("v2", "v3"):
             self.reflex.own_now_move, self.reflex.own_now_view = bool(move), bool(view)
 
 
@@ -236,10 +238,12 @@ class HandoverArm(_MixCore):
 
 
 def with_version(arm: _CoreArm, version: str) -> _CoreArm:
-    """Select the reflex version of an arm. v1 is the frozen copy, v2 is ProgrammedReflexV2. The arm name gets the
+    """Select the reflex version of an arm. v1 is the frozen copy, v2 is ProgrammedReflexV2, v3 is ProgrammedReflexV3. The arm name gets the
     version suffix so that v1 and v2 results never share a folder or a name."""
     if version == "v2":
         arm.reflex_cls, arm.cfgs, arm.reflex_version = ProgrammedReflexV2, CONFIGS_V2, "v2"
+    elif version == "v3":
+        arm.reflex_cls, arm.cfgs, arm.reflex_version = ProgrammedReflexV3, CONFIGS_V3, "v3"
     elif version != "v1":
         raise ValueError(version)
     arm.name = f"{arm.name}_{version}"
@@ -249,7 +253,7 @@ def with_version(arm: _CoreArm, version: str) -> _CoreArm:
 def make_arm(name: str, launch_seed: int = LAUNCH_SEED, game: str = "open_quartz"):
     """Arm names: reflex coach fix025.. fixall025.. handover, built with the frozen v1 reflex (unchanged), and the same
     names with a _v1 or _v2 suffix (reflex_v1, reflex_v2, fix050_v2, handover_v2, ...)."""
-    if name.endswith("_v1") or name.endswith("_v2"):
+    if name.endswith(("_v1", "_v2", "_v3")):
         arm = make_arm(name[:-3], launch_seed, game)
         if isinstance(arm, CoachArm):
             raise ValueError("the coach has no reflex version")
@@ -271,4 +275,5 @@ def make_arm(name: str, launch_seed: int = LAUNCH_SEED, game: str = "open_quartz
 
 
 ARMS_V2 = tuple(a + "_v2" for a in ("reflex", "fix025", "fix050", "fix075", "fixall025", "fixall050", "fixall075", "handover"))
+ARMS_V3 = tuple(a + "_v3" for a in ("reflex", "fix025", "fix050", "fix075", "fixall025", "fixall050", "fixall075", "handover"))
 ARMS = ("reflex", "coach", "fix025", "fix050", "fix075", "fixall025", "fixall050", "fixall075", "handover")

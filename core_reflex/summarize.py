@@ -27,7 +27,7 @@ MIXES = ["fix025", "fix050", "fix075", "fixall025", "fixall050", "fixall075", "h
 
 def base_name(a: str) -> str:
     """Arm name without the reflex version suffix: fix050_v2 -> fix050."""
-    return a[:-3] if a.endswith(("_v1", "_v2")) else a
+    return a[:-3] if a.endswith(("_v1", "_v2", "_v3")) else a
 
 
 def is_mix(a: str) -> bool:
@@ -35,8 +35,8 @@ def is_mix(a: str) -> bool:
 
 
 def reflex_name(arms: list[str]) -> str | None:
-    """The reflex the mixes are judged against: reflex_v2 if it is in the root, else reflex."""
-    for n in ("reflex_v2", "reflex"):
+    """The reflex the mixes are judged against: reflex_v3, else reflex_v2 if it is in the root, else reflex."""
+    for n in ("reflex_v3", "reflex_v2", "reflex"):
         if n in arms:
             return n
     return None
@@ -242,6 +242,104 @@ def human_readings(eps: list[list[dict]]) -> dict[str, Any]:
         "handover_open_at_end": {"n": len(ho_open), "lengths": ho_open},
         "handover_lengths": {"n": len(ho_lens), "mean": mean(ho_lens),
                              "median": pct([float(x) for x in ho_lens], 0.5) if ho_lens else float("nan")},
+    }
+
+
+HOLD_TOL = 3.0          # the fire tolerance: "on target" means the start of step crosshair error is within this
+CLOSE_M = 6.0           # close range for the retreat reading
+AWAY_MPS = 1.0          # moving away means own radial speed under -1 m/s along the line of sight
+BACK_KEY = 2            # contract move code of the back key (MOVE_BACK)
+
+
+def _segments(rows: list[dict]) -> list[list[dict]]:
+    """Maximal runs of consecutive alive steps with a perceived enemy nearest the crosshair and the SAME actor id (row
+    field tid; logs without tid treat any unbroken perceived run as one target). Rows need ce."""
+    segs: list[list[dict]] = []
+    cur: list[dict] = []
+    for r in rows:
+        ok = r.get("a") == 1 and r.get("ce") is not None
+        if ok and cur and r.get("tid") != cur[-1].get("tid"):
+            segs.append(cur)
+            cur = []
+        if ok:
+            cur.append(r)
+        elif cur:
+            segs.append(cur)
+            cur = []
+    if cur:
+        segs.append(cur)
+    return segs
+
+
+def hold_readings(eps: list[list[dict]]) -> dict[str, Any]:
+    """Hold, on target streaks, close range retreat, first swing and bursts, the SAME definition for every arm (all from
+    the per step log: ce, ey, tid, dm, rv, mv, f). Definitions are fixed in analysis/V3-ITERATIONS.md.
+      hold share     acquired = first step of a same target run with ce <= 3 deg. Share of the steps AFTER it in that run
+                     (same target still perceived) with ce <= 3 deg, pooled over runs.
+      streaks        maximal runs of consecutive on target steps (ce <= 3) on the same target: median, p90, longest.
+      close retreat  steps with a perceived enemy and dm < 6 m: share with own radial speed under -1 m/s (rv), and the
+                     share with the back key.
+      first swing    median ce at steps 1 to 4 of every same target run (step 1 is the first perceived step), and the
+                     overshoot rate: among runs of at least 6 steps, the share where the signed yaw error ey changes
+                     sign against step 1 and exceeds 3 deg in absolute value at one of steps 2 to 6.
+      bursts         maximal runs of consecutive alive steps with the fire key: mean, median, share of length 1."""
+    acq = held = held_den = 0
+    streaks: list[float] = []
+    close = away = back = 0
+    swing: list[list[float]] = [[], [], [], []]
+    long_runs = over = 0
+    bursts: list[float] = []
+    for rows in eps:
+        for seg in _segments(rows):
+            on = [r["ce"] <= HOLD_TOL for r in seg]
+            if True in on:
+                i = on.index(True)
+                after = on[i + 1:]
+                acq += 1
+                held += sum(after)
+                held_den += len(after)
+            run = 0
+            for x in on + [False]:
+                if x:
+                    run += 1
+                elif run:
+                    streaks.append(float(run))
+                    run = 0
+            for k in range(min(4, len(seg))):
+                swing[k].append(seg[k]["ce"])
+            if len(seg) >= 6 and seg[0].get("ey") is not None:
+                long_runs += 1
+                e0 = seg[0]["ey"]
+                if any(seg[k].get("ey") is not None and seg[k]["ey"] * e0 < 0 and abs(seg[k]["ey"]) > HOLD_TOL
+                       for k in range(1, 6)):
+                    over += 1
+            for r in seg:
+                if r.get("dm") is not None and r["dm"] < CLOSE_M:
+                    close += 1
+                    if r.get("rv") is not None and r["rv"] < -AWAY_MPS:
+                        away += 1
+                    if r.get("mv") == BACK_KEY:
+                        back += 1
+        burst = 0
+        for r in rows:
+            if r.get("a") == 1 and r.get("f") == 1:
+                burst += 1
+            else:
+                if burst:
+                    bursts.append(float(burst))
+                burst = 0
+        if burst:
+            bursts.append(float(burst))
+    return {
+        "acquired_runs": acq, "hold_share": held / held_den if held_den else float("nan"), "hold_steps": held_den,
+        "streak": {"n": len(streaks), "median": pct(streaks, 0.5), "p90": pct(streaks, 0.9),
+                   "longest": max(streaks) if streaks else float("nan")},
+        "close_retreat": {"steps_under_6m": close, "away_over_1mps_share": away / close if close else float("nan"),
+                          "back_key_share": back / close if close else float("nan")},
+        "first_swing": {"median_err_steps_1_to_4": [pct(v, 0.5) for v in swing], "runs": len(swing[0]),
+                        "overshoot_rate": over / long_runs if long_runs else float("nan"), "runs_ge_6": long_runs},
+        "bursts": {"n": len(bursts), "mean": mean(bursts), "median": pct(bursts, 0.5),
+                   "single_share": sum(1 for b in bursts if b == 1.0) / len(bursts) if bursts else float("nan")},
     }
 
 
@@ -456,6 +554,19 @@ def summarize(root: Path, arms: list[str], exp_groups: int = 6, exp_k: int = 6, 
                    f"{t['episode_ended_in_window']} | {fmt(mean(cg), 2)} | {len(cg)}{' FEWER THAN 6' if len(cg) < MIN_GROUPS else ''} |")
     out += ["", "The main table's aim err med is the old measure (nearest enemy by distance) and stays the comparison "
                 "measure. The crosshair column above is extra."]
+    hold = {a: hold_readings([rows for _, rows in named[a]]) for a in arms}
+    J["hold"] = hold
+    out += ["", "## Hold, streaks, close range retreat, first swing and bursts (same definition for every arm, see hold_readings)", "",
+            "| arm | hold share | streak median | p90 | longest | close (<6 m) away >1 m/s | close back key | first swing err steps 1-4 | overshoot | burst mean | burst median | single shots |",
+            "|" + "---|" * 12]
+    for a in arms:
+        x = hold[a]
+        fs = x["first_swing"]["median_err_steps_1_to_4"]
+        out.append(f"| {a} | {fmt(x['hold_share'])} | {fmt(x['streak']['median'], 1)} | {fmt(x['streak']['p90'], 1)} | "
+                   f"{fmt(x['streak']['longest'], 0)} | {fmt(x['close_retreat']['away_over_1mps_share'])} | "
+                   f"{fmt(x['close_retreat']['back_key_share'])} | {' / '.join(fmt(v, 1) for v in fs)} | "
+                   f"{fmt(x['first_swing']['overshoot_rate'])} | {fmt(x['bursts']['mean'], 2)} | {fmt(x['bursts']['median'], 1)} | "
+                   f"{fmt(x['bursts']['single_share'])} |")
     HO = next((a for a in arms if base_name(a) == "handover"), None)
     if HO:
         hl = hum[HO]["handover_lengths"]

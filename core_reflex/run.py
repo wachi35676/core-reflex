@@ -29,21 +29,26 @@ DEFAULT_TMP = r"D:\tmp-corereflex"
 PKG = Path(__file__).resolve().parent
 
 
-TEST_GROUPS = range(470200, 470206)          # the held-out v2 test block (SEED-LEDGER-CORE.md)
+TEST_GROUPS = range(470200, 470206)          # the held-out v2 test block (SEED-LEDGER-CORE.md), token CORE_TEST_RUN=1
+TEST_GROUPS_V3 = range(470210, 470216)       # the held-out v3 test block, token CORE_TEST_RUN=v3 (set by drivers/test_v3.py)
 
 
-def guard_groups(groups_arg: str | None, v2set: str) -> None:
-    """The held-out test groups may only be run by drivers/test_v2.py, which sets CORE_TEST_RUN=1 after it has checked the
-    freeze manifest. Under that token --v2set is refused. Without it any group in 470200..470205 is refused."""
+def guard_groups(groups_arg: str | None, v2set: str, v3set: str = "") -> None:
+    """The held-out test groups may only be run by the test drivers, which set CORE_TEST_RUN after they have checked the
+    freeze manifest: drivers/test_v2.py sets 1 (block 470200..470205), drivers/test_v3.py sets v3 (block 470210..470215).
+    Under a token --v2set and --v3set are refused. Without the matching token any test group is refused, and a token
+    opens only its own block (plus group 388130 for the coach path proof)."""
     gs = [int(x) for x in groups_arg.split(",")] if groups_arg else GROUPS
-    test = any(g in TEST_GROUPS for g in gs)
-    token = os.environ.get("CORE_TEST_RUN") == "1"
-    if test and not token:
-        raise SystemExit(f"groups {gs} include held-out test groups 470200..470205: only drivers/test_v2.py may run them")
-    if token and v2set:
-        raise SystemExit("--v2set is refused in a test run")
-    if token and not all(g in TEST_GROUPS or g == 388130 for g in gs):
-        raise SystemExit("a test run may only use the test groups (and group 388130 for the coach path proof)")
+    tok = os.environ.get("CORE_TEST_RUN")
+    for blk, name, want in ((TEST_GROUPS, "470200..470205", "1"), (TEST_GROUPS_V3, "470210..470215", "v3")):
+        if any(g in blk for g in gs) and tok != want:
+            raise SystemExit(f"groups {gs} include held-out test groups {name}: only the matching test driver may run them")
+    if tok in ("1", "v3"):
+        if v2set or v3set:
+            raise SystemExit("--v2set and --v3set are refused in a test run")
+        blk = TEST_GROUPS if tok == "1" else TEST_GROUPS_V3
+        if not all(g in blk or g == 388130 for g in gs):
+            raise SystemExit("a test run may only use its own test groups (and group 388130 for the coach path proof)")
 
 
 def code_hashes() -> dict:
@@ -55,7 +60,7 @@ def _build_meter():
     from ufa.contract import wrap_deg
     from ufa.r1f.reward_f import own_credited, visible_ids
 
-    from .measures import crosshair_error
+    from .measures import crosshair_target
 
     class CoreMeter(MeterEnv):
         """MeterEnv plus one compact row per control step, for the human-likeness readings."""
@@ -76,11 +81,13 @@ def _build_meter():
             d = ap.to_dict() if ap is not None else {}
             info = getattr(self.arm, "info", None) or {}
             ce = None
+            ct = None
             if alive0 and before is not None:
                 if self._geo is None:
                     from ufa.aim import AimMacro
                     self._geo = AimMacro(0, sigma_deg=0.0).configure(self.capabilities())
-                ce = crosshair_error(self._geo, before)
+                ct = crosshair_target(self._geo, before)
+                ce = None if ct is None else ct["ce"]
             vel0 = s0.get("vel")
             sp = None if not (alive0 and isinstance(vel0, (list, tuple)) and len(vel0) >= 2) else round(math.hypot(float(vel0[0]), float(vel0[1])), 1)
             hh = sum(1 for e in own_credited(events) if e.get("type") == "hit")
@@ -90,6 +97,9 @@ def _build_meter():
                    "ho": info.get("ho"), "hs": info.get("ho_start"), "hl": info.get("ho_len"),
                    "ho_open": info.get("ho_open"), "tr": info.get("tr"),
                    "ce": None if ce is None else round(ce, 4), "rule": info.get("rule")}
+            if ct is not None:        # v3 readings: nearest to the crosshair enemy, signed errors, distance, own radial speed
+                row.update(tid=ct["tid"], ey=round(ct["ey"], 3), ep=round(ct["ep"], 3), dm=round(ct["dm"], 2),
+                           rv=None if ct["rv"] is None else round(ct["rv"], 2))
             if alive0 and s0.get("yaw_deg") is not None and s1.get("yaw_deg") is not None:
                 row.update(y0=round(float(s0["yaw_deg"]), 4), p0=round(float(s0["pitch_deg"]), 4),
                            y1=round(float(s1["yaw_deg"]), 4), p1=round(float(s1["pitch_deg"]), 4),
@@ -122,8 +132,9 @@ def main(argv=None) -> int:
     ap.add_argument("--home", default=DEFAULT_LANE["USERDIR"])
     ap.add_argument("--tmp", default=DEFAULT_TMP)
     ap.add_argument("--v2set", default="", help="iteration override of v2 params, k=v,k=v (development only)")
+    ap.add_argument("--v3set", default="", help="iteration override of v3 params, k=v,k=v (development only)")
     a = ap.parse_args(argv)
-    guard_groups(a.groups, a.v2set)
+    guard_groups(a.groups, a.v2set, a.v3set)
     os.makedirs(a.tmp, exist_ok=True)
     os.environ["TMP"] = os.environ["TEMP"] = a.tmp
     for k in list(os.environ):
@@ -143,6 +154,7 @@ def main(argv=None) -> int:
     from . import arms as core_arms
     from .config import param_hash
     from .config_v2 import param_hash_v2
+    from .config_v3 import param_hash_v3
 
     trialrun.LANE.clear()
     trialrun.LANE.update(lane)
@@ -168,8 +180,8 @@ def main(argv=None) -> int:
     todo = [(g, k) for g in groups for k in range(a.k) if (g, k) not in done]
     log(f"arm {a.arm}: {len(done)} done, {len(todo)} to do")
     arm_rec = {"arm": a.arm, "launches": [], "lane": lane, "contract": "1.4", "frozen_coach": frozen_coach.hashes(),
-               "param_hash": param_hash(), "param_hash_v2": param_hash_v2(),
-               "reflex_version": a.arm.rsplit("_", 1)[-1] if a.arm.endswith(("_v1", "_v2")) else "v1", "code_hashes": code_hashes(), "started": time.strftime("%F %T"),
+               "param_hash": param_hash(), "param_hash_v2": param_hash_v2(), "param_hash_v3": param_hash_v3(),
+               "reflex_version": a.arm.rsplit("_", 1)[-1] if a.arm.endswith(("_v1", "_v2", "_v3")) else "v1", "code_hashes": code_hashes(), "started": time.strftime("%F %T"),
                "obsguard": "not used", "relaunches": 0, "launch_seed": a.launch_seed, "tmp": a.tmp}
     if (out / "arm.json").exists():
         old = json.loads((out / "arm.json").read_text(encoding="utf-8"))
@@ -185,6 +197,13 @@ def main(argv=None) -> int:
         arm.reflex_params = _dc.replace(PARAMS_V2, **{k: float(v) for k, v in (x.split("=") for x in a.v2set.split(","))})
         arm_rec["v2set"] = a.v2set
         arm_rec["param_hash_v2_run"] = param_hash_v2(arm.reflex_params)
+    if a.v3set:
+        import dataclasses as _dc
+        from .config_v3 import PARAMS_V3
+        assert arm.reflex_version == "v3", "--v3set needs a _v3 arm"
+        arm.reflex_params = _dc.replace(PARAMS_V3, **{k: float(v) for k, v in (x.split("=") for x in a.v3set.split(","))})
+        arm_rec["v3set"] = a.v3set
+        arm_rec["param_hash_v3_run"] = param_hash_v3(arm.reflex_params)
 
     def save():
         (out / "arm.json").write_text(json.dumps(arm_rec, indent=1, default=str), encoding="utf-8")

@@ -1,0 +1,56 @@
+"""Frozen parameter block of the CORE reflex v3 (Open Quartz). v1 (config.py) and v2 (config_v2.py) are untouched, so
+their hashes stay valid. Nothing here is added to config.CONFIGS or config_v2.CONFIGS_V2.
+
+v3 = v2 plus the changes of analysis/DIAGNOSIS-V3.md, each justified by human plausibility (comment next to the value).
+Iterations on development groups may change a value only to fix a measured problem and each change is logged in
+analysis/V3-ITERATIONS.md. The final block is frozen by param_hash_v3().
+"""
+from __future__ import annotations
+
+import dataclasses
+import hashlib
+import json
+from dataclasses import dataclass
+
+from .config_v2 import GameConfigV2, ReflexParamsV2
+
+
+@dataclass(frozen=True)
+class GameConfigV3(GameConfigV2):
+    band_m: tuple = (3.0, 18.0)        # lower edge 3 m (v2: 6 m): a person backs off only when an enemy is in their face
+
+
+@dataclass(frozen=True)
+class ReflexParamsV3(ReflexParamsV2):
+    # 1. tracking lead: the last measured angular rate, no smoothing
+    lead_target: float = 0.6           # people under-lead moving targets, 0.6 of the extrapolation (same value as v2)
+    lead_accel: float = 0.5            # plus 0.5 of the latest change of the rate: a person extrapolates the motion they just saw
+    # 5. tremor while holding aim is roughly 0.3 to 1 deg (v2 used 1.0, the top of that range); signal part stays 0.08
+    noise_floor_deg: float = 0.5
+    # 2. close range demand: a person stops jinking to line up a close shot
+    close_m: float = 12.0              # under this distance the demand is high (target moves 1.6 to 3.1 deg per step)
+    close_stop_p: float = 0.5          # chance per step to release the strafe key while off target (> stop_err_deg) and close
+    close_seg_lo: float = 2            # strafe segments under close_m last 2 to 6 steps (v1 and v2: 3 to 10)
+    close_seg_hi: float = 6
+    # 3. back off rule: only with an enemy in your face
+    back_edge_m: float = 3.0           # a back segment may start only under this distance (v2: 6 m)
+    back_p: float = 0.3                # chance per segment of backing off under the edge (v2: 0.75)
+    back_cancel_m: float = 4.0         # a back segment is cancelled once the distance is over this
+    # 4. hold latch: hold the aim and the movement steady while a shot is lined up
+    latch_on_steps: float = 2          # consecutive on target steps (error <= fire tolerance) that arm the latch
+    latch_hold_steps: float = 3        # steps after them with no new strafe reversal, back segment, stop or plant
+
+
+PARAMS_V3 = ReflexParamsV3()
+
+OPEN_QUARTZ_V3 = GameConfigV3(name="open_quartz", units_per_m=32.0, eye_height_default=22.0, aim_height=4.0)
+
+CONFIGS_V3: dict[str, GameConfigV3] = {"open_quartz": OPEN_QUARTZ_V3}
+
+
+def param_hash_v3(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of every v3 reflex parameter and every v3 game config, canonical JSON (default: the frozen PARAMS_V3)."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3),
+                       "games": {k: dataclasses.asdict(v) for k, v in sorted(CONFIGS_V3.items())}},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()

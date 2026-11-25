@@ -24,3 +24,32 @@ def crosshair_error(geo: AimMacro, obs: Mapping[str, Any] | None) -> float | Non
         if best is None or e < best:
             best = e
     return best
+
+
+def crosshair_target(geo: AimMacro, obs: Mapping[str, Any] | None, upm: float = 32.0) -> dict[str, Any] | None:
+    """The perceived enemy NEAREST THE CROSSHAIR (same pick and same error as crosshair_error), with what the v3 hold,
+    retreat and first swing readings need: ce (degrees, as crosshair_error), ey and ep (signed errors, + is left and up),
+    dm (distance to the aim point, metres), rv (the player's own horizontal velocity along the line of sight, metres per
+    second, + toward the target) and tid (the actor id). None when crosshair_error gives None or there is no enemy."""
+    if not obs:
+        return None
+    s = obs.get("self") or {}
+    if s.get("pos") is None or s.get("alive") is False or obs.get("perceived") is None:
+        return None
+    eye = geo.eye(obs)
+    best = None
+    for a in perceivable_targets(obs):
+        y, p, d = direction(eye, geo.point(a))
+        ey, ep = wrap_deg(y - float(s["yaw_deg"])), p - float(s["pitch_deg"])
+        e = math.hypot(ey, ep)
+        if best is None or e < best[0]:
+            best = (e, ey, ep, d, y, a.get("id"))
+    if best is None:
+        return None
+    e, ey, ep, d, y, tid = best
+    vel = s.get("vel")
+    rv = None
+    if isinstance(vel, (list, tuple)) and len(vel) >= 2:
+        b = math.radians(y)
+        rv = (float(vel[0]) * math.cos(b) + float(vel[1]) * math.sin(b)) / upm
+    return {"ce": e, "ey": ey, "ep": ep, "dm": d / upm, "rv": rv, "tid": tid}
