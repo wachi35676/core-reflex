@@ -44,6 +44,8 @@ NEVER_WITHIN = 30
 MIN_QUIET = 8
 MAX_REALISED_YAW = 60.0      # Amendment 2c: more than the layer cap allows in one step, so a teleporter or respawn
 MIN_GROUPS = 6
+TELEPORT_M = 9.0             # a position change over this in one 0.133 s step is a teleporter or a respawn (see teleport_jumps)
+TURN_CAP_DPS = 400.0
 
 
 # ------------------------------------------------------------------ small stats
@@ -85,12 +87,42 @@ def fmt(v: Any, nd: int = 3) -> str:
 
 
 # ------------------------------------------------------------------ step log readings
+def teleport_jumps(stream_path: Path, n_rows: int) -> list[float] | None:
+    """Per step log row i, the largest position change (game units) in step i or step i-1, from the obs stream written
+    by core_reflex.run. A teleporter moves the body to a new place and sets the view, and the view change of that move can
+    show up in the row of the same step or of the next one (measured on Open Quartz: both happen), so both rows are tagged.
+    None when the stream is missing or unreadable (the caller then has only the old 60 deg rule)."""
+    if not stream_path.exists():
+        return None
+    pos: dict[int, Any] = {}
+    try:
+        with gzip.open(stream_path, "rt", encoding="utf-8") as f:
+            for x in f:
+                d = json.loads(x) if x.strip() else {}
+                o = d.get("obs") if isinstance(d, dict) else None
+                if o and isinstance(d.get("i"), int):
+                    pos[d["i"]] = (o.get("self") or {}).get("pos")
+    except (OSError, ValueError, EOFError):
+        return None
+    step = []
+    for i in range(n_rows):
+        a, b = pos.get(i), pos.get(i + 1)
+        step.append(math.dist(a, b) if a and b else 0.0)
+    return [max(step[i], step[i - 1] if i else 0.0) for i in range(n_rows)]
+
+
 def read_steps_named(root: Path, arm: str) -> list[tuple[int | None, list[dict]]]:
     eps = []
     for p in sorted(glob.glob(str(root / arm / "core" / "*.jsonl.gz"))):
         m = re.search(r"_g(\d+)_e(\d+)", Path(p).name)
         with gzip.open(p, "rt", encoding="utf-8") as f:
-            eps.append((int(m.group(1)) if m else None, [json.loads(x) for x in f if x.strip()]))
+            rows = [json.loads(x) for x in f if x.strip()]
+        sp = root / arm / "streams" / (Path(p).name.replace(".jsonl.gz", "") + ".a0.jsonl.gz")
+        jumps = teleport_jumps(sp, len(rows))
+        if jumps is not None:
+            for r, j in zip(rows, jumps):
+                r["tpj"] = j                               # largest position change in this or the previous step, game units
+        eps.append((int(m.group(1)) if m else None, rows))
     return eps
 
 
@@ -137,7 +169,7 @@ def speed_bands(allrows, mode="md", upm=32.0):
     return out
 
 
-def human_readings(eps: list[list[dict]]) -> dict[str, Any]:
+def human_readings(eps: list[list[dict]], upm: float = 32.0) -> dict[str, Any]:
     speed_all: list[float] = []
     speed_with: list[float] = []
     speed_without: list[float] = []
@@ -145,6 +177,9 @@ def human_readings(eps: list[list[dict]]) -> dict[str, Any]:
     never = died = ended_ep = 0
     events = 0
     excluded_fast = 0
+    excluded_tp = 0
+    over_cap_non_tp = 0
+    no_stream_rows = 0
     ho_open: list[int] = []
     strafe_steps = alive_steps = 0
     seg_lens: list[list[float]] = []
@@ -165,8 +200,14 @@ def human_readings(eps: list[list[dict]]) -> dict[str, Any]:
             if alive and "dy" in r and r["a1"] == 1:
                 if abs(r["dy"]) > MAX_REALISED_YAW:
                     excluded_fast += 1                  # Amendment 2c: not a turn the layer allows
+                elif r.get("tpj") is not None and r["tpj"] > TELEPORT_M * upm:
+                    excluded_tp += 1                    # a teleporter set the view (position jump in this or the previous step)
                 else:
+                    if r.get("tpj") is None:
+                        no_stream_rows += 1
                     sp = math.hypot(r["dy"], r["dp"]) / STEP_S
+                    if sp > TURN_CAP_DPS + 0.5:
+                        over_cap_non_tp += 1
                     speed_all.append(sp)
                     (speed_with if r["pe"] else speed_without).append(sp)
             if alive:
@@ -229,6 +270,9 @@ def human_readings(eps: list[list[dict]]) -> dict[str, Any]:
                            for k, v in (("all", speed_all), ("enemy_perceived", speed_with),
                                         ("no_enemy", speed_without))},
         "turn_excluded_over_60deg": excluded_fast,
+        "turn_excluded_teleport": excluded_tp,
+        "turn_steps_without_position": no_stream_rows,
+        "turn_steps_over_cap_non_teleport": over_cap_non_tp,
         "time_to_first_shot": {"events": events, "median_steps": pct([float(x) for x in ttfs], 0.5),
                                "fired": len(ttfs), "never_fired": never, "died_in_window": died,
                                "episode_ended_in_window": ended_ep,
@@ -569,7 +613,7 @@ def summarize(root: Path, arms: list[str], exp_groups: int = 6, exp_k: int = 6, 
     # human likeness
     out += ["", "## Human-likeness readings (descriptive, from the realised view and move keys, pooled over episodes)", ""]
     named = {a: read_steps_named(root, a) for a in arms}
-    hum = {a: human_readings([rows for _, rows in named[a]]) for a in arms}
+    hum = {a: human_readings([rows for _, rows in named[a]], upm) for a in arms}
     J["human"] = hum
     J["crosshair_aim_err"] = {a: crosshair_group_means(named[a]) for a in arms}
     out += ["Turn speed excludes steps whose realised yaw change exceeds 60 deg (teleporter or respawn); counts below. "
@@ -598,6 +642,21 @@ def summarize(root: Path, arms: list[str], exp_groups: int = 6, exp_k: int = 6, 
             x = sb[n]
             out.append(f"| {a} | {sb['n']} | {fmt(sb['moving_share'], 2)} | {n} | {fmt(x['share'], 2)} | {fmt(x['aim_med'], 2)} | "
                        f"{fmt(x['le3'], 2)} | {fmt(x['fired'], 2)} | {fmt(x['hps'], 3)} |")
+    out += ["", "Turn cap check, EVERY arm (rule: the realised turn, yaw and pitch together, must be at most 400 deg/s on every step "
+            f"that is not a teleport; a teleport is a position change over {TELEPORT_M:g} m in this or the previous step, "
+            "counted below; the 60 deg yaw rule above is kept as well).", "",
+            "| arm | max deg/s (non teleport) | steps over 400 | teleport steps excluded | over 60 deg excluded | steps without position data | check |",
+            "|---|---|---|---|---|---|---|"]
+    J["turn_cap_check"] = {}
+    for a in arms:
+        h = hum[a]
+        mx = h["turn_speed_dps"]["all"]["max"]
+        ok = (mx <= TURN_CAP_DPS + 0.5) if mx == mx else None
+        J["turn_cap_check"][a] = {"max": mx, "over_cap_steps": h["turn_steps_over_cap_non_teleport"],
+                                  "teleport_excluded": h["turn_excluded_teleport"], "ok": ok}
+        out.append(f"| {a} | {fmt(mx, 1)} | {h['turn_steps_over_cap_non_teleport']} | {h['turn_excluded_teleport']} | "
+                   f"{h['turn_excluded_over_60deg']} | {h['turn_steps_without_position']} | "
+                   f"{'PASS' if ok else ('**FAIL**' if ok is False else 'n/a')} |")
     out += ["", "| arm | turn steps over 60 deg excluded | ttfs fired | never fired | died in window | episode ended in window | "
             "aim err to crosshair-nearest (mean of group means) | n groups |", "|---|---|---|---|---|---|---|---|"]
     for a in arms:
