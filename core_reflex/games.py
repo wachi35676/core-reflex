@@ -31,7 +31,7 @@ GAMES: dict[str, dict] = {
         "test_block": tuple(range(470320, 470326)), "disclosure": None,
     },
 }
-BLIND_ROOTS = (Path(r"D:\fps-slr\core-cube2-BLIND"), Path(r"D:\wt\core-reflex\blind"))
+BLIND_ROOTS = (Path(r"D:\fps-slr\core-cube2-BLIND"), Path(r"D:\wt\core-reflex\blind"), Path(r"D:\wt\core-reflex-cube\blind"))
 SEED_BASE = {"cube_2_sauerbraten": 470300, "dust_corridor": 470400}
 
 

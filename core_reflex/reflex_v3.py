@@ -39,6 +39,12 @@ neutral default, so Open Quartz and Cube 2 (plain GameConfigV3) take exactly the
   9. Stuck bodies (stuck_fast_steps, stuck_turn_min_deg). A person notices within about half a second that the body is not moving
      and turns away from the wall or corner: the stuck test runs over the last stuck_fast_steps steps instead of 6, the new heading
      is 90 to 180 degrees off (never the last seen enemy), and a blocked walk to the last seen point is given up.
+  10. Weapon preference (cube-dev, weapon_slots and weapon_pref, only on the Cube 2 config). In a lull (no perceived enemy) a body that
+      owns a gun it would rather hold than the one in hand (the game's per gun ammo list, extra.ammo_all) presses next_weapon every
+      next_weapon_gap steps until it holds the best one. Pick-ups do not select the gun in Cube 2. Guns not on the list that the cycle
+      passes (the fist, a skip weapon) are left again on the way.
+  11. Empty-gun end state. A body holding the fist leaves it only when it owns a gun it would fire (not melee, not a skip weapon) with
+      ammo; with only the fist and a skip gun it stays on the fist instead of cycling fist, launcher, fist for ever.
 """
 from __future__ import annotations
 
@@ -69,6 +75,41 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         self._stuck_n = min(sf, self.p.stuck_steps) if sf > 0 else self.p.stuck_steps    # steps without moving that make a body stuck
         self._stuck_turn = float(getattr(c, "stuck_turn_min_deg", 0.0))     # 0 = the frozen heading choice
         self._far_stop_p = float(getattr(c, "far_stop_p", 0.0))             # 0 = no stop and shoot beyond the band (the frozen rule)
+        self._w_slots = tuple(getattr(c, "weapon_slots", ()))               # () = no weapon preference (Open Quartz, Dust Corridor)
+        self._w_pref = tuple(getattr(c, "weapon_pref", ()))
+        self._w_key = str(getattr(c, "weapon_ammo_key", "ammo_all"))
+
+    def _usable_gun_owned(self, extra: Mapping[str, Any]) -> bool | None:
+        """Does the body own a gun it would fire (not a melee weapon, not a skip weapon) with ammo? None when the game gives no per gun
+        ammo list (then the caller keeps its old behaviour). The fist reports ammo 1 forever and a launcher in skip_weapons is never
+        fired, so without this check an empty pistol sends the body round fist, launcher, fist for ever."""
+        if not self._w_slots:
+            return None
+        ammo = extra.get(self._w_key)
+        if not isinstance(ammo, (list, tuple)) or len(ammo) < len(self._w_slots):
+            return None
+        skip, melee = self.cfg.skip_weapons, self.cfg.melee_weapons
+        return any(w not in skip and w not in melee and _num(ammo[i]) and float(ammo[i]) > 0 for i, w in enumerate(self._w_slots))
+
+    def _prefers_other_weapon(self, extra: Mapping[str, Any], weapon: Any) -> bool:
+        """True when the body carries a gun it would rather hold (config weapon_pref, best first, with ammo in the game's per gun list)
+        than the one in hand. A gun not in the list (the fist or a skip weapon passed on the way round the cycle) always makes it
+        press on. False when there is no list, no ammo information or nothing better is owned."""
+        if not self._w_slots or not self._w_pref:
+            return False
+        ammo = extra.get(self._w_key)
+        if not isinstance(ammo, (list, tuple)) or len(ammo) < len(self._w_slots):
+            return False
+        owned = [w for w in self._w_pref if w in self._w_slots and _num(ammo[self._w_slots.index(w)])
+                 and float(ammo[self._w_slots.index(w)]) > 0]
+        if not owned:
+            return False
+        best = owned[0]
+        if weapon == best:
+            return False
+        if weapon in self._w_pref and self._w_pref.index(weapon) < self._w_pref.index(best):
+            return False
+        return True
 
     # ---------------------------------------------------------------- generic game features (config driven)
     def _tol(self, dist_m: float) -> float:
@@ -421,7 +462,11 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
             fire = 0                       # not while reloading, never a skip weapon, a melee weapon only close
         if self.can["next_weapon"] and cfg.next_weapon_on_empty:
             gap = cfg.melee_leave_gap if holding_melee else p.next_weapon_gap
-            want = holding_skip or holding_melee or (self._empty(s) and not rl and not reloading)
+            want_pref = chosen is None and not reloading and self._prefers_other_weapon(extra, weapon)   # a person changes guns in a lull
+            if want_pref:
+                gap = min(gap, p.next_weapon_gap)
+            leave_melee = holding_melee and self._usable_gun_owned(extra) is not False   # a body with nothing but the fist and a skip gun stays on the fist
+            want = holding_skip or leave_melee or want_pref or (self._empty(s) and not rl and not reloading)
             if want and self.t - self.last_nw >= gap:
                 nw = 1
                 self.last_nw = self.t

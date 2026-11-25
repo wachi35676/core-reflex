@@ -248,6 +248,9 @@ def main(argv=None) -> int:
         if GAME == "dust_corridor":
             from .config_games import param_hash_dust
             arm_rec["param_hash_dust"] = param_hash_dust()
+        if GAME == "cube_2_sauerbraten":
+            from .config_games import param_hash_cube
+            arm_rec["param_hash_cube"] = param_hash_cube()
         if spec["disclosure"]:
             log("NOTE: " + spec["disclosure"])
     if a.arm == "random":
