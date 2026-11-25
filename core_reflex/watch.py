@@ -2,7 +2,12 @@
 
 Plays one CORE arm in a VISIBLE WSLg window (display :0). Own resources: TCP 44840..44858, UDP 44859,
 WSL folder /tmp/core-reflex-watch-home. Builds the arm with core_reflex.arms.make_arm and plays through PassHarness.
-Usage: watch_core.cmd --arm NAME [--minutes 4] [--speed 1.0]
+Usage: watch_core.cmd --arm NAME [--minutes 4] [--speed 1.0] [--game open_quartz|cube_2_sauerbraten]
+
+--game cube_2_sauerbraten shows the Cube 2 client on the same WSLg display :0 (Xvfb replaced by a stub, TCP 44920..44939).
+Cube 2 is behind the blind wall: the panel and the console never show hits, kills or deaths, and the run folder is under
+D:/wt/core-reflex/blind/watch. --game dust_corridor is refused: Dust Corridor runs headless (Edge in a pipe) and none of
+our tools draws a window for it.
 """
 from __future__ import annotations
 
@@ -29,6 +34,34 @@ STEP_S = 16 / 120.0
 LAUNCH_SEED = 3990201
 GIB = 1 << 30
 ARMS = list(core_arms.ARMS) + ["reflex_v1"] + list(core_arms.ARMS_V2) + list(core_arms.ARMS_V3)
+
+
+def cube_adapter():
+    """The Cube 2 adapter with its Xvfb replaced by a stub that only returns DISPLAY=:0 (the WSLg window), our own port block,
+    and rendering on every step (render_every 1). Nothing in the adapter files is edited."""
+    from ufa.adapters.cube_2_sauerbraten import adapter as A
+    from ufa.adapters.cube_2_sauerbraten.adapter_c14_r20261124 import SauerbratenAdapter14
+    from core_reflex import games as G
+
+    class _Display:
+        number = 0
+        display = ":0"
+
+        def start(self):
+            return None
+
+        def env(self):
+            return {"DISPLAY": ":0"}
+
+    A.Xvfb = lambda *a, **k: _Display()
+    A._wait_display_free = lambda *a, **k: None
+    A.PORT_BLOCK = G.GAMES["cube_2_sauerbraten"]["watch_lane"]["PORT_BLOCK"]
+
+    class WatchCube(SauerbratenAdapter14):
+        def launch(self, seed, config=None):
+            return super().launch(seed, {**(config or {}), "render_every": 1})
+
+    return WatchCube()
 
 
 def describe(name: str) -> str:
@@ -123,18 +156,27 @@ def main() -> int:
     ap.add_argument("--minutes", type=float, default=4.0)
     ap.add_argument("--speed", type=float, default=1.0)
     ap.add_argument("--episode-steps", type=int, default=1000)
+    ap.add_argument("--game", default="open_quartz", choices=("open_quartz", "cube_2_sauerbraten", "dust_corridor"))
     args = ap.parse_args()
+    game = args.game
+    if game == "dust_corridor":
+        print("no headed viewer for dust_corridor: it runs headless (Edge in a pipe) and no tool of ours draws a window", flush=True)
+        return 4
+    blind = game == "cube_2_sauerbraten"
+    if game != "open_quartz" and not (args.arm == "coach" or args.arm.endswith("_v3")):
+        print(f"{game}: only the coach and the _v3 arms are configured", flush=True)
+        return 5
     v, p = memory()
     if v is None or p is None or p < 10 * GIB or v < 15 * GIB:
         print(f"memory too low (virtual {v}, physical {p}); not launching", flush=True)
         return 3
-    run_dir = HERE / "runs" / f"{args.arm}-{time.strftime('%Y%m%d-%H%M%S')}"
+    run_dir = (HERE.parent / "blind" / "watch" if blind else HERE / "runs") / f"{args.arm}-{time.strftime('%Y%m%d-%H%M%S')}"
     run_dir.mkdir(parents=True, exist_ok=True)
-    arm = core_arms.make_arm(args.arm, LAUNCH_SEED)
+    arm = core_arms.make_arm(args.arm, LAUNCH_SEED, game)
     arm.launch_seed = LAUNCH_SEED
-    adapter = oq_adapter()
-    print(f"launching open_quartz (visible), arm {args.arm}", flush=True)
-    env, rec = L.make_env("open_quartz", arm.aim_version, LAUNCH_SEED, run_dir, adapter=adapter)
+    adapter = cube_adapter() if blind else oq_adapter()
+    print(f"launching {game} (visible), arm {args.arm}", flush=True)
+    env, rec = L.make_env(game, arm.aim_version, LAUNCH_SEED, run_dir, adapter=adapter)
     arm.bind(env, env.capabilities())
     harness = PassHarness(arm)
     panel = Panel(f"CORE exploration, {args.arm}")
@@ -157,10 +199,13 @@ def main() -> int:
                 nobs, events = env.step(a)
                 ap_ = env.last_applied
                 fire = bool(ap_ is not None and getattr(ap_, "fire", 0)) and alive is not False
-                hits = classify_hits(events, obs)["hits"]
-                kills = sum(1 for e in events or [] if isinstance(e, dict) and e.get("type") == "kill"
-                            and e.get("source") == "self")
-                died = alive is True and (nobs.get("self") or {}).get("alive") is False
+                if blind:                      # blind wall: no hit, kill or death is even computed
+                    hits = kills = died = 0
+                else:
+                    hits = classify_hits(events, obs)["hits"]
+                    kills = sum(1 for e in events or [] if isinstance(e, dict) and e.get("type") == "kill"
+                                and e.get("source") == "self")
+                    died = alive is True and (nobs.get("self") or {}).get("alive") is False
                 owner = (arm.info or {}).get("owner", "?")
                 tot["steps"] += 1
                 tot["fired"] += fire
@@ -173,18 +218,20 @@ def main() -> int:
                 line = (f"ep {ep} step {t:4d}  {state:16s}  {'FIRE' if fire else '    '}"
                         f"{'  HIT x%d' % hits if hits else ''}{'  KILL' if kills else ''}{'  DIED' if died else ''}")
                 left = max(0, int(t_end - time.time()))
-                text = (f"CORE EXPLORATION, NOT A RESULT\narm: {args.arm}\n{describe(args.arm)}\n\n"
+                counts = "" if blind else (f"hits           {tot['hits']:5d}\nkills          {tot['kills']:5d}\n"
+                                           f"deaths         {tot['deaths']:5d}\n")
+                text = (f"CORE EXPLORATION, NOT A RESULT\ngame: {game}\narm: {args.arm}\n{describe(args.arm)}\n\n"
                         f"{line}\nstep owner: {owner}\n\n"
                         f"enemy in view  {tot['enemy_steps']:5d} steps\nfired          {tot['fired']:5d}\n"
-                        f"hits           {tot['hits']:5d}\nkills          {tot['kills']:5d}\n"
-                        f"deaths         {tot['deaths']:5d}\nreflex owned   {tot['reflex_steps']:5d} steps\n\n"
+                        f"{counts}reflex owned   {tot['reflex_steps']:5d} steps\n\n"
                         f"ends in {left // 60}:{left % 60:02d}")
-                try:
-                    adapter._raw("D", timeout=30.0)
-                except Exception:                                        # noqa: BLE001
-                    pass
+                if not blind:
+                    try:
+                        adapter._raw("D", timeout=30.0)
+                    except Exception:                                    # noqa: BLE001
+                        pass
                 panel.show(text)
-                if hits or kills or died or t % 15 == 0:
+                if (hits or kills or died or t % 15 == 0) and not (blind and t % 15):
                     print(f"{line}  owner={owner}  ({(time.time() - t0) * 1000:.0f} ms/step)", flush=True)
                 obs = nobs
                 if (obs.get("episode") or {}).get("done") or time.time() >= t_end:
@@ -198,7 +245,7 @@ def main() -> int:
     except Exception as e:                                               # noqa: BLE001
         print(f"run ended: {type(e).__name__}: {str(e)[:200]}", flush=True)
     finally:
-        print(f"TOTAL {tot}", flush=True)
+        print("TOTAL " + str({k: v for k, v in tot.items() if not (blind and k in ("hits", "kills", "deaths"))}), flush=True)
         panel.close()
         try:
             L.close_launch(env, rec)

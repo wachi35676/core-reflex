@@ -71,8 +71,14 @@ class _CoreArm(TrialArm):
 
     def bind(self, env: Any, caps: Mapping[str, Any]) -> None:
         self.env = env
-        self.reflex = (self.reflex_cls(self.cfgs[self.game], caps) if self.reflex_params is None
-                       else self.reflex_cls(self.cfgs[self.game], caps, self.reflex_params))
+        cfg = self.cfgs.get(self.game)
+        if cfg is None and self.reflex_version == "v3":
+            from .config_games import GAME_CONFIGS_V3     # Dust Corridor and Cube 2: kept out of the frozen CONFIGS_V3 and its hash
+            cfg = GAME_CONFIGS_V3[self.game]
+        if cfg is None:
+            raise KeyError(self.game)
+        self.reflex = (self.reflex_cls(cfg, caps) if self.reflex_params is None
+                       else self.reflex_cls(cfg, caps, self.reflex_params))
         self.counters = self._fresh()
 
     def reset(self, seed: int) -> None:

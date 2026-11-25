@@ -427,6 +427,16 @@ def count_problems(root: Path, arms: list[str], data: dict, exp_groups: int, exp
     return table, bad
 
 
+def game_of(root: Path, arms: list[str]) -> tuple[str, str | None]:
+    """The game and its disclosure line from the runs' arm.json (Open Quartz runs carry neither key)."""
+    for a in arms:
+        p = Path(root) / a / "arm.json"
+        if p.exists():
+            d = json.loads(p.read_text(encoding="utf-8"))
+            return d.get("game", "open_quartz"), d.get("disclosure")
+    return "open_quartz", None
+
+
 def summarize(root: Path, arms: list[str], exp_groups: int = 6, exp_k: int = 6, check_logs: bool = True) -> tuple[str, dict]:
     data = {a: load(root, a) for a in arms}
     groups = sorted({int(r["group"]) for a in arms for r in data[a]})
@@ -434,7 +444,12 @@ def summarize(root: Path, arms: list[str], exp_groups: int = 6, exp_k: int = 6, 
                          "verdicts": {}, "checks": {}}
     rs = repro_status(root)
     J["coach_repro"] = rs
-    out = ["# CORE on Open Quartz: summary (exploration, not registered)", ""]
+    game, disclosure = game_of(root, arms)
+    out = [f"# CORE on {'Open Quartz' if game == 'open_quartz' else game}: summary (exploration, not registered)", ""]
+    if disclosure:
+        out += [f"**Disclosure:** {disclosure}", ""]
+        J["disclosure"] = disclosure
+    J["game"] = game
     ctab, cbad = count_problems(root, arms, data, exp_groups, exp_k, check_logs)
     out += [f"Row counts (expected {exp_groups} groups x {exp_k} episodes = {exp_groups * exp_k} rows and step logs per arm)", "",
             "| arm | rows | groups | rows per group | step logs | status |", "|---|---|---|---|---|---|"] + ctab + [""]
@@ -664,9 +679,16 @@ def main(argv=None) -> None:
         arms = [x for x in ARM_ORDER if x in found] + sorted(x for x in found if x not in ARM_ORDER)
     eg, ek = (int(x) for x in a.expect.split("x"))
     text, J = summarize(root, arms, eg, ek)
+    if J.get("game") == "cube_2_sauerbraten":
+        from .games import is_blind_root
+        if not is_blind_root(root):
+            raise SystemExit("Cube 2 results are behind the blind wall: the root must be under the blind folders")
     (root / "summary.md").write_text(text, encoding="utf-8")
     (root / "summary.json").write_text(json.dumps(J, indent=1, default=str), encoding="utf-8")
-    print(text)
+    if J.get("game") == "cube_2_sauerbraten":       # blind wall: the summary stays in the blind folder, nothing is printed
+        print(f"blind wall: summary written to {root / 'summary.md'}, not printed")
+    else:
+        print(text)
 
 
 if __name__ == "__main__":

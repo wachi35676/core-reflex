@@ -33,13 +33,27 @@ TEST_GROUPS = range(470200, 470206)          # the held-out v2 test block (SEED-
 TEST_GROUPS_V3 = range(470210, 470216)       # the held-out v3 test block, token CORE_TEST_RUN=v3 (set by drivers/test_v3.py)
 
 
-def guard_groups(groups_arg: str | None, v2set: str, v3set: str = "") -> None:
+def guard_groups(groups_arg: str | None, v2set: str, v3set: str = "", game: str = "open_quartz") -> None:
     """The held-out test groups may only be run by the test drivers, which set CORE_TEST_RUN after they have checked the
     freeze manifest: drivers/test_v2.py sets 1 (block 470200..470205), drivers/test_v3.py sets v3 (block 470210..470215).
     Under a token --v2set and --v3set are refused. Without the matching token any test group is refused, and a token
     opens only its own block (plus group 388130 for the coach path proof)."""
     gs = [int(x) for x in groups_arg.split(",")] if groups_arg else GROUPS
     tok = os.environ.get("CORE_TEST_RUN")
+    if game != "open_quartz":
+        # the held-out blocks of the two added games (SEED-LEDGER-CORE.md): only a token naming the game opens its own block
+        from .games import GAMES as GG
+        gs = [int(x) for x in groups_arg.split(",")] if groups_arg else list(GG[game]["dev"][:6])
+        blk = GG[game]["test_block"]
+        want = f"games-{game}"
+        if any(g in blk for g in gs) and tok != want:
+            raise SystemExit(f"groups {gs} include the held-out test block of {game}: only its test driver may run them")
+        if tok == want and not all(g in blk for g in gs):
+            raise SystemExit("a test run may only use its own test groups")
+        for other, spec in GG.items():
+            if other != game and any(g in spec["test_block"] for g in gs):
+                raise SystemExit(f"groups {gs} include the held-out test block of {other}")
+        return
     for blk, name, want in ((TEST_GROUPS, "470200..470205", "1"), (TEST_GROUPS_V3, "470210..470215", "v3")):
         if any(g in blk for g in gs) and tok != want:
             raise SystemExit(f"groups {gs} include held-out test groups {name}: only the matching test driver may run them")
@@ -55,7 +69,7 @@ def code_hashes() -> dict:
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(PKG.glob("*.py"))}
 
 
-def _build_meter():
+def _build_meter(upm: float = 32.0):
     from oq_trial.meter import MeterEnv
     from ufa.contract import wrap_deg
     from ufa.r1f.reward_f import own_credited, visible_ids
@@ -86,7 +100,7 @@ def _build_meter():
                 if self._geo is None:
                     from ufa.aim import AimMacro
                     self._geo = AimMacro(0, sigma_deg=0.0).configure(self.capabilities())
-                ct = crosshair_target(self._geo, before)
+                ct = crosshair_target(self._geo, before, upm)     # upm: game units per metre (Open Quartz 32, the old default)
                 ce = None if ct is None else ct["ce"]
             vel0 = s0.get("vel")
             sp = None if not (alive0 and isinstance(vel0, (list, tuple)) and len(vel0) >= 2) else round(math.hypot(float(vel0[0]), float(vel0[1])), 1)
@@ -120,27 +134,58 @@ def _build_meter():
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", required=True)
-    ap.add_argument("--root", default=str(ROOT))
+    ap.add_argument("--game", default="open_quartz", choices=("open_quartz", "dust_corridor", "cube_2_sauerbraten"))
+    ap.add_argument("--root", default=None, help="default per game; Cube 2 must be under the blind wall folders")
     ap.add_argument("--groups", default=None, help="comma list, default the six measured groups")
     ap.add_argument("--k", type=int, default=6)
     ap.add_argument("--steps", type=int, default=1000)
-    ap.add_argument("--launch-seed", type=int, default=LAUNCH_SEED)
-    ap.add_argument("--tcp-lo", type=int, default=DEFAULT_LANE["PORT_BLOCK"][0])
-    ap.add_argument("--tcp-hi", type=int, default=DEFAULT_LANE["PORT_BLOCK"][1])
-    ap.add_argument("--udp", type=int, default=DEFAULT_LANE["GAME_UDP_PORT"])
-    ap.add_argument("--display", type=int, default=DEFAULT_LANE["XVFB_DISPLAY"])
-    ap.add_argument("--home", default=DEFAULT_LANE["USERDIR"])
+    ap.add_argument("--launch-seed", type=int, default=None, help="default 3881309 (Open Quartz) or 10 x first group + 9")
+    ap.add_argument("--tcp-lo", type=int, default=None)
+    ap.add_argument("--tcp-hi", type=int, default=None)
+    ap.add_argument("--udp", type=int, default=None)
+    ap.add_argument("--display", type=int, default=None)
+    ap.add_argument("--home", default=None)
     ap.add_argument("--tmp", default=DEFAULT_TMP)
     ap.add_argument("--v2set", default="", help="iteration override of v2 params, k=v,k=v (development only)")
     ap.add_argument("--v3set", default="", help="iteration override of v3 params, k=v,k=v (development only)")
     a = ap.parse_args(argv)
-    guard_groups(a.groups, a.v2set, a.v3set)
+    from . import games as G
+    GAME = a.game
+    spec = G.GAMES[GAME]
+    guard_groups(a.groups, a.v2set, a.v3set, GAME)
+    if GAME != "open_quartz":
+        if not (a.arm == "coach" or a.arm.endswith("_v3")):
+            raise SystemExit(f"{GAME}: only the coach and the _v3 arms are configured for this game")
+        if a.v2set:
+            raise SystemExit("--v2set is for Open Quartz only")
+    a.root = a.root if a.root is not None else str(spec["root"])
+    if spec["blind"] and not G.is_blind_root(a.root):
+        raise SystemExit(f"{GAME} is behind the blind wall: --root must be under {[str(b) for b in G.BLIND_ROOTS]}")
+    groups = [int(x) for x in a.groups.split(",")] if a.groups else list(spec["dev"][:6] if GAME != "open_quartz" else GROUPS)
+    if a.launch_seed is None:
+        a.launch_seed = G.default_launch_seed(GAME, groups)
+    lane_spec = {**spec["lane"]}
+    if GAME == "open_quartz":
+        lane_spec = {"USERDIR": a.home if a.home is not None else DEFAULT_LANE["USERDIR"],
+                     "PORT_BLOCK": (a.tcp_lo if a.tcp_lo is not None else DEFAULT_LANE["PORT_BLOCK"][0],
+                                    a.tcp_hi if a.tcp_hi is not None else DEFAULT_LANE["PORT_BLOCK"][1]),
+                     "GAME_UDP_PORT": a.udp if a.udp is not None else DEFAULT_LANE["GAME_UDP_PORT"],
+                     "XVFB_DISPLAY": a.display if a.display is not None else DEFAULT_LANE["XVFB_DISPLAY"]}
+    else:
+        if a.tcp_lo is not None or a.tcp_hi is not None:
+            lane_spec["PORT_BLOCK"] = (a.tcp_lo if a.tcp_lo is not None else lane_spec["PORT_BLOCK"][0],
+                                       a.tcp_hi if a.tcp_hi is not None else lane_spec["PORT_BLOCK"][1])
+        if a.display is not None and "XVFB_DISPLAY" in lane_spec:
+            lane_spec["XVFB_DISPLAY"] = a.display
+    blind = bool(spec["blind"])
+    if GAME != "open_quartz" and a.tmp == DEFAULT_TMP:
+        a.tmp = DEFAULT_TMP + "-games"      # own scratch folder, never the Open Quartz runs' one
     os.makedirs(a.tmp, exist_ok=True)
     os.environ["TMP"] = os.environ["TEMP"] = a.tmp
     for k in list(os.environ):
         if k.startswith("UFA_BUG") or k == "UFA_ADAPTER_FIXES":
             del os.environ[k]
-    lane = {"USERDIR": a.home, "PORT_BLOCK": (a.tcp_lo, a.tcp_hi), "GAME_UDP_PORT": a.udp, "XVFB_DISPLAY": a.display}
+    lane = lane_spec
 
     from oq_trial import frozen_coach, trialrun
     from oq_trial.arms_base import PassHarness
@@ -158,7 +203,8 @@ def main(argv=None) -> int:
 
     trialrun.LANE.clear()
     trialrun.LANE.update(lane)
-    CoreMeter = _build_meter()
+    from .config_games import ALL_CONFIGS_V3
+    CoreMeter = _build_meter(ALL_CONFIGS_V3[GAME].units_per_m)
 
     out = Path(a.root) / a.arm
     out.mkdir(parents=True, exist_ok=True)
@@ -170,7 +216,6 @@ def main(argv=None) -> int:
         logf.write(s + "\n")
         logf.flush()
 
-    groups = [int(x) for x in a.groups.split(",")] if a.groups else GROUPS
     jl = out / "episodes.jsonl"
     done = set()
     if jl.exists():
@@ -188,7 +233,13 @@ def main(argv=None) -> int:
         arm_rec["launches"] = old.get("launches", [])
         arm_rec["relaunches"] = old.get("relaunches", 0)
         arm_rec["started"] = old.get("started", arm_rec["started"])
-    arm = core_arms.make_arm(a.arm, a.launch_seed)
+    if GAME != "open_quartz":
+        from .config_games import param_hash_v3_games
+        arm_rec.update(game=GAME, param_hash_v3_games=param_hash_v3_games(), groups=groups, blind_wall=blind,
+                       disclosure=spec["disclosure"])
+        if spec["disclosure"]:
+            log("NOTE: " + spec["disclosure"])
+    arm = core_arms.make_arm(a.arm, a.launch_seed, GAME)
     arm.launch_seed = a.launch_seed
     if a.v2set:
         import dataclasses as _dc
@@ -208,7 +259,11 @@ def main(argv=None) -> int:
     def save():
         (out / "arm.json").write_text(json.dumps(arm_rec, indent=1, default=str), encoding="utf-8")
 
-    st = {"env": None, "lrec": None, "ident": None, "meter": None}
+    st = {"env": None, "lrec": None, "ident": None, "meter": None, "hostpids": []}
+
+    def kill_own():
+        if st["ident"]:
+            kill_checked(st["ident"])
 
     def close():
         if st["env"] is not None:
@@ -222,17 +277,26 @@ def main(argv=None) -> int:
         close()
         mem = trialrun.wait_memory(log)
         adapter = load_adapter_class(P.GAMES[GAME]["adapter_module"])()
-        res = trialrun.apply_lane(adapter)
+        if GAME == "open_quartz":
+            res = trialrun.apply_lane(adapter)
+        else:
+            from oq_trial import isolation
+            isolation.VALUES[(GAME, "core")] = dict(lane)
+            res = isolation.apply(GAME, "core", adapter)
         log(f"launch with {res}; memory {mem}")
         t0 = time.time()
         env, lrec = L.make_env(GAME, arm.aim_version, a.launch_seed, out, adapter=adapter)
         st.update(env=env, lrec=lrec)
         pid = trialrun.linux_pid(env)
         st["ident"] = identity(pid) if pid else None
+        if GAME != "open_quartz":
+            from oq_trial.gamerun import host_pids
+            st["hostpids"] = host_pids(env)
         arm.bind(env, env.capabilities())
         arm_rec["launches"].append({"n": lrec["n"], "at": time.strftime("%F %T"), "memory": mem,
                                     "adapter_resources": res, "launch_s": round(time.time() - t0, 1),
-                                    "linux_pid_identity": st["ident"], "contract": lrec.get("contract"),
+                                    "linux_pid_identity": st["ident"], **({"host_pids": st["hostpids"]} if GAME != "open_quartz" else {}),
+                                    "contract": lrec.get("contract"),
                                     "server_log": lrec.get("server_log")})
         save()
         meter = CoreMeter(RecordingEnv(env))
@@ -250,22 +314,29 @@ def main(argv=None) -> int:
                 ap_ = out / "actions" / f"{a.arm}_g{g}_e{k}.a{attempt}.jsonl"
                 try:
                     r = play_episode(st["meter"], arm, PassHarness(arm), GAME, f"corereflex:{a.arm}", g, k, seed,
-                                     a.steps, sp, ap_, "exploration", kill_own_game=lambda: kill_checked(st["ident"]),
+                                     a.steps, sp, ap_, "exploration", kill_own_game=kill_own,
                                      meta_extra={"launch_seed": a.launch_seed, "attempt": attempt})
                 except EpisodeCrashed as e:
                     log(f"g{g} e{k} attempt {attempt} crashed: {e}")
-                    kill_checked(st["ident"])
+                    kill_own()
                     close()
                     arm_rec["relaunches"] += 1
                     save()
                     continue
                 r.update(st["meter"].extra())
                 r["arm"] = a.arm
+                if GAME != "open_quartz":
+                    r["game"] = GAME
+                    if spec["disclosure"]:
+                        r["visible_hits_rule"] = "h446_item3_fallback"
                 st["meter"].flush(out / "core" / f"{a.arm}_g{g}_e{k}.jsonl.gz")
                 with open(jl, "a", encoding="utf-8") as f:
                     f.write(json.dumps(r, default=str) + "\n")
-                log(f"g{g} e{k}: visible_hits {r['visible_hits']} hits {r['hits']} kills {r['kills']} "
-                    f"deaths {r['deaths']} wall {r['wall_s']}s")
+                if blind:      # blind wall: no hit, kill, death or damage number reaches any console or log line
+                    log(f"g{g} e{k}: steps {r.get('steps')} wall {r['wall_s']}s (blind wall, counts in episodes.jsonl only)")
+                else:
+                    log(f"g{g} e{k}: visible_hits {r['visible_hits']} hits {r['hits']} kills {r['kills']} "
+                        f"deaths {r['deaths']} wall {r['wall_s']}s")
                 break
             else:
                 log(f"g{g} e{k}: gave up after 3 attempts")
