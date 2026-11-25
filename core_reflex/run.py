@@ -170,6 +170,8 @@ def main(argv=None) -> int:
     from . import games as G
     GAME = a.game
     spec = G.GAMES[GAME]
+    from .restart import config_from_spec as _restart_cfg
+    _restart_cfg(spec)                    # validate the restart config before any launch (raises RestartError)
     guard_groups(a.groups, a.v2set, a.v3set, GAME)
     if a.arm == "random" and not a.supplementary:
         raise SystemExit("the random arm is supplementary (added after the rules): pass --supplementary")
@@ -262,7 +264,7 @@ def main(argv=None) -> int:
             arm_rec["param_hash_dust"] = param_hash_dust()
         if spec["disclosure"]:
             log("NOTE: " + spec["disclosure"])
-        if spec.get("restart"):
+        if _restart_cfg(spec) is not None:
             arm_rec["restart"] = {"config": spec["restart"] if spec["restart"] is not True else "default"}
             log("NOTE: in-episode restart is ON for this game (one life); restart steps are flagged and excluded")
     if a.arm == "random":

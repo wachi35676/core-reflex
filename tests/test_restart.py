@@ -5,6 +5,8 @@ import json
 import os
 import sys
 
+import pytest
+
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
@@ -199,9 +201,9 @@ def test_dead_run_trigger_flags_the_whole_run():
     e.reset(7)
     for _ in range(9):
         e.step(Action())
-    # dead from step 4; the 5th dead step is step 8 (trigger); step 9 is the reset step: range [4, 9]
-    assert e.restarts == 1 and e.ranges == [[4, 9]] and e.in_restart(6) and not e.in_restart(3)
-    assert e.restart_summary()["restart_steps"] == 6
+    # step 4 is the first dead RESULT (its row is alive and measured), step 5 the first step whose before obs is dead. The 5th dead result is step 8 (trigger); step 9 is the reset step: range [5, 9]
+    assert e.restarts == 1 and e.ranges == [[5, 9]] and e.in_restart(6) and not e.in_restart(4)
+    assert e.restart_summary()["restart_steps"] == 5
 
 
 def test_episode_through_play_episode_deaths_at_300_and_700(tmp_path):
@@ -252,3 +254,104 @@ def test_shipped_games_never_get_a_wrapper():
     from core_reflex import games as G
     for name, spec in G.GAMES.items():
         assert R.config_from_spec(spec) is None, name
+
+
+class Stale(OneLife):
+    """After a reset the game still reports the old game over: done+death with alive True on the very next step."""
+
+    def step(self, action):
+        self.last_applied = action
+        self.steps += 1
+        if len(self.resets) >= 2 or self.steps == 3:
+            return self.obs(True, done=True, reason="death"), []
+        return self.obs(True), []
+
+
+def _drive(e, n):
+    e.reset(5)
+    for _ in range(n):
+        e.step(Action())
+
+
+def test_reset_obs_not_alive_raises():
+    g = OneLife(die_at=(2,))
+    g.reset = lambda seed: (g.resets.append(seed), g.obs(False))[1]
+    e = R.RestartEnv(g, R.RestartConfig())
+    with pytest.raises(R.RestartError, match="not alive"):
+        _drive(e, 5)
+
+
+def test_reset_obs_done_raises():
+    g = OneLife(die_at=(2,))
+    g.reset = lambda seed: (g.resets.append(seed), g.obs(True, done=True, reason="death"))[1] if len(g.resets) else (g.resets.append(seed), g.obs(True))[1]
+    e = R.RestartEnv(g, R.RestartConfig())
+    with pytest.raises(R.RestartError, match="done"):
+        _drive(e, 5)
+
+
+def test_stale_done_flag_raises_on_first_step_after_reset():
+    e = R.RestartEnv(Stale(), R.RestartConfig())
+    with pytest.raises(R.RestartError, match="stale game over"):
+        _drive(e, 100)
+    assert e.restarts == 1
+
+
+def test_real_death_right_after_reset_does_not_raise():
+    g = OneLife(die_at=(3, 5))       # alive False on the death step, so a legitimate spawn kill, not a stale flag
+    e = R.RestartEnv(g, R.RestartConfig())
+    _drive(e, 12)
+    assert e.restarts == 2
+
+
+def test_max_restarts_per_episode():
+    g = OneLife(die_at=tuple(range(2, 400, 2)))
+    e = R.RestartEnv(g, R.RestartConfig(max_restarts=3))
+    with pytest.raises(R.RestartError, match="max_restarts"):
+        _drive(e, 100)
+    assert e.restarts == 3
+    assert R.RestartConfig().max_restarts == 20
+
+
+def test_dead_run_path_rs_rows_are_dead_before(tmp_path):
+    class Stuck(OneLife):
+        def step(self, action):
+            self.steps += 1
+            self.t += 1
+            return self.obs(self.t < 4 or self.t > 100), []
+
+    r, rows, arm, _ = run_episode(tmp_path, Stuck(), steps=12, wrap=lambda env: R.RestartEnv(env, R.RestartConfig(reasons=(), dead_run_steps=5)))
+    assert r["restart_ranges"] == [[5, 9]] and r["restart_steps"] == 5
+    assert all(x["a"] == 0 for x in rows if x["rs"]) and [x["rs"] for x in rows[:10]].count(1) == 5
+
+
+def test_enabled_false_means_off_and_unknown_keys_rejected():
+    assert R.config_from_spec({"restart": {"enabled": False, "reasons": ["death"]}}) is None
+    assert R.config_from_spec({"restart": {"enabled": True}}) == R.RestartConfig()
+    with pytest.raises(R.RestartError, match="unknown"):
+        R.config_from_spec({"restart": {"reason": ["death"]}})
+    with pytest.raises(R.RestartError):
+        R.config_from_spec({"restart": "yes please"})
+
+
+def test_reset_step_carries_respawn_event_and_moves_credit_events():
+    g = OneLife(die_at=(2,))
+    orig = g.reset
+    hit = {"type": "hit", "source": "self", "target": "7", "amount": None, "tick": 0, "detail": {}}
+    g.reset = lambda seed: {**orig(seed), "events": [hit]} if g.resets else orig(seed)
+    e = R.RestartEnv(g, R.RestartConfig())
+    e.reset(5)
+    e.step(Action())
+    e.step(Action())
+    o, ev = e.step(Action())
+    assert ev == [] and [x["type"] for x in o["events"]] == ["respawn"] and o["events"][0]["detail"]["synthetic"]
+    assert o["restart_obs_events"] == [hit]
+    g2 = OneLife(die_at=(2,))
+    orig2 = g2.reset
+    rs = {"type": "round_start", "source": None, "target": None, "amount": None, "tick": 0, "detail": {}}
+    g2.reset = lambda seed: {**orig2(seed), "events": [rs]} if g2.resets else orig2(seed)
+    e2 = R.RestartEnv(g2, R.RestartConfig())
+    e2.reset(5)
+    e2.step(Action())
+    e2.step(Action())
+    o, _ = e2.step(Action())
+    assert o["events"] == [rs] and o["restart_obs_events"] == []

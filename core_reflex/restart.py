@@ -21,10 +21,21 @@ def derive_seed(episode_seed: int, j: int) -> int:
     return int.from_bytes(h[:4], "big") & 0x7FFFFFFF
 
 
+class RestartError(RuntimeError):
+    """A restart that did not work (bad reset result, stale game over flag, too many restarts) or a bad restart config.
+    Raised from step(), so the harness's crash and relaunch path runs and the arm stops loudly after its attempts."""
+
+
+#: Event types of a reset observation that stay in ``obs["events"]`` (the coach clears its beliefs on them). Everything else the
+#: reset observation carried (credit events such as hits) is moved to ``obs["restart_obs_events"]``, so the stream never counts it.
+KEPT_RESET_EVENTS = ("respawn", "round_start", "level_change")
+
+
 @dataclass(frozen=True)
 class RestartConfig:
     reasons: tuple = ("death", "fell_out_of_world")     # episode.reason values that are the agent's death (a real end otherwise)
     dead_run_steps: int | None = None                   # alive false this many steps in a row with no done flag = a dead game (off)
+    max_restarts: int = 20                              # restarts per episode above which the episode stops with a RestartError
 
 
 def config_from_spec(spec: Mapping[str, Any]) -> RestartConfig | None:
@@ -34,8 +45,14 @@ def config_from_spec(spec: Mapping[str, Any]) -> RestartConfig | None:
         return None
     if r is True:
         return RestartConfig()
+    if not isinstance(r, dict):
+        raise RestartError(f"restart config must be true, false or a dict, got {r!r}")
     d = dict(r)
-    d.pop("enabled", None)
+    if not d.pop("enabled", True):
+        return None                                    # an explicit off switch means off: no wrapper at all
+    unknown = sorted(set(d) - {"reasons", "dead_run_steps", "max_restarts"})
+    if unknown:
+        raise RestartError(f"unknown restart config keys {unknown}; allowed: enabled, reasons, dead_run_steps, max_restarts")
     if "reasons" in d:
         d["reasons"] = tuple(d["reasons"])
     return RestartConfig(**d)
@@ -60,6 +77,7 @@ class RestartEnv:
         self._dead_run = 0
         self._dead_from = 0
         self._t = 0
+        self._first_after_reset = False                # the next step is the first one after a reset
 
     def __getattr__(self, k: str) -> Any:
         if k.startswith("__") or k == "inner":
@@ -78,8 +96,24 @@ class RestartEnv:
         self._t += 1
         if self._pending:
             j = self.restarts + 1
+            if j > self.cfg.max_restarts:
+                raise RestartError(f"restart {j} would pass max_restarts={self.cfg.max_restarts} at control step {self._t}")
             s = derive_seed(self.ep_seed, j)
             obs = self.inner.reset(s)
+            ep0 = (obs.get("episode") or {})
+            if (obs.get("self") or {}).get("alive") is not True:
+                raise RestartError(f"restart {j} (seed {s}): the reset observation is not alive")
+            if ep0.get("done"):
+                raise RestartError(f"restart {j} (seed {s}): the reset observation is done (reason {ep0.get('reason')!r})")
+            obs = dict(obs)
+            evs = list(obs.get("events") or [])
+            keep = [e for e in evs if isinstance(e, dict) and e.get("type") in KEPT_RESET_EVENTS]
+            if not keep:
+                keep = [{"type": "respawn", "source": "self", "target": None, "amount": None, "tick": obs.get("tick"),
+                         "detail": {"restart": True, "synthetic": True}}]
+            obs["events"] = keep
+            obs["restart_obs_events"] = [e for e in evs if e not in keep]
+            self._first_after_reset = True
             self.restarts = j
             self.restart_seeds.append(s)
             self.ranges.append([self._dead_from if self._dead_from else self._t, self._t])
@@ -89,6 +123,8 @@ class RestartEnv:
             self._dead_from = 0
             return obs, []
         self.restart_step = False
+        first = self._first_after_reset
+        self._first_after_reset = False
         obs, events = self.inner.step(action)
         ep = obs.get("episode") or {}
         alive = (obs.get("self") or {}).get("alive")
@@ -96,6 +132,9 @@ class RestartEnv:
             o = dict(obs)
             o["episode"] = {**ep, "done": False}
             if alive is not False:
+                if first:
+                    raise RestartError(f"stale game over flag: forced dead death on the first step after restart {self.restarts} "
+                                       f"(control step {self._t})")
                 o["self"] = {**(obs.get("self") or {}), "alive": False}
                 self.forced_dead += 1
             self._pending = True
@@ -104,7 +143,7 @@ class RestartEnv:
         if alive is False and not ep.get("done"):
             self._dead_run += 1
             if self._dead_run == 1:
-                self._dead_from = self._t
+                self._dead_from = self._t + 1                  # the first step whose before observation is dead (this step's row is alive, measured)
             n = self.cfg.dead_run_steps
             if n and self._dead_run >= n:
                 self._pending = True                   # the dead run so far becomes part of the restart (flag range)
