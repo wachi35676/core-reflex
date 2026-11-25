@@ -161,7 +161,7 @@ def run_still_view(err_deg, n, seed=7):
     return r, out
 
 
-def test_stop_rate_is_sixty_percent_of_strafe_steps():
+def test_stop_rate_matches_stop_p_of_strafe_steps():
     _, out = run_still_view(25.0, 4000)
     stops = sum(1 for a, i, _ in out if i["rel"] == "stop")
     kept = sum(1 for a, i, _ in out if i["rel"] is None and a.move in (MOVE_LEFT, MOVE_RIGHT))

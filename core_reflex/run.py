@@ -29,6 +29,23 @@ DEFAULT_TMP = r"D:\tmp-corereflex"
 PKG = Path(__file__).resolve().parent
 
 
+TEST_GROUPS = range(470200, 470206)          # the held-out v2 test block (SEED-LEDGER-CORE.md)
+
+
+def guard_groups(groups_arg: str | None, v2set: str) -> None:
+    """The held-out test groups may only be run by drivers/test_v2.py, which sets CORE_TEST_RUN=1 after it has checked the
+    freeze manifest. Under that token --v2set is refused. Without it any group in 470200..470205 is refused."""
+    gs = [int(x) for x in groups_arg.split(",")] if groups_arg else GROUPS
+    test = any(g in TEST_GROUPS for g in gs)
+    token = os.environ.get("CORE_TEST_RUN") == "1"
+    if test and not token:
+        raise SystemExit(f"groups {gs} include held-out test groups 470200..470205: only drivers/test_v2.py may run them")
+    if token and v2set:
+        raise SystemExit("--v2set is refused in a test run")
+    if token and not all(g in TEST_GROUPS or g == 388130 for g in gs):
+        raise SystemExit("a test run may only use the test groups (and group 388130 for the coach path proof)")
+
+
 def code_hashes() -> dict:
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(PKG.glob("*.py"))}
 
@@ -106,6 +123,7 @@ def main(argv=None) -> int:
     ap.add_argument("--tmp", default=DEFAULT_TMP)
     ap.add_argument("--v2set", default="", help="iteration override of v2 params, k=v,k=v (development only)")
     a = ap.parse_args(argv)
+    guard_groups(a.groups, a.v2set)
     os.makedirs(a.tmp, exist_ok=True)
     os.environ["TMP"] = os.environ["TEMP"] = a.tmp
     for k in list(os.environ):

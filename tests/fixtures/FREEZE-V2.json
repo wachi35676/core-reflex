@@ -1,0 +1,46 @@
+{
+ "frozen": "CORE reflex v2 test run, groups 470200 to 470205, launch seed 4702009",
+ "param_hash_v2": "45e6a06dbd290334bc8eaf39d3ea4ee2d77c3ad1447a98ffde5d8cb1393977fb",
+ "param_hash_v1": "291933a9d2c36003b62af602c9ea1d06645f4fef9249cb885c363b86bb456d0b",
+ "iteration_frozen": "final = it4 block (stop_p .15, plant_p .15, gain_pur .95, burst_hold_dir 0), see analysis/V2-ITERATIONS.md",
+ "reflex_v1_lf_sha256": "b7b94fd19a22a5acda975266a70f1090726e12f413c9e47c96a55f14e61632e9",
+ "reflex_v1_crlf_sha256": "bb5d5f5a348cd311aa669c9066c627d1f629119cb3dfcbf034fa326cbdc7b8ae",
+ "files_sha256_lf": {
+  "core_reflex/__init__.py": "61b5d3e70b1892aa4122c60c3006e91259d99e409f5e272e27b5381300bf68e5",
+  "core_reflex/arms.py": "4a35f05fd5924ea1a42713ea083d2f771a2509b47232f9b29a9d3fa68bc0133c",
+  "core_reflex/check_coach_repro.py": "1ba52f2677de5667cb694a7cbdb4a10ba740834e99b9705a2d5835df5a1dca9b",
+  "core_reflex/config.py": "8f4fd0f6860bcd35cae74eb3953880eaefbbb9ce95b2aaf6c8a8711adb71fe18",
+  "core_reflex/config_v2.py": "12ff8fbd7823c060ab7954cae0b1501f21f22208e0fa83d5ebc4d29c8cc718f0",
+  "core_reflex/diag/__init__.py": "c7097a7204238d6c5ff3e07e7551bf8e40cba8c23045ffa68778ece71d99b548",
+  "core_reflex/diag/arms.py": "fd0a203c718da089ba57fc70f2d360394222f08056da793d37e85a0fb072465c",
+  "core_reflex/diag/run.py": "5efb1cb945ce5e597744f1f5ab60e513e585406d64546f6c8045be04881c4b6f",
+  "core_reflex/measures.py": "be89bb6c18e97d94cf91c9d8cdbebf3cb7bc643f6dcf2f9558184bb040f50e39",
+  "core_reflex/reflex.py": "5d95ccb807853c60f0148e985667d162604de4cf9588ab6831b8e69d428d2e61",
+  "core_reflex/reflex_v1.py": "b7b94fd19a22a5acda975266a70f1090726e12f413c9e47c96a55f14e61632e9",
+  "core_reflex/reflex_v2.py": "ca45bfd57ac24ff0260a2e054efb99fee3c6013b1598af8c8fd890a9b5aa5fc4",
+  "core_reflex/run.py": "51cf8d39bb52dedee20792dbb6a195ead631e198ebd945d2b665a459546eb6fb",
+  "core_reflex/summarize.py": "252f646e0009a13d7fd63eb14ed47b527e1df43577e481859f50e4acbee71c17",
+  "core_reflex/watch.py": "4cb55ba2cf1543c5a0a0c2d3c00016d2672f4fb47910481df3a54830bed83355"
+ },
+ "files_sha256_raw": {
+  "core_reflex/__init__.py": "61b5d3e70b1892aa4122c60c3006e91259d99e409f5e272e27b5381300bf68e5",
+  "core_reflex/arms.py": "631e2d8b6a992f87cdd54c764da9bc99d27ff3bed9540b3b63ed4a9620cd98fb",
+  "core_reflex/check_coach_repro.py": "1ba52f2677de5667cb694a7cbdb4a10ba740834e99b9705a2d5835df5a1dca9b",
+  "core_reflex/config.py": "8f4fd0f6860bcd35cae74eb3953880eaefbbb9ce95b2aaf6c8a8711adb71fe18",
+  "core_reflex/config_v2.py": "12ff8fbd7823c060ab7954cae0b1501f21f22208e0fa83d5ebc4d29c8cc718f0",
+  "core_reflex/diag/__init__.py": "c7097a7204238d6c5ff3e07e7551bf8e40cba8c23045ffa68778ece71d99b548",
+  "core_reflex/diag/arms.py": "78a26c878865b79fa89dcbcbef51d2a62e81b49b7caaf436e0f9e451fa1e212b",
+  "core_reflex/diag/run.py": "5efb1cb945ce5e597744f1f5ab60e513e585406d64546f6c8045be04881c4b6f",
+  "core_reflex/measures.py": "be89bb6c18e97d94cf91c9d8cdbebf3cb7bc643f6dcf2f9558184bb040f50e39",
+  "core_reflex/reflex.py": "60b30e89dff9ceced439217bd8294baa38f2246352ee6747255ac11c5836b2c3",
+  "core_reflex/reflex_v1.py": "b7b94fd19a22a5acda975266a70f1090726e12f413c9e47c96a55f14e61632e9",
+  "core_reflex/reflex_v2.py": "ca45bfd57ac24ff0260a2e054efb99fee3c6013b1598af8c8fd890a9b5aa5fc4",
+  "core_reflex/run.py": "ac6e0892707ff2f286a0bfca0f9b5db84513e184ba8bfc9dcbbf72a210be3e52",
+  "core_reflex/summarize.py": "95ae62431f6f8ae8930c0ec91b20cb5dc8e76706a00b4baa1df650942d1e1359",
+  "core_reflex/watch.py": "5b66c8208468ce8b581700691532a084cca64a38c84ac8c473cad2be36ccf594"
+ },
+ "driver": {
+  "drivers/test_v2.py": "201348509a3a28c6b954807349078a251e4323533e65b58fd48eb17cc9f3d780",
+  "drivers/launch_test_v2.ps1": "3af935042bebf07aa3ec69fa15e6a1c196a77454d4ac8ccfe3a945d30ce2b0bd"
+ }
+}

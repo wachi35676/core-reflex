@@ -81,6 +81,11 @@ class _CoreArm(TrialArm):
     def dead_step(self) -> None:
         self.reflex.dead_step()
 
+    def _own(self, move: bool, view: bool) -> None:
+        """Tell a v2 reflex which parts of this step it will actually drive (see ProgrammedReflexV2.own_now_*)."""
+        if self.reflex_version == "v2":
+            self.reflex.own_now_move, self.reflex.own_now_view = bool(move), bool(view)
+
 
 class ReflexArm(_CoreArm):
     name = "reflex"
@@ -144,6 +149,7 @@ class FixedArm(_MixCore):
         self.counters["coin_draws"] += 1
         c = self.coach.act(obs)
         coach_wins = coin < self.w
+        self._own(move=(not coach_wins and self.whole), view=not coach_wins)
         r = self.reflex.step(obs, owns=(not coach_wins and self.whole))
         if coach_wins:
             self.counters["coach_owned"] += 1
@@ -209,6 +215,7 @@ class HandoverArm(_MixCore):
         elif self.active:
             self.calm += 1
         owns = self.active
+        self._own(move=owns, view=owns)
         r = self.reflex.step(obs, owns=owns)
         if owns:
             self.cur_len += 1

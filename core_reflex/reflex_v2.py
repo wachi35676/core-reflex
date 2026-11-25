@@ -54,6 +54,10 @@ class ProgrammedReflexV2(_V1):
         self._prev_tpt = None
         self._stop_why = None
         self._last_look = (0.0, 0.0)
+        # who actually drives the body. The arm sets own_now_* before each step (default: the reflex owns everything).
+        # A term that models the reflex's own previous or current output is skipped when that output was not applied.
+        self.own_now_move = self.own_now_view = True
+        self.own_prev_move = self.own_prev_view = True
 
     def reset(self, seed: int) -> None:
         super().reset(seed)
@@ -107,7 +111,7 @@ class ProgrammedReflexV2(_V1):
             return fallback                      # no velocity in the observation: the v1 position difference
         vx, vy = float(vel[0]), float(vel[1])
         vz = float(vel[2]) if len(vel) >= 3 and _num(vel[2]) else 0.0
-        if move != self._last_move:              # key just changed: velocity moves part way to the new key's within the step
+        if move != self._last_move and self.own_prev_move and self.own_now_move:   # key just changed and both keys are the reflex's: velocity moves part way to the new key's within the step
             kx, ky = key_dir(move, yaw)
             vx += p.own_blend * (kx * cfg.move_speed_u_s - vx)
             vy += p.own_blend * (ky * cfg.move_speed_u_s - vy)
@@ -189,7 +193,8 @@ class ProgrammedReflexV2(_V1):
             self._prev_tpt = tpt
             dist_m = dist / cfg.units_per_m
             ey, ep = wrap_deg(by - yaw), bp - pitch
-            cy_, cp_ = ey - p.tick_lag * self._last_look[0], ep - p.tick_lag * self._last_look[1]   # corrected for the unseen tick
+            tl = p.tick_lag if self.own_prev_view else 0.0           # the unseen tick is the reflex's own only if it owned the view
+            cy_, cp_ = ey - tl * self._last_look[0], ep - tl * self._last_look[1]   # corrected for the unseen tick
             err_deg = math.hypot(ey, ep)                    # start of step error to the true aim point, no lead
 
             fire, plant_now = self._fire2(err_deg)
@@ -276,7 +281,8 @@ class ProgrammedReflexV2(_V1):
         if chosen is None:
             self._prev_tpt = None
         self._last_move = move
-        self._last_look = tuple(look) if (chosen is not None or mode != 'dead') else (0.0, 0.0)
+        self._last_look = tuple(look)
+        self.own_prev_move, self.own_prev_view = self.own_now_move, self.own_now_view
         self.held_hist.append(bool(owns and move != MOVE_NONE))
         act = Action(move=move if self.can["move"] else 0, look=look, fire=fire if self.can["fire"] else 0,
                      jump=jump, next_weapon=nw)

@@ -24,7 +24,9 @@ class GameConfigV2(GameConfig):
 class ReflexParamsV2(ReflexParams):
     # tracking, two phase. The view command is  gain * raw_error + own_ff + lead_target * smoothed_target_rate
     gain_acq: float = 0.6              # eased ballistic swing toward a new or far target (still far under the layer cap)
-    gain_pur: float = 0.95             # smooth pursuit gain of people for moderate target speeds is about 0.8 to 0.95
+    gain_pur: float = 0.95             # per step POSITION error gain of a mouse hand, chosen on development aim error (it4) to keep an
+                                       # eased pursuit (the realised look closes 0.75 of a 3-8 deg error per step, not all of it). NOT the
+                                       # eye pursuit velocity gain of 0.8-0.95 from the literature, which is a different quantity
     acq_deg: float = 8.0               # error above this is acquisition, at or below is pursuit
     lead_target: float = 0.6           # people under-lead moving targets: 0.6 of one step of the smoothed target rate
     own_blend: float = 0.3             # on a step where the move key changed, velocity moves 0.3 of the way to the

@@ -23,6 +23,23 @@ from ufa.reflex.measure import exact_perm_one_sided, group_means
 
 ARM_ORDER = ["reflex", "coach", "fix025", "fix050", "fix075", "fixall025", "fixall050", "fixall075", "handover"]
 MIXES = ["fix025", "fix050", "fix075", "fixall025", "fixall050", "fixall075", "handover"]
+
+
+def base_name(a: str) -> str:
+    """Arm name without the reflex version suffix: fix050_v2 -> fix050."""
+    return a[:-3] if a.endswith(("_v1", "_v2")) else a
+
+
+def is_mix(a: str) -> bool:
+    return base_name(a) in MIXES
+
+
+def reflex_name(arms: list[str]) -> str | None:
+    """The reflex the mixes are judged against: reflex_v2 if it is in the root, else reflex."""
+    for n in ("reflex_v2", "reflex"):
+        if n in arms:
+            return n
+    return None
 NEVER_WITHIN = 30
 MIN_QUIET = 8
 MAX_REALISED_YAW = 60.0      # Amendment 2c: more than the layer cap allows in one step, so a teleporter or respawn
@@ -95,11 +112,17 @@ def crosshair_group_means(named: list[tuple[int | None, list[dict]]]) -> list[fl
 BANDS = (("still", 0.0, 32.0), ("slow", 32.0, 192.0), ("fast", 192.0, 1e9))   # u/s; 32 units = 1 m, so 1 and 6 m/s
 
 
-def speed_bands(allrows):
+def speed_bands(allrows, mode="md"):
     """Fight steps by own horizontal speed at the start of the step (obs vel, units per second): still < 1 m/s,
     slow 1 to 6 m/s, fast > 6 m/s. Hits are attributed to the step they arrive on (the env returns the hit event on the
     step whose fire press produced it, hitscan), hits per shot = hit events / fire presses in the band."""
-    fight = [r for r in allrows if r.get("a") == 1 and r.get("md") == "fight" and r.get("sp") is not None]
+    if mode == "ce":
+        # uniform definition for EVERY arm (coach included): alive steps with a perceived enemy, aim error = the per step
+        # "ce" reading (degrees from the view to the perceived enemy nearest the crosshair, the same instrument for all arms)
+        fight = [dict(r, er=r.get("ce")) for r in allrows
+                 if r.get("a") == 1 and r.get("ce") is not None and r.get("sp") is not None]
+    else:
+        fight = [r for r in allrows if r.get("a") == 1 and r.get("md") == "fight" and r.get("sp") is not None]
     out = {"n": len(fight)}
     for name, lo, hi in BANDS:
         b = [r for r in fight if lo <= r["sp"] < hi]
@@ -257,7 +280,25 @@ def arm_extra(rows: list[dict]) -> dict[str, float]:
             "handovers_total": sum(hov)}
 
 
-def summarize(root: Path, arms: list[str]) -> tuple[str, dict]:
+def count_problems(root: Path, arms: list[str], data: dict, exp_groups: int, exp_k: int, check_logs: bool = True) -> tuple[list[str], list[str]]:
+    """Rows per arm must be exp_groups x exp_k, exp_k in each group, and the step logs the same."""
+    table, bad = [], []
+    for a in arms:
+        rows = data[a]
+        per: dict[int, int] = {}
+        for r in rows:
+            per[int(r["group"])] = per.get(int(r["group"]), 0) + 1
+        nlogs = len(glob.glob(str(root / a / "core" / "*.jsonl.gz")))
+        want = exp_groups * exp_k
+        ok = len(rows) == want and len(per) == exp_groups and all(v == exp_k for v in per.values()) and (nlogs == want or not check_logs)
+        table.append(f"| {a} | {len(rows)} | {len(per)} | {sorted(per.values())} | {nlogs} | {'ok' if ok else 'FAIL'} |")
+        if not ok:
+            bad.append(f"{a}: {len(rows)} rows (want {want}), {len(per)} groups (want {exp_groups}), per group "
+                       f"{sorted(per.values())} (want {exp_k} each), {nlogs} step logs (want {want})")
+    return table, bad
+
+
+def summarize(root: Path, arms: list[str], exp_groups: int = 6, exp_k: int = 6, check_logs: bool = True) -> tuple[str, dict]:
     data = {a: load(root, a) for a in arms}
     groups = sorted({int(r["group"]) for a in arms for r in data[a]})
     J: dict[str, Any] = {"root": str(root), "arms": arms, "groups": groups, "table": {}, "human": {}, "pairs": [],
@@ -265,6 +306,14 @@ def summarize(root: Path, arms: list[str]) -> tuple[str, dict]:
     rs = repro_status(root)
     J["coach_repro"] = rs
     out = ["# CORE on Open Quartz: summary (exploration, not registered)", ""]
+    ctab, cbad = count_problems(root, arms, data, exp_groups, exp_k, check_logs)
+    out += [f"Row counts (expected {exp_groups} groups x {exp_k} episodes = {exp_groups * exp_k} rows and step logs per arm)", "",
+            "| arm | rows | groups | rows per group | step logs | status |", "|---|---|---|---|---|---|"] + ctab + [""]
+    J["count_check"] = {"ok": not cbad, "problems": cbad, "expected": [exp_groups, exp_k]}
+    if cbad:
+        J["verdicts"], J["pairs"], J["checks"] = {}, [], {}
+        return "\n".join(out + ["**FAIL: the row counts above do not match the registered design. NO verdict, pair test, "
+                                "best arm or check is given.**", ""] + [f"- {b}" for b in cbad]) + "\n", J
     if not rs["ok"]:
         out += provisional_banner(rs)
     else:
@@ -301,12 +350,15 @@ def summarize(root: Path, arms: list[str]) -> tuple[str, dict]:
 
     # pairs
     if len(groups) >= 2:
-        ref = [x for x in ("coach", "reflex") if x in data]
+        RF = reflex_name(arms)
+        ref = [x for x in ("coach", RF) if x and x in data]
         pairs = []
         for A in arms:
             for B in ref:
                 if A != B:
                     pairs.append((A, B))
+        if RF and RF != "reflex_v1" and "reflex_v1" in data and (RF, "reflex_v1") not in pairs:
+            pairs.append((RF, "reflex_v1"))
         out += ["## Pairs (A better than B, exact one sided permutation over group means, no correction)", "",
                 "| A vs B | measure | mean A | mean B | p | better at p<=0.05 | n groups A/B |", "|---|---|---|---|---|---|---|"]
         for A, B in pairs:
@@ -325,12 +377,12 @@ def summarize(root: Path, arms: list[str]) -> tuple[str, dict]:
                                    "n_a": len(xa), "n_b": len(xb), "fewer_than_six": few})
                 out.append(f"| {A} vs {B} | {key} | {ma:.3f} | {mb:.3f} | {t['p']:.4f} | "
                            f"{'yes' if t['p'] <= 0.05 else 'no'} | {len(xa)}/{len(xb)}{' FEWER THAN 6' if few else ''} |")
-        if "coach" in data and "reflex" in data:
-            out += ["", "## Verdicts on visible hits (a mix adds something only if better than BOTH coach and reflex, p <= 0.05)",
-                    "", "| mix | mean | vs coach (better p / worse p) | vs reflex (better p / worse p) | verdict | n groups mix/coach/reflex |",
+        if "coach" in data and RF in data:
+            out += ["", f"## Verdicts on visible hits (a mix adds something only if better than BOTH coach and {RF}, p <= 0.05)",
+                    "", f"| mix | mean | vs coach (better p / worse p) | vs {RF} (better p / worse p) | verdict | n groups mix/coach/reflex |",
                     "|---|---|---|---|---|---|"]
-            xc, xr = gm(data["coach"], "visible_hits", groups), gm(data["reflex"], "visible_hits", groups)
-            for m in [a for a in arms if a in MIXES]:
+            xc, xr = gm(data["coach"], "visible_hits", groups), gm(data[RF], "visible_hits", groups)
+            for m in [a for a in arms if is_mix(a)]:
                 xm = gm(data[m], "visible_hits", groups)
                 if len(xm) < 2:
                     continue
@@ -384,12 +436,13 @@ def summarize(root: Path, arms: list[str]) -> tuple[str, dict]:
                    f"{fmt(h['strafe']['mean_len_steps'], 2)} | {fmt(h['strafe']['cv_len'])} | "
                    f"{fmt(h['strafe']['switches_per_min'], 1)} | {fmt(h['strafe']['lag1_autocorr'])} | "
                    f"{fmt(h['burst']['mean'], 2)} | {fmt(h['burst']['sd'], 2)} |")
-    out += ["", "Own speed bands over fight steps (own horizontal speed at the start of the step from obs vel; still < 1 m/s, "
+    out += ["", "Own speed bands over alive steps with a perceived enemy, the SAME definition for every arm (aim error = ce, "
+            "the perceived enemy nearest the crosshair, from the per step log of that arm, so the coach has its own rows) (own horizontal speed at the start of the step from obs vel; still < 1 m/s, "
             "slow 1 to 6 m/s, fast > 6 m/s at 32 units per m). Hits are attributed to the step they arrive on, hits per shot "
             "= hit events / fire presses in the band.", "",
             "| arm | fight steps | moving share | band | share | aim err med | share <=3 deg | fired | hits/shot |", "|" + "---|" * 9]
     for a in arms:
-        sb = speed_bands([r for _, rows in named[a] for r in rows])
+        sb = speed_bands([r for _, rows in named[a] for r in rows], mode="ce")
         for n in ("still", "slow", "fast"):
             x = sb[n]
             out.append(f"| {a} | {sb['n']} | {fmt(sb['moving_share'], 2)} | {n} | {fmt(x['share'], 2)} | {fmt(x['aim_med'], 2)} | "
@@ -403,24 +456,28 @@ def summarize(root: Path, arms: list[str]) -> tuple[str, dict]:
                    f"{t['episode_ended_in_window']} | {fmt(mean(cg), 2)} | {len(cg)}{' FEWER THAN 6' if len(cg) < MIN_GROUPS else ''} |")
     out += ["", "The main table's aim err med is the old measure (nearest enemy by distance) and stays the comparison "
                 "measure. The crosshair column above is extra."]
-    if "handover" in hum:
-        hl = hum["handover"]["handover_lengths"]
-        out += ["", f"Handover: {J['table']['handover']['handovers_total']} handovers over {J['table']['handover']['episodes']} "
+    HO = next((a for a in arms if base_name(a) == "handover"), None)
+    if HO:
+        hl = hum[HO]["handover_lengths"]
+        out += ["", f"Handover ({HO}): {J['table'][HO]['handovers_total']} handovers over {J['table'][HO]['episodes']} "
                     f"episodes; segment lengths (steps) n {hl['n']}, mean {fmt(hl['mean'], 2)}, median {fmt(hl['median'], 1)}."]
-        oa = hum["handover"]["handover_open_at_end"]
+        oa = hum[HO]["handover_open_at_end"]
         out += [f"Handovers still open at the last step: {oa['n']} (open lengths in steps {oa['lengths']}); these are not in the lengths above."]
     # checks on the reflex alone
-    if "reflex" in hum:
-        h, t = hum["reflex"], J["table"]["reflex"]
+    RFC = reflex_name(arms)
+    if RFC:
+        h, t = hum[RFC], J["table"][RFC]
+        sbm = speed_bands([r for _, rows in named[RFC] for r in rows], mode="ce")
         chk = {
             "p99_turn_at_most_400": h["turn_speed_dps"]["all"]["p99"] <= 400.0,
             "median_ttfs_at_least_1_step": (h["time_to_first_shot"]["median_steps"] >= 1.0
                                              if h["time_to_first_shot"]["median_steps"] == h["time_to_first_shot"]["median_steps"] else None),
             "fire_share_without_enemy_zero": t["fire_without_share"] == 0.0,
             "strafe_cv_above_0.2": (h["strafe"]["cv_len"] > 0.2 if h["strafe"]["cv_len"] == h["strafe"]["cv_len"] else None),
+            "moving_share_at_least_0.6_velocity_based": (sbm["moving_share"] >= 0.6 if sbm["moving_share"] == sbm["moving_share"] else None),
         }
         J["checks"] = chk
-        out += ["", "## Human-likeness checks for the reflex alone (stated in advance, not used to tune)" +
+        out += ["", f"## Human-likeness checks for the reflex alone ({RFC}; stated in advance, not used to tune)" +
                 ("" if rs["ok"] else " (PROVISIONAL, coach repro not proven)"), ""]
         out += [f"- {k}: {'PASS' if v else ('FAIL' if v is False else 'n/a (no data)')}" for k, v in chk.items()]
     return "\n".join(out) + "\n", J
@@ -430,6 +487,7 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True)
     ap.add_argument("--arms", default=None)
+    ap.add_argument("--expect", default="6x6", help="expected groups x episodes per arm, e.g. 6x6 (smokes: 1x2)")
     a = ap.parse_args(argv)
     root = Path(a.root)
     if a.arms:
@@ -437,7 +495,8 @@ def main(argv=None) -> None:
     else:
         found = [x.name for x in root.iterdir() if (x / "episodes.jsonl").exists()]
         arms = [x for x in ARM_ORDER if x in found] + sorted(x for x in found if x not in ARM_ORDER)
-    text, J = summarize(root, arms)
+    eg, ek = (int(x) for x in a.expect.split("x"))
+    text, J = summarize(root, arms, eg, ek)
     (root / "summary.md").write_text(text, encoding="utf-8")
     (root / "summary.json").write_text(json.dumps(J, indent=1, default=str), encoding="utf-8")
     print(text)
