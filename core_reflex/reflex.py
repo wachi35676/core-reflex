@@ -34,6 +34,10 @@ class ProgrammedReflex:
         hl = self.caps.get("humanlike") or {}
         self.turn_deg = dict(hl["turn_deg"]) if hl.get("turn_deg") else None
         self.info: dict[str, Any] = {}
+        # v2 diagnosis hooks. Both are inert by default: flags {} and dg None leave every v1 action unchanged.
+        self.flags: dict[str, Any] = {}
+        self.dg: dict[str, Any] | None = None
+        self.shadow_look: tuple[float, float] | None = None   # set by the diag arm before step(), flag "macro"
         self.reset(0)
 
     # ---------------------------------------------------------------- lifecycle
@@ -64,6 +68,10 @@ class ProgrammedReflex:
         self.heading: float | None = None
         self.heading_timer = 0
         self.info = {"mode": "none"}
+        self._ang_t = (0.0, 0.0)
+        self._prev_eye = None
+        self._prev_tpt = None
+        self._stop_why = None
 
     def dead_step(self) -> None:
         """Advance bookkeeping on a dead step: tracking memory and bursts end."""
@@ -81,6 +89,9 @@ class ProgrammedReflex:
         self.mem_left = 0
         self.hit_left = 0.0
         self.heading = None
+        self._ang_t = (0.0, 0.0)
+        self._prev_eye = None
+        self._prev_tpt = None
         self.info = {"mode": "dead"}
 
     # ---------------------------------------------------------------- perception (perceived only)
@@ -109,9 +120,17 @@ class ProgrammedReflex:
         sd = self.p.noise_rel * size
         if tracking:
             sd = max(self.p.noise_floor_deg, sd)
-        ly = cmd_yaw + self.rng.gauss(0.0, sd)
-        lp = cmd_pitch + self.rng.gauss(0.0, sd)
-        look, _ = cap_look((ly, lp), self.p.cap_deg_step)
+        if self.flags.get("nonoise") and tracking:
+            sd = 0.0
+        ny = self.rng.gauss(0.0, sd)
+        nz = self.rng.gauss(0.0, sd)
+        ly = cmd_yaw + ny
+        lp = cmd_pitch + nz
+        look, capped = cap_look((ly, lp), self.p.cap_deg_step)
+        if self.dg is not None:
+            self.dg["noise"] = (ny, nz)
+            self.dg["capped"] = bool(capped)
+            self.dg["noise_sd"] = sd
         return look
 
     def _clamp_pitch_cmd(self, pitch: float, cmd_pitch: float) -> float:
@@ -165,26 +184,68 @@ class ProgrammedReflex:
         err_deg = None
         info: dict[str, Any] = {}
 
+        if self.dg is not None:
+            self.dg.clear()
+        fl = self.flags
         if chosen is not None:
             mode = "fight"
             _, _, a, by, bp, dist = chosen
-            if a.get("id") != self.target_id:
+            switched = a.get("id") != self.target_id
+            if switched:
                 self.target_id = a.get("id")
                 self.prev_bearing = None
                 self.ang = (0.0, 0.0)
+                self._ang_t = (0.0, 0.0)
+            tpt = (a["pos"][0], a["pos"][1], a["pos"][2] + cfg.aim_height)
+            own_rate = (0.0, 0.0)
+            tgt_rate = (0.0, 0.0)
             if self.prev_bearing is not None:
                 dy, dp = wrap_deg(by - self.prev_bearing[0]), bp - self.prev_bearing[1]
                 al = p.lead_alpha
                 self.ang = (al * dy + (1 - al) * self.ang[0], al * dp + (1 - al) * self.ang[1])
+                if self._prev_eye is not None and self._prev_tpt is not None:
+                    # own motion alone: the same target point seen from the previous eye and from this eye
+                    oy0, op0, _ = direction(self._prev_eye, tpt)
+                    own_rate = (wrap_deg(by - oy0), bp - op0)
+                    # target motion alone: the previous target point and this one, both seen from this eye
+                    ty0, tp0, _ = direction(eye, self._prev_tpt)
+                    tgt_rate = (wrap_deg(by - ty0), bp - tp0)
+                    self._ang_t = (al * tgt_rate[0] + (1 - al) * self._ang_t[0],
+                                   al * tgt_rate[1] + (1 - al) * self._ang_t[1])
             self.prev_bearing = (by, bp)
-            lead = (p.lead_steps * self.ang[0], p.lead_steps * self.ang[1])
+            self._prev_tpt = tpt
+            g = fl.get("gain", p.gain)
+            ls = fl.get("lead_steps", p.lead_steps)
+            if fl.get("nolead"):
+                lead = (0.0, 0.0)
+            elif fl.get("ownlead"):
+                lead = (ls * self._ang_t[0] + own_rate[0], ls * self._ang_t[1] + own_rate[1])
+            else:
+                lead = (ls * self.ang[0], ls * self.ang[1])
             e_y = wrap_deg(by + lead[0] - yaw)
             e_p = (bp + lead[1]) - pitch
-            look = self._look(p.gain * e_y, self._clamp_pitch_cmd(pitch, p.gain * e_p), tracking=True)
+            if fl.get("ffown"):
+                # feed forward: the full step of own plus target bearing motion is NOT scaled by the gain
+                ff = (own_rate[0] + self._ang_t[0], own_rate[1] + self._ang_t[1])
+                cmd = (g * wrap_deg(by - yaw) + ff[0], self._clamp_pitch_cmd(pitch, g * (bp - pitch) + ff[1]))
+            else:
+                cmd = (g * e_y, self._clamp_pitch_cmd(pitch, g * e_p))
+            look = self._look(cmd[0], cmd[1], tracking=True)
+            if fl.get("macro") and self.shadow_look is not None:
+                look = (float(self.shadow_look[0]), float(self.shadow_look[1]))
             # start of step error to the TRUE aim point (no lead): the macro's own gate quantity
             err_deg = math.hypot(wrap_deg(by - yaw), bp - pitch)
             fire = self._fire(err_deg)
             move = self._fight_move(dist / cfg.units_per_m, stuck)
+            if fl.get("still"):
+                move = MOVE_NONE
+            if self.dg is not None:
+                self.dg.update(target=a.get("id"), switched=bool(switched), dist_m=dist / cfg.units_per_m,
+                               by=by, bp=bp, ey=wrap_deg(by - yaw), ep=bp - pitch, err=err_deg,
+                               cmd=cmd, look=look, lead=lead, ang=self.ang, own_rate=own_rate,
+                               tgt_rate=tgt_rate, eye_h=eye_h, eye_h_obs=eh, tpt=tpt, eye=eye,
+                               in_burst=self.in_burst, burst_left=self.burst_left, pause_left=self.pause_left,
+                               fire=int(fire), stop=self._stop_why)
             if self.can["jump"] and self.rng.random() < p.jump_p:
                 jump = 1
             self.mem_left = p.memory_steps
@@ -235,6 +296,9 @@ class ProgrammedReflex:
             nw = 1
             self.last_nw = self.t
 
+        self._prev_eye = eye
+        if chosen is None:
+            self._prev_tpt = None
         self.held_hist.append(bool(owns and move != MOVE_NONE))
         act = Action(move=move if self.can["move"] else 0, look=look, fire=fire if self.can["fire"] else 0,
                      jump=jump, next_weapon=nw)
@@ -255,21 +319,26 @@ class ProgrammedReflex:
     def _fire(self, err: float) -> int:
         """Bursts of 3 to 7 fire steps, pauses of 1 to 3, gate on the start of step error, stop past 6 deg."""
         p, tol = self.p, self.cfg.fire_tol_deg
+        self._stop_why = None
         if self.pause_left > 0:
             self.pause_left -= 1
+            self._stop_why = "pause"
             return 0
-        if self.in_burst and err > p.fire_stop_deg:
+        if self.in_burst and err > p.fire_stop_deg and not self.flags.get("noburststop"):
+            self._stop_why = "err_over_stop"
             self.in_burst = False
             self.burst_left = 0
             self.pause_left = self.rng.randint(*p.pause)
             return 0
         if err > tol:
+            self._stop_why = "err_over_tol"
             return 0
         if not self.in_burst:
             self.in_burst = True
             self.burst_left = self.rng.randint(*p.burst)
         self.burst_left -= 1
         if self.burst_left <= 0:
+            self._stop_why = "burst_end"
             self.in_burst = False
             self.pause_left = self.rng.randint(*p.pause)
         return 1
