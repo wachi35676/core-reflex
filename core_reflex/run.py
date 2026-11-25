@@ -152,15 +152,18 @@ def main(argv=None) -> int:
     ap.add_argument("--home", default=None)
     ap.add_argument("--tmp", default=DEFAULT_TMP)
     ap.add_argument("--v2set", default="", help="iteration override of v2 params, k=v,k=v (development only)")
+    ap.add_argument("--supplementary", action="store_true", help="required for the random arm (added after the rules)")
     ap.add_argument("--v3set", default="", help="iteration override of v3 params, k=v,k=v (development only)")
     a = ap.parse_args(argv)
     from . import games as G
     GAME = a.game
     spec = G.GAMES[GAME]
     guard_groups(a.groups, a.v2set, a.v3set, GAME)
+    if a.arm == "random" and not a.supplementary:
+        raise SystemExit("the random arm is supplementary (added after the rules): pass --supplementary")
     if GAME != "open_quartz":
-        if not (a.arm == "coach" or a.arm.endswith("_v3")):
-            raise SystemExit(f"{GAME}: only the coach and the _v3 arms are configured for this game")
+        if not (a.arm in ("coach", "random") or a.arm.endswith("_v3")):
+            raise SystemExit(f"{GAME}: only the coach and the _v3 arms (and the supplementary random arm) are configured for this game")
         if a.v2set:
             raise SystemExit("--v2set is for Open Quartz only")
     a.root = a.root if a.root is not None else str(spec["root"])
@@ -247,6 +250,8 @@ def main(argv=None) -> int:
             arm_rec["param_hash_dust"] = param_hash_dust()
         if spec["disclosure"]:
             log("NOTE: " + spec["disclosure"])
+    if a.arm == "random":
+        arm_rec["supplementary"] = "added after the rule, 2026-11-26"
     arm = core_arms.make_arm(a.arm, a.launch_seed, GAME)
     arm.launch_seed = a.launch_seed
     if a.v2set:

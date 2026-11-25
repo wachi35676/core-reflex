@@ -554,6 +554,10 @@ def summarize(root: Path, arms: list[str], exp_groups: int = 6, exp_k: int = 6, 
             pairs.append((RF, "reflex_v1"))
         if RF == "reflex_v3" and "reflex_v2" in data and (RF, "reflex_v2") not in pairs:
             pairs.append((RF, "reflex_v2"))              # reflex_v3 better than reflex_v2 (the direction rule section 4 asks)
+        if "random" in data:       # supplementary arm added after the rule (2026-11-26): reflex and coach better than random
+            for A in (RF, "coach"):
+                if A and A in data and (A, "random") not in pairs:
+                    pairs.append((A, "random"))
         out += ["## Pairs (A better than B, exact one sided permutation over group means, no correction)", "",
                 "| A vs B | measure | mean A | mean B | p | better at p<=0.05 | n groups A/B |", "|---|---|---|---|---|---|---|"]
         for A, B in pairs:

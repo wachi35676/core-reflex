@@ -266,6 +266,11 @@ def make_arm(name: str, launch_seed: int = LAUNCH_SEED, game: str = "open_quartz
         return with_version(arm, name[-2:])
     if name == "coach":
         return CoachArm()
+    if name == "random":      # supplementary arm, added after the rule (2026-11-26)
+        from .random_arm import RandomArm
+        arm = RandomArm(game)
+        arm.launch_seed = launch_seed
+        return arm
     if name == "reflex":
         arm = ReflexArm(game)
     elif name == "handover":
