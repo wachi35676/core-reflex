@@ -186,8 +186,8 @@ def test_burst_plant_rate_and_no_move_key_during_planted_bursts():
             assert a.move == MOVE_NONE
         prev_burst = r.in_burst
     assert starts > 300
-    assert planted / starts == pytest.approx(PARAMS_V2.plant_p, abs=0.07)
-    assert steps_planted > 500
+    assert planted / starts == pytest.approx(PARAMS_V2.plant_p, abs=0.05)
+    assert steps_planted > 100
 
 
 def test_strafing_stays_irregular_and_timers_run_through_a_release():
@@ -291,3 +291,37 @@ def test_v2_turn_speed_never_exceeds_the_layer_cap():
         mx = max(mx, math.hypot(*a.look))
         yaw = wrap_deg(yaw + a.look[0])
     assert mx <= PARAMS_V2.cap_deg_step + 1e-9
+
+
+# ------------------------------------------------------------------ iteration 3 to 5 additions
+def test_moving_is_the_default_in_fights():
+    assert PARAMS_V2.stop_p <= 0.15 and PARAMS_V2.plant_p <= 0.15 and PARAMS_V2.gain_pur <= 0.95
+    _, out = run_still_view(25.0, 3000, seed=2)
+    moving = sum(1 for a, _, _ in out if a.move != MOVE_NONE) / len(out)
+    assert moving >= 0.6
+
+
+def test_burst_hold_dir_never_reverses_inside_a_burst():
+    import dataclasses
+    r = ProgrammedReflexV2(OPEN_QUARTZ_V2, CAPS, dataclasses.replace(PARAMS_V2, burst_hold_dir=1.0))
+    r.reset(3)
+    prev_dir, prev_burst, held = r.strafe_dir, False, 0
+    for t in range(3000):
+        r.step(obs_with(perceived=[enemy(0.0, dist=384.0)], yaw=0.0, pitch=0.0, pos=(0.0, 20.0 * (t % 7), 0.0)))   # moving, so no stuck flip
+        if prev_burst and r.in_burst:
+            held += 1
+            assert r.strafe_dir == prev_dir
+        prev_dir, prev_burst = r.strafe_dir, r.in_burst
+    assert held > 50
+
+
+def test_speed_bands_definition():
+    from core_reflex.summarize import speed_bands
+    rows = [{"a": 1, "md": "fight", "sp": sp, "er": er, "f": f, "h": h}
+            for sp, er, f, h in ((0.0, 1.0, 1, 1), (31.9, 5.0, 0, 0), (32.0, 2.0, 1, 0), (191.9, 4.0, 1, 1),
+                                 (192.0, 2.5, 1, 1), (320.0, 9.0, 0, 0))]
+    b = speed_bands(rows)
+    assert b["n"] == 6 and b["still"]["share"] == pytest.approx(2 / 6) and b["slow"]["share"] == pytest.approx(2 / 6)
+    assert b["fast"]["share"] == pytest.approx(2 / 6) and b["moving_share"] == pytest.approx(4 / 6)
+    assert b["fast"]["aim_med"] == pytest.approx(5.75) and b["fast"]["hps"] == pytest.approx(1.0)
+    assert b["still"]["le3"] == pytest.approx(0.5) and b["slow"]["fired"] == pytest.approx(1.0)

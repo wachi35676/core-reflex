@@ -193,7 +193,14 @@ class ProgrammedReflexV2(_V1):
             err_deg = math.hypot(ey, ep)                    # start of step error to the true aim point, no lead
 
             fire, plant_now = self._fire2(err_deg)
+            dir0 = self.strafe_dir
             move = self._fight_move(dist_m, stuck)            # segment timers advance exactly as in v1
+            if p.burst_hold_dir >= 0.5 and self.in_burst and self.strafe_dir != dir0 and not stuck:
+                self.strafe_dir = dir0                       # keep the direction through the burst (the move it chose
+                if move in STRAFE:                           # this step is the held one too)
+                    move = dir0
+                if self.seg_move in STRAFE:
+                    self.seg_move = dir0
             lo, hi = cfg.band_m
             why = None
             if plant_now:

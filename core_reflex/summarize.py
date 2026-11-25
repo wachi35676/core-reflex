@@ -92,6 +92,27 @@ def crosshair_group_means(named: list[tuple[int | None, list[dict]]]) -> list[fl
     return [mean(per[g]) for g in sorted(per)]
 
 
+BANDS = (("still", 0.0, 32.0), ("slow", 32.0, 192.0), ("fast", 192.0, 1e9))   # u/s; 32 units = 1 m, so 1 and 6 m/s
+
+
+def speed_bands(allrows):
+    """Fight steps by own horizontal speed at the start of the step (obs vel, units per second): still < 1 m/s,
+    slow 1 to 6 m/s, fast > 6 m/s. Hits are attributed to the step they arrive on (the env returns the hit event on the
+    step whose fire press produced it, hitscan), hits per shot = hit events / fire presses in the band."""
+    fight = [r for r in allrows if r.get("a") == 1 and r.get("md") == "fight" and r.get("sp") is not None]
+    out = {"n": len(fight)}
+    for name, lo, hi in BANDS:
+        b = [r for r in fight if lo <= r["sp"] < hi]
+        er = [r["er"] for r in b if r.get("er") is not None]
+        shots = sum(1 for r in b if r["f"] == 1)
+        out[name] = {"share": len(b) / len(fight) if fight else float("nan"), "aim_med": pct(er, 0.5),
+                     "le3": sum(1 for e in er if e <= 3.0) / len(er) if er else float("nan"),
+                     "fired": shots / len(b) if b else float("nan"),
+                     "hps": sum(r.get("h", 0) for r in b) / shots if shots else float("nan")}
+    out["moving_share"] = out["slow"]["share"] + out["fast"]["share"]
+    return out
+
+
 def human_readings(eps: list[list[dict]]) -> dict[str, Any]:
     speed_all: list[float] = []
     speed_with: list[float] = []
@@ -363,6 +384,16 @@ def summarize(root: Path, arms: list[str]) -> tuple[str, dict]:
                    f"{fmt(h['strafe']['mean_len_steps'], 2)} | {fmt(h['strafe']['cv_len'])} | "
                    f"{fmt(h['strafe']['switches_per_min'], 1)} | {fmt(h['strafe']['lag1_autocorr'])} | "
                    f"{fmt(h['burst']['mean'], 2)} | {fmt(h['burst']['sd'], 2)} |")
+    out += ["", "Own speed bands over fight steps (own horizontal speed at the start of the step from obs vel; still < 1 m/s, "
+            "slow 1 to 6 m/s, fast > 6 m/s at 32 units per m). Hits are attributed to the step they arrive on, hits per shot "
+            "= hit events / fire presses in the band.", "",
+            "| arm | fight steps | moving share | band | share | aim err med | share <=3 deg | fired | hits/shot |", "|" + "---|" * 9]
+    for a in arms:
+        sb = speed_bands([r for _, rows in named[a] for r in rows])
+        for n in ("still", "slow", "fast"):
+            x = sb[n]
+            out.append(f"| {a} | {sb['n']} | {fmt(sb['moving_share'], 2)} | {n} | {fmt(x['share'], 2)} | {fmt(x['aim_med'], 2)} | "
+                       f"{fmt(x['le3'], 2)} | {fmt(x['fired'], 2)} | {fmt(x['hps'], 3)} |")
     out += ["", "| arm | turn steps over 60 deg excluded | ttfs fired | never fired | died in window | episode ended in window | "
             "aim err to crosshair-nearest (mean of group means) | n groups |", "|---|---|---|---|---|---|---|---|"]
     for a in arms:

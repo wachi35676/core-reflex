@@ -54,6 +54,7 @@ class _CoreArm(TrialArm):
     reflex_cls = FrozenV1Reflex          # unsuffixed arm names and *_v1 are the frozen v1 reflex
     cfgs = CONFIGS
     reflex_version = "v1"
+    reflex_params = None                 # v2 only: a ReflexParamsV2 override for iterations (default PARAMS_V2)
 
     def __init__(self, game: str = "open_quartz") -> None:
         super().__init__()
@@ -68,7 +69,8 @@ class _CoreArm(TrialArm):
 
     def bind(self, env: Any, caps: Mapping[str, Any]) -> None:
         self.env = env
-        self.reflex = self.reflex_cls(self.cfgs[self.game], caps)
+        self.reflex = (self.reflex_cls(self.cfgs[self.game], caps) if self.reflex_params is None
+                       else self.reflex_cls(self.cfgs[self.game], caps, self.reflex_params))
         self.counters = self._fresh()
 
     def reset(self, seed: int) -> None:

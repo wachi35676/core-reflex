@@ -12,6 +12,7 @@ import glob
 import gzip
 import hashlib
 import json
+import math
 import os
 import sys
 import time
@@ -35,7 +36,7 @@ def code_hashes() -> dict:
 def _build_meter():
     from oq_trial.meter import MeterEnv
     from ufa.contract import wrap_deg
-    from ufa.r1f.reward_f import visible_ids
+    from ufa.r1f.reward_f import own_credited, visible_ids
 
     from .measures import crosshair_error
 
@@ -63,7 +64,10 @@ def _build_meter():
                     from ufa.aim import AimMacro
                     self._geo = AimMacro(0, sigma_deg=0.0).configure(self.capabilities())
                 ce = crosshair_error(self._geo, before)
-            row = {"a": int(alive0), "a1": int(s1.get("alive") is not False), "pe": pe,
+            vel0 = s0.get("vel")
+            sp = None if not (alive0 and isinstance(vel0, (list, tuple)) and len(vel0) >= 2) else round(math.hypot(float(vel0[0]), float(vel0[1])), 1)
+            hh = sum(1 for e in own_credited(events) if e.get("type") == "hit")
+            row = {"sp": sp, "h": hh, "a": int(alive0), "a1": int(s1.get("alive") is not False), "pe": pe,
                    "mv": int(d.get("move", 0)), "f": int(d.get("fire", 0)),
                    "ow": info.get("owner"), "md": info.get("mode"), "er": info.get("err"),
                    "ho": info.get("ho"), "hs": info.get("ho_start"), "hl": info.get("ho_len"),
@@ -100,6 +104,7 @@ def main(argv=None) -> int:
     ap.add_argument("--display", type=int, default=DEFAULT_LANE["XVFB_DISPLAY"])
     ap.add_argument("--home", default=DEFAULT_LANE["USERDIR"])
     ap.add_argument("--tmp", default=DEFAULT_TMP)
+    ap.add_argument("--v2set", default="", help="iteration override of v2 params, k=v,k=v (development only)")
     a = ap.parse_args(argv)
     os.makedirs(a.tmp, exist_ok=True)
     os.environ["TMP"] = os.environ["TEMP"] = a.tmp
@@ -155,6 +160,13 @@ def main(argv=None) -> int:
         arm_rec["started"] = old.get("started", arm_rec["started"])
     arm = core_arms.make_arm(a.arm, a.launch_seed)
     arm.launch_seed = a.launch_seed
+    if a.v2set:
+        import dataclasses as _dc
+        from .config_v2 import PARAMS_V2
+        assert arm.reflex_version == "v2", "--v2set needs a _v2 arm"
+        arm.reflex_params = _dc.replace(PARAMS_V2, **{k: float(v) for k, v in (x.split("=") for x in a.v2set.split(","))})
+        arm_rec["v2set"] = a.v2set
+        arm_rec["param_hash_v2_run"] = param_hash_v2(arm.reflex_params)
 
     def save():
         (out / "arm.json").write_text(json.dumps(arm_rec, indent=1, default=str), encoding="utf-8")

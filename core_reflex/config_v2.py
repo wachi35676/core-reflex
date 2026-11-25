@@ -24,17 +24,19 @@ class GameConfigV2(GameConfig):
 class ReflexParamsV2(ReflexParams):
     # tracking, two phase. The view command is  gain * raw_error + own_ff + lead_target * smoothed_target_rate
     gain_acq: float = 0.6              # eased ballistic swing toward a new or far target (still far under the layer cap)
-    gain_pur: float = 0.85             # smooth pursuit gain of people for moderate target speeds is about 0.8 to 0.95
+    gain_pur: float = 0.95             # smooth pursuit gain of people for moderate target speeds is about 0.8 to 0.95
     acq_deg: float = 8.0               # error above this is acquisition, at or below is pursuit
     lead_target: float = 0.6           # people under-lead moving targets: 0.6 of one step of the smoothed target rate
     own_blend: float = 0.3             # on a step where the move key changed, velocity moves 0.3 of the way to the
                                        # new key's velocity within the step (fitted on the diagnosis logs, see notes)
     tick_lag: float = 0.125            # the observed view lags the engine view by the last of the 8 ticks of the previous look
                                        # (DIAGNOSIS-V2 a): a person feels their own hand movement, so add that part back
+    burst_hold_dir: float = 0.0        # 1.0: do not reverse the strafe direction while a burst is on (people hold the
+                                       # strafe while they shoot, a reversal mid burst throws the aim)
     # stop and shoot
     stop_err_deg: float = 3.0          # the fire tolerance: people slow down to line up a shot
-    stop_p: float = 0.6                # chance per step to release the strafe key while error is over the tolerance
-    plant_p: float = 0.5               # chance per burst to plant (no move key for the whole burst)
+    stop_p: float = 0.15               # chance per step to release the strafe key while error is over the tolerance
+    plant_p: float = 0.15              # chance per burst to plant (no move key for the whole burst)
     # search pitch (fixes the 80+ degree pitch of v1 memory mode)
     mem_pitch_limit: float = 30.0      # people do not stare at the ceiling or floor while looking for a lost enemy
     hit_level_gain: float = 0.3        # ease the pitch back to level while turning toward damage
@@ -47,9 +49,9 @@ OPEN_QUARTZ_V2 = GameConfigV2(name="open_quartz", units_per_m=32.0, eye_height_d
 CONFIGS_V2: dict[str, GameConfigV2] = {"open_quartz": OPEN_QUARTZ_V2}
 
 
-def param_hash_v2() -> str:
-    """sha256 of every v2 reflex parameter and every v2 game config, canonical JSON."""
-    blob = json.dumps({"params": dataclasses.asdict(PARAMS_V2),
+def param_hash_v2(params: ReflexParamsV2 | None = None) -> str:
+    """sha256 of every v2 reflex parameter and every v2 game config, canonical JSON (default: the frozen PARAMS_V2)."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V2),
                        "games": {k: dataclasses.asdict(v) for k, v in sorted(CONFIGS_V2.items())}},
                       sort_keys=True, default=list)
     return hashlib.sha256(blob.encode()).hexdigest()
