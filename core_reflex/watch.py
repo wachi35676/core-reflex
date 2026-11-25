@@ -28,10 +28,13 @@ from core_reflex import arms as core_arms                                       
 STEP_S = 16 / 120.0
 LAUNCH_SEED = 3990201
 GIB = 1 << 30
-ARMS = list(core_arms.ARMS)
+ARMS = list(core_arms.ARMS) + ["reflex_v1"] + list(core_arms.ARMS_V2)
 
 
 def describe(name: str) -> str:
+    if name.endswith("_v1") or name.endswith("_v2"):
+        ver, name = name[-2:], name[:-3]
+        return f"({ver}) " + describe(name)
     if name == "reflex":
         return "programmed human limited reflex alone\n(no training, perceived list only)"
     if name == "coach":
