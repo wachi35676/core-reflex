@@ -210,7 +210,7 @@ def main() -> int:
         print(f"{game}: only the coach and the _v3 arms are configured", flush=True)
         return 5
     v, p = memory()
-    if v is None or p is None or p < 10 * GIB or v < 15 * GIB:
+    if v is None or p is None or p < float(os.environ.get("CORE_MEM_FLOOR_GIB", "10")) * GIB or v < 15 * GIB:
         print(f"memory too low (virtual {v}, physical {p}); not launching", flush=True)
         return 3
     run_dir = (HERE.parent / "blind" / "watch" if blind else HERE / "runs") / f"{args.arm}-{time.strftime('%Y%m%d-%H%M%S')}"
