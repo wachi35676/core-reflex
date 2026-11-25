@@ -1,0 +1,240 @@
+"""CORE arms (CORE-OQ-RULE-2026-11-25.md section 4). Interface: oq_trial.arms_base.TrialArm.
+
+  reflex                      the programmed reflex alone
+  coach                       oq_trial's CoachArm, unchanged
+  fix025 fix050 fix075        coin per alive step: coach (chance w) or reflex owns the view and trigger group
+                              (look, turn, pitch, aim, fire). Movement and other keys are always the coach's.
+  fixall025 fixall050 fixall075   EXTRA: the same coin gives the whole action to one side
+  handover                    coach decides; the reflex takes full control from the first R3_ENGAGE step until 6
+                              consecutive steps without R3_ENGAGE; R2_EVADE_LOW_HEALTH / R0_DEAD_RESPAWN end it at once
+
+Both halves are stepped on every step of every mixed arm, so each keeps its memory.
+All counters are numbers (the episode runner subtracts them per episode).
+"""
+from __future__ import annotations
+
+import random
+from typing import Any, Mapping
+
+from oq_trial.arms_base import CoachArm, TrialArm, make_coach
+
+from .config import CONFIGS
+from .reflex import ProgrammedReflex
+
+LAUNCH_SEED = 3881309
+HANDOVER_HOLD = 6
+END_AT_ONCE = ("R2_EVADE_LOW_HEALTH", "R0_DEAD_RESPAWN", "R2A_NO_AMMO", "R2U_UNARMED", "R2H_LEAVE_HAZARD")
+ENGAGE = "R3_ENGAGE"
+TRAVEL = "travel_aiming"
+
+
+def is_travel_engage(trace) -> bool:
+    """Amendment 2a. The frozen coach returns rule R3_ENGAGE with intention "travel_aiming" (also last_trace
+    ["fighter"]["posture"]) when it judges the enemy no threat and keeps travelling. That is not a decision to fight."""
+    t = trace or {}
+    if t.get("intention") == TRAVEL:
+        return True
+    return (t.get("fighter") or {}).get("posture") == TRAVEL
+
+
+def is_dead(obs: Mapping[str, Any]) -> bool:
+    return (obs.get("self") or {}).get("alive") is False
+
+
+def view_group(c, r):
+    """The reflex owns the whole view and trigger group on top of the coach's other fields."""
+    return c.replace(turn=0, pitch=0, aim=0, look=r.look, fire=r.fire)
+
+
+class _CoreArm(TrialArm):
+    aim_version = "1.0"
+
+    def __init__(self, game: str = "open_quartz") -> None:
+        super().__init__()
+        self.game = game
+        self.env = None
+        self.reflex: ProgrammedReflex | None = None
+        self.coach = None
+        self.dead_run = 0
+
+    def _fresh(self) -> dict:
+        return {"steps": 0, "dead_steps": 0, "coach_owned": 0, "reflex_owned": 0}
+
+    def bind(self, env: Any, caps: Mapping[str, Any]) -> None:
+        self.env = env
+        self.reflex = ProgrammedReflex(CONFIGS[self.game], caps)
+        self.counters = self._fresh()
+
+    def reset(self, seed: int) -> None:
+        self.reflex.reset(seed)
+        self.dead_run = 0
+        self.info = {}
+
+    def dead_step(self) -> None:
+        self.reflex.dead_step()
+
+
+class ReflexArm(_CoreArm):
+    name = "reflex"
+
+    def step(self, obs):
+        self.counters["steps"] += 1
+        if is_dead(obs):
+            from ufa.contract import Action
+            self.counters["dead_steps"] += 1
+            press = self.dead_run % 2 == 0       # same as the trial's reflex arms: fire on alternate dead steps
+            self.dead_run += 1
+            self.info = {"owner": "reflex_dead"}
+            return Action(fire=1 if press else 0)
+        self.dead_run = 0
+        a = self.reflex.step(obs, owns=True)
+        self.counters["reflex_owned"] += 1
+        self.info = {"owner": "reflex", **self.reflex.info}
+        return a
+
+
+class _MixCore(_CoreArm):
+    def bind(self, env, caps) -> None:
+        super().bind(env, caps)
+        self.coach = make_coach(caps, self.launch_seed)
+
+    def reset(self, seed: int) -> None:
+        super().reset(seed)
+        self.coach.reset(seed)
+
+    def _dead(self, obs):
+        c = self.coach.act(obs)
+        self.counters["steps"] += 1
+        self.counters["dead_steps"] += 1
+        self.info = {"owner": "coach_dead"}
+        return c
+
+
+class FixedArm(_MixCore):
+    """Coin per alive step. w is the coach's share. whole=False: view and trigger group only."""
+
+    def __init__(self, w: float, whole: bool = False, game: str = "open_quartz") -> None:
+        super().__init__(game)
+        self.w, self.whole = float(w), bool(whole)
+        self.name = f"{'fixall' if whole else 'fix'}{int(round(self.w * 100)):03d}"
+        self.coin = random.Random("core-coin-0")
+
+    def _fresh(self) -> dict:
+        d = super()._fresh()
+        d["coin_draws"] = 0
+        return d
+
+    def reset(self, seed: int) -> None:
+        super().reset(seed)
+        self.coin = random.Random(f"core-coin-{seed}")
+
+    def step(self, obs):
+        if is_dead(obs):
+            return self._dead(obs)
+        self.counters["steps"] += 1
+        coin = self.coin.random()
+        self.counters["coin_draws"] += 1
+        c = self.coach.act(obs)
+        coach_wins = coin < self.w
+        r = self.reflex.step(obs, owns=(not coach_wins and self.whole))
+        if coach_wins:
+            self.counters["coach_owned"] += 1
+            out, owner = c, "coach"
+        else:
+            self.counters["reflex_owned"] += 1
+            out = r if self.whole else view_group(c, r)
+            owner = "reflex"
+        self.info = {"owner": owner, "coin": round(coin, 4), **self.reflex.info,
+                     "rule": (getattr(self.coach, "last_trace", None) or {}).get("rule")}
+        return out
+
+
+class HandoverArm(_MixCore):
+    name = "handover"
+
+    def _fresh(self) -> dict:
+        d = super()._fresh()
+        d.update(handovers=0, handover_steps=0, travel_engage_steps=0)
+        return d
+
+    def reset(self, seed: int) -> None:
+        super().reset(seed)
+        self.active = False
+        self.calm = 0
+        self.cur_len = 0
+        self.lengths: list[int] = []
+
+    def bind(self, env, caps) -> None:
+        super().bind(env, caps)
+        self.active, self.calm, self.cur_len, self.lengths = False, 0, 0, []
+
+    def _end(self) -> int:
+        n = self.cur_len
+        self.lengths.append(n)
+        self.active, self.calm, self.cur_len = False, 0, 0
+        return n
+
+    def step(self, obs):
+        if is_dead(obs):
+            ended = self._end() if self.active else None
+            out = self._dead(obs)
+            if ended is not None:
+                self.info["ho_len"] = ended
+            return out
+        self.counters["steps"] += 1
+        c = self.coach.act(obs)
+        trace = getattr(self.coach, "last_trace", None) or {}
+        rule = trace.get("rule")
+        travel = rule == ENGAGE and is_travel_engage(trace)
+        if travel:
+            self.counters["travel_engage_steps"] += 1
+        started = False
+        ended = None
+        if rule in END_AT_ONCE:
+            if self.active:
+                ended = self._end()
+        elif rule == ENGAGE and not travel:
+            if not self.active:
+                self.active, started = True, True
+                self.counters["handovers"] += 1
+            self.calm = 0
+        elif self.active:
+            self.calm += 1
+        owns = self.active
+        r = self.reflex.step(obs, owns=owns)
+        if owns:
+            self.cur_len += 1
+            self.counters["reflex_owned"] += 1
+            self.counters["handover_steps"] += 1
+            out, owner = r, "reflex"
+            if (rule not in (ENGAGE,) + END_AT_ONCE or travel) and self.calm >= HANDOVER_HOLD:
+                ended = self._end()          # this was the 6th quiet step, the coach has control from the next step
+        else:
+            self.counters["coach_owned"] += 1
+            out, owner = c, "coach"
+        self.info = {"owner": owner, "rule": rule, "ho": int(owns), "ho_start": int(started), "tr": int(travel),
+                     **self.reflex.info}
+        if ended is not None:
+            self.info["ho_len"] = ended
+        self.info["ho_open"] = self.cur_len if self.active else 0    # Amendment 2e: summarize logs it at the last step
+        return out
+
+
+def make_arm(name: str, launch_seed: int = LAUNCH_SEED, game: str = "open_quartz"):
+    if name == "coach":
+        return CoachArm()
+    if name == "reflex":
+        arm = ReflexArm(game)
+    elif name == "handover":
+        arm = HandoverArm(game)
+    elif name.startswith("fixall") and name[6:].isdigit():
+        arm = FixedArm(int(name[6:]) / 100.0, True, game)
+    elif name.startswith("fix") and name[3:].isdigit():
+        arm = FixedArm(int(name[3:]) / 100.0, False, game)
+    else:
+        raise ValueError(f"unknown arm {name!r}")
+    arm.launch_seed = launch_seed
+    return arm
+
+
+ARMS = ("reflex", "coach", "fix025", "fix050", "fix075", "fixall025", "fixall050", "fixall075", "handover")

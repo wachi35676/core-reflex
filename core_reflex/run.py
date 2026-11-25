@@ -1,0 +1,233 @@
+"""Run one CORE arm: same path as ``python -m oq_trial.trialrun`` (same env, layer 1.1, contract 1.4, same episode seeds
+10*g+k, same launch seed rule), with core_reflex's arms, a configurable lane, and a per step log for the human-likeness
+readings.
+
+    python -m core_reflex.run --arm reflex --root D:\\fps-slr\\core-reflex-smoke-2026-11-25 --groups 388150 --k 2 --steps 1000
+Run it with PYTHONPATH=D:\\wt\\core-reflex;D:\\wt\\oq-trial;D:\\wt\\r1c-prep.
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import gzip
+import hashlib
+import json
+import os
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+GAME = "open_quartz"
+GROUPS = list(range(388130, 388136))
+LAUNCH_SEED = 3881309
+ROOT = Path(r"D:\fps-slr\core-reflex-2026-11-25")
+DEFAULT_LANE = {"USERDIR": "/tmp/core-reflex-home", "PORT_BLOCK": (44800, 44818), "GAME_UDP_PORT": 44819,
+                "XVFB_DISPLAY": 395}
+DEFAULT_TMP = r"D:\tmp-corereflex"
+PKG = Path(__file__).resolve().parent
+
+
+def code_hashes() -> dict:
+    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(PKG.glob("*.py"))}
+
+
+def _build_meter():
+    from oq_trial.meter import MeterEnv
+    from ufa.contract import wrap_deg
+    from ufa.r1f.reward_f import visible_ids
+
+    from .measures import crosshair_error
+
+    class CoreMeter(MeterEnv):
+        """MeterEnv plus one compact row per control step, for the human-likeness readings."""
+
+        def _clear(self) -> None:
+            super()._clear()
+            self.rows: list[dict] = []
+            self._geo = None
+
+        def step(self, action: Any):
+            before = self._obs
+            s0 = (before or {}).get("self") or {}
+            alive0 = s0.get("alive") is not False
+            pe = int(bool(visible_ids(before))) if alive0 and before is not None else 0
+            obs, events = super().step(action)
+            s1 = (obs or {}).get("self") or {}
+            ap = self._inner.last_applied
+            d = ap.to_dict() if ap is not None else {}
+            info = getattr(self.arm, "info", None) or {}
+            ce = None
+            if alive0 and before is not None:
+                if self._geo is None:
+                    from ufa.aim import AimMacro
+                    self._geo = AimMacro(0, sigma_deg=0.0).configure(self.capabilities())
+                ce = crosshair_error(self._geo, before)
+            row = {"a": int(alive0), "a1": int(s1.get("alive") is not False), "pe": pe,
+                   "mv": int(d.get("move", 0)), "f": int(d.get("fire", 0)),
+                   "ow": info.get("owner"), "md": info.get("mode"), "er": info.get("err"),
+                   "ho": info.get("ho"), "hs": info.get("ho_start"), "hl": info.get("ho_len"),
+                   "ho_open": info.get("ho_open"), "tr": info.get("tr"),
+                   "ce": None if ce is None else round(ce, 4), "rule": info.get("rule")}
+            if alive0 and s0.get("yaw_deg") is not None and s1.get("yaw_deg") is not None:
+                row.update(y0=round(float(s0["yaw_deg"]), 4), p0=round(float(s0["pitch_deg"]), 4),
+                           y1=round(float(s1["yaw_deg"]), 4), p1=round(float(s1["pitch_deg"]), 4),
+                           dy=round(wrap_deg(float(s1["yaw_deg"]) - float(s0["yaw_deg"])), 4),
+                           dp=round(float(s1["pitch_deg"]) - float(s0["pitch_deg"]), 4))
+            self.rows.append(row)
+            return obs, events
+
+        def flush(self, path: Path) -> None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with gzip.open(path, "wt", encoding="utf-8") as f:
+                for r in self.rows:
+                    f.write(json.dumps(r) + "\n")
+
+    return CoreMeter
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--arm", required=True)
+    ap.add_argument("--root", default=str(ROOT))
+    ap.add_argument("--groups", default=None, help="comma list, default the six measured groups")
+    ap.add_argument("--k", type=int, default=6)
+    ap.add_argument("--steps", type=int, default=1000)
+    ap.add_argument("--launch-seed", type=int, default=LAUNCH_SEED)
+    ap.add_argument("--tcp-lo", type=int, default=DEFAULT_LANE["PORT_BLOCK"][0])
+    ap.add_argument("--tcp-hi", type=int, default=DEFAULT_LANE["PORT_BLOCK"][1])
+    ap.add_argument("--udp", type=int, default=DEFAULT_LANE["GAME_UDP_PORT"])
+    ap.add_argument("--display", type=int, default=DEFAULT_LANE["XVFB_DISPLAY"])
+    ap.add_argument("--home", default=DEFAULT_LANE["USERDIR"])
+    ap.add_argument("--tmp", default=DEFAULT_TMP)
+    a = ap.parse_args(argv)
+    os.makedirs(a.tmp, exist_ok=True)
+    os.environ["TMP"] = os.environ["TEMP"] = a.tmp
+    for k in list(os.environ):
+        if k.startswith("UFA_BUG") or k == "UFA_ADAPTER_FIXES":
+            del os.environ[k]
+    lane = {"USERDIR": a.home, "PORT_BLOCK": (a.tcp_lo, a.tcp_hi), "GAME_UDP_PORT": a.udp, "XVFB_DISPLAY": a.display}
+
+    from oq_trial import frozen_coach, trialrun
+    from oq_trial.arms_base import PassHarness
+    from ufa.r1f import launch_f as L
+    from ufa.r1f import plan_f as P
+    from ufa.r1f.actionlog import RecordingEnv
+    from ufa.r1f.episode_f import EpisodeCrashed, play_episode
+    from ufa.r1f.pidkill import identity, kill_checked
+    from ufa.registry import load_adapter_class
+
+    from . import arms as core_arms
+    from .config import param_hash
+
+    trialrun.LANE.clear()
+    trialrun.LANE.update(lane)
+    CoreMeter = _build_meter()
+
+    out = Path(a.root) / a.arm
+    out.mkdir(parents=True, exist_ok=True)
+    logf = open(out / "run.log", "a", encoding="utf-8")
+
+    def log(m):
+        s = time.strftime("%H:%M:%S ") + m
+        print(s, flush=True)
+        logf.write(s + "\n")
+        logf.flush()
+
+    groups = [int(x) for x in a.groups.split(",")] if a.groups else GROUPS
+    jl = out / "episodes.jsonl"
+    done = set()
+    if jl.exists():
+        for ln in jl.read_text(encoding="utf-8").splitlines():
+            r = json.loads(ln)
+            done.add((r["group"], r["episode"]))
+    todo = [(g, k) for g in groups for k in range(a.k) if (g, k) not in done]
+    log(f"arm {a.arm}: {len(done)} done, {len(todo)} to do")
+    arm_rec = {"arm": a.arm, "launches": [], "lane": lane, "contract": "1.4", "frozen_coach": frozen_coach.hashes(),
+               "param_hash": param_hash(), "code_hashes": code_hashes(), "started": time.strftime("%F %T"),
+               "obsguard": "not used", "relaunches": 0, "launch_seed": a.launch_seed, "tmp": a.tmp}
+    if (out / "arm.json").exists():
+        old = json.loads((out / "arm.json").read_text(encoding="utf-8"))
+        arm_rec["launches"] = old.get("launches", [])
+        arm_rec["relaunches"] = old.get("relaunches", 0)
+        arm_rec["started"] = old.get("started", arm_rec["started"])
+    arm = core_arms.make_arm(a.arm, a.launch_seed)
+    arm.launch_seed = a.launch_seed
+
+    def save():
+        (out / "arm.json").write_text(json.dumps(arm_rec, indent=1, default=str), encoding="utf-8")
+
+    st = {"env": None, "lrec": None, "ident": None, "meter": None}
+
+    def close():
+        if st["env"] is not None:
+            try:
+                L.close_launch(st["env"], st["lrec"])
+            except Exception as e:                                      # noqa: BLE001
+                log(f"close error {e!r}")
+            st["env"] = None
+
+    def fresh():
+        close()
+        mem = trialrun.wait_memory(log)
+        adapter = load_adapter_class(P.GAMES[GAME]["adapter_module"])()
+        res = trialrun.apply_lane(adapter)
+        log(f"launch with {res}; memory {mem}")
+        t0 = time.time()
+        env, lrec = L.make_env(GAME, arm.aim_version, a.launch_seed, out, adapter=adapter)
+        st.update(env=env, lrec=lrec)
+        pid = trialrun.linux_pid(env)
+        st["ident"] = identity(pid) if pid else None
+        arm.bind(env, env.capabilities())
+        arm_rec["launches"].append({"n": lrec["n"], "at": time.strftime("%F %T"), "memory": mem,
+                                    "adapter_resources": res, "launch_s": round(time.time() - t0, 1),
+                                    "linux_pid_identity": st["ident"], "contract": lrec.get("contract"),
+                                    "server_log": lrec.get("server_log")})
+        save()
+        meter = CoreMeter(RecordingEnv(env))
+        meter.arm = arm
+        st["meter"] = meter
+
+    rc = 0
+    try:
+        for g, k in todo:
+            seed = P.episode_seed(g, k)
+            for attempt in range(3):
+                if st["env"] is None:
+                    fresh()
+                sp = out / "streams" / f"{a.arm}_g{g}_e{k}.a{attempt}.jsonl.gz"
+                ap_ = out / "actions" / f"{a.arm}_g{g}_e{k}.a{attempt}.jsonl"
+                try:
+                    r = play_episode(st["meter"], arm, PassHarness(arm), GAME, f"corereflex:{a.arm}", g, k, seed,
+                                     a.steps, sp, ap_, "exploration", kill_own_game=lambda: kill_checked(st["ident"]),
+                                     meta_extra={"launch_seed": a.launch_seed, "attempt": attempt})
+                except EpisodeCrashed as e:
+                    log(f"g{g} e{k} attempt {attempt} crashed: {e}")
+                    kill_checked(st["ident"])
+                    close()
+                    arm_rec["relaunches"] += 1
+                    save()
+                    continue
+                r.update(st["meter"].extra())
+                r["arm"] = a.arm
+                st["meter"].flush(out / "core" / f"{a.arm}_g{g}_e{k}.jsonl.gz")
+                with open(jl, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(r, default=str) + "\n")
+                log(f"g{g} e{k}: visible_hits {r['visible_hits']} hits {r['hits']} kills {r['kills']} "
+                    f"deaths {r['deaths']} wall {r['wall_s']}s")
+                break
+            else:
+                log(f"g{g} e{k}: gave up after 3 attempts")
+                rc = 2
+                break
+    finally:
+        close()
+        arm_rec["ended"] = time.strftime("%F %T")
+        save()
+        if st["ident"]:
+            log(f"leftover game check: {kill_checked(st['ident'])}")
+    return rc
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
