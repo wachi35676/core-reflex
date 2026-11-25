@@ -51,6 +51,7 @@ class ReflexParamsV3(ReflexParamsV2):
     # 4. hold latch: hold the aim and the movement steady while a shot is lined up
     latch_on_steps: float = 2          # consecutive on target steps (error <= fire tolerance) that arm the latch
     latch_hold_steps: float = 3        # steps after them with no new strafe reversal, back segment, stop or plant
+    latch_keep_stand: float = 1.0      # 1: a latched standing segment is extended (iteration 1), 0: a latch never keeps the body standing, a move segment is drawn
 
 
 PARAMS_V3 = ReflexParamsV3()

@@ -138,7 +138,7 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
             self.seg_started = True
             self.seg_id += 1
             lo_len, hi_len = ((int(p.close_seg_lo), int(p.close_seg_hi)) if dist_m < p.close_m else p.seg)
-            if latched and not stuck:
+            if latched and not stuck and (self.seg_move != MOVE_NONE or p.latch_keep_stand >= 0.5):
                 self.seg_left = self.rng.randint(lo_len, hi_len)   # keep the current key, start nothing new
             elif self.rng.random() < p.pause_seg_p:
                 self.seg_move = MOVE_NONE

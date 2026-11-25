@@ -9,13 +9,16 @@ import math
 import sys
 
 sys.path[:0] = [r"D:\wt\core-reflex\tests"]
-from core_reflex.config_v3 import OPEN_QUARTZ_V3          # noqa: E402
+import dataclasses                                          # noqa: E402
+from core_reflex.config_v3 import OPEN_QUARTZ_V3, PARAMS_V3  # noqa: E402
 from core_reflex.reflex_v3 import ProgrammedReflexV3      # noqa: E402
 from test_core_reflex import CAPS, enemy, mk_obs          # noqa: E402
 
 
 def run(seed, n=3000):
-    r = ProgrammedReflexV3(OPEN_QUARTZ_V3, CAPS)
+    # the iteration 1 behaviour (latch_keep_stand 1) is what c0cc0e3 does, later iterations change it on purpose
+    P = dataclasses.replace(PARAMS_V3, latch_keep_stand=1.0) if hasattr(PARAMS_V3, 'latch_keep_stand') else PARAMS_V3
+    r = ProgrammedReflexV3(OPEN_QUARTZ_V3, CAPS, P)
     r.reset(seed)
     h = hashlib.sha256()
     yaw, pitch = 0.0, 0.0
