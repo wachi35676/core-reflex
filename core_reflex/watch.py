@@ -2,7 +2,11 @@
 
 Plays one CORE arm in a VISIBLE WSLg window (display :0). Own resources: TCP 44840..44858, UDP 44859,
 WSL folder /tmp/core-reflex-watch-home. Builds the arm with core_reflex.arms.make_arm and plays through PassHarness.
-Usage: watch_core.cmd --arm NAME [--minutes 4] [--speed 1.0] [--game open_quartz|cube_2_sauerbraten]
+Usage: watch_core.cmd --arm NAME [--minutes 4] [--speed 1.0] [--game open_quartz|cube_2_sauerbraten|world_of_padman]
+
+--game world_of_padman starts the shipped WoP client as a spectator that follows the agent, on the same WSLg display :0 (TCP/UDP 44960..44979,
+client home /root/ufa-R61940/vhome). It is a second game process beside the server and must not run while a run or iteration is playing,
+because the adapter keeps one home and one server log.
 
 --game cube_2_sauerbraten shows the Cube 2 client on the same WSLg display :0 (Xvfb replaced by a stub, TCP 44920..44939).
 Cube 2 is behind the blind wall: the panel and the console never show hits, kills or deaths, and the run folder is under
@@ -62,6 +66,45 @@ def cube_adapter():
             return super().launch(seed, {**(config or {}), "render_every": 1})
 
     return WatchCube()
+
+
+def wop_adapter():
+    """The World of Padman adapter with its own watch port block and a spectator client on WSLg display :0 that follows the agent.
+    The adapter files are not edited: the viewer is started from a subclass after the server has booted, as the adapter's own
+    screenshot() does (same argv, DISPLAY=:0 instead of Xvfb, a 640x480 window, sound off), and the client is moved to the
+    spectators on the first step after it connects."""
+    from ufa.adapters.world_of_padman import adapter as A
+    from core_reflex import games as G
+    wl = G.GAMES["world_of_padman"]["watch_lane"]
+    A.PORT_LO, A.PORT_HI = wl["PORT_LO"], wl["PORT_HI"]
+
+    class WatchWop(A.WorldOfPadmanAdapter):
+        def _boot(self, seed):
+            self._forced = False
+            self._viewer = None
+            super()._boot(seed)
+            cn = 0
+            vport = find_free_port(self.net_port + 1, A.PORT_HI, kind="udp")
+            view = "\n".join(['set ufa_f "follow %d; wait 200; vstr ufa_f"' % cn, "seta cg_drawGun 1", "vstr ufa_f"]) + "\n"
+            run_wsl(f"mkdir -p {A.VHOME}/wop; cat > {A.VHOME}/wop/ufa_view.cfg <<'UFAEOF'\n{view}UFAEOF\n", timeout=30, check=True)
+            argv = [f"{A.RT}/wop.x86_64", "+set", "fs_basepath", A.RT, "+set", "fs_homepath", A.VHOME,
+                    "+set", "net_port", str(vport), "+set", "r_fullscreen", "0", "+set", "r_mode", "-1",
+                    "+set", "r_customwidth", "640", "+set", "r_customheight", "480", "+set", "s_initsound", "0",
+                    "+set", "cl_renderer", "opengl1", "+set", "in_mouse", "0", "+set", "com_hunkmegs", "128",
+                    "+set", "vm_cgame", "0", "+set", "vm_ui", "0", "+set", "cl_allowDownload", "0", "+set", "name", "ufa_view",
+                    "+connect", f"127.0.0.1:{self.net_port}", "+exec", "ufa_view.cfg"]
+            logs = os.path.join(A.WORK_WIN, "logs")
+            self._viewer = self._procs.start(argv, wsl=True, cwd=A.RT, env={"DISPLAY": ":0", "LIBGL_ALWAYS_SOFTWARE": "1", "HOME": A.VHOME},
+                                             log_path=os.path.join(logs, "client-watch.log"))
+
+        def step(self, action):
+            r = super().step(action)
+            if self._viewer is not None and not self._forced and any(p.get("name") == "ufa_view" for p in self._last.get("players") or []):
+                self._last = self._line("CMD forceteam ufa_view spectator")
+                self._forced = True
+            return r
+
+    return WatchWop()
 
 
 def describe(name: str) -> str:
@@ -156,7 +199,7 @@ def main() -> int:
     ap.add_argument("--minutes", type=float, default=4.0)
     ap.add_argument("--speed", type=float, default=1.0)
     ap.add_argument("--episode-steps", type=int, default=1000)
-    ap.add_argument("--game", default="open_quartz", choices=("open_quartz", "cube_2_sauerbraten", "dust_corridor"))
+    ap.add_argument("--game", default="open_quartz", choices=("open_quartz", "cube_2_sauerbraten", "dust_corridor", "world_of_padman"))
     args = ap.parse_args()
     game = args.game
     if game == "dust_corridor":
@@ -174,7 +217,9 @@ def main() -> int:
     run_dir.mkdir(parents=True, exist_ok=True)
     arm = core_arms.make_arm(args.arm, LAUNCH_SEED, game)
     arm.launch_seed = LAUNCH_SEED
-    adapter = cube_adapter() if blind else oq_adapter()
+    from core_reflex import games as G
+    G.register_plan(game)
+    adapter = cube_adapter() if blind else (wop_adapter() if game == "world_of_padman" else oq_adapter())
     print(f"launching {game} (visible), arm {args.arm}", flush=True)
     env, rec = L.make_env(game, arm.aim_version, LAUNCH_SEED, run_dir, adapter=adapter)
     arm.bind(env, env.capabilities())
@@ -225,7 +270,7 @@ def main() -> int:
                         f"enemy in view  {tot['enemy_steps']:5d} steps\nfired          {tot['fired']:5d}\n"
                         f"{counts}reflex owned   {tot['reflex_steps']:5d} steps\n\n"
                         f"ends in {left // 60}:{left % 60:02d}")
-                if not blind:
+                if game == "open_quartz":
                     try:
                         adapter._raw("D", timeout=30.0)
                     except Exception:                                    # noqa: BLE001

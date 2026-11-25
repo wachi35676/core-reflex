@@ -139,7 +139,7 @@ def _build_meter(upm: float = 32.0):
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", required=True)
-    ap.add_argument("--game", default="open_quartz", choices=("open_quartz", "dust_corridor", "cube_2_sauerbraten"))
+    ap.add_argument("--game", default="open_quartz", choices=("open_quartz", "dust_corridor", "cube_2_sauerbraten", "world_of_padman"))
     ap.add_argument("--root", default=None, help="default per game; Cube 2 must be under the blind wall folders")
     ap.add_argument("--groups", default=None, help="comma list, default the six measured groups")
     ap.add_argument("--k", type=int, default=6)
@@ -180,7 +180,7 @@ def main(argv=None) -> int:
                      "GAME_UDP_PORT": a.udp if a.udp is not None else DEFAULT_LANE["GAME_UDP_PORT"],
                      "XVFB_DISPLAY": a.display if a.display is not None else DEFAULT_LANE["XVFB_DISPLAY"]}
     else:
-        if a.tcp_lo is not None or a.tcp_hi is not None:
+        if (a.tcp_lo is not None or a.tcp_hi is not None) and "PORT_BLOCK" in lane_spec:
             lane_spec["PORT_BLOCK"] = (a.tcp_lo if a.tcp_lo is not None else lane_spec["PORT_BLOCK"][0],
                                        a.tcp_hi if a.tcp_hi is not None else lane_spec["PORT_BLOCK"][1])
         if a.display is not None and "XVFB_DISPLAY" in lane_spec:
@@ -209,6 +209,7 @@ def main(argv=None) -> int:
     from .config_v2 import param_hash_v2
     from .config_v3 import param_hash_v3
 
+    G.register_plan(GAME)
     trialrun.LANE.clear()
     trialrun.LANE.update(lane)
     from .config_games import ALL_CONFIGS_V3
@@ -251,6 +252,9 @@ def main(argv=None) -> int:
         if GAME == "cube_2_sauerbraten":
             from .config_games import param_hash_cube
             arm_rec["param_hash_cube"] = param_hash_cube()
+        if GAME == "world_of_padman":
+            from .config_games import param_hash_wop
+            arm_rec["param_hash_wop"] = param_hash_wop()
         if spec["disclosure"]:
             log("NOTE: " + spec["disclosure"])
     if a.arm == "random":

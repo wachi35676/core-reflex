@@ -100,7 +100,36 @@ CUBE2 = GameConfigV3C(
     stuck_turn_min_deg=90.0,            # it1: and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150, and gives up a blocked walk to the last seen point
 )
 
-GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2}
+WORLD_OF_PADMAN = GameConfigV3C(
+    name="world_of_padman",
+    units_per_m=32.0,                   # adapter UNITS_PER_M: the 56 unit tall body (bbox -24..32) read as about 1.75 m
+    eye_height_default=26.0,            # DEFAULT_VIEWHEIGHT standing (the obs sends eye_height_now every step: 12 crouched)
+    aim_height=4.0,                     # centre of the standing player box above the origin (adapter TARGET_HEIGHT), a chest-high aim point
+    band_m=(3.0, 15.0),                 # spawn gun is a projectile (Nipper, 100 m/s): a person closes to a mid range they can lead, and backs off only
+                                        # inside 3 m (same lower edge as every other game)
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=280.0,               # g_speed 280 (bg_public.h DEFAULT_GSPEED_STR), forward and strafe keys are +-127 of it
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as Dust and Cube 2
+    target_halfwidth_m=0.47,            # player box half width 15 units (g_client.c playerMins/playerMaxs) = 0.47 m
+    ticks_per_step=1e9,                 # no unseen tick: the hook spreads each look over the 7 frames and the obs is read after the last one. Measured on it0 (31,732 step pairs): realised dy = 1.0000 x look this step + 0.0000 x look last step. 1e9 turns the 1/ticks lag term off
+    next_weapon_on_empty=True,          # next_weapon cycles the carried weapons that still have ammo, so the reflex can leave an empty or skipped gun
+    mag_size=0.0, reload_frac=0.0,      # no magazines and no reload action in this game
+    skip_weapons=("balloony", "betty", "imperius", "grappling_hook", "spraypistol"),
+                                        # balloony and betty are splash projectiles (6 m and 3.75 m radius) that need a lead and a lob the reflex does not
+                                        # compute and that hurt the shooter at close range, imperius is charge and release (explodes on its holder at 3 s,
+                                        # unusable with held fire), the hook and the spray pistol do no damage: never fired, passed over by the weapon cycle
+    melee_weapons=("punchy",),          # the fist weapon: fired only inside its reach
+    melee_range_m=1.4,                  # punchy traces 32 units from the muzzle (g_weapon.c CheckGauntletAttack) plus the 15 unit body half width = 1.47 m
+    stuck_fast_steps=3,                 # it1 (change 1 of 2, the stuck rule): it0 had 7.3 percent of the alive steps in move-key-held-without-moving runs of 6 or more (the coach: 2.9),
+                                        # 1,054 steps in runs of 20 or more (about 2.7 s against a wall, the coach none). A person notices within about half a second that the body
+                                        # is not moving (the frozen rule needs 7 steps, 0.9 s)
+    stuck_turn_min_deg=90.0,            # it1: and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    reload_key="reload_active", reload_key_fallback="reloading",
+)
+
+GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
+                                         "world_of_padman": WORLD_OF_PADMAN}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -124,5 +153,13 @@ def param_hash_cube(params: ReflexParamsV3 | None = None) -> str:
     """sha256 of the v3 reflex parameters and the Cube 2 block alone, canonical JSON. Unlike param_hash_v3_games() it does not move when the
     Dust Corridor block changes, so it is the hash FREEZE-CUBE.json pins."""
     blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "cube_2_sauerbraten": dataclasses.asdict(CUBE2)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
+def param_hash_wop(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the World of Padman block alone, canonical JSON. Like param_hash_dust() and param_hash_cube() it does not
+    move when another game's block is developed, so it is the hash FREEZE-WOP.json pins."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "world_of_padman": dataclasses.asdict(WORLD_OF_PADMAN)},
                       sort_keys=True, default=list)
     return hashlib.sha256(blob.encode()).hexdigest()
