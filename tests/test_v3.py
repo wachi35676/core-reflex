@@ -234,6 +234,44 @@ def test_latched_steps_keep_the_key_and_start_nothing_new():
     assert r.latched is True
 
 
+def test_latched_probe_at_6m_never_returns_back_and_latched_stand_never_stands_or_backs():
+    # review P1-1: a back segment is cancelled past 4 m even when latched, and a latch never keeps a stand or a pause
+    for sd in range(30):
+        r = new3(sd)
+        r.seg_started, r.seg_move, r.seg_left, r.strafe_dir = True, MOVE_BACK, 5, MOVE_LEFT
+        for _ in range(60):
+            assert r._fight_move3(6.0, False, 1.0, True) != MOVE_BACK
+    for sd in range(300):
+        for dist in (2.0, 3.5, 6.0, 20.0):
+            for err in (1.0, 10.0):
+                r = new3(sd)
+                r.seg_started, r.seg_move, r.seg_left, r.strafe_dir = True, MOVE_NONE, 0, MOVE_RIGHT
+                m = r._fight_move3(dist, False, err, True)
+                assert m not in (MOVE_NONE, MOVE_BACK)
+                for _ in range(40):
+                    assert r._fight_move3(dist, False, err, True) not in (MOVE_NONE, MOVE_BACK)
+    r = new3(5)
+    r.seg_started, r.seg_move, r.seg_left, r.strafe_dir = True, MOVE_BACK, 0, MOVE_LEFT
+    assert r._fight_move3(2.0, False, 10.0, True) == MOVE_LEFT     # latched under 3 m with a back key: a strafe is drawn
+
+
+def test_summarize_acq_gain_from_arm_block_and_group_hold_retreat(tmp_path):
+    import json as _json
+    (tmp_path / "reflex_v3").mkdir()
+    (tmp_path / "reflex_v3" / "arm.json").write_text(_json.dumps({"v3set": "gain_acq=0.8"}), encoding="utf-8")
+    (tmp_path / "reflex_v2").mkdir()
+    assert S.arm_gain_acq(tmp_path, "reflex_v3") == 0.8
+    assert S.arm_gain_acq(tmp_path, "reflex_v2") == PARAMS_V2.gain_acq == 0.6
+    assert S.arm_gain_acq(tmp_path, "coach") is None
+    rows = [{"a": 1, "ce": 1.0, "tid": 1, "dm": 3.0, "rv": 0.0, "mv": 0} for _ in range(6)]
+    g = S.group_hold_retreat([(1, rows), (2, rows), (None, rows)], [1, 2, 3])
+    assert g["hold_share"] == [1.0, 1.0] and g["close_retreat_share"] == [0.0, 0.0]
+
+
+def test_reload_key_is_a_config_field_with_a_fallback():
+    assert OPEN_QUARTZ_V3.reload_key == "reload_active" and OPEN_QUARTZ_V3.reload_key_fallback == "reloading"
+
+
 # ------------------------------------------------------------------ 5. noise floor
 def test_tracking_noise_floor_is_half_a_degree_and_non_tracking_looks_are_exact():
     ys = [new3(sd)._look(0.0, 0.0, tracking=True)[0] for sd in range(4000)]

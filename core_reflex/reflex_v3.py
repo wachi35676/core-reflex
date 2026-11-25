@@ -18,7 +18,8 @@ percent of the fight steps under 6 m). The five changes, each a plausible human 
   3. Back off rule. A person backs off only when an enemy is in their face: a back segment may start only under 3 m, with
      chance 0.3, never while on target, and is cancelled once the enemy is over 4 m away.
   4. Hold latch. After 2 consecutive on target steps, for the next 3 steps no new strafe reversal, back segment, stop
-     or plant is started and the current key is kept: a person holds aim and movement steady while a shot is lined up.
+     or plant is started and a strafe or forward key is kept: a person holds aim and movement steady while a shot is
+     lined up. A latched body never keeps a back key or a stand (review P1-1): a strafe segment is drawn instead.
   5. Tremor while holding the aim is about 0.3 to 1 deg: tracking noise floor 0.5 deg (v2: 1.0), signal part still 0.08.
 """
 from __future__ import annotations
@@ -138,8 +139,12 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
             self.seg_started = True
             self.seg_id += 1
             lo_len, hi_len = ((int(p.close_seg_lo), int(p.close_seg_hi)) if dist_m < p.close_m else p.seg)
-            if latched and not stuck and (self.seg_move != MOVE_NONE or p.latch_keep_stand >= 0.5):
-                self.seg_left = self.rng.randint(lo_len, hi_len)   # keep the current key, start nothing new
+            if latched and not stuck:
+                # latched: keep only a strafe or forward key. A back key, a stand or a pause is never kept or started,
+                # a strafe segment is drawn instead (no new back segment, stop or plant while the aim is held).
+                self.seg_left = self.rng.randint(lo_len, hi_len)
+                if self.seg_move in (MOVE_NONE, MOVE_BACK):
+                    self.seg_move = self.strafe_dir
             elif self.rng.random() < p.pause_seg_p:
                 self.seg_move = MOVE_NONE
                 self.seg_left = self.rng.randint(*p.pause_seg)
@@ -309,7 +314,7 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
 
         rl = 0
         weapon = s.get("weapon")
-        reloading = bool(extra.get("reloading"))
+        reloading = bool(extra.get(cfg.reload_key) or extra.get(cfg.reload_key_fallback))
         mag, res = s.get("ammo_mag"), s.get("ammo_reserve")
         holding_melee = weapon in cfg.melee_weapons
         holding_skip = weapon in cfg.skip_weapons

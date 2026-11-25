@@ -13,8 +13,9 @@ from core_reflex.reflex_v3 import ProgrammedReflexV3
 from test_core_reflex import CAPS, enemy, mk_obs
 
 HERE = os.path.dirname(os.path.dirname(__file__))
-# digest of analysis/oq_identity_synth.py at c0cc0e3, the commit before the generic changes
-OQ_SYNTH_DIGEST = "f8080a6626dc35fe5701e8b922c54ace0e0f15f268e6e33c95d7b17f06feae3b"
+# digest of analysis/oq_identity_synth.py. Was f8080a66... at c0cc0e3 (before the generic changes); re-pinned after the
+# review fix P1-1 (latch keeps only a strafe or forward key), which changes Open Quartz actions on purpose.
+OQ_SYNTH_DIGEST = "936b7f0c9f8e274a79f6b6b43ecbc04281f4c9b247c5c9a1f2b06e0ccad306da"
 CAPS_RELOAD = {**CAPS, "actions": {**CAPS["actions"], "reload": True}}
 
 

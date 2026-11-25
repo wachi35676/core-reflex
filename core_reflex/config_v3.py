@@ -29,6 +29,8 @@ class GameConfigV3(GameConfigV2):
     skip_weapons: tuple = ()           # weapon names never kept in hand (a grenade): the reflex presses next_weapon to leave them and never fires them
     melee_weapons: tuple = ()          # weapon names of fist and melee weapons
     melee_range_m: float = 2.0         # holding a melee weapon the reflex fires only inside this distance
+    reload_key: str = "reload_active"  # contract key of the game's own reload state (ufa contract extra.reload_active); P2 review fix
+    reload_key_fallback: str = "reloading"  # older adapters
     melee_leave_gap: int = 8           # and tries next_weapon to leave the melee weapon at most once per this many steps
 
 
@@ -51,7 +53,7 @@ class ReflexParamsV3(ReflexParamsV2):
     # 4. hold latch: hold the aim and the movement steady while a shot is lined up
     latch_on_steps: float = 2          # consecutive on target steps (error <= fire tolerance) that arm the latch
     latch_hold_steps: float = 3        # steps after them with no new strafe reversal, back segment, stop or plant
-    latch_keep_stand: float = 0.0      # 1: a latched standing segment is extended (iteration 1), 0: a latch never keeps the body standing, a move segment is drawn
+    latch_keep_stand: float = 0.0      # iteration 1 only (1: a latched stand was extended). Unused since review fix P1-1: a latch never keeps a stand or a back key
 
 
 PARAMS_V3 = ReflexParamsV3()

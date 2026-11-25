@@ -363,6 +363,37 @@ def provisional_banner(rs: dict[str, Any]) -> list[str]:
 
 
 # ------------------------------------------------------------------ tables
+def arm_gain_acq(root: Path, arm: str) -> float | None:
+    """Acquisition gain of the arm's own param block: the frozen PARAMS_V2 or PARAMS_V3, with the v2set or v3set override
+    recorded in arm.json applied (none in a frozen run). None when the arm is neither v2 nor v3."""
+    import dataclasses as dc
+    from .config_v2 import PARAMS_V2
+    from .config_v3 import PARAMS_V3
+    ver = arm.rsplit("_", 1)[-1] if arm.endswith(("_v2", "_v3")) else None
+    base = {"v2": PARAMS_V2, "v3": PARAMS_V3}.get(ver)
+    if base is None:
+        return None
+    try:
+        rec = json.loads((root / arm / "arm.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        rec = {}
+    ov = rec.get("v3set" if ver == "v3" else "v2set") or ""
+    if ov:
+        base = dc.replace(base, **{k: float(v) for k, v in (x.split("=") for x in ov.split(","))})
+    return float(base.gain_acq)
+
+
+def group_hold_retreat(named: list[tuple[int | None, list[dict]]], groups: list[int]) -> dict[str, list[float]]:
+    """Per seed group hold share and close range (<6 m) away share, from the same hold_readings, groups with data only."""
+    out: dict[str, list[float]] = {"hold_share": [], "close_retreat_share": []}
+    for g in groups:
+        h = hold_readings([rows for gg, rows in named if gg == g])
+        for key, v in (("hold_share", h["hold_share"]), ("close_retreat_share", h["close_retreat"]["away_over_1mps_share"])):
+            if v == v:
+                out[key].append(v)
+    return out
+
+
 def gm(rows: list[dict], key: str, groups: list[int]) -> list[float]:
     ok = [r for r in rows if r.get(key) == r.get(key) and r.get(key) is not None]
     gs = [g for g in groups if any(int(r["group"]) == g for r in ok)]
@@ -457,6 +488,8 @@ def summarize(root: Path, arms: list[str], exp_groups: int = 6, exp_k: int = 6, 
                     pairs.append((A, B))
         if RF and RF != "reflex_v1" and "reflex_v1" in data and (RF, "reflex_v1") not in pairs:
             pairs.append((RF, "reflex_v1"))
+        if RF == "reflex_v3" and "reflex_v2" in data and (RF, "reflex_v2") not in pairs:
+            pairs.append((RF, "reflex_v2"))              # reflex_v3 better than reflex_v2 (the direction rule section 4 asks)
         out += ["## Pairs (A better than B, exact one sided permutation over group means, no correction)", "",
                 "| A vs B | measure | mean A | mean B | p | better at p<=0.05 | n groups A/B |", "|---|---|---|---|---|---|---|"]
         for A, B in pairs:
@@ -587,6 +620,29 @@ def summarize(root: Path, arms: list[str], exp_groups: int = 6, exp_k: int = 6, 
             "strafe_cv_above_0.2": (h["strafe"]["cv_len"] > 0.2 if h["strafe"]["cv_len"] == h["strafe"]["cv_len"] else None),
             "moving_share_at_least_0.6_velocity_based": (sbm["moving_share"] >= 0.6 if sbm["moving_share"] == sbm["moving_share"] else None),
         }
+        if RFC == "reflex_v3" and "reflex_v2" in hold:
+            # rule section 4: reflex_v3 better than reflex_v2 on hold share (higher) and close range retreat share (lower),
+            # exact one sided permutation over group means, same definition as the readings above
+            gh3, gh2 = group_hold_retreat(named[RFC], groups), group_hold_retreat(named["reflex_v2"], groups)
+            out += ["", "## reflex_v3 better than reflex_v2 on hold and close range retreat (group means, exact one sided permutation)", "",
+                    "| measure | mean v3 | mean v2 | p (v3 better) | n groups v3/v2 |", "|---|---|---|---|---|"]
+            for key, lower in (("hold_share", False), ("close_retreat_share", True)):
+                x3, x2 = gh3[key], gh2[key]
+                if len(x3) < 2 or len(x2) < 2:
+                    continue
+                t = exact_perm_one_sided([-x for x in x3], [-x for x in x2]) if lower else exact_perm_one_sided(x3, x2)
+                m3, m2 = (-t["mean_a"], -t["mean_b"]) if lower else (t["mean_a"], t["mean_b"])
+                J["pairs"].append({"a": RFC, "b": "reflex_v2", "key": key, "mean_a": m3, "mean_b": m2, "p": t["p"],
+                                   "n_a": len(x3), "n_b": len(x2), "fewer_than_six": min(len(x3), len(x2)) < MIN_GROUPS})
+                out.append(f"| {key} | {m3:.3f} | {m2:.3f} | {t['p']:.4f} | {len(x3)}/{len(x2)} |")
+        ga = arm_gain_acq(root, RFC)
+        chk["acquisition_gain_at_most_0.7"] = (ga <= 0.7) if ga is not None else None
+        if RFC == "reflex_v3" and "reflex_v2" in hold:
+            h2 = hold["reflex_v2"]
+            chk["hold_share_above_reflex_v2_pooled"] = (hold[RFC]["hold_share"] > h2["hold_share"]
+                                                        if hold[RFC]["hold_share"] == hold[RFC]["hold_share"] and h2["hold_share"] == h2["hold_share"] else None)
+            a3, a2 = hold[RFC]["close_retreat"]["away_over_1mps_share"], h2["close_retreat"]["away_over_1mps_share"]
+            chk["close_retreat_below_reflex_v2_pooled"] = (a3 < a2) if a3 == a3 and a2 == a2 else None
         J["checks"] = chk
         out += ["", f"## Human-likeness checks for the reflex alone ({RFC}; stated in advance, not used to tune)" +
                 ("" if rs["ok"] else " (PROVISIONAL, coach repro not proven)"), ""]
