@@ -50,6 +50,8 @@ def guard_groups(groups_arg: str | None, v2set: str, v3set: str = "", game: str 
             raise SystemExit(f"groups {gs} include the held-out test block of {game}: only its test driver may run them")
         if tok == want and not all(g in blk for g in gs):
             raise SystemExit("a test run may only use its own test groups")
+        if tok == want and (v2set or v3set):
+            raise SystemExit("--v2set and --v3set are refused in a test run")
         for other, spec in GG.items():
             if other != game and any(g in spec["test_block"] for g in gs):
                 raise SystemExit(f"groups {gs} include the held-out test block of {other}")
@@ -111,6 +113,9 @@ def _build_meter(upm: float = 32.0):
                    "ho": info.get("ho"), "hs": info.get("ho_start"), "hl": info.get("ho_len"),
                    "ho_open": info.get("ho_open"), "tr": info.get("tr"),
                    "ce": None if ce is None else round(ce, 4), "rule": info.get("rule")}
+            for k_ in ("tol", "rc", "rk", "stk"):        # games-dev readings: only present when the reflex's game config logs them (never on Open Quartz)
+                if k_ in info:
+                    row[k_] = info[k_]
             if ct is not None:        # v3 readings: nearest to the crosshair enemy, signed errors, distance, own radial speed
                 row.update(tid=ct["tid"], ey=round(ct["ey"], 3), ep=round(ct["ep"], 3), dm=round(ct["dm"], 2),
                            rv=None if ct["rv"] is None else round(ct["rv"], 2))
@@ -237,6 +242,9 @@ def main(argv=None) -> int:
         from .config_games import param_hash_v3_games
         arm_rec.update(game=GAME, param_hash_v3_games=param_hash_v3_games(), groups=groups, blind_wall=blind,
                        disclosure=spec["disclosure"])
+        if GAME == "dust_corridor":
+            from .config_games import param_hash_dust
+            arm_rec["param_hash_dust"] = param_hash_dust()
         if spec["disclosure"]:
             log("NOTE: " + spec["disclosure"])
     arm = core_arms.make_arm(a.arm, a.launch_seed, GAME)

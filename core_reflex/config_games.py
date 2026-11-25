@@ -11,9 +11,27 @@ import dataclasses
 import hashlib
 import json
 
+from dataclasses import dataclass
+
 from .config_v3 import CONFIGS_V3, GameConfigV3, ReflexParamsV3, PARAMS_V3
 
-DUST_CORRIDOR = GameConfigV3(
+
+@dataclass(frozen=True)
+class GameConfigV3G(GameConfigV3):
+    """GameConfigV3 plus the generic features of the games-dev branch. They live in a subclass so that GameConfigV3, the Open
+    Quartz config and param_hash_v3() (hashes asdict of the frozen v3 classes) stay exactly as frozen. reflex_v3.py reads each
+    field with getattr(cfg, name, neutral), so a plain GameConfigV3 (Open Quartz, Cube 2) takes the unchanged code path."""
+    fire_tol_min_deg: float = 0.0          # floor of the fire window: tol = clamp(fire_tol_k * atan(halfwidth / dist), fire_tol_min_deg, fire_tol_deg). 0 = no floor
+    recoil_comp_gain: float = 0.0          # share of the learned view kick that is pulled down on firing steps. 0 = off. A perfect cancel (1.0) is never allowed (hard limit 0.8)
+    recoil_comp_alpha: float = 0.3         # EMA weight of the newest kick sample (per firing step)
+    recoil_comp_yaw_min_deg: float = 0.2   # the yaw kick is compensated only while its EMA magnitude is over this
+    recoil_outlier_deg: float = 8.0        # a kick sample over this is a respawn or teleport, not recoil, and is dropped
+    far_stop_p: float = 0.0                # beyond band_m[1], with the crosshair outside the fire window and no latch, a move key is released with this chance per step (0 = off)
+    stuck_fast_steps: int = 0              # steps holding a move key without moving that make the body stuck (0 = the frozen PARAMS_V3 stuck_steps, 6)
+    stuck_turn_min_deg: float = 0.0        # a stuck body picks a new heading this many degrees (to 180) off its current one and drops a blocked walk to the last seen point. 0 = off
+
+
+DUST_CORRIDOR = GameConfigV3G(
     name="dust_corridor",
     units_per_m=1.0,                    # adapter: metres
     eye_height_default=1.62,            # standing; the obs sends eye_height_now every step (it moves with the stance spring)
@@ -22,8 +40,16 @@ DUST_CORRIDOR = GameConfigV3(
                                         # beyond 20 m (spread and recoil make long shots poor) and only ever backs off inside 3 m
     fire_tol_deg=3.0,                   # cap, the same as Open Quartz
     move_speed_u_s=5.7,                 # the walk speed, the forward key is the walk key (Player.js SPEED table)
-    fire_tol_k=1.0,                     # fire when the crosshair is inside the chest: tol = atan(halfwidth / dist)
-    target_halfwidth_m=0.20,            # chest capsule radius 0.20 m (Character.js). 1.15 deg at 10 m, 0.57 at 20 m
+    fire_tol_k=1.5,                     # it1: a person fires when the crosshair is roughly over the target, within about a crosshair's
+                                        # width, not only on the exact chest centreline: tol = clamp(1.5 * atan(halfwidth / dist), min, 3.0)
+    fire_tol_min_deg=0.8,               # it1: floor of the fire window (it0: none). 0.86 deg at 20 m, 0.8 beyond 21.5 m
+    target_halfwidth_m=0.20,            # chest capsule radius 0.20 m (Character.js). 1.15 deg at 10 m, 0.57 at 20 m (before k)
+    far_stop_p=0.5,                     # it3: beyond 20 m 76 to 78 percent of the long shots were fired at 1 m/s or faster and hit half as often as standing ones;
+                                        # a person stops to take a long shot (same chance as the close range release, close_stop_p 0.5)
+    stuck_fast_steps=3,                 # it2: a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s)
+    stuck_turn_min_deg=90.0,            # it2: and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    recoil_comp_gain=0.7,               # it1: view recoil is real (about 0.95 deg of pitch per firing step). A person learns the pattern
+                                        # and pulls down most but not all of it: 0.7 of the learned kick, never a perfect cancel
     ticks_per_step=16.0,                # 16 ticks of 120 Hz per 7.5 Hz step: the unseen last tick is 1/16 of the last look
     next_weapon_on_empty=False,         # next_weapon is the grenade key here (B): there is no second gun to change to
     mag_size=30.0, reload_frac=0.4,     # a person tops up in a lull when the magazine is under 40 percent (12 rounds)
@@ -59,5 +85,13 @@ def param_hash_v3_games(params: ReflexParamsV3 | None = None) -> str:
     """sha256 of the v3 reflex parameters and every v3 game config including the two added games, canonical JSON."""
     blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3),
                        "games": {k: dataclasses.asdict(v) for k, v in sorted(ALL_CONFIGS_V3.items())}},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
+def param_hash_dust(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Dust Corridor block alone, canonical JSON. Unlike param_hash_v3_games() it does
+    not move when the Cube 2 block is developed, so it is the hash FREEZE-DUST.json pins."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "dust_corridor": dataclasses.asdict(DUST_CORRIDOR)},
                       sort_keys=True, default=list)
     return hashlib.sha256(blob.encode()).hexdigest()

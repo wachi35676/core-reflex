@@ -21,6 +21,24 @@ percent of the fight steps under 6 m). The five changes, each a plausible human 
      or plant is started and a strafe or forward key is kept: a person holds aim and movement steady while a shot is
      lined up. A latched body never keeps a back key or a stand (review P1-1): a strafe segment is drawn instead.
   5. Tremor while holding the aim is about 0.3 to 1 deg: tracking noise floor 0.5 deg (v2: 1.0), signal part still 0.08.
+
+Generic game features added on the games-dev branch (Dust Corridor). Each one is read from the game config with getattr and a
+neutral default, so Open Quartz and Cube 2 (plain GameConfigV3) take exactly the code path they took before:
+
+  6. Fire window, tol = clamp(fire_tol_k * atan(halfwidth / dist), fire_tol_min_deg, fire_tol_deg). A person fires when the
+     crosshair is roughly over the target, within about a crosshair's width, not only when it sits on the exact chest centreline,
+     so the window is a little wider than the chest (k > 1) and never tighter than a floor a hand can hold (fire_tol_min_deg).
+  7. Recoil control. The reflex measures its own view kick (realised view change minus the look it commanded, on steps where its
+     own fire was applied, from its own state only) as an EMA, and on firing steps pulls the view down by recoil_comp_gain times
+     the expected kick. A person learns a weapon's pattern and compensates most but never all of it (gain under 1). The term is
+     part of the commanded look, so it stays under the layer's turn cap and gets the same motor noise. Yaw gets the same term while
+     its EMA is over recoil_comp_yaw_min_deg. The estimate is reset when the weapon changes.
+  8. Stop and shoot at long range (far_stop_p). The frozen stop rule only releases a strafe key inside the distance band, so a body
+     that meets an enemy beyond the band fires on the run. A person stops to take a long shot: beyond the band, with the crosshair
+     outside the fire window and no hold latch, any move key is released with chance far_stop_p per step.
+  9. Stuck bodies (stuck_fast_steps, stuck_turn_min_deg). A person notices within about half a second that the body is not moving
+     and turns away from the wall or corner: the stuck test runs over the last stuck_fast_steps steps instead of 6, the new heading
+     is 90 to 180 degrees off (never the last seen enemy), and a blocked walk to the last seen point is given up.
 """
 from __future__ import annotations
 
@@ -41,15 +59,30 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         cfg = CONFIGS_V3[cfg] if isinstance(cfg, str) else cfg
         super().__init__(cfg, caps, params)
         self.can_reload = bool(((caps or {}).get("actions") or {}).get("reload", False))   # the game declares reload
+        c = self.cfg
+        self._rc_gain = float(getattr(c, "recoil_comp_gain", 0.0))          # 0 = recoil control off (Open Quartz, Cube 2)
+        self._rc_alpha = float(getattr(c, "recoil_comp_alpha", 0.3))
+        self._rc_yaw_min = float(getattr(c, "recoil_comp_yaw_min_deg", 0.2))
+        self._rc_outlier = float(getattr(c, "recoil_outlier_deg", 8.0))
+        self._ext_log = hasattr(c, "recoil_comp_gain")                      # extra per step log keys only for the games-dev configs
+        sf = int(getattr(c, "stuck_fast_steps", 0))
+        self._stuck_n = min(sf, self.p.stuck_steps) if sf > 0 else self.p.stuck_steps    # steps without moving that make a body stuck
+        self._stuck_turn = float(getattr(c, "stuck_turn_min_deg", 0.0))     # 0 = the frozen heading choice
+        self._far_stop_p = float(getattr(c, "far_stop_p", 0.0))             # 0 = no stop and shoot beyond the band (the frozen rule)
 
     # ---------------------------------------------------------------- generic game features (config driven)
     def _tol(self, dist_m: float) -> float:
-        """Fire tolerance in degrees: min(fire_tol_deg, k * atan(target_halfwidth_m / dist)). Plain fire_tol_deg when k or
-        the halfwidth is not positive. On Open Quartz the halfwidth is huge, so this is exactly fire_tol_deg."""
+        """Fire tolerance in degrees: clamp(k * atan(target_halfwidth_m / dist), fire_tol_min_deg, fire_tol_deg). Plain
+        fire_tol_deg when k or the halfwidth is not positive. On Open Quartz the halfwidth is huge, so this is exactly
+        fire_tol_deg (and fire_tol_min_deg does not exist there)."""
         c = self.cfg
         if c.fire_tol_k <= 0.0 or c.target_halfwidth_m <= 0.0:
             return c.fire_tol_deg
-        return min(c.fire_tol_deg, c.fire_tol_k * math.degrees(math.atan(c.target_halfwidth_m / max(dist_m, 1e-6))))
+        raw = c.fire_tol_k * math.degrees(math.atan(c.target_halfwidth_m / max(dist_m, 1e-6)))
+        lo = getattr(c, "fire_tol_min_deg", 0.0)
+        if lo > 0.0:
+            raw = max(lo, raw)                      # floor of the fire window (games-dev), off on Open Quartz and Cube 2
+        return min(c.fire_tol_deg, raw)
 
     @property
     def tick_lag_eff(self) -> float:
@@ -58,8 +91,14 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         return 1.0 / t if t > 0 else self.p.tick_lag
 
     # ---------------------------------------------------------------- lifecycle
+    def reset(self, seed: int) -> None:
+        super().reset(seed)
+        self._rc_ema: tuple[float, float] | None = None      # EMA of the view kick per firing step (yaw, pitch), kept across deaths
+        self._rc_weapon: Any = None
+
     def _clear2(self) -> None:
         super()._clear2()
+        self._rc_pose: tuple[float, float, int] | None = None   # (yaw, pitch, fire applied) at the start of the last step
         self._rate: tuple[float, float] | None = None        # last measured target angular rate, deg per step
         self._rate_prev: tuple[float, float] | None = None   # the rate one step earlier
         self._on_streak = 0                                  # consecutive on target steps on the current target
@@ -74,6 +113,32 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         self._latch_left = 0
         self.latched = False
         self._lead = (0.0, 0.0)
+
+    # ---------------------------------------------------------------- recoil control
+    def _recoil_sample(self, yaw: float, pitch: float, weapon: Any) -> None:
+        """Own kick of the last step: realised view change minus the look the reflex commanded, taken only when the reflex
+        owned the view and its fire was applied on that step. EMA with weight recoil_comp_alpha, reset on a weapon change."""
+        if weapon != self._rc_weapon:
+            self._rc_weapon = weapon
+            self._rc_ema = None
+            self._rc_pose = None
+        pr = self._rc_pose
+        if pr is None or not pr[2] or not self.own_prev_view:
+            return
+        ky = wrap_deg(yaw - pr[0]) - self._last_look[0]
+        kp = pitch - pr[1] - self._last_look[1]
+        if abs(ky) > self._rc_outlier or abs(kp) > self._rc_outlier:
+            return                                                  # a respawn or teleport, not recoil
+        e, a = self._rc_ema, self._rc_alpha
+        self._rc_ema = (ky, kp) if e is None else (a * ky + (1.0 - a) * e[0], a * kp + (1.0 - a) * e[1])
+
+    def _recoil_term(self) -> tuple[float, float]:
+        """Pull down on a firing step: -gain times the expected kick (pitch always, yaw only while its EMA is over the floor)."""
+        e = self._rc_ema
+        if e is None:
+            return 0.0, 0.0
+        g = self._rc_gain
+        return (-g * e[0] if abs(e[0]) > self._rc_yaw_min else 0.0), -g * e[1]
 
     # ---------------------------------------------------------------- hold latch
     def _update_latch(self, err_deg: float, tol: float | None = None) -> bool:
@@ -159,6 +224,13 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         self.seg_left -= 1
         return self.seg_move
 
+    def _escape_heading(self, yaw: float) -> None:
+        """A stuck body turns away from what blocks it: a new heading 90 to 180 degrees off (stuck_turn_min_deg to 180), never
+        the last seen enemy (that is usually through the wall). The frozen choice (30 to 150 degrees) stays blocked in a corner."""
+        self.heading_timer = self.rng.randint(*self.p.wander_period)
+        off = self.rng.uniform(self._stuck_turn, 180.0) * self.rng.choice((-1.0, 1.0))
+        self.heading = wrap_deg(yaw + off)
+
     # ---------------------------------------------------------------- the step
     def step(self, obs: Mapping[str, Any], owns: bool = True) -> Action:
         s = obs.get("self") or {}
@@ -170,6 +242,12 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         px, py, pz = (float(v) for v in s["pos"])
         yaw, pitch = float(s["yaw_deg"]), float(s["pitch_deg"])
         extra = obs.get("extra") or {}
+        weapon = s.get("weapon")
+        reloading = bool(extra.get(cfg.reload_key) or extra.get(cfg.reload_key_fallback))
+        holding_melee = weapon in cfg.melee_weapons
+        holding_skip = weapon in cfg.skip_weapons
+        if self._rc_gain > 0.0:
+            self._recoil_sample(yaw, pitch, weapon)
         eh = extra.get(cfg.eye_height_key)
         eye_h = float(eh) if _num(eh) else cfg.eye_height_default
         eye = (px, py, pz + eye_h)
@@ -179,9 +257,10 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
 
         self.pos_hist.append((px, py))
         stuck = False
-        if (len(self.held_hist) == p.stuck_steps and all(self.held_hist)
-                and len(self.pos_hist) == p.stuck_steps + 1):
-            x0, y0 = self.pos_hist[0]
+        n_st = self._stuck_n          # p.stuck_steps unless the game config asks for a faster check (then the same test over the last n_st steps)
+        if (len(self.held_hist) >= n_st and all(list(self.held_hist)[-n_st:])
+                and len(self.pos_hist) >= n_st + 1):
+            x0, y0 = self.pos_hist[-(n_st + 1)]
             if math.hypot(px - x0, py - y0) < p.stuck_m * cfg.units_per_m:
                 stuck = True
                 self.pos_hist.clear()
@@ -251,14 +330,26 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
                       else (p.stop_p if cfg.band_m[0] <= dist_m <= cfg.band_m[1] else 0.0))
                 if sp > 0.0 and self.rng.random() < sp:
                     move, why = MOVE_NONE, "stop"
+            if (why is None and self._far_stop_p > 0.0 and dist_m > cfg.band_m[1] and move != MOVE_NONE
+                    and not latched and err_deg > tol and self.rng.random() < self._far_stop_p):
+                move, why = MOVE_NONE, "far_stop"            # a long shot is taken from a standing body, not on the run
             tags["rel"] = why
             tags["lt"] = int(latched)
+            if self._ext_log:
+                tags["tol"] = round(tol, 4)
 
             ff = self._own_ff(s, move, yaw, eye, tpt, by, own_fb)
             phase = "acq" if err_deg > p.acq_deg else "pur"
             g = p.gain_acq if phase == "acq" else p.gain_pur
             cmd = (g * cy_ + ff[0] + self._lead[0],
                    self._clamp_pitch_cmd(pitch, g * cp_ + ff[1] + self._lead[1]))
+            if self._rc_gain > 0.0:
+                if fire and not (reloading or holding_skip or (holding_melee and dist_m >= cfg.melee_range_m)):
+                    rcy, rcp = self._recoil_term()
+                    cmd = (cmd[0] + rcy, self._clamp_pitch_cmd(pitch, cmd[1] + rcp))
+                else:
+                    rcy = rcp = 0.0
+                tags["rc"] = (round(rcy, 4), round(rcp, 4))
             look = self._look(cmd[0], cmd[1], tracking=True)
             tags["ph"] = phase
             if self.dg is not None:
@@ -287,6 +378,8 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
             if hp_dropped and self.hit_left <= 0.0:
                 self.hit_left = p.hit_turn_deg
                 self.hit_sign = self.rng.choice((-1.0, 1.0))
+            if stuck and self._stuck_turn > 0.0:
+                self.mem_left = 0                                   # a blocked walk to the last seen point is given up
             if self.hit_left > 0.0:
                 mode = "turn_hit"
                 d = min(p.hit_turn_max, self.hit_left)
@@ -305,7 +398,9 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
                 self.heading = None
             else:
                 mode = "wander"
-                if self.heading is None or self.heading_timer <= 0 or stuck:
+                if stuck and self._stuck_turn > 0.0:
+                    self._escape_heading(yaw)
+                elif self.heading is None or self.heading_timer <= 0 or stuck:
                     self._new_heading(px, py, yaw)
                 self.heading_timer -= 1
                 cy = max(-p.wander_max, min(p.wander_max, p.wander_gain * wrap_deg(self.heading - yaw)))
@@ -313,11 +408,7 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
                 move = MOVE_FORWARD
 
         rl = 0
-        weapon = s.get("weapon")
-        reloading = bool(extra.get(cfg.reload_key) or extra.get(cfg.reload_key_fallback))
         mag, res = s.get("ammo_mag"), s.get("ammo_reserve")
-        holding_melee = weapon in cfg.melee_weapons
-        holding_skip = weapon in cfg.skip_weapons
         if (self.can_reload and not reloading and _num(mag) and _num(res) and float(res) > 0
                 and self.t - self._last_rl >= cfg.reload_gap):
             low = (chosen is None and cfg.mag_size > 0 and cfg.reload_frac > 0
@@ -338,6 +429,12 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         self._prev_eye = eye
         if chosen is None:
             self._prev_tpt = None
+        if self._ext_log:
+            tags["stk"] = int(stuck)
+        if self._rc_gain > 0.0:
+            self._rc_pose = (yaw, pitch, int(fire))
+            if self._rc_ema is not None:
+                tags["rk"] = (round(self._rc_ema[0], 4), round(self._rc_ema[1], 4))
         self._last_move = move
         self._last_look = tuple(look)
         self.own_prev_move, self.own_prev_view = self.own_now_move, self.own_now_view

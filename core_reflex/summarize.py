@@ -112,7 +112,7 @@ def crosshair_group_means(named: list[tuple[int | None, list[dict]]]) -> list[fl
 BANDS = (("still", 0.0, 32.0), ("slow", 32.0, 192.0), ("fast", 192.0, 1e9))   # u/s; 32 units = 1 m, so 1 and 6 m/s
 
 
-def speed_bands(allrows, mode="md"):
+def speed_bands(allrows, mode="md", upm=32.0):
     """Fight steps by own horizontal speed at the start of the step (obs vel, units per second): still < 1 m/s,
     slow 1 to 6 m/s, fast > 6 m/s. Hits are attributed to the step they arrive on (the env returns the hit event on the
     step whose fire press produced it, hitscan), hits per shot = hit events / fire presses in the band."""
@@ -125,6 +125,7 @@ def speed_bands(allrows, mode="md"):
         fight = [r for r in allrows if r.get("a") == 1 and r.get("md") == "fight" and r.get("sp") is not None]
     out = {"n": len(fight)}
     for name, lo, hi in BANDS:
+        lo, hi = lo * upm / 32.0, hi * upm / 32.0           # the bands are 1 and 6 m/s: scaled to the game's units per metre (Open Quartz 32: unchanged)
         b = [r for r in fight if lo <= r["sp"] < hi]
         er = [r["er"] for r in b if r.get("er") is not None]
         shots = sum(1 for r in b if r["f"] == 1)
@@ -445,6 +446,10 @@ def summarize(root: Path, arms: list[str], exp_groups: int = 6, exp_k: int = 6, 
     rs = repro_status(root)
     J["coach_repro"] = rs
     game, disclosure = game_of(root, arms)
+    upm = 32.0
+    if game != "open_quartz":
+        from .config_games import ALL_CONFIGS_V3
+        upm = ALL_CONFIGS_V3[game].units_per_m
     out = [f"# CORE on {'Open Quartz' if game == 'open_quartz' else game}: summary (exploration, not registered)", ""]
     if disclosure:
         out += [f"**Disclosure:** {disclosure}", ""]
@@ -588,7 +593,7 @@ def summarize(root: Path, arms: list[str], exp_groups: int = 6, exp_k: int = 6, 
             "= hit events / fire presses in the band.", "",
             "| arm | fight steps | moving share | band | share | aim err med | share <=3 deg | fired | hits/shot |", "|" + "---|" * 9]
     for a in arms:
-        sb = speed_bands([r for _, rows in named[a] for r in rows], mode="ce")
+        sb = speed_bands([r for _, rows in named[a] for r in rows], mode="ce", upm=upm)
         for n in ("still", "slow", "fast"):
             x = sb[n]
             out.append(f"| {a} | {sb['n']} | {fmt(sb['moving_share'], 2)} | {n} | {fmt(x['share'], 2)} | {fmt(x['aim_med'], 2)} | "
@@ -626,7 +631,7 @@ def summarize(root: Path, arms: list[str], exp_groups: int = 6, exp_k: int = 6, 
     RFC = reflex_name(arms)
     if RFC:
         h, t = hum[RFC], J["table"][RFC]
-        sbm = speed_bands([r for _, rows in named[RFC] for r in rows], mode="ce")
+        sbm = speed_bands([r for _, rows in named[RFC] for r in rows], mode="ce", upm=upm)
         chk = {
             "p99_turn_at_most_400": h["turn_speed_dps"]["all"]["p99"] <= 400.0,
             "median_ttfs_at_least_1_step": (h["time_to_first_shot"]["median_steps"] >= 1.0
