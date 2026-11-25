@@ -127,7 +127,18 @@ def _build_meter(upm: float = 32.0):
             self.rows.append(row)
             return obs, events
 
+        def extra(self) -> dict:
+            out = super().extra()
+            rs = getattr(self._inner, "restart_summary", None)      # only a RestartEnv has it: with restart off nothing is added
+            if rs is not None:
+                out.update(rs())
+            return out
+
         def flush(self, path: Path) -> None:
+            ranges = getattr(self._inner, "ranges", None)           # restart step ranges (RestartEnv), None with restart off
+            if ranges is not None:
+                for i, r in enumerate(self.rows, 1):
+                    r["rs"] = int(any(a <= i <= b for a, b in ranges))
             path.parent.mkdir(parents=True, exist_ok=True)
             with gzip.open(path, "wt", encoding="utf-8") as f:
                 for r in self.rows:
@@ -139,7 +150,8 @@ def _build_meter(upm: float = 32.0):
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", required=True)
-    ap.add_argument("--game", default="open_quartz", choices=("open_quartz", "dust_corridor", "cube_2_sauerbraten"))
+    from . import games as _games
+    ap.add_argument("--game", default="open_quartz", choices=tuple(_games.GAMES))
     ap.add_argument("--root", default=None, help="default per game; Cube 2 must be under the blind wall folders")
     ap.add_argument("--groups", default=None, help="comma list, default the six measured groups")
     ap.add_argument("--k", type=int, default=6)
@@ -250,6 +262,9 @@ def main(argv=None) -> int:
             arm_rec["param_hash_dust"] = param_hash_dust()
         if spec["disclosure"]:
             log("NOTE: " + spec["disclosure"])
+        if spec.get("restart"):
+            arm_rec["restart"] = {"config": spec["restart"] if spec["restart"] is not True else "default"}
+            log("NOTE: in-episode restart is ON for this game (one life); restart steps are flagged and excluded")
     if a.arm == "random":
         arm_rec["supplementary"] = "added after the rule, 2026-11-26"
     arm = core_arms.make_arm(a.arm, a.launch_seed, GAME)
@@ -312,7 +327,9 @@ def main(argv=None) -> int:
                                     "contract": lrec.get("contract"),
                                     "server_log": lrec.get("server_log")})
         save()
-        meter = CoreMeter(RecordingEnv(env))
+        from .restart import RestartEnv, config_from_spec
+        rcfg = config_from_spec(spec)         # None unless the game's games.py entry says restart (one life games only)
+        meter = CoreMeter(RecordingEnv(env if rcfg is None else RestartEnv(env, rcfg)))
         meter.arm = arm
         st["meter"] = meter
 

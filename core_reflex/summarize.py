@@ -541,6 +541,24 @@ def summarize(root: Path, arms: list[str], exp_groups: int = 6, exp_k: int = 6, 
     J["best_arm"] = best
     out += ["", f"Best arm (highest visible hits, ties by kills then fewer deaths): **{best}**" + ("" if rs["ok"] else " (PROVISIONAL)"), ""]
 
+    # restarts (one life games with in-episode restart on): printed only when some episode record carries the key
+    if any("restarts" in r for a in arms for r in data[a]):
+        out += ["## Restarts (one life game, in-episode restart)", "",
+                "Restart steps are flagged rs=1 in the step logs, are dead steps (a=0), and sit in no alive step measure. They count "
+                "toward the step budget as dead steps do. Each restart is one death.", "",
+                "| arm | episodes | restarts | restart steps | mean restarts per episode | episodes with a restart | forced dead |",
+                "|---|---|---|---|---|---|---|"]
+        J["restarts"] = {}
+        for a in arms:
+            rr = data[a]
+            nr = sum(int(r.get("restarts", 0)) for r in rr)
+            ns = sum(int(r.get("restart_steps", 0)) for r in rr)
+            ne = sum(1 for r in rr if int(r.get("restarts", 0)) > 0)
+            nf = sum(int(r.get("restart_forced_dead", 0)) for r in rr)
+            J["restarts"][a] = {"restarts": nr, "restart_steps": ns, "episodes_with_restart": ne, "forced_dead": nf, "episodes": len(rr)}
+            out.append(f"| {a} | {len(rr)} | {nr} | {ns} | {fmt(nr / len(rr) if rr else float('nan'), 2)} | {ne} | {nf} |")
+        out.append("")
+
     # pairs
     if len(groups) >= 2:
         RF = reflex_name(arms)
