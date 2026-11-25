@@ -39,6 +39,22 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
                  params: ReflexParamsV3 = PARAMS_V3) -> None:
         cfg = CONFIGS_V3[cfg] if isinstance(cfg, str) else cfg
         super().__init__(cfg, caps, params)
+        self.can_reload = bool(((caps or {}).get("actions") or {}).get("reload", False))   # the game declares reload
+
+    # ---------------------------------------------------------------- generic game features (config driven)
+    def _tol(self, dist_m: float) -> float:
+        """Fire tolerance in degrees: min(fire_tol_deg, k * atan(target_halfwidth_m / dist)). Plain fire_tol_deg when k or
+        the halfwidth is not positive. On Open Quartz the halfwidth is huge, so this is exactly fire_tol_deg."""
+        c = self.cfg
+        if c.fire_tol_k <= 0.0 or c.target_halfwidth_m <= 0.0:
+            return c.fire_tol_deg
+        return min(c.fire_tol_deg, c.fire_tol_k * math.degrees(math.atan(c.target_halfwidth_m / max(dist_m, 1e-6))))
+
+    @property
+    def tick_lag_eff(self) -> float:
+        """The unseen last tick of the previous look as a share of a look: 1 / ticks_per_step from the config."""
+        t = self.cfg.ticks_per_step
+        return 1.0 / t if t > 0 else self.p.tick_lag
 
     # ---------------------------------------------------------------- lifecycle
     def _clear2(self) -> None:
@@ -49,6 +65,7 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         self._latch_left = 0                                 # steps still latched after the on target steps ended
         self.latched = False
         self._lead = (0.0, 0.0)
+        self._last_rl = -10 ** 6
 
     def _drop_track(self) -> None:
         self._rate = self._rate_prev = None
@@ -58,11 +75,11 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         self._lead = (0.0, 0.0)
 
     # ---------------------------------------------------------------- hold latch
-    def _update_latch(self, err_deg: float) -> bool:
+    def _update_latch(self, err_deg: float, tol: float | None = None) -> bool:
         """Advance the latch with this step's start of step error. Latched while at least latch_on_steps consecutive
         on target steps are running, and for latch_hold_steps steps after they end."""
         p = self.p
-        if err_deg <= self.cfg.fire_tol_deg:
+        if err_deg <= (self.cfg.fire_tol_deg if tol is None else tol):
             self._on_streak += 1
         else:
             self._on_streak = 0
@@ -75,8 +92,9 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         return False
 
     # ---------------------------------------------------------------- fire (v2 burst logic, plant only when not latched)
-    def _fire3(self, err: float, latched: bool) -> tuple[int, bool]:
-        p, tol = self.p, self.cfg.fire_tol_deg
+    def _fire3(self, err: float, latched: bool, tol: float | None = None) -> tuple[int, bool]:
+        p = self.p
+        tol = self.cfg.fire_tol_deg if tol is None else tol
         self._stop_why = None
         planted = self._plant
         if self.pause_left > 0:
@@ -107,8 +125,9 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         return 1, planted
 
     # ---------------------------------------------------------------- fight movement
-    def _fight_move3(self, dist_m: float, stuck: bool, err_deg: float, latched: bool) -> int:
+    def _fight_move3(self, dist_m: float, stuck: bool, err_deg: float, latched: bool, tol: float | None = None) -> int:
         p, cfg = self.p, self.cfg
+        tol = cfg.fire_tol_deg if tol is None else tol
         if self.seg_move == MOVE_BACK and dist_m > p.back_cancel_m and not stuck:
             self.seg_left = 0                                  # the enemy is no longer in your face: stop backing off
         if stuck:
@@ -128,7 +147,7 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
                 self.seg_left = self.rng.randint(lo_len, hi_len)
                 if dist_m > cfg.band_m[1]:
                     self.seg_move = MOVE_FORWARD if self.rng.random() < p.band_move_p else self.strafe_dir
-                elif dist_m < p.back_edge_m and err_deg > cfg.fire_tol_deg:
+                elif dist_m < p.back_edge_m and err_deg > tol:
                     self.seg_move = MOVE_BACK if self.rng.random() < p.back_p else self.strafe_dir
                 else:
                     self.seg_move = self.strafe_dir
@@ -210,14 +229,15 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
             self._prev_tpt = tpt
             dist_m = dist / cfg.units_per_m
             ey, ep = wrap_deg(by - yaw), bp - pitch
-            tl = p.tick_lag if self.own_prev_view else 0.0
+            tl = self.tick_lag_eff if self.own_prev_view else 0.0
             cy_, cp_ = ey - tl * self._last_look[0], ep - tl * self._last_look[1]
             err_deg = math.hypot(ey, ep)                    # start of step error to the true aim point, no lead
 
-            latched = self._update_latch(err_deg)
+            tol = self._tol(dist_m)
+            latched = self._update_latch(err_deg, tol)
             self.latched = latched
-            fire, plant_now = self._fire3(err_deg, latched)
-            move = self._fight_move3(dist_m, stuck, err_deg, latched)
+            fire, plant_now = self._fire3(err_deg, latched, tol)
+            move = self._fight_move3(dist_m, stuck, err_deg, latched, tol)
             why = None
             if plant_now:
                 move, why = MOVE_NONE, "plant"
@@ -287,9 +307,28 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
                 look = self._look(cy, p.level_gain * (0.0 - pitch))
                 move = MOVE_FORWARD
 
-        if self.can["next_weapon"] and self._empty(s) and self.t - self.last_nw >= p.next_weapon_gap:
-            nw = 1
-            self.last_nw = self.t
+        rl = 0
+        weapon = s.get("weapon")
+        reloading = bool(extra.get("reloading"))
+        mag, res = s.get("ammo_mag"), s.get("ammo_reserve")
+        holding_melee = weapon in cfg.melee_weapons
+        holding_skip = weapon in cfg.skip_weapons
+        if (self.can_reload and not reloading and _num(mag) and _num(res) and float(res) > 0
+                and self.t - self._last_rl >= cfg.reload_gap):
+            low = (chosen is None and cfg.mag_size > 0 and cfg.reload_frac > 0
+                   and float(mag) < cfg.reload_frac * cfg.mag_size)
+            if float(mag) <= 0 or low:
+                rl = 1
+                self._last_rl = self.t
+        if fire and (reloading or holding_skip
+                     or (holding_melee and info.get("dist_m", 1e9) >= cfg.melee_range_m)):
+            fire = 0                       # not while reloading, never a skip weapon, a melee weapon only close
+        if self.can["next_weapon"] and cfg.next_weapon_on_empty:
+            gap = cfg.melee_leave_gap if holding_melee else p.next_weapon_gap
+            want = holding_skip or holding_melee or (self._empty(s) and not rl and not reloading)
+            if want and self.t - self.last_nw >= gap:
+                nw = 1
+                self.last_nw = self.t
 
         self._prev_eye = eye
         if chosen is None:
@@ -299,7 +338,7 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         self.own_prev_move, self.own_prev_view = self.own_now_move, self.own_now_view
         self.held_hist.append(bool(owns and move != MOVE_NONE))
         act = Action(move=move if self.can["move"] else 0, look=look, fire=fire if self.can["fire"] else 0,
-                     jump=jump, next_weapon=nw)
+                     jump=jump, next_weapon=nw, reload=rl)
         if not self.can["look"]:
             act = look_to_discrete(act, turn_deg=self.turn_deg, cap_deg=p.cap_deg_step)
         self.info = {"mode": mode, "err": None if err_deg is None else round(err_deg, 3), "fire": int(fire),

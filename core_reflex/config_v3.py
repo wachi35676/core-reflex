@@ -18,6 +18,18 @@ from .config_v2 import GameConfigV2, ReflexParamsV2
 @dataclass(frozen=True)
 class GameConfigV3(GameConfigV2):
     band_m: tuple = (3.0, 18.0)        # lower edge 3 m (v2: 6 m): a person backs off only when an enemy is in their face
+    # ---- generic game features. Each is config driven and a no op on Open Quartz (its values below keep v3 behaviour).
+    fire_tol_k: float = 1.0            # fire tolerance tol = min(fire_tol_deg, k * atan(target_halfwidth_m / dist)); k <= 0 or halfwidth <= 0 turns it off
+    target_halfwidth_m: float = 1000.0 # Open Quartz: the macro gate is distance independent, so the huge halfwidth keeps tol at fire_tol_deg 3.0
+    ticks_per_step: float = 8.0        # engine ticks per control step: the unseen last tick is 1 / ticks_per_step of the last look (Open Quartz 8, 0.125)
+    next_weapon_on_empty: bool = True  # may the reflex press next_weapon at all (empty weapon, skip weapon, melee)
+    mag_size: float = 0.0              # magazine size, needed for the low magazine reload below (0 = unknown)
+    reload_frac: float = 0.0           # reload when the magazine is under this fraction of mag_size and no enemy is perceived (0 = off)
+    reload_gap: int = 4                # at least this many steps between reload presses
+    skip_weapons: tuple = ()           # weapon names never kept in hand (a grenade): the reflex presses next_weapon to leave them and never fires them
+    melee_weapons: tuple = ()          # weapon names of fist and melee weapons
+    melee_range_m: float = 2.0         # holding a melee weapon the reflex fires only inside this distance
+    melee_leave_gap: int = 8           # and tries next_weapon to leave the melee weapon at most once per this many steps
 
 
 @dataclass(frozen=True)
