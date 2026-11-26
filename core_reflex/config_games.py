@@ -243,9 +243,38 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+DEAD_SIGNAL = GameConfigV3W(
+    name="dead_signal_exclusion_zone",
+    units_per_m=1.0,                    # adapter: metres (units "m", units_per_m 1.0). The game's constants are metric and the body is 1.75 m tall, a person's size
+    eye_height_default=1.63,            # adapter EYE_HEIGHT: standHeight 1.75 minus eyeOffset 0.12 (config.ts PLAYER). The obs sends eye_height_now every step (1.63 standing, 0.98 crouched)
+    aim_height=0.8,                     # adapter TARGET_HEIGHT: zombie torso centre above its feet (a zombie is 1.75 m times its scale tall), the middle of the body, not the head
+    band_m=(4.0, 16.0),                 # melee zombies on an open compound (attack range 1.4 to 2.3 m, runners at 4.3 to 5.1 m/s, shamblers at 1.4 to 2.0): a person keeps them off at range, closes up beyond
+                                        # about 16 m (rifle spread and recoil make longer shots poor) and backs off only inside 4 m, where a swing lands
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=4.6,                 # PLAYER.walkSpeed 4.6 m/s on a held W key. The sprint (7.1) and aim down sights (2.9) have no canonical action, so they are never used
+    vel_scale=1.0,                      # the obs self.vel is in metres per second (adapter, canonical axes). Not touched until the ff check says otherwise
+    own_ff_gain_yaw=1.0,                # neutral at checkpoint 1: set only from the measured slope of realised on predicted own motion (analysis/ff_check.py)
+    own_ff_gain_pitch=1.0,
+    hit_evade=True,                     # melee zombies hit from any side and the frozen rule stands still for the whole turn toward a blow, in front of a zombie. A person sidesteps while turning
+    hit_dir_cue_sd_deg=30.0,            # the game shows where a blow came from: a screen damage direction arc per hit (ui/Hud.ts damageFrom, tracked as the player turns). A person turns roughly
+                                        # toward it, with a coarse error: sd 30 deg
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.28,            # zombie body capsule radius 0.28 m times min(1.2, scale) (enemies/Zombie.ts radius). 9.1 deg at 2 m, 3.2 deg at 5 m, 1.6 deg at 10 m (before k)
+    ticks_per_step=1e9,                 # no unseen tick: the hook adds the turn evenly over the 8 ticks and the obs is read after the last one (ADAPTER.md section 2). The connection smoke measures it with the
+                                        # ticks check before any development number is counted; 1e9 turns the 1/ticks lag term off, as for Ashworth Station and World of Padman
+    next_weapon_on_empty=True,          # next_weapon is the game's own wheel step between its two slots, so the reflex can leave an empty gun
+    mag_size=30.0, reload_frac=0.4,     # the game starts with the rifle (magazine 30, reserve 210): a person tops up in a lull when the magazine is under 40 percent (12 rounds)
+    reload_gap=4,
+    skip_weapons=(),                    # the grenade has no canonical action, so every weapon the arms hold is a gun that is fired
+    melee_weapons=(),                   # no melee weapon in the loadout
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "dead_signal_exclusion_zone": DEAD_SIGNAL}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -306,10 +335,19 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_dead_signal(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Dead Signal block alone, canonical JSON. Like param_hash_cube1() it does not move when another game's
+    block is developed, so it is the hash a FREEZE-DEAD_SIGNAL_EXCLUSION_ZONE.json would pin."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "dead_signal_exclusion_zone": dataclasses.asdict(DEAD_SIGNAL)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "dead_signal_exclusion_zone": ("param_hash_dead_signal", param_hash_dead_signal)}.get(game)
     return None if fn is None else (fn[0], fn[1]())

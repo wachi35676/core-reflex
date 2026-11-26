@@ -70,6 +70,16 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["dead_signal_exclusion_zone"] = {
+    # Dead Signal: Exclusion Zone lane (2026-11-26, ledger PORTS-LEDGER-CORE.md): a three.js browser game in headless Microsoft Edge on Windows (no WSL, no Xvfb in use), driven over CDP. The adapter keeps its ports in
+    # the module constant PORT_BLOCK (HTTP server for the built page, then the Edge debugging port), so the lane is one block (45340, 45360). Xvfb display 416 is assigned but unused.
+    # ONE LIFE: the episode ends on the agent's death (reason death), on victory or on the mission timeout, so restart is ON (RESTART-SIGNALS.md: reason death only). Every reset starts a mission directly.
+    "dev": tuple(range(472500, 472520)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\dead_signal_exclusion_zone"),
+    "lane": {"PORT_BLOCK": (45340, 45360)}, "watch_lane": None, "blind": False,
+    "test_block": tuple(range(472520, 472526)), "disclosure": None,
+    "restart": {"reasons": ("death",)},
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +133,19 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # Dead Signal: Exclusion Zone (R26875, three.js, headless Edge, no WSL) on the contract 1.4 code of its adapter (c14.py), the hooked build D:\fps-slr\adapters\work\R26875\game\dist-ufa (tree hash 5dea708a)
+    # hash pinned here, nothing armed (no ufa_bugs, no dist_root, no bug_obs, no layer_inputs). The patched and sabotage builds of the 2026-11-08 rollout are on the refusal list by tree hash.
+    "dead_signal_exclusion_zone": {
+        "family": "three.js", "block": 472500, "wsl": False,
+        "adapter_module": "ufa.adapters.dead_signal_exclusion_zone.adapter",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"tree": {r"D:\fps-slr\adapters\work\R26875\game\dist-ufa": "5dea708a13c75778880acd6e97ef037ce7717672cc4037449bd9a16e1a51345e"}},
+        "refuse_hashes": {
+            "dc27b3dc4fc04005a55631678b9cbca29c71c8e3382d200efa08a9dd8f72f46f": "patched build dist-ufa, armed set (R26875 bugs/rollout-2026-11-08/build/patched)",
+            "212067326493909f071134cac27b85de805d81dcd10ce7a42adcdf0d5d84caaa": "sabotage build dist-ufa (R26875 bugs/rollout-2026-11-08/build/sabotage)"},
+        "refuse_config_keys": ("bug_obs", "ufa_bugs", "dist_root", "src_root", "layer_inputs", "rt", "casual"),
+        "source": "ufa/adapters/dead_signal_exclusion_zone (hooked build dist-ufa tree 5dea708a in D:/fps-slr/adapters/work/R26875/game, no bug build)"},
 }
 
 
