@@ -138,3 +138,15 @@ def test_shared_gate_loads_one_module():
     from core_reflex.run import shared_gate
     m = shared_gate()
     assert m is shared_gate() and m.GATE_VERSION.startswith("gate-2")
+
+
+def test_low_priority_waits_behind_normal(gate, monkeypatch):
+    monkeypatch.setattr(g, "_live", lambda rec: True)
+    monkeypatch.setattr(g, "memory_gib", lambda: (40.0, 30.0))
+    (gate / "wait-7-7.json").write_text(json.dumps({"pid": 7, "created": 7, "game": "y", "since": 1.0, "prio": 1}))
+    assert g.acquire(lambda m: None, game="x", **Q)["others_held"] == 0         # a normal acquire goes before an older low priority waiter
+    g.release()
+    monkeypatch.setenv("CORE_GATE_PRIORITY", "low")
+    (gate / "wait-8-8.json").write_text(json.dumps({"pid": 8, "created": 8, "game": "z", "since": 2.0}))
+    with pytest.raises(SystemExit):
+        g.acquire(lambda m: None, game="x", **Q)                                  # a low one waits behind a normal waiter

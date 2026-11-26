@@ -33,7 +33,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-GATE_VERSION = "gate-2.2-per-game-2026-11-26"
+GATE_VERSION = "gate-2.3-per-game-2026-11-26"
 GIB = 1024 ** 3
 GATE_DIR = Path(os.environ.get("CORE_GATE_DIR", r"D:\fps-slr\core-gate"))
 DEFAULT_PEAK_GIB = 4.0
@@ -261,7 +261,7 @@ def _waiters() -> list[dict]:
                 f.unlink()
             except OSError:
                 pass
-    return sorted(out, key=lambda r: (float(r.get("since", 0)), int(r.get("pid", 0))))
+    return sorted(out, key=lambda r: (int(r.get("prio", 0)), float(r.get("since", 0)), int(r.get("pid", 0))))   # normal before low (CORE_GATE_PRIORITY=low), then first come
 
 
 def _refusal(game: str, peak: float, live: list[dict], newest: float, exclusive: bool, v: float, p: float,
@@ -307,7 +307,8 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
     waitf = None
     if not exclusive:                                   # queue ticket: first come first served among ordinary acquires
         waitf = GATE_DIR / f"wait-{me}-{created}.json"
-        waitf.write_text(json.dumps({"pid": me, "created": created, "game": game, "since": time.time()}))
+        waitf.write_text(json.dumps({"pid": me, "created": created, "game": game, "since": time.time(),
+                                     "prio": 1 if os.environ.get("CORE_GATE_PRIORITY") == "low" else 0}))
         atexit.register(lambda: waitf.exists() and waitf.unlink())
     if exclusive:                                       # announce the wait, so ordinary grants stop and the machine drains (no starvation)
         pend = GATE_DIR / f"pending-{me}-{created}.json"
