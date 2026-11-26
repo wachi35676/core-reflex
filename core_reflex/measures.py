@@ -26,11 +26,12 @@ def crosshair_error(geo: AimMacro, obs: Mapping[str, Any] | None) -> float | Non
     return best
 
 
-def crosshair_target(geo: AimMacro, obs: Mapping[str, Any] | None, upm: float = 32.0) -> dict[str, Any] | None:
+def crosshair_target(geo: AimMacro, obs: Mapping[str, Any] | None, upm: float = 32.0, vel_scale: float = 1.0) -> dict[str, Any] | None:
     """The perceived enemy NEAREST THE CROSSHAIR (same pick and same error as crosshair_error), with what the v3 hold,
     retreat and first swing readings need: ce (degrees, as crosshair_error), ey and ep (signed errors, + is left and up),
     dm (distance to the aim point, metres), rv (the player's own horizontal velocity along the line of sight, metres per
-    second, + toward the target) and tid (the actor id). None when crosshair_error gives None or there is no enemy."""
+    second, + toward the target) and tid (the actor id). None when crosshair_error gives None or there is no enemy.
+    vel_scale turns the observation's vel into units per second (1.0 for every game but the original Cube)."""
     if not obs:
         return None
     s = obs.get("self") or {}
@@ -52,4 +53,6 @@ def crosshair_target(geo: AimMacro, obs: Mapping[str, Any] | None, upm: float = 
     if isinstance(vel, (list, tuple)) and len(vel) >= 2:
         b = math.radians(y)
         rv = (float(vel[0]) * math.cos(b) + float(vel[1]) * math.sin(b)) / upm
+        if vel_scale != 1.0:
+            rv = (float(vel[0]) * math.cos(b) + float(vel[1]) * math.sin(b)) * vel_scale / upm
     return {"ce": e, "ey": ey, "ep": ep, "dm": d / upm, "rv": rv, "tid": tid}

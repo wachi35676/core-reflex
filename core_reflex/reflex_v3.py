@@ -82,6 +82,16 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         self._w_pref = tuple(getattr(c, "weapon_pref", ()))
         self._w_key = str(getattr(c, "weapon_ammo_key", "ammo_all"))
 
+    def _own_ff(self, s: Mapping[str, Any], move: int, yaw: float, eye, tpt, by: float,
+                fallback: tuple[float, float]) -> tuple[float, float]:
+        """The frozen v2 own motion term, with the obs vel turned into units per second first when the game config says its vel is not (vel_scale, the
+        original Cube reports the engine's dimensionless vel). vel_scale 1.0, the default of every other game, takes the unchanged v2 path."""
+        vs = float(getattr(self.cfg, "vel_scale", 1.0))
+        vel = s.get("vel")
+        if vs != 1.0 and isinstance(vel, (list, tuple)):
+            s = {**s, "vel": [float(v) * vs if _num(v) else v for v in vel]}
+        return super()._own_ff(s, move, yaw, eye, tpt, by, fallback)
+
     def _usable_gun_owned(self, extra: Mapping[str, Any]) -> bool | None:
         """Does the body own a gun it would fire (not a melee weapon, not a skip weapon) with ammo? None when the game gives no per gun
         ammo list (then the caller keeps its old behaviour). The fist reports ammo 1 forever and a launcher in skip_weapons is never

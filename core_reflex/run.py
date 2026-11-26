@@ -71,7 +71,7 @@ def code_hashes() -> dict:
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(PKG.glob("*.py"))}
 
 
-def _build_meter(upm: float = 32.0):
+def _build_meter(upm: float = 32.0, vel_scale: float = 1.0):
     from oq_trial.meter import MeterEnv
     from ufa.contract import wrap_deg
     from ufa.r1f.reward_f import own_credited, visible_ids
@@ -102,10 +102,12 @@ def _build_meter(upm: float = 32.0):
                 if self._geo is None:
                     from ufa.aim import AimMacro
                     self._geo = AimMacro(0, sigma_deg=0.0).configure(self.capabilities())
-                ct = crosshair_target(self._geo, before, upm)     # upm: game units per metre (Open Quartz 32, the old default)
+                ct = crosshair_target(self._geo, before, upm, vel_scale)     # vel_scale: obs vel to units per second (1.0 except the original Cube). upm: game units per metre (Open Quartz 32, the old default)
                 ce = None if ct is None else ct["ce"]
             vel0 = s0.get("vel")
             sp = None if not (alive0 and isinstance(vel0, (list, tuple)) and len(vel0) >= 2) else round(math.hypot(float(vel0[0]), float(vel0[1])), 1)
+            if sp is not None and vel_scale != 1.0:
+                sp = round(math.hypot(float(vel0[0]), float(vel0[1])) * vel_scale, 1)       # units per second for a game whose obs vel is dimensionless (the original Cube)
             hh = sum(1 for e in own_credited(events) if e.get("type") == "hit")
             row = {"sp": sp, "h": hh, "a": int(alive0), "a1": int(s1.get("alive") is not False), "pe": pe,
                    "mv": int(d.get("move", 0)), "f": int(d.get("fire", 0)),
@@ -248,7 +250,7 @@ def main(argv=None) -> int:
     trialrun.LANE.clear()
     trialrun.LANE.update(lane)
     from .config_games import ALL_CONFIGS_V3
-    CoreMeter = _build_meter(ALL_CONFIGS_V3[GAME].units_per_m)
+    CoreMeter = _build_meter(ALL_CONFIGS_V3[GAME].units_per_m, float(getattr(ALL_CONFIGS_V3[GAME], "vel_scale", 1.0)))
 
     out = Path(a.root) / a.arm
     out.mkdir(parents=True, exist_ok=True)
