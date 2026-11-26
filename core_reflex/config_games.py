@@ -250,7 +250,7 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
-SANDSTORM_CLA_GO = GameConfigV3W(
+SANDSTORM_CLA_GO = GameConfigV3S(
     name="sandstorm_cla_go",
     units_per_m=1.0,                    # adapter declares units="m", units_per_m=1.0 (core.js U = 0.0254 m/inch, standing hull 72 * U = 1.829 m)
     eye_height_default=1.6256,          # PHYS.standEye = 64 * 0.0254 m (adapter STAND_EYE); obs also reports live extra.eye_height_now (1.168 m crouched)
@@ -273,6 +273,7 @@ SANDSTORM_CLA_GO = GameConfigV3W(
     stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s)
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
     reload_key="reload_active", reload_key_fallback="reloading",
+    fire_release_pulse=True,            # it1: starting CT pistol (USP-S) is semi-auto (extra.fire_needs_release=True); a person releases the trigger between clicks instead of holding it down
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
