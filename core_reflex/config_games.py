@@ -243,9 +243,21 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+INEXOR = GameConfigV3W(
+    name="inexor",
+    # provisional, adapter engineer; the reflex worker owns the final values. GAME FACTS ONLY, every behaviour field is left at its default.
+    units_per_m=8.33,                   # adapter UNITS_PER_M (adapter.py:40): the 15 unit body (eye 14 + aboveeye 1) taken as 1.8 m, approximate, the same convention as Cube 2
+    eye_height_default=14.0,            # adapter EYE_HEIGHT (adapter.py:38), fpsent eyeheight (src/inexor/shared/ents.hpp:151). The fork has no crouch, so it is constant (obs sends eye_height_now)
+    aim_height=7.5,                     # adapter TARGET_HEIGHT (adapter.py:39): the centre of the collision box above the feet (feet to eye 14 plus aboveeye 1)
+    target_halfwidth_m=0.492,           # body radius 4.1 units (ents.hpp:151, radius and xradius 4.1) / 8.33 units per m = 0.492 m
+    move_speed_u_s=100.0,               # physent maxspeed 100 cubes per second for a player (ents.hpp:133 and :150, physics.cpp:1635). To be checked on the smoke stream
+    ticks_per_step=8.0,                 # 8 engine frames per control step (ADAPTER.md section 4, hook spread of the look over 8 frames)
+    mag_size=0.0, reload_frac=0.0,      # no magazines and no reload action (ADAPTER.md section 2)
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "inexor": INEXOR}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -306,10 +318,18 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_inexor(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Inexor block alone, canonical JSON (like param_hash_cube1, it does not move when another game's block changes)."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "inexor": dataclasses.asdict(INEXOR)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "inexor": ("param_hash_inexor", param_hash_inexor)}.get(game)
     return None if fn is None else (fn[0], fn[1]())

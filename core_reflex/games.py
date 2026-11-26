@@ -70,6 +70,15 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["inexor"] = {
+    # Inexor (R01045, Cube 2 fork, two programs: inexor-core-server and inexor-core-client) adapter lane (2026-11-26). The shipped adapter keeps PORT_BLOCK and XVFB_DISPLAY as module constants
+    # (default TCP 40600..40619 and display 330), so the lane sets the two: TCP 46060..46079 (find_free_port takes [lo, hi), the ENet port is searched in [srv+1, hi-3), the hook listens inside WSL),
+    # Xvfb display 453. Ledger lane of ADAPTER-STATUS.md. Opponents are the game's own bots (3 at skill 60). Free for all: the agent respawns through the game's own respawn() (autorespawn 1), so it is not one life and restart is OFF.
+    "dev": tuple(range(475300, 475320)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\inexor"),
+    "lane": {"PORT_BLOCK": (46060, 46080), "XVFB_DISPLAY": 453},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(475320, 475326)), "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +132,29 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # Inexor (R01045) on the contract 1.4 code of adapters14.inexor (move_state only, built beside the shipped adapter, which has no c14.py). BOTH programs the launch runs are hash pinned: the clean hooked
+    # inexor-core-client and inexor-core-server in the WSL run folder (bin_dir "." resolves to /root/ufa_build/R01045/run; the same bytes sit in D:/fps-slr/adapters/work/R01045/bin). bin_dir is a BUILD SELECTOR
+    # (the adapter starts {bin_dir}/inexor-core-server and {bin_dir}/inexor-core-client) and is refused as a config key, with every other selector the shipped adapter reads. The three rollout builds
+    # (hook, patched, sab, both programs each, D:/fps-slr/adapters/work/R01045/bugs/rollout-2026-11-08) are refused by hash.
+    "inexor": {
+        "family": "Cube", "block": 475300, "wsl": True,
+        "adapter_module": "adapters14.inexor",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"wsl": {"/root/ufa_build/R01045/run/inexor-core-client":
+                                "295c55398259fc7e4c3a2dde2010d14914efea043b4dbe40ae89d680800a28fe",
+                                "/root/ufa_build/R01045/run/inexor-core-server":
+                                "76215d61957a2104632ffbfbf74882bc474ec4acbfea96585b150e3a87563306"}},
+        "refuse_hashes": {
+            "3f4caea351dddbb45433f1a5a8f80e65ea752630a739fb867a9ec482cf9ab112": "rollout hook build, client (R01045 bugs/rollout-2026-11-08/hook)",
+            "fa1774c0b1da650e0352777fae7fdcfab0c6671777141544266b1b6f197ae5bc": "rollout hook build, server (R01045 bugs/rollout-2026-11-08/hook)",
+            "dfee4b1e20655096ab676661a8b4e8c5f83e130d802e742b6259c36c4a11203e": "patched build, client (R01045 bugs/rollout-2026-11-08/patched)",
+            "708e68e223d56723d010c0865cfbd831f71df4da2138a2cba7cdd7a637aa5ea9": "patched build, server (R01045 bugs/rollout-2026-11-08/patched)",
+            "c9f7749656b635c2cb7beda40a89e93cfba85a645f24d9b903e81bb05654254b": "sabotage build, client (R01045 bugs/rollout-2026-11-08/sab)",
+            "523c99e005cfadd573ffcbd258b7d11d7b0ddb4d09d9b25560bfead0352ee372": "sabotage build, server (R01045 bugs/rollout-2026-11-08/sab)"},
+        "refuse_config_keys": ("bin_dir", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "engine", "binary", "progs_dir", "data_dir",
+                               "work_src", "extra_env", "bugs_bits", "item_list"),
+        "source": "adapters14.inexor over ufa/adapters/inexor (clean hooked client 295c5539 and server 76215d61 in /root/ufa_build/R01045/run, no bug build, no items claim)"},
 }
 
 
