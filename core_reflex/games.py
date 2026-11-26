@@ -70,6 +70,16 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["ballpoint_breach"] = {
+    # Ballpoint Breach lane (2026-11-26, ledger PORTS-LEDGER-CORE.md): a three.js browser game in headless Microsoft Edge on Windows (no WSL, no Xvfb, no display), driven over CDP. The adapter keeps its ports in
+    # the module constant PORT_BLOCK (HTTP server for the dist copy, then the Edge debugging port, then the control port, each taken with find_free_port), so the lane is one block (45200, 45220).
+    # ONE LIFE: the episode ends on the agent's death (defeat screen), on victory (wave 5) or on max_steps, so restart is ON (RESTART-SIGNALS.md: reason death only). A reset reloads the game state in the page.
+    "dev": tuple(range(471700, 471720)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\ballpoint_breach"),
+    "lane": {"PORT_BLOCK": (45200, 45220)}, "watch_lane": None, "blind": False,
+    "test_block": tuple(range(471720, 471726)), "disclosure": None,
+    "restart": {"reasons": ("death",)},
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +133,20 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # Ballpoint Breach (R52200, three.js, headless Edge, no WSL) on the contract 1.4 code of its adapter (c14.py) through adapters14.ballpoint_breach, which only renames the enemy type in detail.kind of own kill and damage_dealt events (the shared credit rule would drop them). The served build is the adapter's own hook-only working copy dist
+    # D:\fps-slr\adapters\work\R52200\dist (tree hash 3965eee9, built 2026-11-01, before the 2026-11-08 rollout), hash pinned here, nothing armed (no ufa_bugs, no dist_root, no hook_dir, no bug_obs,
+    # no layer_inputs). The patched and sabotage dist builds of the rollout (bugs/rollout-2026-11-08/build) are on the refusal list by tree hash.
+    "ballpoint_breach": {
+        "family": "three.js", "block": 471700, "wsl": False,
+        "adapter_module": "adapters14.ballpoint_breach",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"tree": {r"D:\fps-slr\adapters\work\R52200\dist": "3965eee9bc1fbcbeb73193f566824e06ac6152bd91d4acb5be68522858bee2ba"}},
+        "refuse_hashes": {
+            "967fd1d3cb32814e94b63b9f95c61f168c3321f75578e781ca42709542a6f927": "patched dist, eight causes armed (R52200 bugs/rollout-2026-11-08/build/patched/dist)",
+            "9791a4c5f786b7863517e1b00845c6881993c3d6edb60f407fd0645319c0e61d": "sabotage dist (R52200 bugs/rollout-2026-11-08/build/sabotage/dist)"},
+        "refuse_config_keys": ("bug_obs", "ufa_bugs", "src_root", "layer_inputs", "rt", "dist_root", "hook_dir"),
+        "source": "adapters14.ballpoint_breach (event credit fix) over ufa/adapters/ballpoint_breach (hook-only working copy dist, tree 3965eee9 in D:/fps-slr/adapters/work/R52200/dist, no bug build)"},
 }
 
 

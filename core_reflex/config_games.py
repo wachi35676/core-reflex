@@ -242,9 +242,39 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+BALLPOINT_BREACH = GameConfigV3W(
+    name="ballpoint_breach",
+    units_per_m=1.0,                    # adapter: three.js world units at metre scale (units "m", units_per_m 1.0). The player body is 1.72 m tall with the camera at 1.58 m (PlayerController.ts), a person's size
+    eye_height_default=1.58,            # adapter EYE_HEIGHT; the obs sends eye_height_now every step (1.563 to 1.589 with head bob). The game has no crouch
+    aim_height=1.2,                     # adapter TARGET_HEIGHT: the torso joint of every regular enemy above its feet (doodleRig.ts torso.position.y 1.2, boss 1.15)
+    band_m=(4.0, 18.0),                 # grunts stand off at 5 to 14 m, heavies at 3.8 to 10 m, marksmen shoot from 11 to 31 m, rushers close to 1.7 m (DoodleEnemy.ts stats): a person keeps them off at range,
+                                        # closes up beyond about 18 m (rifle range 120 m but a hand wobble grows) and backs off only inside 4 m, where a rusher's swing lands
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=8.4,                 # walk speed 8.4 m/s on a held W key (PlayerController.ts targetSpeed); the sprint (10.2) needs a key the adapter never presses
+    vel_scale=1.0,                      # the obs self.vel is the physics body velocity in metres per second (adapter _p of body.velocity), every earlier game's reading. Not touched
+    own_ff_gain_yaw=1.0,                # the own motion term at the v2 nominal strength. Checked by analysis/ff_check.py at checkpoint 1, no value is set before it is measured
+    own_ff_gain_pitch=1.0,
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.35,            # the torso hit zone is an ellipsoid scaled 0.35 x 0.32 x 0.165 (doodleRig.ts torso-hit-zone), so 0.35 m wide facing the player. 9.9 deg at 2 m, 4.0 deg at 5 m, 2.0 deg at 10 m (before k)
+    ticks_per_step=1e9,                 # no unseen tick: the hook feeds one eighth of the look as the game's own mouse delta into each of the 8 updatePlaying calls and the obs is read after the last (hook ADAPTER.md 9).
+                                        # The connection smoke measures it (analysis/ballpoint_breach_ticks_check.py) before any development number is counted; 1e9 turns the 1/ticks lag term off, as for World of Padman
+    next_weapon_on_empty=True,          # next_weapon is the game's own weapon wheel (rifle, shotgun, revolver, sniper, katana), so the reflex can leave an empty gun
+    mag_size=30.0, reload_frac=0.3,     # the game starts with the rifle (magazine 30, reserve 150, weaponDefinitions.ts): a person tops up in a lull when the magazine is under 30 percent. The game also reloads itself on an empty magazine
+    reload_gap=4,
+    skip_weapons=(),                    # no grenade or lobbed weapon: rifle, shotgun, revolver and sniper are all fired
+    melee_weapons=("katana",),          # the katana is the one melee weapon (range 4.4 m, fireMode melee): fired only close, and the reflex leaves it again
+    melee_range_m=3.5,                  # a swing reaches 4.4 m, a person swings from a little inside that
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    hit_dir_cue_sd_deg=30.0,            # the game itself shows where a blow came from: Game.ts handlePlayerDamage sends the incoming bearing to Hud.flashDamage, which draws a chevron on a ring round the
+                                        # crosshair for 0.68 s (Hud.ts flashDamage, up to 4 chevrons). A person turns toward that side, not onto the attacker, so the turn uses the attacker's bearing plus a
+                                        # Gaussian error of 30 degrees (a chevron is read to about a sector, not a degree)
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "ballpoint_breach": BALLPOINT_BREACH}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -305,10 +335,18 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_ballpoint_breach(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Ballpoint Breach block alone, canonical JSON (like param_hash_cube1(), it does not move when another game's block is developed)."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "ballpoint_breach": dataclasses.asdict(BALLPOINT_BREACH)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "ballpoint_breach": ("param_hash_ballpoint_breach", param_hash_ballpoint_breach)}.get(game)
     return None if fn is None else (fn[0], fn[1]())
