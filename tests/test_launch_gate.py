@@ -200,3 +200,18 @@ def test_positive_limit_waits_instead_of_stopping(gate, monkeypatch):
     monkeypatch.setattr(g.time, "sleep", lambda s: None)
     assert g.acquire(lambda m: None, game="x", limit_s=1800, poll_s=0, cpu_window_s=0)["game"] == "x"
     g.release()
+
+
+def test_cpu_reserved_for_recent_grants(gate, monkeypatch):
+    """Gate 2.8: a grant of the last SETTLE_S seconds counts its CPU share on top of the measured load, so a burst cannot overshoot."""
+    monkeypatch.setattr(g, "_live", lambda rec: True)
+    monkeypatch.setattr(g, "memory_gib", lambda: (40.0, 30.0))
+    monkeypatch.setattr(g, "cpu_load", lambda w: 0.70)
+    now = time.time()
+    _slot(gate, 1, 1, at=now, game="y", peak_gib=0.1, cpu_share=0.20)        # granted just now, 70 % + 20 % >= 85 %
+    with pytest.raises(SystemExit):
+        g.acquire(lambda m: None, game="x", limit_s=0, poll_s=0, cpu_window_s=1)
+    (gate / "slot-1-1.json").unlink()
+    _slot(gate, 1, 1, at=now - 1000, game="y", peak_gib=0.1, cpu_share=0.20)  # an old grant already shows in the load
+    assert g.acquire(lambda m: None, game="x", limit_s=0, poll_s=0, cpu_window_s=1)["cpu_share"] == g.DEFAULT_CPU_SHARE
+    g.release()

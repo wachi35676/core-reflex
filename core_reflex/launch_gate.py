@@ -36,7 +36,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-GATE_VERSION = "gate-2.7-per-game-2026-11-26"
+GATE_VERSION = "gate-2.8-per-game-2026-11-26"
 GIB = 1024 ** 3
 GATE_DIR = Path(os.environ.get("CORE_GATE_DIR", r"D:\fps-slr\core-gate"))
 DEFAULT_PEAK_GIB = 4.0
@@ -163,6 +163,23 @@ def observed_peak_gib(game: str) -> tuple[float, str] | None:
     top = max(float(r.get("peak_gib") or 0) for r in rows)
     pk = min(DEFAULT_PEAK_GIB, round(top * OBS_FACTOR + OBS_PAD_GIB, 3))
     return pk, f"observed {top:.2f} GiB max over {len(full)} full slots (x{OBS_FACTOR} + {OBS_PAD_GIB})"
+
+
+DEFAULT_CPU_SHARE = 0.10   # share of all CPUs a unit is assumed to take until observed (gate 2.8, H493)
+
+
+def observed_cpu_share(game: str) -> float:
+    """Gate 2.8 (H493): the largest mean CPU share of the machine seen for one slot of this game by drivers/gate_peak_watch.py (slots held
+    60 s or longer). A tree that reaches into WSL undercounts, so such a game keeps DEFAULT_CPU_SHARE, as does a game never observed."""
+    f = GATE_DIR / "observed" / f"{game}.jsonl"
+    try:
+        rows = [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines() if x.strip()]
+    except (OSError, ValueError):
+        return DEFAULT_CPU_SHARE
+    rows = [r for r in rows if float(r.get("held_s") or 0) >= 60 and r.get("cpu_share") is not None]
+    if not rows or any(r.get("wsl") for r in rows):
+        return DEFAULT_CPU_SHARE
+    return round(max(float(r["cpu_share"]) for r in rows), 4)
 
 
 def record_peak(game: str, peak_gib: float, solo_sps: float | None, config_hash: str | None, note: str = "") -> None:
@@ -342,6 +359,7 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
     me = os.getpid()
     created = _creation_time(me)
     peak, src = game_peak_gib(game, config_hash)
+    my_cpu = observed_cpu_share(game)
     t0 = time.time()
     last = ""
     pend = None
@@ -363,13 +381,14 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
             why = f"CPU load {load:.0%} over the last {cpu_window_s:.0f} s (max {CPU_MAX:.0%})"
         else:
             with _Mutex():
-                live, newest, recent = [], 0.0, 0.0
+                live, newest, recent, recent_cpu = [], 0.0, 0.0, 0.0
                 for path, rec in _slots():
                     if _live(rec):
                         live.append(rec)
                         newest = max(newest, float(rec.get("at", 0)))
                         if time.time() - float(rec.get("at", 0)) < SETTLE_S:      # granted lately: its memory may not show yet, reserve it
                             recent += float(rec.get("peak_gib") or DEFAULT_PEAK_GIB)
+                            recent_cpu += float(rec.get("cpu_share") if rec.get("cpu_share") is not None else DEFAULT_CPU_SHARE)
                     else:
                         try:
                             path.unlink()
@@ -390,6 +409,9 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
                                 break
                 why = _refusal(game, peak, live, newest, exclusive, v, p, pending=len(_pending_exclusive()), recent_gib=recent,
                                older_waiter=older)
+                if why is None and cpu_window_s > 0 and not exclusive and load + recent_cpu >= CPU_MAX:
+                    why = (f"CPU load {load:.0%} plus {recent_cpu:.0%} reserved for grants of the last {SETTLE_S:.0f} s that may not show yet "
+                           f"(max {CPU_MAX:.0%})")
                 if why is None:
                     if waitf is not None and waitf.exists():
                         waitf.unlink()
@@ -397,7 +419,7 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
                         pend.unlink()
                     rec = {"pid": me, "created": created, "host": socket.gethostname(), "game": game, "tag": tag, "at": time.time(),
                            "at_text": time.strftime("%F %T"), "others_held": len(live), "others": sorted({r.get("game", "?") for r in live}),
-                           "peak_gib": peak, "peak_source": src, "cpu_load": round(load, 3), "exclusive": exclusive, "reserved_recent_gib": round(recent, 2),
+                           "peak_gib": peak, "peak_source": src, "cpu_load": round(load, 3), "cpu_share": my_cpu, "exclusive": exclusive, "reserved_recent_gib": round(recent, 2),
                            "free_virtual_gib": round(v, 2), "free_physical_gib": round(p, 2), "gate_version": GATE_VERSION}
                     path = GATE_DIR / f"slot-{me}-{created}.json"
                     path.write_text(json.dumps(rec))
