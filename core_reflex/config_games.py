@@ -233,9 +233,35 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+ASHWORTH_STATION = GameConfigV3V(
+    name="ashworth_station",
+    units_per_m=1.0,                    # adapter: metres (units "m", units_per_m 1.0). The camera stands at 1.68 m, a person's eye height, so no body scaling is needed
+    eye_height_default=1.68,            # adapter EYE (index.html player eye); the obs sends eye_height_now every step (1.68 to 1.715 m with head bob). The game has no stances
+    aim_height=1.43,                    # adapter TARGET_HEIGHT: torso mesh centre of the commonest opponent, the walker (model y 1.55 x scale 0.92). Crawlers publish their own lower aim_height per actor
+    band_m=(4.0, 16.0),                 # melee zombies on a station platform (reach 1.6 to 2.7 m): a person keeps them off at range, closes up beyond about 16 m (the platform is a long corridor) and backs
+                                        # off only inside 4 m, where a swing lands
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=4.5,                 # MOVE_SPD 4.5 m/s on a held W key (index.html 3203); the sprint needs shift, which the adapter never presses, and aiming slows to 0.55 of it (not used by the arms)
+    vel_scale=1.0,                      # the obs self.vel is in metres per second (adapter), every earlier game's reading. Not touched
+    own_ff_gain_yaw=1.0,                # the own motion term at the v2 nominal strength. The engineer calibrates this from analysis/ff_check.py, no value is set here
+    own_ff_gain_pitch=1.0,
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.42,            # walker chest hit sphere: r 0.46 x scale 0.92 = 0.42 m (index.html HITBOX and walker scale). 13.3 deg at 2 m, 4.8 deg at 5 m, 2.4 deg at 10 m (before k)
+    ticks_per_step=1e9,                 # no unseen tick: the hook adds one eighth of the look before each of the 8 frames and the obs is read after the last one (hook/ufa_hook.js, ruling R10). The
+                                        # connection smoke measures it (analysis/ticks_check.py) before any development number is counted; 1e9 turns the 1/ticks lag term off, as for World of Padman
+    next_weapon_on_empty=True,          # next_weapon is the game's own Digit1..3 cycle through pistol, SMG and shotgun, so the reflex can leave an empty gun
+    mag_size=15.0, reload_frac=0.4,     # the game starts with the pistol (clip 15, reserve 120): a person tops up in a lull when the clip is under 40 percent. The game also reloads itself on a dry fire
+    reload_gap=4,
+    skip_weapons=(),                    # no grenades, no thrown or lobbed weapon: pistol, SMG and shotgun are all fired
+    melee_weapons=(),                   # no melee weapon in the loadout
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "ashworth_station": ASHWORTH_STATION}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -296,10 +322,19 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_ashworth_station(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Ashworth Station block alone, canonical JSON. Like param_hash_cube1() it does not move when another game's
+    block is developed, so it is the hash a FREEZE-ASHWORTH_STATION.json would pin."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "ashworth_station": dataclasses.asdict(ASHWORTH_STATION)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "ashworth_station": ("param_hash_ashworth_station", param_hash_ashworth_station)}.get(game)
     return None if fn is None else (fn[0], fn[1]())

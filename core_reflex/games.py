@@ -70,6 +70,16 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["ashworth_station"] = {
+    # Ashworth Station lane (2026-11-26, ledger PORTS-LEDGER-CORE.md): a three.js browser game in headless Microsoft Edge on Windows (no WSL, no Xvfb, no display), driven over CDP. The adapter keeps its ports in
+    # the module constant PORT_BLOCK (HTTP server for the working copy, then the Edge debugging port), so the lane is one block (45120, 45140). 45120..45139 verified free with netstat 2026-11-26.
+    # ONE LIFE: the episode ends on the agent's death (game over), on victory (wave 15) or on the time limit, so restart is ON (RESTART-SIGNALS.md: reason death only). Every reset reloads the page (about 1 s).
+    "dev": tuple(range(471300, 471320)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\ashworth_station"),
+    "lane": {"PORT_BLOCK": (45120, 45140)}, "watch_lane": None, "blind": False,
+    "test_block": tuple(range(471320, 471326)), "disclosure": None,
+    "restart": {"reasons": ("death",)},
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +133,19 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # Ashworth Station (R41865, three.js, headless Edge, no WSL) on the contract 1.4 code of its adapter (c14.py), the hooked working copy tree D:\fps-slr\adapters\work\R41865\src (tree hash ae380992, the hook only copy
+    # of the 2026-11-08 rollout, index.html a568c904) hash pinned here, nothing armed (no ufa_bugs, no src_root, no layer_inputs). The patched and sabotage copies of the rollout are on the refusal list by tree hash.
+    "ashworth_station": {
+        "family": "three.js", "block": 471300, "wsl": False,
+        "adapter_module": "ufa.adapters.ashworth_station.adapter",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"tree": {r"D:\fps-slr\adapters\work\R41865\src": "ae38099261d39ee5492c35d89912d398e21f8d679cfa7e15b647a467d217242e"}},
+        "refuse_hashes": {
+            "0918e1052e0296bf4006f7a4febe43e969ab9ac264bb3ff9b77ef3d18267b727": "patched copy, eight causes armed (R41865 bugs/rollout-2026-11-08/patched)",
+            "f17fd1864ba33d63a913fd68bbc26afd001c8163410eff34dd2a5752aae2ce0a": "sabotage copy (R41865 bugs/rollout-2026-11-08/sabotage)"},
+        "refuse_config_keys": ("bug_obs", "ufa_bugs", "src_root", "layer_inputs", "rt", "casual"),
+        "source": "ufa/adapters/ashworth_station (hooked working copy tree ae380992 in D:/fps-slr/adapters/work/R41865/src, no bug build, normal difficulty)"},
 }
 
 
