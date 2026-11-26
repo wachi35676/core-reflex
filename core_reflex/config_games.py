@@ -154,6 +154,9 @@ RED_ECLIPSE = GameConfigV3C(
     melee_range_m=2.0,                  # a sword swing reaches about two body widths (not measured, the body only holds one when it picks one up)
     stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of Dust, Cube 2, WoP
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    recoil_comp_gain=0.7,               # it1 (change 1 of 1, the view kick): the smg kicks the view up by 3.4 deg of pitch on every firing step (it0 reflex_v3, n 1,922, the coach 2.7,
+                                        # random 0.0), the crosshair stood 4.4 deg off the nearest enemy after a shot and only 38 percent of the steps with a target were inside the fire window.
+                                        # A person learns the pattern and pulls down most but not all of it: 0.7 of the learned kick, never a perfect cancel (the Dust Corridor value)
     reload_key="reload_active", reload_key_fallback="reloading",
 )
 
@@ -200,3 +203,11 @@ def param_hash_red_eclipse(params: ReflexParamsV3 | None = None) -> str:
     blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "red_eclipse": dataclasses.asdict(RED_ECLIPSE)},
                       sort_keys=True, default=list)
     return hashlib.sha256(blob.encode()).hexdigest()
+
+
+def game_param_hash(game: str):
+    """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
+    no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse."""
+    fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
+          "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse)}.get(game)
+    return None if fn is None else (fn[0], fn[1]())
