@@ -251,6 +251,9 @@ IRR_CHUNG = GameConfigV3W(
     aim_height=60.0,                    # adapter TARGET_HEIGHT 60.0 above the monster pos (adapter.py 54), the fallback; the obs also sends actors[].aim_height per monster kind (adapter.py AIM_HEIGHT, 20 to 150)
     move_speed_u_s=550.0,               # forward 25 x kfps units per game frame (irr_chung.bas 2007-2009), kfps = 22 / fps (3693), fps 20 at the hook's 50 ms frame, so 27.5 units a frame, 550 units per second (the same number the scale estimate check uses)
     melee_weapons=("axe", "axe2", "epee", "marteau", "masse", "epee2", "epee3", "epee4", "axe3"),   # weapon names of the nine melee weapons, irr_chung.bas 1483-1491 (typeweap 0 to 8); the only ranged weapon is gun2 (typeweap 9, line 1492), and the weapon names are the adapter's self.weapon
+    ticks_per_step=1e9,                 # the hook feeds the step's look to the game frame by frame and the obs is read after the last frame (ADAPTER.md contract 1.1 pass: "no first step lag", realised 5.0003 for 5.0), so there is no unseen tick; 1e9 turns the 1/ticks term off
+    melee_range_m=4.0,                  # the game tests a melee blow inside a 400 unit box on x and z (irr_chung.bas 2349 to 2350), 4.4 m; 4.0 m keeps a margin so a person swings only when the monster is plainly in reach
+    target_halfwidth_m=0.8,             # PROVISIONAL, one number for 20 kinds: ants box 50 units tall, zumlin about a metre across, spider and lion hit sphere radius at least 111 units (1.2 m). 0.8 m = 72 units sits between them. 5.1 deg at 9 m, 2.5 deg at 18 m (before k)
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
