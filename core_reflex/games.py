@@ -70,6 +70,15 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["blue_nebula"] = {
+    # Blue Nebula 1.6.1 (R46012, Red Eclipse 1.x fork, Cube 2 engine) lane, 2026-11-26. The adapter takes PORT_BLOCK and XVFB_DISPLAY from its module constants (isolation.apply sets them), so the lane is
+    # one block (45280, 45300) and its own Xvfb display 413, per PORTS-LEDGER-CORE.md (45280..45299, display 413, dev 472200..472219, test 472220..472225). Verified free 2026-11-26 with netstat (Windows),
+    # ss -ltnu (WSL) and /tmp/.X11-unix (only X0). Whether a death ends the episode is read from the connection smoke (restart stays OFF until then).
+    "dev": tuple(range(472200, 472220)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\blue_nebula"),
+    "lane": {"PORT_BLOCK": (45280, 45300), "XVFB_DISPLAY": 413}, "watch_lane": None, "blind": False,
+    "test_block": tuple(range(472220, 472226)), "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +132,22 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # Blue Nebula 1.6.1 on the contract 1.4 code of its adapter (c14.py, move_state, streak, match clock and the outcome only without a step cap), the c14 build tree /root/ufa-c14/blue_nebula/c14, never the shared
+    # work tree (c14.check_launch refuses it). The c14 binary is hash pinned here. The game data folder GAME_DIR (/root/ufa/R46012/game) stays the adapter's shared read only data copy, as in the c14 pilot. Every launch gets
+    # a fresh home_dir under the arm folder (per_launch_home). The refusal list names the control build (which is also the shared default build, c8ecaa15, hook without the c14 block) and the two rollout bug builds.
+    "blue_nebula": {
+        "family": "Cube", "block": 472200, "wsl": True,
+        "adapter_module": "ufa.adapters.blue_nebula.adapter",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0, "binary": "/root/ufa-c14/blue_nebula/c14/bin/blue-nebula_ufa"},
+        "own_log_wsl": None, "per_launch_home": True,
+        "clean_files": {"wsl": {"/root/ufa-c14/blue_nebula/c14/bin/blue-nebula_ufa":
+                                "405ec9760bc2daef929e590353b0778cfd17cc81e48870b2ee85729a950fbfcc"}},
+        "refuse_hashes": {
+            "c8ecaa158e842ce61ec10c498d3953d526f5e5b043848b2606b73598aba49bf3": "control build and shared default build (older hook, no c14 block)",
+            "0e9c4cc475e1b23db974f7919cefcde35e0dcee4ad04b3c4ab7b4d44d8f52427": "sabotage build (rollout1108-sab)",
+            "b8a7dd6b5706246d54b74fbc791dbcb99aa67e0b75c1970538b29de53c5e2e19": "patched build (rollout1108-patched)"},
+        "refuse_config_keys": ("bug_obs", "ufa_bugs", "src_root", "layer_inputs", "rt", "claim_items"),
+        "source": "ufa/adapters/blue_nebula (c14 build /root/ufa-c14/blue_nebula/c14, no bug build)"},
 }
 
 

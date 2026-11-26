@@ -242,9 +242,36 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+BLUE_NEBULA = GameConfigV3W(
+    name="blue_nebula",
+    units_per_m=1.0,                    # adapter: metres (engine units / 8, the HUD scale). The shipped player body is 14 units tall (player.h actor[] height) = 1.75 obs units, a human height,
+                                        # so one obs unit is one human metre and no body scaling is needed (Red Eclipse, the 27 unit sibling, needed 1.875). Angles do not depend on the scale
+    eye_height_default=1.75,            # standing eye at the body height above the feet (adapter eye_height 1.75); the obs sends eye_height_now every step (1.225 crouched)
+    aim_height=0.9625,                  # torso centre: gameent::hitboxes() puts it at the eye minus 0.45 of the body height = 0.55 x 14 units = 0.9625 obs units above the feet (adapter TARGET_HEIGHT_M)
+    band_m=(3.0, 18.0),                 # a person closes up beyond 18 m and backs off only inside 3 m: the band of the other games (human metres)
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=6.25,                # player speed 50 units/s (player.h APFVAR speed, 50 for the player and the bot) = 6.25 obs units/s = 6.25 human m/s; the forward key is the walk, sprint and dash are outside the contract
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as Dust, Cube 2, World of Padman, Red Eclipse)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.375,           # body radius 3 units (player.h actor[] xradius, yradius) = 0.375 obs units = 0.375 human m. 12.0 deg at 3 m, 3.6 deg at 10 m (the torso hit box is the target, this is its outer width)
+    ticks_per_step=1e9,                 # the hook adds one eighth of the look before each of the 8 frames and the obs is read after the last (ADAPTER.md section 2: realised exactly the contract), so there is
+                                        # no unseen tick. To be confirmed on the connection smoke with analysis/ticks_check.py before any development number is counted. 1e9 turns the lag term off
+    next_weapon_on_empty=True,          # next_weapon is the game's own `weapon -1 1`: it cycles the carried weapons, so the reflex can leave an empty or skipped gun
+    mag_size=40.0, reload_frac=0.4,     # loadout "3 4" is the shotgun and the smg (weapons.h ammomax 8 and 40): a person tops up in a lull when the magazine is under 40 percent. The smg is the main gun, so 40
+    reload_gap=4,
+    skip_weapons=("grenade", "mine", "rocket"),
+                                        # thrown and trap explosives and the rocket are splash weapons that need a lob or a lead the reflex does not compute and hurt the shooter at close range
+    melee_weapons=("claw", "sword", "melee"),
+                                        # melee tools: fired only inside melee_range_m
+    melee_range_m=2.0,                  # a sword swing reaches about two body widths (not measured, the body only holds one when it picks one up)
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    reload_key="reload_active", reload_key_fallback="reloading",
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "blue_nebula": BLUE_NEBULA}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -305,10 +332,19 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_blue_nebula(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Blue Nebula block alone, canonical JSON. Like param_hash_xonotic() it does not move when another game's
+    block is developed, so it is the hash FREEZE-BLUE_NEBULA.json pins."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "blue_nebula": dataclasses.asdict(BLUE_NEBULA)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "blue_nebula": ("param_hash_blue_nebula", param_hash_blue_nebula)}.get(game)
     return None if fn is None else (fn[0], fn[1]())
