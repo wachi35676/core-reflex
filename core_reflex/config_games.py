@@ -231,6 +231,8 @@ CUBE1 = GameConfigV3V(
     melee_range_m=1.5,                  # the punch reaches 3 units from the eye (weapon.cpp shoot, punch range) plus the 1.1 unit radius of the target: about 1.4 to 1.9 human m
     stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    own_ff_gain_yaw=0.54,               # it1 (change 1 of 1, own motion calibration): the realised own motion yaw change is 0.54 of the nominal term (analysis/cube1_ff_check.py slope table, overall slope 0.54, r 0.73, n 2,848; 0.52 at 0 to 4 m): a person's feel for their own motion follows how the body really moves
+    own_ff_gain_pitch=0.09,             # it1: the same check for pitch gives slope 0.09 (r 0.11, n 2,848): the nominal pitch term predicts almost nothing of the realised change (the body is level and the target is near the eye height), so the felt term is nearly zero
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
