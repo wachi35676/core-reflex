@@ -242,7 +242,7 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
-ASHWORTH_STATION = GameConfigV3V(
+ASHWORTH_STATION = GameConfigV3W(
     name="ashworth_station",
     units_per_m=1.0,                    # adapter: metres (units "m", units_per_m 1.0). The camera stands at 1.68 m, a person's eye height, so no body scaling is needed
     eye_height_default=1.68,            # adapter EYE (index.html player eye); the obs sends eye_height_now every step (1.68 to 1.715 m with head bob). The game has no stances
@@ -252,8 +252,13 @@ ASHWORTH_STATION = GameConfigV3V(
     fire_tol_deg=3.0,                   # cap, the same as the other games
     move_speed_u_s=4.5,                 # MOVE_SPD 4.5 m/s on a held W key (index.html 3203); the sprint needs shift, which the adapter never presses, and aiming slows to 0.55 of it (not used by the arms)
     vel_scale=1.0,                      # the obs self.vel is in metres per second (adapter), every earlier game's reading. Not touched
-    own_ff_gain_yaw=1.0,                # the own motion term at the v2 nominal strength. The engineer calibrates this from analysis/ff_check.py, no value is set here
-    own_ff_gain_pitch=1.0,
+    own_ff_gain_yaw=0.77,               # it1 change 1a (own motion calibration): it0 reflex_v3 diag, 2,683 fight pairs, the REALISED own motion bearing change on the predicted yaw one has slope 0.765 (corr 0.87;
+                                        # 0.75 / 0.91 / 0.79 by distance), so the term overshoots by about a quarter. A person's efference copy is calibrated to how the body really moves
+    own_ff_gain_pitch=0.47,             # same fit on pitch: slope 0.473 (corr 0.51)
+    hit_evade=True,                     # it1 change 1b: melee zombies hit from behind and the frozen rule stands still for the whole turn toward a blow, in front of a zombie. A person sidesteps
+                                        # while turning (config option of GameConfigV3W, generic)
+    hit_dir_cue_sd_deg=30.0,            # the game shows where a blow came from: a screen damage direction arrow (index.html showDamageDir, line 3349, called from damagePlayer line 3367 with the
+                                        # attacker position, drawn as an arrow rotated to the attacker's bearing). A person turns roughly toward it, with a coarse error: sd 30 deg
     fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
     fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
     target_halfwidth_m=0.42,            # walker chest hit sphere: r 0.46 x scale 0.92 = 0.42 m (index.html HITBOX and walker scale). 13.3 deg at 2 m, 4.8 deg at 5 m, 2.4 deg at 10 m (before k)

@@ -127,7 +127,7 @@ def test_vel_scale_is_the_player_maxspeed_and_is_off_for_every_other_game():
     assert CUBE1.vel_scale == 22.0 == CUBE1.move_speed_u_s                       # the obs vel is dimensionless (1.0 is full maxspeed 22 units per second)
     others = [n for n in ALL_CONFIGS_V3 if n not in ("cube", "ashworth_station")]
     assert all(float(getattr(ALL_CONFIGS_V3[n], "vel_scale", 1.0)) == 1.0 for n in others)
-    assert ALL_CONFIGS_V3["ashworth_station"].vel_scale == 1.0 and ALL_CONFIGS_V3["ashworth_station"].own_ff_gain_yaw == 1.0    # Ashworth Station is a V3V config at the neutral values
+    assert ALL_CONFIGS_V3["ashworth_station"].vel_scale == 1.0 and ALL_CONFIGS_V3["ashworth_station"].own_ff_gain_yaw == 0.77    # Ashworth Station is a V3V config (own_ff gains 0.77 from it1)
     assert not any(hasattr(ALL_CONFIGS_V3[n], "vel_scale") for n in others)         # no earlier config class carries the field, so no earlier hash moved
 
 
