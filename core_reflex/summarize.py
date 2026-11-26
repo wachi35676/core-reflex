@@ -192,6 +192,7 @@ def human_readings(eps: list[list[dict]], upm: float = 32.0) -> dict[str, Any]:
     excluded_fast = 0
     excluded_tp = 0
     excluded_resp = 0
+    excluded_kick = 0
     over_cap_non_tp = 0
     no_stream_rows = 0
     ho_open: list[int] = []
@@ -223,6 +224,10 @@ def human_readings(eps: list[list[dict]], upm: float = 32.0) -> dict[str, Any]:
                     if r.get("tpj") is None:
                         no_stream_rows += 1
                     sp = math.hypot(r["dy"], r["dp"]) / STEP_S
+                    lk = r.get("lk")
+                    if sp > TURN_CAP_DPS + 0.5 and isinstance(lk, (list, tuple)) and math.hypot(lk[0], lk[1]) / STEP_S <= TURN_CAP_DPS + 0.5:
+                        excluded_kick += 1                  # the agent's own (applied) turn is within the cap, the rest is a view kick the game added
+                        sp = math.hypot(lk[0], lk[1]) / STEP_S     # (weapon recoil): read the agent's turn on this step (games that log lk only)
                     if sp > TURN_CAP_DPS + 0.5:
                         over_cap_non_tp += 1
                     speed_all.append(sp)
@@ -289,6 +294,7 @@ def human_readings(eps: list[list[dict]], upm: float = 32.0) -> dict[str, Any]:
         "turn_excluded_over_60deg": excluded_fast,
         "turn_excluded_teleport": excluded_tp,
         "turn_excluded_respawn": excluded_resp,
+        "turn_game_kick_steps": excluded_kick,
         "turn_steps_without_position": no_stream_rows,
         "turn_steps_over_cap_non_teleport": over_cap_non_tp,
         "time_to_first_shot": {"events": events, "median_steps": pct([float(x) for x in ttfs], 0.5),
@@ -694,7 +700,7 @@ def summarize(root: Path, arms: list[str], exp_groups: int = 6, exp_k: int = 6, 
         ok = (mx <= TURN_CAP_DPS + 0.5) if mx == mx else None
         J["turn_cap_check"][a] = {"max": mx, "over_cap_steps": h["turn_steps_over_cap_non_teleport"],
                                   "teleport_excluded": h["turn_excluded_teleport"],
-                                  "respawn_excluded": h["turn_excluded_respawn"], "ok": ok}
+                                  "respawn_excluded": h["turn_excluded_respawn"], "game_kick_steps": h.get("turn_game_kick_steps", 0), "ok": ok}
         out.append(f"| {a} | {fmt(mx, 1)} | {h['turn_steps_over_cap_non_teleport']} | {h['turn_excluded_teleport']} | "
                    f"{h['turn_excluded_over_60deg']} | {h['turn_excluded_respawn']} | {h['turn_steps_without_position']} | "
                    f"{'PASS' if ok else ('**FAIL**' if ok is False else 'n/a')} |")
