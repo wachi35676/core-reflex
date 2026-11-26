@@ -99,3 +99,18 @@ def test_respawn_step_with_a_game_set_view_is_excluded_and_a_normal_row_is_not()
     r2 = row(25.0, 0.0, 3.0)
     r2["rs"] = 1
     assert S.respawn_flags([row(5, 0, 3.0), r2]) == [False, True]
+
+
+def test_game_view_kick_is_not_the_agents_turn():
+    """A step whose realised turn is over the cap only because the game added a view kick (weapon recoil) while the applied look was at the
+    cap reads the agent's applied look (games that log lk). Without lk, or with an applied look over the cap, the realised turn decides."""
+    kick = row(52.3601, 11.2347, 3.0)               # assaultcube random 471403 e2 row 619: look at the cap, plus 1.09 deg of game pitch kick
+    kick["lk"] = [-52.3601, 10.1420]
+    h = S.human_readings([[kick]])
+    assert h["turn_steps_over_cap_non_teleport"] == 0 and h["turn_game_kick_steps"] == 1
+    assert abs(h["turn_speed_dps"]["all"]["max"] - 400.0) < 0.01
+    no_lk = row(52.3601, 11.2347, 3.0)
+    assert S.human_readings([[no_lk]])["turn_steps_over_cap_non_teleport"] == 1
+    over = row(60.0, 0.0, 3.0)
+    over["lk"] = [55.0, 0.0]
+    assert S.human_readings([[over]])["turn_steps_over_cap_non_teleport"] == 1
