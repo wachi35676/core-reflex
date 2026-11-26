@@ -250,7 +250,19 @@ OPENFIRE = GameConfigV3W(
     eye_height_default=1.6,             # adapter eye_height 1.6 (standing; the obs sends extra.eye_height_now every step, 1.05 crouched)
     aim_height=1.15,                    # adapter target_height 1.15 = of_bridge.gd TORSO_Y (bot.gd HB_TORSO_Y 1.15)
     move_speed_u_s=6.0,                 # player.gd WALK_SPEED 6.0, measured 0.800 m per 133.33 ms step (ADAPTER.md section 3)
-    target_halfwidth_m=0.425,           # torso hitbox box 0.85 m wide (player.gd line 1025 Vector3(0.85, 0.9, 0.55)), half 0.425
+    target_halfwidth_m=0.425,           # torso hitbox box 0.85 m wide (player.gd line 1025 Vector3(0.85, 0.9, 0.55)), half 0.425: 22.8 deg at 1 m, 2.4 deg at 10 m (before k)
+    band_m=(3.0, 18.0),                 # the frozen v3 band: the arena map is a small closed deathmatch map and every weapon has spread (rifle 1.3 deg hip), so a person closes up
+                                        # beyond 18 m and backs off only inside 3 m, as in the other map games (checkpoint 1 value, to be checked on the baseline)
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    ticks_per_step=1e9,                 # PROVISIONAL, to be measured with analysis/ticks_check.py: the look hook writes the step's look to the view on every one of the 8 physics ticks
+                                        # (look_hook.py) and the obs is read after the last, so no unseen tick is expected. 1e9 turns the one-tick lag term off, as for Cube and Arena
+    next_weapon_on_empty=True,          # next_weapon is the game's own verb (id 56) and a reserve of other guns may exist; pistol has an infinite reserve, so an empty gun can be left
+    mag_size=0.0, reload_frac=0.0,      # the adapter has no reload action (the game reloads when the trigger is pulled on an empty magazine, so fire covers it): no low magazine reload
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    hit_evade=False, hit_dir_cue_sd_deg=0.0,   # off at checkpoint 1: the game has a damage indicator but the adapter sends only the damage event, not a bearing. Revisit after the baseline
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
