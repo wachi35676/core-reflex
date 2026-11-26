@@ -231,7 +231,7 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
-ASSAULTCUBE = GameConfigV3C(
+ASSAULTCUBE = GameConfigV3V(
     name="assaultcube",
     # PROVISIONAL block written for the connection smoke (2026-11-26). Stage 2 (config with measured ticks_per_step and reasons) is the next checkpoint. Values come from the adapter and the game source, never from hits.
     units_per_m=2.8,                    # adapter UNITS_PER_M: the standing eye 4.5 units read as a 1.6 m eye, 2.8 units per metre (the adapter's caps declare 2.8, the layer reads that one)
@@ -239,7 +239,8 @@ ASSAULTCUBE = GameConfigV3C(
     aim_height=2.25,                    # adapter TARGET_HEIGHT: middle of the body hit cylinder (feet to eye, weapon.cpp intersect)
     band_m=(3.0, 12.0),                 # small close quarter maps (ac_complex): the starting band of the tight map games
     fire_tol_deg=3.0,                   # cap, the same as the other games
-    move_speed_u_s=16.0,                # entity.h playerent maxspeed 16 (units per second). vel_scale is left at its default until the unit of the obs vel is measured on the smoke streams (ISSUES-ASSAULTCUBE.md)
+    move_speed_u_s=16.0,                # entity.h:461 playerent maxspeed 16 (units per second)
+    vel_scale=16.0,                     # the obs self.vel is the engine's dimensionless vel as in Cube, 1.0 is full speed (entity.h:461 maxspeed 16). Measured on the reflex_v3 smoke stream (983 alive step pairs): displacement / game time / vel read 15.8 at the 70th and 16.0 at the 90th percentile
     fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
     fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
     target_halfwidth_m=0.39,            # player radius 1.1 units (entity.h playerent) = 0.39 m
