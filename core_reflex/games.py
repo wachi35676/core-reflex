@@ -70,6 +70,16 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["et_legacy"] = {
+    # ET: Legacy (R48712, id Tech 3 dedicated server with the qagame hook, WSL) lane (2026-11-26, adapter engineer lane 2 of ADAPTER-STATUS.md). The adapter keeps PORT_LO, PORT_HI and XVFB_DISPLAY as module constants
+    # (defaults TCP 40460..40479 and display 323), so the lane sets the three. TCP 46020..46039 (find_free_port takes [lo, hi): the hook control port and the server UDP port are both taken inside the block), Xvfb display 451
+    # (only the screenshot starts it). Opponents are 6 Omni-bots in the shipped objective game (oasis, gametype 2). The agent is put back by the game (a dead body needs its own jump press to reach limbo, g_forcerespawn -1),
+    # so a death does not end the episode and restart is OFF. Replay is NOT deterministic between two episodes in one process (Omni-bot keeps state over map_restart): risk, not a verdict.
+    "dev": tuple(range(475100, 475120)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\et_legacy"),
+    "lane": {"PORT_LO": 46020, "PORT_HI": 46040, "XVFB_DISPLAY": 451},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(475120, 475126)), "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +133,34 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # ET: Legacy (R48712) on the contract 1.4 code of adapters14.et_legacy (move_state only, built beside the shipped adapter, which has no c14.py). The clean runtime is the adapter's default rt (/root/ufa-R48712/rt): the server
+    # etlded, the rebuilt qagame with the clean hook (the pass 3 rebuild named in ADAPTER.md) and the det_shim preload, all hash pinned. The rollout and measurement bug builds under /root/ufa-R48712/bugs (qagame hashes read from
+    # the files, read only) and the pre pass 3 qagame are refused by hash. Every selector the shipped adapter reads (rt, home, ufa_bugs, wrap, client_wrap, class_choice, layer_inputs ...) is refused as a config key.
+    "et_legacy": {
+        "family": "id Tech 3", "block": 475100, "wsl": True,
+        "adapter_module": "adapters14.et_legacy",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"wsl": {"/root/ufa-R48712/rt/etlded.x86_64": "366cde107926d1297e59c21b9bfa655ae594b78b3a85fa09b5858026eb53dc7a",
+                                "/root/ufa-R48712/rt/legacy/qagame.mp.x86_64.so": "057e08676d26cb58eb0da12e3c02f739f053e5a4eac5c7b782b59a9dc9fe64ca",
+                                "/root/ufa-R48712/rt/det_shim.so": "13eb7876c6a1c3499ee70ca03891ee32344093df74634706d289c6de15970e53"}},
+        "refuse_hashes": {
+            "95affa188c54354627f7b1aa079412f352280df5e8e9400decf2dbefb6676086": "qagame before the pass 3 rebuild (/root/ufa-R48712/qagame.prepass3.so)",
+            "47533eff429b56cf60d7da82504666e36fba83c1448218c71e4510efca20b77a": "rollout hook build (bugs/rollout1108-hook)",
+            "ca5c0e3138c62f28007bdb6e3260d4ec36afd56a28cb865e6f514fe6f5938991": "rollout hook build (bugs/rollout1108-hook2)",
+            "3b999af3040ed491f87a4d15e3fe7144b8ae363fb15f2eaf6354f4b7071d2069": "rollout hook build (bugs/rollout1108-hook2b)",
+            "ea944fbd14acaadaf8cdd4dfd9a0831e3506c3e341d074baabf4ea2b5aa9be82": "rollout hook build (bugs/rollout1108-hook2c)",
+            "467777da49d872e50ec3c5bd52e3a9c08e507a0a9d39d705747334a02f6be389": "rollout hook build with ASAN (bugs/rollout1108-hookasan)",
+            "f2ef005c7352fe5a1d13872f1662db8b5dcbdd63964d2ae88bb2415371b4b96f": "rollout hook build (bugs/rollout1108-hookmm)",
+            "550921d5fd87eb4dd06131e9c02e1d349c24eee92b8c0c66b9d077c09f56204b": "rollout hook build (bugs/rollout1108-hookpad)",
+            "fa8537d53d4286afe004d7939a239d08b0305a18ee1093e2d322d7f3480ab821": "rollout hook build (bugs/rollout1108-hookz)",
+            "a152a97bbec07c560f4fb6c4dba375ac65fc3ceb1ed5785dcd02689b844b0e86": "rollout hook build (bugs/rollout1108-hookz2)",
+            "618161b28a57486e2ce1dd5ec5d150c5c720cd12efc23d9052107b0350391f82": "measurement build (bugs/rollout1108-meas)",
+            "e523f7b671d1a4477716f258f46ccc6f160c4be814bc81ab25ded108f89a869d": "patched build (bugs/rollout1108-patched)",
+            "09602839960d717b4c4420334b0a680e286cdca5b64f0e8cf95e033d2412921b": "sabotage build (bugs/rollout1108-sabotage)"},
+        "refuse_config_keys": ("rt", "home", "ufa_bugs", "wrap", "client_wrap", "class_choice", "agent_class", "layer_inputs", "layer_live_fov", "respawn_jump", "claim_items", "bug_obs", "src_root",
+                               "engine", "binary", "bin_dir", "progs_dir", "data_dir", "work_src", "extra_env", "bugs_bits", "item_list"),
+        "source": "adapters14.et_legacy over ufa/adapters/et_legacy (clean runtime /root/ufa-R48712/rt: etlded 366cde10, qagame 057e0867, det_shim 13eb7876; no bug build, no armed runtime)"},
 }
 
 

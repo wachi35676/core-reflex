@@ -243,9 +243,20 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+ET_LEGACY = GameConfigV3W(
+    name="et_legacy",
+    # provisional, adapter engineer; the reflex worker owns the final values. Game facts only, every behaviour field is left at its default.
+    units_per_m=40.0,                   # adapter UNITS_PER_M: the 72 unit tall body (playerMins z -24 to playerMaxs z 48, g_client.c:53-54) is read as 1.8 m (approximate, ADAPTER.md section 3)
+    eye_height_default=40.0,            # adapter EYE_HEIGHT: DEFAULT_VIEWHEIGHT 40 above the origin (bg_public.h:72). The obs sends eye_height_now every step (16 crouched)
+    aim_height=20.0,                    # adapter TARGET_HEIGHT: the upper chest of the standing body hitbox, 20 above the origin. Prone and crouched actors carry their own aim_height in the obs
+    move_speed_u_s=320.0,               # g_speed 320 (g_cvars.c:433) is ps.speed (g_active.c:1394), and a full 127 forward command runs at ps.speed (PM_CmdScale, bg_pmove.c:657): 8 m per second at 40 units per m. To be checked on the smoke stream
+    target_halfwidth_m=0.45,            # the player collision box is 36 wide (playerMins and playerMaxs x and y +-18, g_client.c:53-54): 0.45 m at 40 units per m. The shot hitboxes are separate boxes (ClientHitboxMaxZ, g_client.c:3747), so this is the widest the target is
+    mag_size=30.0,                      # MP40 clip 30 (bg_classes.c:75, the medic starts with the clip full and 0 reserve as shipped, so a reload finds nothing to load)
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "et_legacy": ET_LEGACY}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -306,10 +317,18 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_et_legacy(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the et_legacy block alone, canonical JSON (like param_hash_cube1, it does not move when another game's block changes)."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "et_legacy": dataclasses.asdict(ET_LEGACY)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "et_legacy": ("param_hash_et_legacy", param_hash_et_legacy)}.get(game)
     return None if fn is None else (fn[0], fn[1]())
