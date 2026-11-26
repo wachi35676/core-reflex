@@ -270,6 +270,9 @@ ALIEN_ARENA = GameConfigV3W(
     hit_drop_min=1.0,                   # it1 (change 1 of 2 allowed, health rot): bodies spawn near 125 health and decay to 100 by 1 point, and the frozen rule read every drop as a hit. In it0 reflex_v3 spent 38.5 percent
                                         # of all its steps in turn_hit (13,869 of 36,000). Step to step drops with no damage_taken event: 2,365, every one exactly 1.0; drops with a damage_taken event: 1,453, median 6.0, only 23 of them at 1.0.
                                         # A person feels a blow, not the slow rot: a drop of at most 1.0 is not a hit (loses 23 of 1,476 real blows)
+    hit_evade=True,                     # it2 (change 1 of 2 allowed, standing still after a blow): on the it1 diag (471001 to 471003, k 2, 633 fight rows) the body stood still in 60 to 81 percent of the 5 steps after a
+                                        # damage_taken event in every attacker band (0 to 8 m 74, 8 to 15 m 60, 15 to 25 m 81 percent), and 16 of 29 deaths came from an attacker not perceived in the death row or the row before.
+                                        # A person who is hit from out of sight keeps strafing while turning toward the blow: hold one strafe key during the hit turn
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
