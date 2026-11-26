@@ -245,14 +245,31 @@ CUBE1 = GameConfigV3V(
 
 NEXUIZ = GameConfigV3W(
     name="nexuiz",
-    # Game facts only (adapter engineer, 2026-11-26). Provisional, adapter engineer; the reflex worker owns the final values. Every behaviour field stays at its default.
+    # Checkpoint 1 block (core-nexuiz worker, 2026-11-26): the adapter engineer's game facts plus the same behaviour values the Xonotic block uses (same engine family, same body, same bot rules), each with a reason.
     units_per_m=38.333,                 # the shipped player box is PL_MIN '-16 -16 -24' to PL_MAX '16 16 45' = 69 units tall (qcsrc/server/constants.qh, ufa/adapters/nexuiz/ADAPTER.md section 3). The adapter's 32 units
                                         # per metre would make the body 2.16 m, so, as for Xonotic and AudioQuake, the body is read as 1.8 m: 69 / 1.8 = 38.333 units per human metre
     eye_height_default=35.0,            # adapter eye_height and PL_VIEW_OFS 35 standing (the obs sends eye_height_now = edict view_ofs z every step, 15 crouched)
     aim_height=10.5,                    # adapter TARGET_HEIGHT: the centre of the player box above the edict origin (-24..45)
+    band_m=(3.0, 18.0),                 # a person closes up beyond 18 m and backs off only inside 3 m: the same band as the Open Quartz v3 block and every game block (human metres)
+    fire_tol_deg=3.0,                   # cap, the same as the other games
     move_speed_u_s=400.0,               # sv_maxspeed 400 in physics25.cfg, which default25.cfg execs (both in the shipped data20091001.pk3); forward and strafe keys are full speed (cl_forwardspeed $sv_maxspeed)
-    target_halfwidth_m=0.417,           # player box half width 16 units = 0.417 human m (16 / 38.333)
-    mag_size=0.0,                       # ammo_mag is always null in the adapter (only the camping rifle has a magazine, ADAPTER.md section 2, reload row)
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as Dust, Cube 2, World of Padman, Red Eclipse, Xonotic)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.417,           # player box half width 16 units = 0.417 human m (16 / 38.333): 13.6 deg at 3 m, 4.0 deg at 10 m
+    ticks_per_step=8.0,                 # PROVISIONAL, checked on the baseline with analysis/ticks_check.py. The adapter's look probe (ADAPTER.md section 8) realised 4.3726, 5.0042 and 4.9988 of 5.0 deg commanded: the first
+                                        # step is short by exactly one engine frame of eight (the server v_angle the obs reads trails the client view by one frame), the Xonotic and Open Quartz fact, so 1/8 of the last look is unseen
+    next_weapon_on_empty=True,          # next_weapon is the game's own impulse 10 (weapon_next): it cycles the carried weapons, so the reflex can leave an empty or skipped gun
+    mag_size=0.0, reload_frac=0.0,      # ammo_mag is always null in the adapter (only the camping rifle has a magazine and it is a pick up, ADAPTER.md section 2, reload row): no reload rule
+    skip_weapons=("grenade_launcher", "rocket_launcher", "porto", "hook", "tuba", "fireball"),
+                                        # netnames of the adapter WEAPONS table (qcsrc/common/constants.qh WEP_*), the Xonotic list translated. The grenade launcher (bouncing grenades) and the rocket launcher
+                                        # are lobbed or slow splash weapons that need a lead and an arc the reflex does not compute and that hurt the shooter at close range, the fireball is a slow ball, the porto,
+                                        # the hook and the tuba do no damage: never fired, passed over by the weapon cycle. The laser, shotgun, uzi, electro, crylink, nex, hagar, minstanex, hlac and camping rifle are fired
+    melee_weapons=(),                   # Nexuiz has no melee weapon in the loadout
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of Dust, Cube 2, WoP, Red Eclipse, Xonotic
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    hit_drop_min=1.0,                   # health above 100 rots (ADAPTER.md section 3: a spawn gives 150 health, which rots down toward 100; the rate is measured on the baseline streams, PROVISIONAL until then): the frozen rule
+                                        # reads every drop as a hit, so the rot would trigger the 180 degree hit turn again and again (the Xonotic it0 finding, 31.7 percent of its alive steps). A person feels a blow,
+                                        # not the slow rot: only a drop of more than 1 health point in a step is a hit. Absolute health is used, hp_max (999, the pickup cap, not the spawn health) is read nowhere
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
