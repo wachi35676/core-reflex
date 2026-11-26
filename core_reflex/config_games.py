@@ -160,8 +160,35 @@ RED_ECLIPSE = GameConfigV3C(
     reload_key="reload_active", reload_key_fallback="reloading",
 )
 
+XONOTIC = GameConfigV3C(
+    name="xonotic",
+    units_per_m=38.333,                 # the shipped player box is -24..45 = 69 units tall (xonotic-server.cfg sv_player_mins/maxs). The adapter's 32 units per metre would make the body 2.16 m,
+                                        # so, as for Cube 2 and Red Eclipse, the body is read as 1.8 m: 69 / 1.8 = 38.333 units per human metre. Every metre figure below is a body scaled human metre
+    eye_height_default=35.0,            # adapter eye_height (view_ofs z standing: 35 above the origin; the obs sends eye_height_now every step, lower when crouched)
+    aim_height=10.5,                    # torso centre above the edict origin (adapter TARGET_HEIGHT): the box runs -24..45 and the torso is the middle third of it
+    band_m=(3.0, 18.0),                 # a person closes up beyond 18 m and backs off only inside 3 m: the same band as the Open Quartz v3 block (human metres)
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=360.0,               # sv_maxspeed 360 (physicsX.cfg), forward and strafe keys are full speed: 9.4 human m/s, Xonotic is a fast game
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as Dust, Cube 2, World of Padman, Red Eclipse)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.417,           # player box half width 16 units (sv_player_mins/maxs) = 0.417 human m. 13.6 deg at 3 m, 4.0 deg at 10 m
+    ticks_per_step=8.0,                 # the hook adds one eighth of the look before each of the 8 frames and the server v_angle the obs reads trails the client view by one frame, so one eighth of the
+                                        # last look is unseen (the Open Quartz fact, the frozen default). Measured on the connection smoke (1,851 step pairs): realised dy = 0.8750 x look this step
+                                        # + 0.1250 x look last step, which is exactly 8 ticks (the coach, 164 pairs: 0.8750 and 0.1250)
+    next_weapon_on_empty=True,          # next_weapon is the game's own impulse 10 (weapon_next_byid): it cycles the carried weapons, so the reflex can leave an empty or skipped gun
+    mag_size=0.0, reload_frac=0.0,      # the start weapons have no clip (ammo_mag is null), Xonotic has no reload action on them
+    skip_weapons=("mortar", "minelayer", "devastator", "fireball", "porto", "hook", "tuba", "seeker"),
+                                        # netnames of the weapon entities (common/weapons/weapon/*.qh). The mortar (bouncing grenades), the minelayer, the devastator and the fireball are lobbed or slow
+                                        # splash weapons that need a lead and an arc the reflex does not compute and that hurt the shooter at close range, the seeker needs a lock, and the
+                                        # port-o-launch, the hook and the tuba do no damage: never fired, passed over by the weapon cycle. The shotgun, machinegun, vortex, rifle, hagar, crylink,
+                                        # electro, arc and blaster are fired
+    melee_weapons=(),                   # Xonotic has no melee weapon in the loadout (the shotgun's secondary is not mapped)
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of Dust, Cube 2, WoP, Red Eclipse
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
-                                         "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE}
+                                         "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -205,9 +232,18 @@ def param_hash_red_eclipse(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_xonotic(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Xonotic block alone, canonical JSON. Like param_hash_wop() it does not move when another game's
+    block is developed, so it is the hash FREEZE-XONOTIC.json pins."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "xonotic": dataclasses.asdict(XONOTIC)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
-    no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse."""
+    no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
-          "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse)}.get(game)
+          "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic)}.get(game)
     return None if fn is None else (fn[0], fn[1]())
