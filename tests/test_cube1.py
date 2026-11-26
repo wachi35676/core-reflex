@@ -125,9 +125,10 @@ def test_the_random_arm_and_hit_threshold_are_frozen_defaults():
 def test_vel_scale_is_the_player_maxspeed_and_is_off_for_every_other_game():
     from core_reflex.config_games import ALL_CONFIGS_V3
     assert CUBE1.vel_scale == 22.0 == CUBE1.move_speed_u_s                       # the obs vel is dimensionless (1.0 is full maxspeed 22 units per second)
-    others = [n for n in ALL_CONFIGS_V3 if n != "cube"]
-    assert all(float(getattr(ALL_CONFIGS_V3[n], "vel_scale", 1.0)) == 1.0 for n in others)
-    assert not any(hasattr(ALL_CONFIGS_V3[n], "vel_scale") for n in others)         # no earlier config class carries the field, so no earlier hash moved
+    earlier = ("open_quartz", "dust_corridor", "cube_2_sauerbraten", "world_of_padman", "red_eclipse", "xonotic")
+    assert not any(hasattr(ALL_CONFIGS_V3[n], "vel_scale") for n in earlier)        # no earlier config class carries the field, so no earlier hash moved
+    dimensionless = ("cube", "assaultcube")                                         # games whose obs vel is dimensionless (H485 and the workers' measurements)
+    assert all(float(getattr(ALL_CONFIGS_V3[n], "vel_scale", 1.0)) == 1.0 for n in ALL_CONFIGS_V3 if n not in dimensionless)
 
 
 def test_own_motion_term_reads_the_scaled_velocity_only_when_the_config_says_so():

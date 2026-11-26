@@ -71,7 +71,7 @@ def code_hashes() -> dict:
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(PKG.glob("*.py"))}
 
 
-def _build_meter(upm: float = 32.0, vel_scale: float = 1.0):
+def _build_meter(upm: float = 32.0, vel_scale: float = 1.0, log_look: bool = False):
     from oq_trial.meter import MeterEnv
     from ufa.contract import wrap_deg
     from ufa.r1f.reward_f import own_credited, visible_ids
@@ -115,6 +115,8 @@ def _build_meter(upm: float = 32.0, vel_scale: float = 1.0):
                    "ho": info.get("ho"), "hs": info.get("ho_start"), "hl": info.get("ho_len"),
                    "ho_open": info.get("ho_open"), "tr": info.get("tr"),
                    "ce": None if ce is None else round(ce, 4), "rule": info.get("rule")}
+            if log_look and isinstance(d.get("look"), (list, tuple)):    # the applied (capped) look, so the turn cap check can tell the agent's turn
+                row["lk"] = [round(float(d["look"][0]), 4), round(float(d["look"][1]), 4)]   # from a view kick the game adds (games on GameConfigV3V and later)
             for k_ in ("tol", "rc", "rk", "stk"):        # games-dev readings: only present when the reflex's game config logs them (never on Open Quartz)
                 if k_ in info:
                     row[k_] = info[k_]
@@ -274,7 +276,8 @@ def main(argv=None) -> int:
     trialrun.LANE.clear()
     trialrun.LANE.update(lane)
     from .config_games import ALL_CONFIGS_V3
-    CoreMeter = _build_meter(ALL_CONFIGS_V3[GAME].units_per_m, float(getattr(ALL_CONFIGS_V3[GAME], "vel_scale", 1.0)))
+    CoreMeter = _build_meter(ALL_CONFIGS_V3[GAME].units_per_m, float(getattr(ALL_CONFIGS_V3[GAME], "vel_scale", 1.0)),
+                             log_look=hasattr(ALL_CONFIGS_V3[GAME], "own_ff_gain_yaw"))      # only games added on GameConfigV3V or later: every earlier log stays byte identical
 
     out = Path(a.root) / a.arm
     out.mkdir(parents=True, exist_ok=True)
