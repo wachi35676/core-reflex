@@ -230,3 +230,15 @@ def test_smoke_flag_skips_cpu_not_memory(gate, monkeypatch):
     monkeypatch.setattr(g, "memory_gib", lambda: (2.0, 2.0))
     with pytest.raises(SystemExit):
         g.acquire(lambda m: None, game="x", limit_s=0, poll_s=0, cpu_window_s=1)
+
+
+def test_low_priority_smoke_not_blocked_by_cpu_bound_waiter(gate, monkeypatch):
+    """Gate 2.10: a low priority smoke yields only to a normal waiter whose CPU check would also pass (adapter engineer, 15:00)."""
+    monkeypatch.setattr(g, "_live", lambda rec: True)
+    monkeypatch.setattr(g, "cpu_load", lambda w: 0.99)
+    monkeypatch.setattr(g, "memory_gib", lambda: (40.0, 30.0))
+    monkeypatch.setenv("CORE_GATE_PRIORITY", "low")
+    monkeypatch.setenv("CORE_GATE_SMOKE", "1")
+    (gate / "wait-8-8.json").write_text(json.dumps({"pid": 8, "created": 8, "game": "z", "since": 1.0, "prio": 0}))
+    assert g.acquire(lambda m: None, game="x", limit_s=0, poll_s=0, cpu_window_s=1)["smoke_cpu_skip"] is True
+    g.release()

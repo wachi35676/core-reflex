@@ -37,7 +37,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-GATE_VERSION = "gate-2.9-per-game-2026-11-26"
+GATE_VERSION = "gate-2.10-per-game-2026-11-26"
 GIB = 1024 ** 3
 GATE_DIR = Path(os.environ.get("CORE_GATE_DIR", r"D:\fps-slr\core-gate"))
 DEFAULT_PEAK_GIB = 4.0
@@ -368,7 +368,8 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
     if not exclusive:                                   # waiter ticket: visible in the status, used only for the low priority tie break
         waitf = GATE_DIR / f"wait-{me}-{created}.json"
         waitf.write_text(json.dumps({"pid": me, "created": created, "game": game, "since": time.time(),
-                                     "prio": 1 if os.environ.get("CORE_GATE_PRIORITY") == "low" else 0}))
+                                     "prio": 1 if os.environ.get("CORE_GATE_PRIORITY") == "low" else 0,
+                                     "smoke": os.environ.get("CORE_GATE_SMOKE") == "1"}))
         atexit.register(lambda: waitf.exists() and waitf.unlink())
     if exclusive:                                       # announce the wait, so ordinary grants stop and the machine drains (no starvation)
         pend = GATE_DIR / f"pending-{me}-{created}.json"
@@ -406,7 +407,9 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
                     for w in _waiters():
                         if int(w.get("prio", 0)) == 0 and int(w.get("pid", -1)) != me:
                             wpeak, _ = game_peak_gib(str(w.get("game", "?")), None)
-                            if _refusal(str(w.get("game", "?")), wpeak, live, newest, False, v, p, pending=npend, recent_gib=recent) is None:
+                            w_cpu_ok = bool(w.get("smoke")) or cpu_window_s <= 0 or (load < CPU_MAX and load + recent_cpu < CPU_MAX)
+                            if w_cpu_ok and _refusal(str(w.get("game", "?")), wpeak, live, newest, False, v, p, pending=npend,
+                                                     recent_gib=recent) is None:      # gate 2.10: that waiter's CPU check counts too
                                 older = True
                                 break
                 why = _refusal(game, peak, live, newest, exclusive, v, p, pending=len(_pending_exclusive()), recent_gib=recent,
