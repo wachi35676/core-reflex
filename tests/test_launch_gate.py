@@ -106,3 +106,20 @@ def test_gate_config_hash_every_game():
     from core_reflex.run import gate_config_hash
     for game in G.GAMES:
         assert len(gate_config_hash(game)) == 64
+
+
+def test_pending_exclusive_blocks_ordinary_grants(gate, monkeypatch):
+    monkeypatch.setattr(g, "memory_gib", lambda: (40.0, 30.0))
+    me = os.getpid()
+    (gate / "pending-1-1.json").write_text(json.dumps({"pid": me, "created": g._creation_time(me)}))
+    with pytest.raises(SystemExit):
+        g.acquire(lambda m: None, game="x", **Q)
+    (gate / "pending-1-1.json").unlink()
+    assert g.acquire(lambda m: None, game="x", **Q)["others_held"] == 0
+    g.release()
+
+
+def test_shared_gate_loads_one_module():
+    from core_reflex.run import shared_gate
+    m = shared_gate()
+    assert m is shared_gate() and m.GATE_VERSION.startswith("gate-2")

@@ -46,7 +46,7 @@ def test_v1_frozen_copy_matches_tag_and_rule_hash():
 def test_v1_params_and_config_untouched():
     assert param_hash() == V1_PARAM_HASH
     raw = open(os.path.join(HERE, "core_reflex", "config.py"), "rb").read()
-    assert hashlib.sha256(raw).hexdigest() == V1_CONFIG_SHA
+    assert hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest() == V1_CONFIG_SHA      # line ending insensitive: a worktree checkout may write CRLF
 
 
 def test_v2_hash_is_separate_and_stable():
