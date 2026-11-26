@@ -31,7 +31,35 @@ GAMES: dict[str, dict] = {
         "test_block": tuple(range(470320, 470326)), "disclosure": None,
     },
 }
-BLIND_ROOTS = (Path(r"D:\fps-slr\core-cube2-BLIND"), Path(r"D:\wt\core-reflex\blind"))
+GAMES["world_of_padman"] = {
+    # WoP lane (2026-11-26): the adapter keeps its ports in PORT_LO/PORT_HI (TCP control port, then a UDP game port inside the block), not PORT_BLOCK.
+    # 44940..44959 verified free with netstat 2026-11-26 (no other worktree's games.py uses it). The Xvfb display of the adapter is only for its screenshot.
+    "dev": tuple(range(470600, 470620)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\world_of_padman"),
+    "lane": {"PORT_LO": 44940, "PORT_HI": 44960}, "watch_lane": {"PORT_LO": 44960, "PORT_HI": 44980}, "blind": False,
+    "test_block": tuple(range(470620, 470626)), "disclosure": None,
+}
+
+# Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
+# run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
+PLAN_ENTRIES: dict[str, dict] = {
+    "world_of_padman": {
+        "family": "ioquake3", "block": 470600, "wsl": True,
+        "adapter_module": "ufa.adapters.world_of_padman.adapter",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None, "clean_files": {}, "refuse_hashes": {},
+        "refuse_config_keys": ("bug_obs", "ufa_bugs", "src_root", "layer_inputs", "rt", "home"),
+        "source": "ufa/adapters/world_of_padman (shipped hook runtime /root/ufa-R61940/rt, no bug build)"},
+}
+
+
+def register_plan(game: str) -> None:
+    """Make plan_f.GAMES know ``game`` (a no op for the games it already lists)."""
+    if game in PLAN_ENTRIES:
+        from ufa.r1f import plan_f as P
+        P.GAMES.setdefault(game, PLAN_ENTRIES[game])
+
+
+BLIND_ROOTS = (Path(r"D:\fps-slr\core-cube2-BLIND"), Path(r"D:\wt\core-reflex\blind"), Path(r"D:\wt\core-reflex-cube\blind"))
 SEED_BASE = {"cube_2_sauerbraten": 470300, "dust_corridor": 470400}
 
 

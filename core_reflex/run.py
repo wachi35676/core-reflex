@@ -147,6 +147,27 @@ def _build_meter(upm: float = 32.0):
     return CoreMeter
 
 
+def mem_floor_gib() -> float:
+    """Free physical memory floor in GiB before a launch: env CORE_MEM_FLOOR_GIB, default 10 (coordinator ruling 2026-11-26 03:31 allows 8 tonight)."""
+    return float(os.environ.get("CORE_MEM_FLOOR_GIB", "10"))
+
+
+def wait_memory_floor(log, limit_s=1800) -> dict:
+    """Same wait as oq_trial.trialrun.wait_memory, with the physical floor from mem_floor_gib() (virtual stays 15 GiB). Default 10 = identical."""
+    from ufa.reflex.machine import memory
+    gib = 1024 ** 3
+    floor = mem_floor_gib()
+    t0 = time.time()
+    while True:
+        v, p = memory()
+        if v is not None and p is not None and p >= floor * gib and v >= 15 * gib:
+            return {"free_virtual_gib": round(v / gib, 2), "free_physical_gib": round(p / gib, 2), "floor_gib": floor}
+        log(f"memory low: virtual {v and round(v / gib, 2)} physical {p and round(p / gib, 2)} (floor {floor}); waiting")
+        if time.time() - t0 > limit_s:
+            raise SystemExit("memory stayed low for 30 minutes; stopping")
+        time.sleep(60)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", required=True)
@@ -194,7 +215,7 @@ def main(argv=None) -> int:
                      "GAME_UDP_PORT": a.udp if a.udp is not None else DEFAULT_LANE["GAME_UDP_PORT"],
                      "XVFB_DISPLAY": a.display if a.display is not None else DEFAULT_LANE["XVFB_DISPLAY"]}
     else:
-        if a.tcp_lo is not None or a.tcp_hi is not None:
+        if (a.tcp_lo is not None or a.tcp_hi is not None) and "PORT_BLOCK" in lane_spec:
             lane_spec["PORT_BLOCK"] = (a.tcp_lo if a.tcp_lo is not None else lane_spec["PORT_BLOCK"][0],
                                        a.tcp_hi if a.tcp_hi is not None else lane_spec["PORT_BLOCK"][1])
         if a.display is not None and "XVFB_DISPLAY" in lane_spec:
@@ -223,6 +244,7 @@ def main(argv=None) -> int:
     from .config_v2 import param_hash_v2
     from .config_v3 import param_hash_v3
 
+    G.register_plan(GAME)
     trialrun.LANE.clear()
     trialrun.LANE.update(lane)
     from .config_games import ALL_CONFIGS_V3
@@ -249,7 +271,7 @@ def main(argv=None) -> int:
     arm_rec = {"arm": a.arm, "launches": [], "lane": lane, "contract": "1.4", "frozen_coach": frozen_coach.hashes(),
                "param_hash": param_hash(), "param_hash_v2": param_hash_v2(), "param_hash_v3": param_hash_v3(),
                "reflex_version": a.arm.rsplit("_", 1)[-1] if a.arm.endswith(("_v1", "_v2", "_v3")) else "v1", "code_hashes": code_hashes(), "started": time.strftime("%F %T"),
-               "obsguard": "not used", "relaunches": 0, "launch_seed": a.launch_seed, "tmp": a.tmp}
+               "obsguard": "not used", "mem_floor_gib": mem_floor_gib(), "relaunches": 0, "launch_seed": a.launch_seed, "tmp": a.tmp}
     if (out / "arm.json").exists():
         old = json.loads((out / "arm.json").read_text(encoding="utf-8"))
         arm_rec["launches"] = old.get("launches", [])
@@ -262,6 +284,12 @@ def main(argv=None) -> int:
         if GAME == "dust_corridor":
             from .config_games import param_hash_dust
             arm_rec["param_hash_dust"] = param_hash_dust()
+        if GAME == "cube_2_sauerbraten":
+            from .config_games import param_hash_cube
+            arm_rec["param_hash_cube"] = param_hash_cube()
+        if GAME == "world_of_padman":
+            from .config_games import param_hash_wop
+            arm_rec["param_hash_wop"] = param_hash_wop()
         if spec["disclosure"]:
             log("NOTE: " + spec["disclosure"])
         if _restart_cfg(spec) is not None:
@@ -305,7 +333,7 @@ def main(argv=None) -> int:
 
     def fresh():
         close()
-        mem = trialrun.wait_memory(log)
+        mem = wait_memory_floor(log)
         adapter = load_adapter_class(P.GAMES[GAME]["adapter_module"])()
         if GAME == "open_quartz":
             res = trialrun.apply_lane(adapter)

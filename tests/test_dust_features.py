@@ -41,10 +41,13 @@ def obs(dist_m=30.0, bearing_deg=0.0, pitch=0.0, yaw=0.0, weapon="MK18 CARBINE",
 # ---------------------------------------------------------------- frozen things stay frozen
 def test_open_quartz_and_cube_stay_plain_v3_configs_and_the_frozen_hash_holds():
     assert param_hash_v3() == FROZEN_V3
-    assert type(OPEN_QUARTZ_V3).__name__ == "GameConfigV3" and type(CUBE2).__name__ == "GameConfigV3"
-    assert isinstance(DUST_CORRIDOR, GameConfigV3G)
+    assert type(OPEN_QUARTZ_V3).__name__ == "GameConfigV3" and type(CUBE2).__name__ == "GameConfigV3C"   # cube-dev: Cube 2 has its own subclass
+    assert isinstance(DUST_CORRIDOR, GameConfigV3G) and type(DUST_CORRIDOR).__name__ == "GameConfigV3G"
     for name in ("fire_tol_min_deg", "recoil_comp_gain", "stuck_fast_steps", "stuck_turn_min_deg", "far_stop_p"):
-        assert not hasattr(OPEN_QUARTZ_V3, name) and not hasattr(CUBE2, name)
+        assert not hasattr(OPEN_QUARTZ_V3, name)
+    for name in ("weapon_slots", "weapon_pref", "weapon_ammo_key"):         # the Cube only fields are not in the Dust class, so param_hash_dust() is unmoved
+        assert not hasattr(OPEN_QUARTZ_V3, name) and not hasattr(DUST_CORRIDOR, name)
+    assert param_hash_dust() == json.load(open(os.path.join(HERE, "tests", "fixtures", "FREEZE-DUST.json"), encoding="utf-8"))["param_hash_dust"]
     assert len(param_hash_dust()) == 64 and param_hash_dust() != param_hash_v3_games()
 
 
@@ -55,11 +58,16 @@ def test_every_new_feature_is_off_in_the_plain_neutral_config():
     assert r._rc_gain == 0.0 and r._stuck_n == r.p.stuck_steps and r._stuck_turn == 0.0 and r._far_stop_p == 0.0 and not r._ext_log
 
 
-def test_open_quartz_and_cube_fire_tolerance_is_the_frozen_formula_over_a_grid():
-    r_oq, r_cu = mk(OPEN_QUARTZ_V3), mk(CUBE2)
+def test_open_quartz_fire_tolerance_is_the_frozen_formula_over_a_grid():
+    r_oq = mk(OPEN_QUARTZ_V3)
     for d in (0.3, 1.0, 3.0, 6.0, 10.0, 18.0, 30.0, 60.0, 200.0):
         assert r_oq._tol(d) == min(3.0, 1.0 * math.degrees(math.atan(1000.0 / max(d, 1e-6)))) == 3.0
-        assert r_cu._tol(d) == min(3.0, 1.0 * math.degrees(math.atan(0.49 / max(d, 1e-6))))
+
+
+def test_cube_fire_tolerance_is_the_cube_it2_window_over_a_grid():
+    r_cu = mk(CUBE2)
+    for d in (0.3, 1.0, 3.0, 6.0, 10.0, 18.0, 30.0, 60.0, 200.0):
+        assert r_cu._tol(d) == min(3.0, max(0.8, 1.5 * math.degrees(math.atan(0.49 / max(d, 1e-6)))))
 
 
 # ---------------------------------------------------------------- 1. fire window
