@@ -258,6 +258,20 @@ def main(argv=None) -> int:
             del os.environ[k]
     lane = lane_spec
 
+    # Take the shared gate slot BEFORE the heavy imports (H490 follow up, 2026-11-26 13:20): a waiting run.py then holds about 15 MB
+    # instead of about 380 MB, so waiters no longer eat the memory they wait for. The slot is held to process exit and the later call in
+    # fresh() reuses it (acquire is idempotent). Scheduling only, nothing a unit plays changes.
+    _out0 = Path(a.root) / a.arm
+    _out0.mkdir(parents=True, exist_ok=True)
+
+    def _early_log(m):
+        s = time.strftime("%H:%M:%S ") + m
+        print(s, flush=True)
+        with open(_out0 / "run.log", "a", encoding="utf-8") as f:
+            f.write(s + "\n")
+
+    wait_memory_floor(_early_log, game=GAME)
+
     from oq_trial import frozen_coach, trialrun
     from oq_trial.arms_base import PassHarness
     from ufa.r1f import launch_f as L
