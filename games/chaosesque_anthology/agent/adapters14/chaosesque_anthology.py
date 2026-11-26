@@ -31,6 +31,7 @@ from ufa.contract_1_4 import mark_caps_1_4
 
 GROUP = "contract_1_4"
 FL_ONGROUND = 512          # darkplaces server.h:369 (working copy of the shipped engine source)
+SPAWN_HEALTH = 100.0       # the shipped spawn health: g_balance_health_start 100 (Xonotic default, read as hp 100.0 on the first obs of every smoke stream, adapt-smoke 2026-11-26)
 
 CLAIMS = {
     "extra.move_state": ("on_ground from bit FL_ONGROUND (512) of the player edict's flags (hook self.flags), "
@@ -51,6 +52,11 @@ def post_obs(raw: Mapping[str, Any], obs: dict[str, Any]) -> dict[str, Any]:
     s = raw.get("self")
     on_ground = bool(int(s["flags"]) & FL_ONGROUND) if isinstance(s, Mapping) and "flags" in s else None
     obs["extra"]["move_state"] = {"on_ground": on_ground, "wall_contact": None, "on_ladder": None}
+    # H497: the shipped adapter sends hp_max = health_limit (999, the cap for health pickups and rot), so the frozen coach's hp / hp_max read 0.1 at full health.
+    # The scale a coach should use is the spawn health.
+    me = obs.get("self")
+    if isinstance(me, dict) and me.get("hp_max") is not None:
+        me["hp_max"] = SPAWN_HEALTH
     return obs
 
 
