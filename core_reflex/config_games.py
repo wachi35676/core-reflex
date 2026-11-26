@@ -231,9 +231,35 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+ALIEN_ARENA = GameConfigV3X(
+    name="alien_arena",
+    units_per_m=31.111,                 # the shipped player box is mins z -24, maxs z 32 = 56 units tall (p_client.c, the adapter says 32 units per metre by the Quake II convention). As for Xonotic,
+                                        # Cube 2 and Red Eclipse the body is read as 1.8 m: 56 / 1.8 = 31.111 units per human metre. Every metre figure below is a body scaled human metre
+    eye_height_default=22.0,            # stock pmove viewheight above the origin (p_client.c ent->viewheight = 22); the obs sends eye_height_now every step (-2 when crouched)
+    aim_height=4.0,                     # adapter TARGET_HEIGHT: the centre of the player box (-24..32 about the origin), where a shot is traced against the hit volume
+    band_m=(3.0, 18.0),                 # a person closes up beyond 18 m and backs off only inside 3 m: the band of the Open Quartz v3 block and of Xonotic (human metres)
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=300.0,               # pmove pm_maxspeed 300 (qcommon/pmove.c, the client default remoteserver_runspeed 300): the ACE command value 400 is clamped to it, 9.6 body scaled human m/s
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.514,           # player box half width 16 units (mins/maxs x and y -16..16) = 0.514 human m. 16.1 deg at 3 m, 4.9 deg at 10 m
+    ticks_per_step=1e9,                 # the hook divides the step's look over its 13 or 14 ticks and adds one share per tick, and the obs is read after the last tick (ADAPTER.md sec 8: realised 5.07 deg
+                                        # for 5.0, only the 16 bit angle rounding), so no tick is unseen. 1e9 turns the 1/ticks lag term off. To be measured on the smoke streams before any count is read
+    next_weapon_on_empty=True,          # next_weapon is the game's own Cmd_WeapNext_f: it cycles the carried weapons, so the reflex can leave an empty or skipped gun
+    mag_size=0.0, reload_frac=0.0,      # no magazine and no reload action in Alien Arena (ammo_mag is always null)
+    skip_weapons=("weapon_rocketlauncher", "weapon_smartgun", "weapon_flamethrower", "weapon_minderaser"),
+                                        # classnames the hook sends (g_items.c). The rocket and the smart grenade are slow projectiles with splash that need a lead and a lob the reflex does not compute and
+                                        # that hurt the shooter close up, the flame thrower is a short lobbed napalm stream, the mind eraser a special weapon. Never fired, passed over by the weapon cycle.
+                                        # The blaster, alien blaster, chaingun, disruptor, beamgun and vaporizer are fired
+    melee_weapons=("weapon_violator",), # the Violator is the spawn weapon: it hits 6.4 units from the eye (g_weapon.c fire_violator) plus the 16 unit target radius, so it is fired only at melee range
+    melee_range_m=0.8,                  # 6.4 + 16 units = 22.4 units = 0.72 human m, so inside about 0.8 m a swing can land
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "alien_arena": ALIEN_ARENA}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -294,10 +320,19 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_alien_arena(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Alien Arena block alone, canonical JSON. Like param_hash_xonotic() it does not move when another game's block is developed, so it is the hash
+    FREEZE-ALIEN_ARENA.json pins."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "alien_arena": dataclasses.asdict(ALIEN_ARENA)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
-    no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
+    no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube), param_hash_alien_arena."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "alien_arena": ("param_hash_alien_arena", param_hash_alien_arena)}.get(game)
     return None if fn is None else (fn[0], fn[1]())

@@ -70,6 +70,17 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["alien_arena"] = {
+    # Alien Arena 7.72 (uid R16166, CRX, id Tech 2 derived) lane, 2026-11-26. The adapter keeps its ports in PORT_LO/PORT_HI (TCP control port, then a UDP game port inside the block, the World of Padman shape)
+    # and the Xvfb display in XVFB_DISPLAY (only used for its screenshot), so the lane sets those three. TCP 45080..45099, display 403. Verified free 2026-11-26 with netstat (Windows), ss -ltnu (WSL)
+    # and /tmp/.X11-unix (WSL, only X0). Free for all deathmatch on dm-deathray, 3 ACE bots: the bots respawn and so does the agent (the hook gives its slot the same forced press as every shipped bot),
+    # so it is not one life and restart is OFF. A reset relaunches the server process (about 2 s).
+    "dev": tuple(range(471000, 471020)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\alien_arena"),
+    "lane": {"PORT_LO": 45080, "PORT_HI": 45100, "XVFB_DISPLAY": 403}, "watch_lane": None, "blind": False, "test_block": tuple(range(471020, 471026)),
+    # Its hit and damage_dealt events carry no target at all (only kill does, connector batch 2 section 4), so every own hit uses the H446 item 3 fallback, the Dust Corridor wording and rule.
+    "disclosure": "Visible hits on Alien Arena use the H446 item 3 fallback, because its hits carry no target id (only kills do), so a hit counts as visible when an enemy was perceivable before the step.",
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +134,22 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # Alien Arena 7.72 (R16166) on the contract 1.4 code of the adapter (c14.py, move_state only), the clean hooked dedicated server alienarena-ded pinned here and in the freeze file, nothing armed (no ded_path,
+    # no ufa_bugs even empty, no item_list). The five builds that differ are on the refusal list (connector batch 2 section 2). The rollout hook only build has the clean hash, so it cannot be told apart by hash.
+    "alien_arena": {
+        "family": "Quake engine", "block": 471000, "wsl": True,
+        "adapter_module": "ufa.adapters.alien_arena.adapter",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"wsl": {"/root/ufa-R16166/build/source/alienarena-ded": "b00902c20d7594f5300d0648dda40f5aabb41dd83f45c59594124e62313b8fbe"}},
+        "refuse_hashes": {
+            "9e9c76ba09ecb99c4018625b07079021b8aecbab3d4dc8f9c68156efba5a0c9b": "patched build (rollout1108-patched)",
+            "eb40d2443ff941ef851c08557275c9be2ca76ff95644e01423d477f1a383e3d2": "sabotage build (rollout1108-sabotage)",
+            "549ed93bb9246b33ba724def6bc933dacd4d5b56c1e58f40ceb5cef881a75830": "item list hook build (h20-1110-h20hook)",
+            "0581f4137883b4ac8b41cc7d7e1c764fb9aac2f9ad81a40e68b1aa260f3f75bc": "item list patched build (h20-1110-h20patched)",
+            "720b2606066b8bc275c55bf5a2c14c0467b72c85f30ecfc10df53c2987d3a8c1": "item list sabotage build (h20-1110-h20sabotage)"},
+        "refuse_config_keys": ("ded_path", "ufa_bugs", "item_list", "bug_obs", "src_root", "layer_inputs", "progs_dir", "engine"),
+        "source": "ufa/adapters/alien_arena (clean hooked server b00902c2 in /root/ufa-R16166/build/source, no bug build)"},
 }
 
 
