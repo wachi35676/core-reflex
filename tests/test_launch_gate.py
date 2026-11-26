@@ -215,3 +215,18 @@ def test_cpu_reserved_for_recent_grants(gate, monkeypatch):
     _slot(gate, 1, 1, at=now - 1000, game="y", peak_gib=0.1, cpu_share=0.20)  # an old grant already shows in the load
     assert g.acquire(lambda m: None, game="x", limit_s=0, poll_s=0, cpu_window_s=1)["cpu_share"] == g.DEFAULT_CPU_SHARE
     g.release()
+
+
+def test_smoke_flag_skips_cpu_not_memory(gate, monkeypatch):
+    """Gate 2.9 (H494): CORE_GATE_SMOKE=1 launches past a full CPU, but never past the memory check."""
+    monkeypatch.setattr(g, "_live", lambda rec: True)
+    monkeypatch.setattr(g, "cpu_load", lambda w: 0.99)
+    monkeypatch.setattr(g, "memory_gib", lambda: (40.0, 30.0))
+    with pytest.raises(SystemExit):
+        g.acquire(lambda m: None, game="x", limit_s=0, poll_s=0, cpu_window_s=1)
+    monkeypatch.setenv("CORE_GATE_SMOKE", "1")
+    assert g.acquire(lambda m: None, game="x", limit_s=0, poll_s=0, cpu_window_s=1)["smoke_cpu_skip"] is True
+    g.release()
+    monkeypatch.setattr(g, "memory_gib", lambda: (2.0, 2.0))
+    with pytest.raises(SystemExit):
+        g.acquire(lambda m: None, game="x", limit_s=0, poll_s=0, cpu_window_s=1)
