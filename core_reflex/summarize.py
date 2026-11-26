@@ -87,6 +87,19 @@ def fmt(v: Any, nd: int = 3) -> str:
 
 
 # ------------------------------------------------------------------ step log readings
+def respawn_flags(rows: list[dict]) -> list[bool]:
+    """Per step log row, True when the step is a respawn or restart step: the first alive step after any dead step (the game
+    sets the view on respawn, so its yaw change is not a turn the agent made), or a flagged restart step (``rs``). Specified
+    from the v1 rule on ("turn speed excludes death and respawn steps"); the 9 m and 60 deg rules stay as well."""
+    out = []
+    prev_alive = True                       # the first row of an episode follows no dead step
+    for r in rows:
+        alive = r.get("a") == 1
+        out.append((alive and not prev_alive) or bool(r.get("rs")))
+        prev_alive = alive
+    return out
+
+
 def teleport_jumps(stream_path: Path, n_rows: int) -> list[float] | None:
     """Per step log row i, the largest position change (game units) in step i or step i-1, from the obs stream written
     by core_reflex.run. A teleporter moves the body to a new place and sets the view, and the view change of that move can
@@ -178,6 +191,7 @@ def human_readings(eps: list[list[dict]], upm: float = 32.0) -> dict[str, Any]:
     events = 0
     excluded_fast = 0
     excluded_tp = 0
+    excluded_resp = 0
     over_cap_non_tp = 0
     no_stream_rows = 0
     ho_open: list[int] = []
@@ -193,6 +207,7 @@ def human_readings(eps: list[list[dict]], upm: float = 32.0) -> dict[str, Any]:
         run_len = 0
         runs: list[tuple[int, int]] = []
         burst = 0
+        resp = respawn_flags(rows)
         for i, r in enumerate(rows):
             alive = r["a"] == 1
             if not alive:
@@ -202,6 +217,8 @@ def human_readings(eps: list[list[dict]], upm: float = 32.0) -> dict[str, Any]:
                     excluded_fast += 1                  # Amendment 2c: not a turn the layer allows
                 elif r.get("tpj") is not None and r["tpj"] > TELEPORT_M * upm:
                     excluded_tp += 1                    # a teleporter set the view (position jump in this or the previous step)
+                elif resp[i]:
+                    excluded_resp += 1                  # respawn or restart step: the game set the view (counted after the two rules above)
                 else:
                     if r.get("tpj") is None:
                         no_stream_rows += 1
@@ -271,6 +288,7 @@ def human_readings(eps: list[list[dict]], upm: float = 32.0) -> dict[str, Any]:
                                         ("no_enemy", speed_without))},
         "turn_excluded_over_60deg": excluded_fast,
         "turn_excluded_teleport": excluded_tp,
+        "turn_excluded_respawn": excluded_resp,
         "turn_steps_without_position": no_stream_rows,
         "turn_steps_over_cap_non_teleport": over_cap_non_tp,
         "time_to_first_shot": {"events": events, "median_steps": pct([float(x) for x in ttfs], 0.5),
@@ -638,7 +656,7 @@ def summarize(root: Path, arms: list[str], exp_groups: int = 6, exp_k: int = 6, 
     hum = {a: human_readings([rows for _, rows in named[a]], upm) for a in arms}
     J["human"] = hum
     J["crosshair_aim_err"] = {a: crosshair_group_means(named[a]) for a in arms}
-    out += ["Turn speed excludes steps whose realised yaw change exceeds 60 deg (teleporter or respawn); counts below. "
+    out += ["Turn speed excludes steps whose realised yaw change exceeds 60 deg, teleport steps and respawn or restart steps (first alive step after a dead step, or a restart step); counts below. "
             "Time to first shot: events where the agent died or the episode ended inside the 30 step window are censored "
             "and counted apart from never fired; the never share is never / (fired + never).", ""]
     out += ["| arm | turn deg/s p50 | p90 | p99 | max | p99 no enemy | p99 with enemy | ttfs median (steps) | events | never within 30 | "
@@ -667,17 +685,18 @@ def summarize(root: Path, arms: list[str], exp_groups: int = 6, exp_k: int = 6, 
     out += ["", "Turn cap check, EVERY arm (rule: the realised turn, yaw and pitch together, must be at most 400 deg/s on every step "
             f"that is not a teleport; a teleport is a position change over {TELEPORT_M:g} m in this or the previous step, "
             "counted below; the 60 deg yaw rule above is kept as well).", "",
-            "| arm | max deg/s (non teleport) | steps over 400 | teleport steps excluded | over 60 deg excluded | steps without position data | check |",
-            "|---|---|---|---|---|---|---|"]
+            "| arm | max deg/s (non teleport) | steps over 400 | teleport steps excluded | over 60 deg excluded | respawn steps excluded | steps without position data | check |",
+            "|---|---|---|---|---|---|---|---|"]
     J["turn_cap_check"] = {}
     for a in arms:
         h = hum[a]
         mx = h["turn_speed_dps"]["all"]["max"]
         ok = (mx <= TURN_CAP_DPS + 0.5) if mx == mx else None
         J["turn_cap_check"][a] = {"max": mx, "over_cap_steps": h["turn_steps_over_cap_non_teleport"],
-                                  "teleport_excluded": h["turn_excluded_teleport"], "ok": ok}
+                                  "teleport_excluded": h["turn_excluded_teleport"],
+                                  "respawn_excluded": h["turn_excluded_respawn"], "ok": ok}
         out.append(f"| {a} | {fmt(mx, 1)} | {h['turn_steps_over_cap_non_teleport']} | {h['turn_excluded_teleport']} | "
-                   f"{h['turn_excluded_over_60deg']} | {h['turn_steps_without_position']} | "
+                   f"{h['turn_excluded_over_60deg']} | {h['turn_excluded_respawn']} | {h['turn_steps_without_position']} | "
                    f"{'PASS' if ok else ('**FAIL**' if ok is False else 'n/a')} |")
     out += ["", "| arm | turn steps over 60 deg excluded | ttfs fired | never fired | died in window | episode ended in window | "
             "aim err to crosshair-nearest (mean of group means) | n groups |", "|---|---|---|---|---|---|---|---|"]

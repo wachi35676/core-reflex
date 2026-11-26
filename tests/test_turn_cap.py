@@ -79,3 +79,23 @@ def test_rows_without_a_stream_fall_back_to_the_old_rule():
     r = {"a": 1, "a1": 1, "dy": 20.0, "dp": 0.0, "pe": 0, "mv": 0, "f": 0}
     h = S.human_readings([[r]])
     assert h["turn_steps_without_position"] == 1 and h["turn_excluded_teleport"] == 0
+
+
+def dead():
+    return {"a": 0, "a1": 0, "pe": 0, "mv": 0, "f": 0}
+
+
+def test_respawn_step_with_a_game_set_view_is_excluded_and_a_normal_row_is_not():
+    # dead row, then the first alive step: the game set the view (25 deg yaw, under the 60 deg rule, no teleport)
+    resp = row(25.0, 0.0, 3.0)
+    normal = row(10.0, 0.0, 3.0)
+    h = S.human_readings([[row(5, 0, 3.0), dead(), resp, normal]])
+    assert h["turn_excluded_respawn"] == 1 and h["turn_excluded_over_60deg"] == 0 and h["turn_excluded_teleport"] == 0
+    assert h["turn_speed_dps"]["all"]["n"] == 2                      # the first row and the normal row after the respawn
+    assert h["turn_speed_dps"]["all"]["max"] <= 400.0
+    # the first row of an episode follows no dead step and is kept
+    assert S.respawn_flags([row(5, 0, 3.0), row(5, 0, 3.0)]) == [False, False]
+    # a flagged restart step is excluded too
+    r2 = row(25.0, 0.0, 3.0)
+    r2["rs"] = 1
+    assert S.respawn_flags([row(5, 0, 3.0), r2]) == [False, True]
