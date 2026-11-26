@@ -70,6 +70,15 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["rexuiz_nexuiz_classic"] = {
+    # Rexuiz (Nexuiz Classic, DarkPlacesRM, adapter engineer lane, 2026-11-26). The adapter keeps USERDIR, PORT_BLOCK, GAME_UDP_PORT and XVFB_DISPLAY as module constants, so the lane sets all four.
+    # TCP 46180..46197 for the hook (find_free_port takes [lo, hi)), UDP 46199 for the game's listen server, Xvfb display 459. Lane of ADAPTER-STATUS.md (block 46180..46199).
+    # Deathmatch: bots respawn and the agent respawns on a fresh fire press (ADAPTER.md section 6), so it is not one life and restart is OFF.
+    "dev": tuple(range(475900, 475920)), "launch_seed": None, "root": Path(r"D:/fps-slr/core-games-2026-11-26/rexuiz_nexuiz_classic"),
+    "lane": {"USERDIR": "/tmp/ufa-R64445-home", "PORT_BLOCK": (46180, 46198), "GAME_UDP_PORT": 46199, "XVFB_DISPLAY": 459},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(475920, 475926)), "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +132,28 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # Rexuiz (Nexuiz Classic, DarkPlacesRM) on the contract 1.4 code of adapters14.rexuiz_nexuiz_classic (move_state only, built beside the shipped adapter, which has no c14.py). The shipped progs (inside rexuiz.pk3), the clean hooked
+    # engine rexuiz-ufa-sdl and the pk3 files the game loads for aggressor are hash pinned in the WSL tree /root/ufa-R64445-run that the adapter always uses. The rollout and h20 progs builds and the h20 engine are refused by hash
+    # (bugs/ROLLOUT-RECORD-2026-11-08.md). Every bug selector the shipped adapter reads (progs_dir, engine, item_list, ufa_bugs) is refused as a config key. The hook only rebuild 23a724b9 is byte identical to the shipped progs and is not refused.
+    "rexuiz_nexuiz_classic": {
+        "family": "Quake engine", "block": 475900, "wsl": True,
+        "adapter_module": "adapters14.rexuiz_nexuiz_classic",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"wsl": {"/root/ufa-R64445-run/rexuiz-ufa-sdl": "145933747f771066788247a021df28e4c89a437bcb981d84b8e63574d5e8272a",
+                                "/root/ufa-R64445-run/data/rexuiz.pk3": "5d5d90345e5e9b0dd793d6cdac2e50320fe4dbd66db68804d731045a3bba49e6",
+                                "/root/ufa-R64445-run/data/rexuiz-data.pk3": "5d8de6594cff0db12d144af1861fe1b66bbf7560a36d80044c633949d6896ce4",
+                                "/root/ufa-R64445-run/data/common-spog.pk3": "d098b071c88447914ec6e9f17f8b57327399e91b011699d20a39e6452949780c",
+                                "/root/ufa-R64445-run/data/rexuiz-base-maps.pk3": "4130d04a3379222e66b47bda517adb44a08ef0c209c2e59432e4560ce56337e3"}},
+        "refuse_hashes": {
+            "ea0576dc76a9ec96ff181ea1bf10a2c6918fd79b99d7fc1273efb6e6857e94aa": "h20 engine with the item list (bugs/h20-2026-11-10, /root/ufa-R64445-h20-build/darkplaces-rm-sdl)",
+            "8bbc6509a169677af2d5e085ffb640e9fd531f79369aceee2f429861b292661b": "patched progs.dat (rollout1108-patched)",
+            "899b94a3c17d31b38ea664e2db2fab3fa510fcf53003c1751bad938dd1b03442": "sabotage progs.dat (rollout1108-sabotage)",
+            "00c167f3caa0616b78633fcceee8d5c704a514a1232538d9423d9f9945a03a47": "h20 patched progs.dat (h20-1110-h20patched)",
+            "36f7c32015f7f74598bc195b20a8f9f12c285c127e06d096b8b2173e3a7d6138": "h20 sabotage progs.dat (h20-1110-h20sabotage)"},
+        "refuse_config_keys": ("progs_dir", "engine", "item_list", "ufa_bugs", "bug_obs", "claim_items", "src_root", "layer_inputs", "rt", "bugs_bits", "binary", "data_dir"),
+        "progs_sha256_must_be_none": True,
+        "source": "adapters14.rexuiz_nexuiz_classic over ufa/adapters/rexuiz_nexuiz_classic (shipped progs in rexuiz.pk3, clean hooked engine 14593374 in /root/ufa-R64445-run, no bug build, no item list)"},
 }
 
 

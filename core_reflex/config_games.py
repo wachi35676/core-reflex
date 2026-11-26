@@ -243,9 +243,21 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+REXUIZ = GameConfigV3W(
+    name="rexuiz_nexuiz_classic",
+    # Game facts only (adapter engineer, 2026-11-26). Provisional, adapter engineer; the reflex worker owns the final values. Every behaviour field stays at its default.
+    units_per_m=38.333,                 # the shipped player box is PL_MIN -24 to g_player_maxsz 45 (rexuiz.pk3 rexuiz-extra.cfg line 3944) = 69 units tall (ufa/adapters/rexuiz_nexuiz_classic/ADAPTER.md section 8). The adapter's 32 units
+                                        # per metre would make the body 2.16 m, so, as for Nexuiz and Xonotic, the body is read as 1.8 m: 69 / 1.8 = 38.333 units per human metre
+    eye_height_default=35.0,            # adapter eye_height 35 standing (the obs sends eye_height_now = edict view_ofs z every step, 15 crouched)
+    aim_height=10.5,                    # adapter TARGET_HEIGHT: the centre of the player box above the edict origin (-24..45)
+    move_speed_u_s=320.0,               # sv_maxspeed has no shipped setting (no cfg in rexuiz.pk3 sets it), so the DarkPlacesRM default 320 applies (sv_main.c:145); not measured in play
+    target_halfwidth_m=0.417,           # g_player_maxsxy 16 (rexuiz-extra.cfg line 3945) is the half width, 16 units = 0.417 human m (16 / 38.333)
+    mag_size=0.0,                       # ammo_mag is null for the start weapons (ADAPTER.md section 2, reload row); only magazine weapons report a clip
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "rexuiz_nexuiz_classic": REXUIZ}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -306,10 +318,18 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_rexuiz_nexuiz_classic(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Rexuiz block alone, canonical JSON (like param_hash_cube1, it does not move when another game's block changes)."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "rexuiz_nexuiz_classic": dataclasses.asdict(REXUIZ)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "rexuiz_nexuiz_classic": ("param_hash_rexuiz_nexuiz_classic", param_hash_rexuiz_nexuiz_classic)}.get(game)
     return None if fn is None else (fn[0], fn[1]())
