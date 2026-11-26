@@ -167,3 +167,24 @@ def test_low_priority_only_breaks_ties(gate, monkeypatch):
     g.record_peak("z", 50.0, None, None)                                          # that normal waiter cannot fit
     assert g.acquire(lambda m: None, game="x", **Q)["others_held"] == 0         # so the low one goes at once
     g.release()
+
+
+def test_observed_peak_rules(gate):
+    """Gate 2.6: an observed peak needs two full slots, never comes from a WSL tree, takes the max x1.25 + 0.25, capped at the default."""
+    o = gate / "observed"
+    o.mkdir()
+    f = o / "x.jsonl"
+    row = lambda slot, pk, held, final=True, wsl=False: json.dumps({"slot": slot, "peak_gib": pk, "held_s": held, "final": final, "wsl": wsl})
+    f.write_text(row("a", 1.0, 600) + "\n")
+    assert g.game_peak_gib("x")[0] == g.DEFAULT_PEAK_GIB                      # one full slot only
+    f.write_text(row("a", 1.0, 600) + "\n" + row("b", 1.2, 100) + "\n")
+    assert g.game_peak_gib("x")[0] == g.DEFAULT_PEAK_GIB                      # second slot too short
+    f.write_text(row("a", 1.0, 600) + "\n" + row("b", 1.2, 900) + "\n" + row("c", 1.6, 30, final=False) + "\n")
+    pk, src = g.game_peak_gib("x")
+    assert pk == 2.25 and src.startswith("observed")                           # max 1.6 x 1.25 + 0.25, an unfinished reading counts
+    f.write_text(row("a", 1.0, 600) + "\n" + row("b", 1.2, 900, wsl=True) + "\n")
+    assert g.game_peak_gib("x")[0] == g.DEFAULT_PEAK_GIB                      # a WSL tree undercounts: never used
+    f.write_text(row("a", 5.0, 600) + "\n" + row("b", 1.2, 900) + "\n")
+    assert g.game_peak_gib("x")[0] == g.DEFAULT_PEAK_GIB                      # capped at the default
+    g.record_peak("x", 0.5, None, None)
+    assert g.game_peak_gib("x")[0] == 0.5                                       # an exclusive measurement wins

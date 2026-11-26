@@ -36,7 +36,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-GATE_VERSION = "gate-2.5-per-game-2026-11-26"
+GATE_VERSION = "gate-2.6-per-game-2026-11-26"
 GIB = 1024 ** 3
 GATE_DIR = Path(os.environ.get("CORE_GATE_DIR", r"D:\fps-slr\core-gate"))
 DEFAULT_PEAK_GIB = 4.0
@@ -130,10 +130,39 @@ def game_peak_gib(game: str, config_hash: str | None = None) -> tuple[float, str
     e = load_ledger().get(game) or {}
     pk = e.get("peak_gib")
     if pk is None:
+        obs = observed_peak_gib(game)
+        if obs is not None:
+            return obs
         return DEFAULT_PEAK_GIB, "default (not measured)"
     if config_hash and e.get("config_hash") and e["config_hash"] != config_hash:
         return DEFAULT_PEAK_GIB, f"default (measured peak void: config {e['config_hash'][:8]} is not {config_hash[:8]})"
     return float(pk), f"measured {e.get('measured_at', '?')}"
+
+
+OBS_MIN_SLOTS = 2          # finished slots needed before an observed peak is used
+OBS_MIN_HELD_S = 300.0     # each held at least this long (a real run, not a smoke that died)
+OBS_FACTOR, OBS_PAD_GIB = 1.25, 0.25
+
+
+def observed_peak_gib(game: str) -> tuple[float, str] | None:
+    """Gate 2.6 (H491): the peak seen by drivers/gate_peak_watch.py, the largest private bytes sum over a holder's Windows process tree,
+    used only when there is no exclusive measurement. Only Windows native trees count (a tree with wsl.exe undercounts, its memory sits in
+    the WSL VM, so such a game keeps the default). Needs OBS_MIN_SLOTS finished slots held OBS_MIN_HELD_S or longer. Uses the largest
+    reading seen at all (finished or not) times OBS_FACTOR plus OBS_PAD_GIB, never above DEFAULT_PEAK_GIB. A reading that rises raises it
+    at once."""
+    f = GATE_DIR / "observed" / f"{game}.jsonl"
+    try:
+        rows = [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines() if x.strip()]
+    except (OSError, ValueError):
+        return None
+    if not rows or any(r.get("wsl") for r in rows):
+        return None
+    full = {r.get("slot") for r in rows if r.get("final") and float(r.get("held_s") or 0) >= OBS_MIN_HELD_S}
+    if len(full) < OBS_MIN_SLOTS:
+        return None
+    top = max(float(r.get("peak_gib") or 0) for r in rows)
+    pk = min(DEFAULT_PEAK_GIB, round(top * OBS_FACTOR + OBS_PAD_GIB, 3))
+    return pk, f"observed {top:.2f} GiB max over {len(full)} full slots (x{OBS_FACTOR} + {OBS_PAD_GIB})"
 
 
 def record_peak(game: str, peak_gib: float, solo_sps: float | None, config_hash: str | None, note: str = "") -> None:
