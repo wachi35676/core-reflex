@@ -245,14 +245,31 @@ CUBE1 = GameConfigV3V(
 
 REXUIZ = GameConfigV3W(
     name="rexuiz_nexuiz_classic",
-    # Game facts only (adapter engineer, 2026-11-26). Provisional, adapter engineer; the reflex worker owns the final values. Every behaviour field stays at its default.
+    # Game facts from the adapter engineer, finished by the game worker (2026-11-26). Every value has a one line reason; none comes from a hit count.
     units_per_m=38.333,                 # the shipped player box is PL_MIN -24 to g_player_maxsz 45 (rexuiz.pk3 rexuiz-extra.cfg line 3944) = 69 units tall (ufa/adapters/rexuiz_nexuiz_classic/ADAPTER.md section 8). The adapter's 32 units
                                         # per metre would make the body 2.16 m, so, as for Nexuiz and Xonotic, the body is read as 1.8 m: 69 / 1.8 = 38.333 units per human metre
     eye_height_default=35.0,            # adapter eye_height 35 standing (the obs sends eye_height_now = edict view_ofs z every step, 15 crouched)
     aim_height=10.5,                    # adapter TARGET_HEIGHT: the centre of the player box above the edict origin (-24..45)
-    move_speed_u_s=320.0,               # sv_maxspeed has no shipped setting (no cfg in rexuiz.pk3 sets it), so the DarkPlacesRM default 320 applies (sv_main.c:145); not measured in play
+    band_m=(3.0, 18.0),                 # a person closes up beyond 18 m and backs off only inside 3 m: the band of Xonotic, the same Quake family arena shooter (human metres)
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=400.0,               # g_maxspeed 400 (rexuiz-extra.cfg line 3628 in rexuiz.pk3, "maximum speed a player can accelerate to when on ground"). The adapter note said 320 (the engine default, not
+                                        # measured). Measured on the adapt-smoke coach arm: realised horizontal vel median 389.5 and p90 406.5 u/s over 3 straight forward steps on level ground (28 steps), so 400 is the game's own value
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
     target_halfwidth_m=0.417,           # g_player_maxsxy 16 (rexuiz-extra.cfg line 3945) is the half width, 16 units = 0.417 human m (16 / 38.333)
-    mag_size=0.0,                       # ammo_mag is null for the start weapons (ADAPTER.md section 2, reload row); only magazine weapons report a clip
+    ticks_per_step=4.0,                 # one step is 4 engine frames (extra.frames_per_step 4) and the server v_angle the obs reads trails the client by one frame (ADAPTER.md section 4), so one quarter of the last look
+                                        # is unseen. Measured on the adapt-smoke coach arm (253 step pairs, analysis/ticks_check.py): realised dy = 0.788 x look this step + 0.240 x look last step, which is 4 ticks (0.75, 0.25)
+    next_weapon_on_empty=True,          # next_weapon is impulse 10 (weapon_next): it cycles the carried weapons, so the reflex can leave an empty or skipped gun
+    mag_size=0.0,                       # ammo_mag is null for the start weapons (ADAPTER.md section 2, reload row); only magazine weapons report a clip, and reload is not a declared action
+    reload_frac=0.0,
+    skip_weapons=("grenade_launcher", "rocket_launcher", "porto", "hook", "tuba", "fireball"),
+                                        # names from adapter.py WEAPONS (qcsrc/common/weapon.qh). The grenade and rocket launchers are lobbed or slow splash weapons that need a lead and an arc the reflex does not
+                                        # compute and that hurt the shooter at close range (the Xonotic rule), the porto, hook and tuba do no damage, the fireball is a slow splash. The laser, shotgun, uzi, nex, electro, crylink and hagar are fired
+    melee_weapons=(),                   # no melee weapon in the loadout (the melee slot is never held in the smoke)
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    hit_drop_min=1.0,                   # health above 100 rots (a spawn gives 150): on the adapt-smoke coach arm 325 of 338 health drops were under 1 point (0.10 to 0.2 a step) and the smallest real damage_taken from a player was 10.0
+                                        # (random arm: 247 of 278 under 1, the smallest real 10.0). The frozen rule reads every drop as a blow, as Xonotic did, so only a drop of more than 1 point is a hit
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
