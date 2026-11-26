@@ -246,7 +246,7 @@ ALIEN_ARENA = GameConfigV3X(
     fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
     target_halfwidth_m=0.514,           # player box half width 16 units (mins/maxs x and y -16..16) = 0.514 human m. 16.1 deg at 3 m, 4.9 deg at 10 m
     ticks_per_step=1e9,                 # the hook divides the step's look over its 13 or 14 ticks and adds one share per tick, and the obs is read after the last tick (ADAPTER.md sec 8: realised 5.07 deg
-                                        # for 5.0, only the 16 bit angle rounding), so no tick is unseen. 1e9 turns the 1/ticks lag term off. To be measured on the smoke streams before any count is read
+                                        # for 5.0, only the 16 bit angle rounding), so no tick is unseen. 1e9 turns the 1/ticks lag term off. Measured on it0 (analysis\ticks_check.py, 28,875 reflex_v3 pairs): realised dy = 0.9999 x look this step + 0.0000 x look last step
     next_weapon_on_empty=True,          # next_weapon is the game's own Cmd_WeapNext_f: it cycles the carried weapons, so the reflex can leave an empty or skipped gun
     mag_size=0.0, reload_frac=0.0,      # no magazine and no reload action in Alien Arena (ammo_mag is always null)
     skip_weapons=("weapon_rocketlauncher", "weapon_smartgun", "weapon_flamethrower", "weapon_minderaser"),
