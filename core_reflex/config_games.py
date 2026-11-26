@@ -45,6 +45,13 @@ class GameConfigV3X(GameConfigV3C):
     hit_drop_min: float = 0.0              # a health drop of at most this much in one step is not a hit (no turn toward it). 0 = any drop is a hit (the frozen rule)
 
 
+@dataclass(frozen=True)
+class GameConfigV3V(GameConfigV3C):
+    """GameConfigV3C plus the original Cube feature. A further subclass, so asdict() of every earlier game config (and every frozen game hash) is unchanged."""
+    vel_scale: float = 1.0                 # factor from the observation's self.vel to game units per second. 1.0 = obs vel already is units per second (every earlier game). Cube 2005 reports the engine's
+                                           # dimensionless vel (1.0 = full maxspeed), so its scale is the player maxspeed of 22 units per second
+
+
 DUST_CORRIDOR = GameConfigV3G(
     name="dust_corridor",
     units_per_m=1.0,                    # adapter: metres
@@ -196,8 +203,37 @@ XONOTIC = GameConfigV3X(
                                         # were turn_hit (344 runs, mean 32 steps, longest 264). A person feels a blow, not the slow rot: only a drop of more than 1 health point in a step is a hit (469 real damage drops, 467 of them over 2, the smallest 1.2)
 )
 
+CUBE1 = GameConfigV3V(
+    name="cube",
+    units_per_m=2.1667,                 # the shipped player box is eyeheight 3.2 plus aboveeye 0.7 = 3.9 units tall (clientgame.cpp newdynent), read as a 1.8 m body: 3.9 / 1.8 = 2.1667 units per human metre
+                                        # (the adapter says 2.17). Every metre figure below is a body scaled human metre. The adapter's caps declare units_per_m 2.17, the layer reads that one, angles do not depend on the scale
+    eye_height_default=3.2,             # player eyeheight, constant (no crouch in Cube 2005); the obs sends eye_height_now every step (0.2 when dead)
+    aim_height=1.95,                    # adapter TARGET_HEIGHT: the box centre of a bscale 10 monster above its feet (eyeheight 2.0 + aboveeye 1.9, halved), inside every monster type's box
+    band_m=(3.0, 12.0),                 # small maps and a spawn shotgun: a person closes up beyond about 12 m and backs off only inside 3 m (the starting band of the tight map games)
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=22.0,                # the player's maxspeed in units per second (clientgame.cpp newdynent maxspeed 22, physics.cpp moveplayer speed = curtime/1000 x maxspeed): about 10 body scaled human m/s
+    vel_scale=22.0,                     # the obs self.vel is the engine's own dimensionless vel (physics.cpp moveplayer: vel is blended toward the unit key direction and the frame displacement is vel x
+                                        # curtime/1000 x maxspeed), so 1.0 is full speed, not 1 unit per second. Measured on the it0 streams (9,372 alive step pairs): displacement / 0.1333 s / mean vel read
+                                        # 21.9 to 22.2 at the 70th to 90th percentile (the lower ratios are a body held against a wall, vel stays up while the position does not). The reflex own motion term and the speed
+                                        # readings multiply the obs vel by this to get units per second (config vel_scale, 1.0 for every other game)
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.508,           # the hit box is a square of half width radius 1.1 units for a bscale 10 monster (clientgame.cpp radius 1.1, monster.cpp radius x bscale/10, weapon.cpp intersect) = 0.508 human m
+    ticks_per_step=1e9,                 # no unseen tick: the hook adds one eighth of the look before each of the 8 frames and the obs is read after the last one. Measured on the connection smoke before any
+                                        # development number was counted (analysis/ticks_check.py, group 470900): realised dy = 1.0000 x look this step + -0.0000 x look last step over 1,938 step pairs of reflex_v3,
+                                        # and 1.0000 and 0.0000 over 448 pairs of the coach. 1e9 turns the 1/ticks lag term off, as for World of Padman
+    next_weapon_on_empty=True,          # next_weapon is the game's own selectgun(): the first other gun with ammo, else the fist, so the reflex can leave an empty or skipped gun
+    mag_size=0.0, reload_frac=0.0,      # one ammo pool per gun, no magazine and no reload action in Cube
+    skip_weapons=("rocketlauncher",),   # the rocket is a projectile with splash (RL_DAMRAD) that needs a lead and a lob the reflex does not compute and that hurts the shooter close up
+    melee_weapons=("fist",),            # the fist reports ammo 1 forever (the game keeps ammo[GUN_FIST] = 1), so it is named and fired only inside melee_range_m
+    melee_range_m=1.5,                  # the punch reaches 3 units from the eye (weapon.cpp shoot, punch range) plus the 1.1 unit radius of the target: about 1.4 to 1.9 human m
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
-                                         "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC}
+                                         "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
+                                         "cube": CUBE1}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -249,10 +285,19 @@ def param_hash_xonotic(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the original Cube (slug cube, 2005) block alone, canonical JSON. Named cube1 because param_hash_cube is the Cube 2
+    Sauerbraten hash (90213bfb), which stays untouched. Like param_hash_xonotic() it does not move when another game's block is developed, so it is the hash
+    FREEZE-CUBE1.json pins."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "cube": dataclasses.asdict(CUBE1)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
-    no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic."""
+    no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
     return None if fn is None else (fn[0], fn[1]())
