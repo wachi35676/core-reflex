@@ -243,9 +243,22 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+VORTEX_ARENA = GameConfigV3W(
+    name="vortex_arena",
+    # provisional, adapter engineer; the reflex worker owns the final values. Game facts only, every behaviour field stays at its default.
+    units_per_m=38.333,                 # the player hull is -24..+45 = 69 units tall (game/net/NetGame.cs:459 HullMins/HullMaxs). Read as a 1.8 m body, as for the other Quake games: 69 / 1.8 = 38.33 units per human metre
+                                        # (the game's own metre is 1 qu = 0.0254 m, which would make the body 1.75 m, DamageTextLayer.cs)
+    eye_height_default=35.0,            # NetGame.cs:456 EyeHeight 35 above the box origin standing (20 crouched); the obs sends eye_height_now every step
+    aim_height=10.5,                    # adapter target_height: the box centre above pos (mins z -24, maxs z 45), measured in the shipped smoke (extra.target_chest_above_pos)
+    target_halfwidth_m=0.417,           # hull half width 16 units (NetGame.cs:459) / 38.33 units per human metre
+    move_speed_u_s=360.0,               # sv_maxspeed 360 (MovementParameters.cs:238, physicsX.cfg), the forward key; to be checked on the smoke stream
+    ticks_per_step=9.6,                 # the lockstep: 72 Hz ticks, 9.6 per control step (adapter STEP_TICKS), the hook adds one tick of input lag (shipped smoke look probe)
+    mag_size=0.0, reload_frac=0.0,      # only the blaster is held (infinite ammo, no magazine, ammo_mag absent in the adapter caps)
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "vortex_arena": VORTEX_ARENA}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -306,10 +319,18 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_vortex_arena(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Vortex Arena block alone, canonical JSON (like param_hash_cube1, it does not move when another game's block changes)."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "vortex_arena": dataclasses.asdict(VORTEX_ARENA)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "vortex_arena": ("param_hash_vortex_arena", param_hash_vortex_arena)}.get(game)
     return None if fn is None else (fn[0], fn[1]())
