@@ -70,6 +70,15 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["openarena"] = {
+    # OpenArena 0.8.8 (N0026, ioquake3 engine, native qagame hook) lane (2026-11-26). The adapter keeps its ports in PORT_LO/PORT_HI (TCP control port, then a UDP game port inside the block, find_free_port takes [lo, hi))
+    # and XVFB_DISPLAY (screenshot only) as module constants, so the lane sets those three: 46120..46139 (the last port is the UDP game port) and display 456. Ledger lane of ADAPTER-STATUS.md.
+    # Deathmatch: bots respawn and so does the agent (a dead agent presses attack, about 1.7 s after death), so it is not one life and restart is OFF.
+    "dev": tuple(range(475600, 475620)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\openarena"),
+    "lane": {"PORT_LO": 46120, "PORT_HI": 46140, "XVFB_DISPLAY": 456},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(475620, 475626)), "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +132,44 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # OpenArena 0.8.8 (N0026) on the contract 1.4 code of adapters14.openarena (move_state only, built beside the shipped adapter, which has no c14.py). The clean hooked runtime /root/ufa-N0026/rt (WSL) is hash pinned:
+    # the server engine oa_ded.x86_64, the contract 1.3 hook module baseoa/qagamex86_64.so (no bug guard code in it, rebuilt 2026-11-06 19:00) and the nine pk3 data files the engine loads. Every build selector the shipped
+    # adapter reads (rt, home, ufa_bugs) and the other bug and build keys are refused as config keys, and the bug work's builds and the superseded pre 1.3 hook module are refused by hash.
+    "openarena": {
+        "family": "ioquake3", "block": 475600, "wsl": True,
+        "adapter_module": "adapters14.openarena",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"wsl": {
+            "/root/ufa-N0026/rt/oa_ded.x86_64": "a2c573fb51e8ed88046a75d63b43ff25d6854474955c62d1722e0018251510b7",
+            "/root/ufa-N0026/rt/baseoa/qagamex86_64.so": "3adddff5b36a8370c5081ea7244e317eb20288bab5de7cd5a6cbbee48442ccb5",
+            "/root/ufa-N0026/rt/baseoa/pak0.pk3": "5bf50ed038fe8098f32e2e9bec7184a763ae2030c8feccef1e8448f6bd7d027f",
+            "/root/ufa-N0026/rt/baseoa/pak1-maps.pk3": "f8723e7629ac33f94ba025dc11de820c9ec8671c9d4d92ba2b6ba63c7fe74237",
+            "/root/ufa-N0026/rt/baseoa/pak2-players-mature.pk3": "b54e8e6cefdad8b7d3ceb4d10669e6393f205e007116538bd45c19bfdcb80bd8",
+            "/root/ufa-N0026/rt/baseoa/pak2-players.pk3": "5021d10cc90ff29158c1750120b8fe0f036c1f20f030a86803313367ca6e3757",
+            "/root/ufa-N0026/rt/baseoa/pak4-textures.pk3": "aa0a8f59fbb0847e9160f05f2e357bcb1acb66b2b95eb5b68f6302ce9ed78e3c",
+            "/root/ufa-N0026/rt/baseoa/pak5-TA.pk3": "17f6657d9e59e1afc2333474483786e9b2f9f530855d3bb36428780781fe54aa",
+            "/root/ufa-N0026/rt/baseoa/pak6-misc.pk3": "71ea57f8bfba366086ca8ee21d7d5e82d90ab0c16fbe66dc5a8f7636f8762687",
+            "/root/ufa-N0026/rt/baseoa/pak6-patch085.pk3": "d310556375fab08af683e7ea17db319e08d2d11d0ef72972a48e62021aabf239",
+            "/root/ufa-N0026/rt/baseoa/pak6-patch088.pk3": "c1e1c98f088eb9cb6236f5ca5c0303fa6c9f378e6a235491c3cff3b7d52dc5ed"}},
+        "refuse_hashes": {
+            "bced844271237e890d6144ff6a03c8b8bac70793472f69640bf67ae776212a22": "pre 1.3 hook module (pass 3 build, default12 and rt_hook12_backup), superseded",
+            "14e3a1d9b5215bf9c930c84b1e5a0bf35a08b477f19ae0a6a6e51596d0714ec0": "pre pass 3 hook module (qagame.prepass3.so)",
+            "b53355d54c5b1983950a50a6f90bd02a926a9334c7e45f0c812e6f76ba914c1b": "bug work hook build (bugs/hook)",
+            "23beba307f921bf64fd5f2f57a25ce431b273592df9555fbedbf54c5dc243720": "bug work hook prefix build (bugs/hook_prefix)",
+            "0dd3771e4e2d81667626121ddf7e24a49ae5fe0be68fec63ce16460b351a017f": "bug work patched build (bugs/patched)",
+            "e94b232e9d852f69508d64a7355f9ebe61365cd68492180987a1148442a3d310": "bug work patched prefix build (bugs/patched_prefix)",
+            "533a40642e8986c3918ed556aa934ce9443b4f512889c8800885367e40659f72": "bug work sabotage build (bugs/sabotage)",
+            "dea29d48f0b42fcf114ab304f23f802d7d7786daab1e8852219a522e65f86349": "bug work sabotage prefix build (bugs/sabotage_prefix)",
+            "dcd0faf550a4c5f87901846895af65c92b1f26fefd81d622a5e4da45c4a53749": "gates 2026-11-07 hook build (bugs/gates1107-hook)",
+            "b062e3efc177eec361529d22b38c71898f6d6a8976f94571ce13528bbe0f56fc": "gates 2026-11-07 patched build (bugs/gates1107-patched)",
+            "b5b5c176dd2288e92416da435ffe966f1dd49f53e4f0492a4d346066c27305a5": "gates 2026-11-07 sabotage build (bugs/gates1107-sabotage)",
+            "401302c49293527b5b64fc8ff3f3fe04fd3845b806730d4d156fa9e8c08ed468": "gates 2026-11-07b hook build (bugs/gates1107b-hook)",
+            "67bc5496825e19c41a034ce159c656d9c9077e2993b3e3622d48a690055c1b0e": "gates 2026-11-07b measurement build (bugs/gates1107b-meas)",
+            "54eb51bca17cd496a6ee248692864d3c8083ec6674145c42dd837d5c1e7c18be": "gates 2026-11-07b patched build (bugs/gates1107b-patched)",
+            "2c80d3cf09bc0ec51d89076a4b36dd4afddaed7c26651027ea48d2631f4eca2b": "gates 2026-11-07b sabotage build (bugs/gates1107b-sabotage)"},
+        "refuse_config_keys": ("rt", "home", "ufa_bugs", "argv_prefix", "cfg_extra", "client_argv_prefix", "bug_obs", "claim_items", "item_list", "src_root", "layer_inputs", "engine", "binary", "bin_dir", "progs_dir", "data_dir", "work_src", "extra_env", "bugs_bits"),
+        "source": "adapters14.openarena over ufa/adapters/openarena (clean 1.3 hook module 3adddff5 and engine a2c573fb in /root/ufa-N0026/rt, nine pk3 files, no bug build)"},
 }
 
 
