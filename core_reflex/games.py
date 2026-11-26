@@ -70,6 +70,16 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["audioquake"] = {
+    # AudioQuake (R00305, ZQuake engine, AGRIP QuakeC on the Open Quartz data) lane (2026-11-26). The adapter keeps PORT_BLOCK and XVFB_DISPLAY as module constants (default TCP 40120..40139 and display 306),
+    # so the lane sets the two: TCP 45180..45199 (find_free_port takes [lo, hi), the hook listens inside WSL), Xvfb display 408. Ledger lane of PORTS-LEDGER-CORE.md, free on 2026-11-26 (ss -ltnu and
+    # /tmp/.X11-unix in WSL show only X0). The client UDP socket stays on 27001, outside the lane (ADAPTER.md section 6, ISSUES-AUDIOQUAKE.md). Opponents are the game's own shipped bots (bots_padclients 4).
+    # The agent respawns when it presses fire, jump or use (the shipped QuakeC rule), so it is not one life and restart is OFF.
+    "dev": tuple(range(471600, 471620)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\audioquake"),
+    "lane": {"PORT_BLOCK": (45180, 45200), "XVFB_DISPLAY": 408},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(471620, 471626)), "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +133,26 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # AudioQuake (R00305, ZQuake) on the contract 1.4 code of adapters14.audioquake (move_state only, built beside the shipped adapter, which has no c14.py). The clean hooked engine zquake-glx AND the QuakeC
+    # qwprogs.dat the engine loads under deathmatch (pr_edict.c PR_LoadProgs; byte identical to the shipped data/oq/qwprogs.dat and to the bug work's "hook only" progs) are hash pinned here. Every bug selector the
+    # shipped adapter reads (engine, data_dir, bugs_bits, ufa_bugs, item_list) is refused as a config key, and the rollout and h20 builds are refused by hash (ROLLOUT-RECORD-2026-11-08.md).
+    "audioquake": {
+        "family": "Quake engine", "block": 471600, "wsl": True,
+        "adapter_module": "adapters14.audioquake",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"windows": {r"D:\fps-slr\adapters\work\R00305\zquake\release-x86_64\zquake-glx":
+                                    "9c33195ee2be6773da4f328c526cfb04ee73dc6a63173d39f734cab3e738be28",
+                                    r"D:\fps-slr\adapters\work\R00305\data\oq\qwprogs.dat":
+                                    "0cdd5e7f5be431167ee9fa051a6cd52c6d1a76b4ed2fa74e588b299179ac9b38"}},
+        "refuse_hashes": {
+            "7205323ae3dfe2174ca30153d4f2b81ac4b6dd8777ea4533664e58636da29527": "h20 engine with the item list (bugs/make_h20.py)",
+            "36551fea9d67254a29a5c490a1f78b339121ce83fbc507e8af799e493d67f1e8": "patched progs (rollout 2026-11-08)",
+            "80f156eaee83ec5c81d6d361cef7f98f6d40242afc70157f10b2ecb4702307d1": "sabotage progs (rollout 2026-11-08)",
+            "b2aeb0bc89f7b2eb7b7e49cbcf54d00dec8bec15eb26c8bbbdee80a59c25be6b": "h20 patched progs",
+            "470f3b7b42f1e4489fed6ef01fc8a4a77550cebc0684e2ab4c0397ace97b54e6": "h20 sabotage progs"},
+        "refuse_config_keys": ("engine", "data_dir", "bugs_bits", "ufa_bugs", "item_list", "bug_obs", "claim_items", "src_root", "layer_inputs", "rt", "progs_dir", "binary"),
+        "source": "adapters14.audioquake over ufa/adapters/audioquake (clean hooked engine 9c33195e and shipped qwprogs 0cdd5e7f in D:/fps-slr/adapters/work/R00305, no bug build, no item list)"},
 }
 
 

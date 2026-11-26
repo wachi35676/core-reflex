@@ -242,9 +242,36 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+AUDIOQUAKE = GameConfigV3W(
+    name="audioquake",
+    # Checkpoint 1 block (2026-11-26). Values come from the adapter, the ZQuake source and the QuakeC rules, never from hits.
+    units_per_m=31.111,                 # the shipped player hull is -24..+32 = 56 units tall (the hull the server traces shots against). The adapter's 32 units per metre would make the body 1.75 m, so,
+                                        # as for Xonotic and Cube 2, the body is read as 1.8 m: 56 / 1.8 = 31.111 units per human metre. Every metre figure below is a body scaled human metre
+    eye_height_default=22.0,            # adapter eye_height: the edict view_ofs z while alive (22 above the origin, Quake has no stances); the obs sends eye_height_now every step (8 or -8 on a corpse)
+    aim_height=4.0,                     # adapter target_height: the centre of the player hull above the origin (-24..+32), the torso middle third of it. The shot is traced against that hull
+    band_m=(3.0, 12.0),                 # small close quarter maps and a spawn shotgun (agdm01 to agdm03): a person closes up beyond about 12 m and backs off only inside 3 m (the starting band of the tight map games)
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=200.0,               # the forward key gives cl_forwardspeed 200 units per second (zquake cl_input.c:327, no +speed key, no override in data/oq cfgs): 6.4 body scaled human m/s. To be checked on the smoke stream
+    vel_scale=1.0,                      # the obs self.vel is the server edict velocity in units per second (adapter ADAPTER.md section 3), so no scale. Checked with analysis/ff_check.py on the checkpoint 1 diag
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.514,           # player hull half width 16 units (-16..+16) = 0.514 human m. 16.2 deg at 3 m, 4.9 deg at 10 m
+    ticks_per_step=8.0,                 # the engine's frame order makes the server read each frame's view angle one frame late (ADAPTER.md section 10), so one eighth of the last look is unseen: the realised dy is
+                                        # 7/8 of this step's look plus 1/8 of the last. To be confirmed with analysis/ticks_check.py on the smoke stream (8 ticks as Open Quartz and Xonotic)
+    next_weapon_on_empty=True,          # next_weapon is the game's own impulse 10 (CycleWeaponCommand): it cycles the carried weapons, so the reflex can leave an empty gun or the axe
+    mag_size=0.0, reload_frac=0.0,      # Quake has no magazines and no reload (ammo_mag is null)
+    skip_weapons=("grenade_launcher",), # the grenade launcher lobs bouncing grenades that need an arc the reflex does not compute and that hurt the shooter at close range: never fired, passed over by the weapon cycle.
+                                        # The shotgun, super shotgun, nailguns, rocket launcher and lightning gun are fired (the rocket launcher is a candidate for a later iteration if its splash hurts the body)
+    melee_weapons=("axe",),             # the axe hits only at about 64 units (2 m), so it is fired inside melee_range_m and left otherwise
+    melee_range_m=2.0,
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    # hit_evade and hit_dir_cue_sd_deg stay off (ISSUES-AUDIOQUAKE.md): the sound is off in this build and the hook sends no damage direction
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "audioquake": AUDIOQUAKE}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -305,10 +332,18 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_audioquake(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the AudioQuake block alone, canonical JSON (like param_hash_cube1, it does not move when another game's block changes)."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "audioquake": dataclasses.asdict(AUDIOQUAKE)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "audioquake": ("param_hash_audioquake", param_hash_audioquake)}.get(game)
     return None if fn is None else (fn[0], fn[1]())
