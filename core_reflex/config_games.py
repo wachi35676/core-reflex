@@ -243,9 +243,31 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+LIBREQUAKE = GameConfigV3W(
+    name="librequake",
+    units_per_m=32.0,                   # Quake convention: 56 unit player hull (-24..32) read as about 1.75 m (adapter units_per_m 32.0, same as Open Quartz)
+    eye_height_default=22.0,            # Quake standing view_ofs z above origin (adapter eye_height 22.0, extra.eye_height_now follows view_ofs every step)
+    aim_height=8.0,                     # centre of the common monster hull setsize '-16 -16 -24' '16 16 40' above origin (adapter target_height 8.0)
+    band_m=(3.0, 18.0),                 # a person closes up beyond 18 m and backs off only inside 3 m: the same band as Open Quartz v3
+    fire_tol_deg=3.0,                   # cap, the same as the other games (slightly wider than the starting shotgun pellet half-spread of 2.3 deg)
+    move_speed_u_s=320.0,               # Quake / Ironwail sv_maxspeed 320 units/s (10 m/s, same as Open Quartz)
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.5,             # common monster hull half width 16 Quake units (-16..16) / 32.0 = 0.50 m
+    ticks_per_step=1e9,                 # no unseen tick: the hook adds one eighth of look on each of the 8 frames and reads v_angle after the last (ADAPTER.md look probe: 4.9988 deg on 5 deg, no first-step lag). Verified on smoke
+    next_weapon_on_empty=True,          # next_weapon sends impulse 10 (CycleWeaponCommand), cycling carried weapons with ammo so the reflex can leave an empty, skipped or melee weapon
+    mag_size=0.0, reload_frac=0.0,      # shared ammo pools, no magazines and no reload action in Quake
+    skip_weapons=("grenade_launcher", "rocket_launcher"),
+                                        # splash/lobbed projectile weapons that need a lead or arc the reflex does not compute and hurt the shooter at close range: never fired, passed over by weapon cycle
+    melee_weapons=("axe",),             # the axe reports null ammo_reserve forever (adapter WEAPONS 4096), so it is named and fired only inside melee_range_m
+    melee_range_m=2.0,                  # Quake axe reach is 64 units = 2.0 m
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "librequake": LIBREQUAKE}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -306,10 +328,18 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_librequake(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the LibreQuake block alone, canonical JSON. Does not move when another game's block is developed."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "librequake": dataclasses.asdict(LIBREQUAKE)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "librequake": ("param_hash_librequake", param_hash_librequake)}.get(game)
     return None if fn is None else (fn[0], fn[1]())

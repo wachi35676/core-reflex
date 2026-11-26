@@ -70,6 +70,15 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["librequake"] = {
+    # LibreQuake on Ironwail (UID R00045) lane, 2026-11-26. The adapter keeps PORT_BLOCK and XVFB_DISPLAY as module constants (TCP 40700..40719 and display 335 by default),
+    # so the lane sets the two. TCP 45400..45419 (find_free_port takes [lo, hi)), Xvfb display 419. Verified free 2026-11-26 with netstat (Windows), ss -ltnu (WSL) and /tmp/.X11-unix (only X0).
+    # Single player campaign with monsters (map lq_e0m6). A death restarts the map on the next fire press, so restart is OFF (not one life in GAME-ORDER).
+    "dev": tuple(range(472800, 472820)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\librequake"),
+    "lane": {"PORT_BLOCK": (45400, 45420), "XVFB_DISPLAY": 419},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(472820, 472826)), "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +132,20 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # LibreQuake (R00045, Ironwail engine in WSL) on contract 1.4 (c14.py: move_state, objective, outcome), clean hooked binary pinned here, shipped pak0/pak1 (no data_dir, no game mod, no bugs_bits, no ufa_bugs).
+    "librequake": {
+        "family": "Quake engine", "block": 472800, "wsl": True,
+        "adapter_module": "ufa.adapters.librequake.adapter",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"windows": {r"D:\fps-slr\adapters\work\R00045\ironwail\Quake\ironwail":
+                                    "ff3c1bf4769609fa34156a9647ff4215e21b9e4cb0844c1b86a29f6732fecedd"}},
+        "refuse_hashes": {
+            "8aaf6674637fe07d51a80fb09eff7573f0eb345f4200fba5ccb826eec2be8d4a": "rollout hook progs.dat, guards, nothing armed (R00045 bugs/rollout-2026-11-08/hook/lq1/progs.dat)",
+            "cae2ff179180a7c78de7511d98ff47461a40c728bf790f41e0bc4c5294df4697": "patched progs.dat (R00045 bugs/rollout-2026-11-08/patched/lq1/progs.dat)",
+            "566c4056797d4655d7e1dc1fdc28bcac8dccf485a7f893b558d9b08696ba7587": "sabotage progs.dat (R00045 bugs/rollout-2026-11-08/sabotage/lq1/progs.dat)"},
+        "refuse_config_keys": ("data_dir", "game", "bugs_bits", "ufa_bugs", "bug_obs", "src_root", "layer_inputs", "rt", "binary", "progs_dir", "engine"),
+        "source": "ufa/adapters/librequake (clean hooked ironwail ff3c1bf4 in D:/fps-slr/adapters/work/R00045/ironwail/Quake, shipped pak0/pak1, no bug build)"},
 }
 
 
