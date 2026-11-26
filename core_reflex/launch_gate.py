@@ -32,7 +32,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-GATE_VERSION = "gate-2-per-game-2026-11-26"
+GATE_VERSION = "gate-2.1-per-game-2026-11-26"
 GIB = 1024 ** 3
 GATE_DIR = Path(os.environ.get("CORE_GATE_DIR", r"D:\fps-slr\core-gate"))
 DEFAULT_PEAK_GIB = 4.0
@@ -227,11 +227,32 @@ def status() -> dict:
             "free_physical_gib": round(p, 2), "ledger": load_ledger()}
 
 
-def _refusal(game: str, peak: float, live: list[dict], newest: float, exclusive: bool, v: float, p: float) -> str | None:
+def _pending_exclusive() -> list[tuple[Path, dict]]:
+    """Live waiting memory measurements (pending-*.json). While one waits, no ordinary slot is granted, so the machine drains for it."""
+    out = []
+    for p in sorted(GATE_DIR.glob("pending-*.json")):
+        try:
+            rec = json.loads(p.read_text())
+        except (OSError, ValueError):
+            continue
+        if _live(rec):
+            out.append((p, rec))
+        else:
+            try:
+                p.unlink()
+            except OSError:
+                pass
+    return out
+
+
+def _refusal(game: str, peak: float, live: list[dict], newest: float, exclusive: bool, v: float, p: float,
+             pending: int = 0) -> str | None:
     if exclusive and live:
         return f"exclusive measurement needs the machine alone, {len(live)} games run"
     if any(r.get("exclusive") for r in live):
         return "a game memory measurement holds the machine alone"
+    if pending and not exclusive:
+        return "a game memory measurement is waiting for the machine to drain"
     led = load_ledger()
     caps = [int((led.get(game) or {}).get("max_concurrent") or 0)] + [int((led.get(r.get("game")) or {}).get("max_concurrent") or 0) for r in live]
     caps = [c for c in caps if c > 0]
@@ -262,6 +283,11 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
     peak, src = game_peak_gib(game, config_hash)
     t0 = time.time()
     last = ""
+    pend = None
+    if exclusive:                                       # announce the wait, so ordinary grants stop and the machine drains (no starvation)
+        pend = GATE_DIR / f"pending-{me}-{created}.json"
+        pend.write_text(json.dumps({"pid": me, "created": created, "game": game, "at_text": time.strftime("%F %T")}))
+        atexit.register(lambda: pend.exists() and pend.unlink())
     while True:
         why = None
         # CPU first, outside the mutex (it takes a window of seconds), then the memory and slot check under the mutex
@@ -281,8 +307,10 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
                         except OSError:
                             pass
                 v, p = memory_gib()
-                why = _refusal(game, peak, live, newest, exclusive, v, p)
+                why = _refusal(game, peak, live, newest, exclusive, v, p, pending=len(_pending_exclusive()))
                 if why is None:
+                    if pend is not None and pend.exists():
+                        pend.unlink()
                     rec = {"pid": me, "created": created, "host": socket.gethostname(), "game": game, "tag": tag, "at": time.time(),
                            "at_text": time.strftime("%F %T"), "others_held": len(live), "others": sorted({r.get("game", "?") for r in live}),
                            "peak_gib": peak, "peak_source": src, "cpu_load": round(load, 3), "exclusive": exclusive,
