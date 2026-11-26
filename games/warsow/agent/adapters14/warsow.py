@@ -45,6 +45,19 @@ def caps_14(c: dict[str, Any]) -> dict[str, Any]:
     return mark_caps_1_4(c, claims=CLAIMS, zoom=False, drop=False, notes=NOTES)
 
 
+_NORM_TYPES = ("hit", "damage_dealt")
+
+
+def _norm_event(e: Any) -> Any:
+    """``client<n>`` target of a hit or damage_dealt event to the integer n; every other event is returned as is."""
+    if isinstance(e, dict) and e.get("type") in _NORM_TYPES:
+        t = e.get("target")
+        if isinstance(t, str) and t.startswith("client") and t[6:].isdigit():
+            e = dict(e)
+            e["target"] = int(t[6:])
+    return e
+
+
 class Warsow14Adapter(_base.WarsowAdapter):
     """The shipped adapter plus the 1.4 capabilities record, behind the fix group ``contract_1_4``."""
 
@@ -55,6 +68,11 @@ class Warsow14Adapter(_base.WarsowAdapter):
     def launch(self, seed: int, config: Mapping[str, Any] | None = None) -> None:
         self._fixes14 = enabled_groups(config)
         super().launch(seed, config)
+
+    def _to_canonical(self, st: dict[str, Any], events: list[dict[str, Any]]) -> dict[str, Any]:
+        # ISSUES-WARSOW I1 (engineer ruling 2026-11-26): the hook names event targets "client<n>", the actors carry the integer id n.
+        # Hit and damage targets become the integer id so the shared visible hit rule can match them. Nothing else is touched.
+        return super()._to_canonical(st, [_norm_event(e) for e in events])
 
     def capabilities(self) -> dict[str, Any]:
         caps = super().capabilities()
