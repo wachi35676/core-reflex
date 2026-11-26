@@ -287,6 +287,13 @@ def main(argv=None) -> int:
     from .config_v3 import param_hash_v3
 
     G.register_plan(GAME)
+    # Clean build check at launch (H496): every served file or tree must be the game's clean pin and none may be on its refusal list.
+    # Before this, the pins in PLAN_ENTRIES were checked only by the r1f drivers, never by run.py.
+    from ufa.r1f.launch_f import build_hashes as _build_hashes, build_problem as _build_problem
+    _builds = _build_hashes(GAME)
+    _why = _build_problem(GAME, _builds)
+    if _why:
+        raise SystemExit(f"refused, not the clean build: {_why}")
     trialrun.LANE.clear()
     trialrun.LANE.update(lane)
     from .config_games import ALL_CONFIGS_V3
@@ -311,7 +318,8 @@ def main(argv=None) -> int:
             done.add((r["group"], r["episode"]))
     todo = [(g, k) for g in groups for k in range(a.k) if (g, k) not in done]
     log(f"arm {a.arm}: {len(done)} done, {len(todo)} to do")
-    arm_rec = {"arm": a.arm, "launches": [], "lane": lane, "contract": "1.4", "frozen_coach": frozen_coach.hashes(),
+    arm_rec = {"arm": a.arm, "launches": [], "lane": lane, "contract": "1.4", "build_hashes": _builds, "build_check": "clean (H496)",
+               "frozen_coach": frozen_coach.hashes(),
                "param_hash": param_hash(), "param_hash_v2": param_hash_v2(), "param_hash_v3": param_hash_v3(),
                "reflex_version": a.arm.rsplit("_", 1)[-1] if a.arm.endswith(("_v1", "_v2", "_v3")) else "v1", "code_hashes": code_hashes(), "started": time.strftime("%F %T"),
                "obsguard": "not used", "mem_floor_gib": "launch gate (H481, H482)", "relaunches": 0, "launch_seed": a.launch_seed, "tmp": a.tmp}
