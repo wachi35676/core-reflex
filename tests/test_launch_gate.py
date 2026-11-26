@@ -188,3 +188,15 @@ def test_observed_peak_rules(gate):
     assert g.game_peak_gib("x")[0] == g.DEFAULT_PEAK_GIB                      # capped at the default
     g.record_peak("x", 0.5, None, None)
     assert g.game_peak_gib("x")[0] == 0.5                                       # an exclusive measurement wins
+
+
+def test_positive_limit_waits_instead_of_stopping(gate, monkeypatch):
+    """Gate 2.7: a frozen run.py's limit_s=1800 no longer stops a unit, it waits. CORE_GATE_LIMIT_S restores a limit."""
+    monkeypatch.setattr(g, "_live", lambda rec: True)
+    mem = iter([(1.0, 1.0)] * 3 + [(40.0, 30.0)] * 50)
+    monkeypatch.setattr(g, "memory_gib", lambda: next(mem))
+    t = iter([0.0, 5000.0, 9000.0, 9001.0] + [9002.0] * 50)
+    monkeypatch.setattr(g.time, "time", lambda: next(t))
+    monkeypatch.setattr(g.time, "sleep", lambda s: None)
+    assert g.acquire(lambda m: None, game="x", limit_s=1800, poll_s=0, cpu_window_s=0)["game"] == "x"
+    g.release()

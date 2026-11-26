@@ -36,7 +36,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-GATE_VERSION = "gate-2.6-per-game-2026-11-26"
+GATE_VERSION = "gate-2.7-per-game-2026-11-26"
 GIB = 1024 ** 3
 GATE_DIR = Path(os.environ.get("CORE_GATE_DIR", r"D:\fps-slr\core-gate"))
 DEFAULT_PEAK_GIB = 4.0
@@ -409,7 +409,11 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
         if why != last:
             log(f"gate: {game} waiting, {why}")
             last = why
-        if time.time() - t0 > limit_s:
+        # gate 2.7: a positive limit no longer stops a unit. Frozen run.py copies pass 1800 s, and under H490's parallel load units died
+        # after 30 minutes of waiting (identity proof, 13:36). They now wait until resources free. CORE_GATE_LIMIT_S restores a limit.
+        # limit_s == 0 (tests, one check) still returns at once.
+        eff = float(os.environ.get("CORE_GATE_LIMIT_S", "0") or 0) if limit_s > 0 else 0.0
+        if (limit_s <= 0 or eff > 0) and time.time() - t0 > (eff if limit_s > 0 else limit_s):
             raise SystemExit(f"gate: no slot for {game} in {limit_s / 60:.0f} minutes ({why}); stopping")
         time.sleep(poll_s if cpu_window_s <= 0 else min(poll_s, 5.0))
 
