@@ -78,6 +78,9 @@ GAMES["astra_floor"] = {
     "lane": {"PORT_BLOCK": (45160, 45180)}, "watch_lane": None, "blind": False,
     "test_block": tuple(range(471520, 471526)), "disclosure": None,
     "restart": {"reasons": ("death",)},
+    # Renderer proof 2026-11-26 (dev group 471509, coach k 1 and reflex_v3 k 2, 1000 steps, analysis/astra_floor_render_proof.py, dev\render\render_proof.json): the episode rows (hits, kills, deaths) and all three action
+    # files are byte identical between swiftshader and gpu, and gpu is faster (237 against 193 steps/s, mean CPU share 0.43 against 0.60). So this game draws on the graphics card (H487).
+    "render": "gpu",
 }
 
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
