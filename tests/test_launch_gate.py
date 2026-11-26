@@ -242,3 +242,17 @@ def test_low_priority_smoke_not_blocked_by_cpu_bound_waiter(gate, monkeypatch):
     (gate / "wait-8-8.json").write_text(json.dumps({"pid": 8, "created": 8, "game": "z", "since": 1.0, "prio": 0}))
     assert g.acquire(lambda m: None, game="x", limit_s=0, poll_s=0, cpu_window_s=1)["smoke_cpu_skip"] is True
     g.release()
+
+
+def test_smoke_unmeasured_peak_is_small(gate, monkeypatch):
+    """Gate 2.11 (H495): an unmeasured smoke counts 1.5 GiB, in its own check and in its grant record; a measured peak still wins."""
+    monkeypatch.setattr(g, "_live", lambda rec: True)
+    monkeypatch.setattr(g, "memory_gib", lambda: (40.0, 5.0))           # 5 GiB free: 4 + 3 would refuse, 1.5 + 3 fits
+    with pytest.raises(SystemExit):
+        g.acquire(lambda m: None, game="x", **Q)
+    monkeypatch.setenv("CORE_GATE_SMOKE", "1")
+    r = g.acquire(lambda m: None, game="x", **Q)
+    assert r["peak_gib"] == g.SMOKE_DEFAULT_PEAK_GIB and r["peak_source"].startswith("smoke default")
+    g.release()
+    g.record_peak("x", 3.0, None, None)
+    assert g.game_peak_gib("x")[0] == 3.0

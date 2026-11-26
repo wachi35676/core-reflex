@@ -37,10 +37,11 @@ import time
 from pathlib import Path
 from typing import Callable
 
-GATE_VERSION = "gate-2.10-per-game-2026-11-26"
+GATE_VERSION = "gate-2.11-per-game-2026-11-26"
 GIB = 1024 ** 3
 GATE_DIR = Path(os.environ.get("CORE_GATE_DIR", r"D:\fps-slr\core-gate"))
 DEFAULT_PEAK_GIB = 4.0
+SMOKE_DEFAULT_PEAK_GIB = 1.5   # an unmeasured connection smoke (CORE_GATE_SMOKE=1, three short episodes), gate 2.11, H495
 PHYS_MARGIN_GIB = 3.0
 VIRT_MARGIN_GIB = 4.0
 GUARD_PHYS_GIB = 3.0
@@ -360,6 +361,8 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
     me = os.getpid()
     created = _creation_time(me)
     peak, src = game_peak_gib(game, config_hash)
+    if os.environ.get("CORE_GATE_SMOKE") == "1" and not exclusive and src.startswith("default"):
+        peak, src = SMOKE_DEFAULT_PEAK_GIB, f"smoke default {SMOKE_DEFAULT_PEAK_GIB} (H495, unmeasured; {src})"   # gate 2.11
     my_cpu = observed_cpu_share(game)
     t0 = time.time()
     last = ""
