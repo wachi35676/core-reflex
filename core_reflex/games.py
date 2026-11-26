@@ -74,7 +74,7 @@ GAMES["chaosesque_anthology"] = {
     # ChaosEsque Anthology (R61943, DarkPlaces, Xonotic 2012 fork) lane (2026-11-26), the Xonotic shape: the adapter keeps USERDIR, PORT_BLOCK, GAME_UDP_PORT and XVFB_DISPLAY as module constants,
     # so the lane sets all four. Ledger lane 46000..46019 (ADAPTER-STATUS.md): TCP 46000..46018 for the hook (find_free_port takes [lo, hi)), UDP 46019, Xvfb display 450, scratch home
     # /tmp/core-chaosesque-home. Deathmatch with bots: the agent respawns on a fresh fire or jump press (the shipped join rule, ADAPTER.md section 2), so it is not documented as one life and restart is OFF.
-    "dev": tuple(range(475000, 475020)), "launch_seed": 4750009, "root": Path(r"D:\fps-slr\core-games-2026-11-26\chaosesque_anthology"),
+    "dev": tuple(range(475000, 475020)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\chaosesque_anthology"),
     "lane": {"USERDIR": "/tmp/core-chaosesque-home", "PORT_BLOCK": (46000, 46019), "GAME_UDP_PORT": 46019, "XVFB_DISPLAY": 450},
     "watch_lane": None, "blind": False, "test_block": tuple(range(475020, 475026)), "disclosure": None,
 }
