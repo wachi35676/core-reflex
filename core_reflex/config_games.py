@@ -243,9 +243,21 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+CHAOSESQUE = GameConfigV3X(
+    name="chaosesque_anthology",
+    # provisional, adapter engineer; the reflex worker owns the final values. GAME FACTS ONLY, every behaviour field is left at its default.
+    units_per_m=38.333,                 # the player box is sv_player_mins "-16 -16 -24" to sv_player_maxs "16 16 45" = 69 units tall (defaultXonotic.cfg lines 241 and 242 of the mod pk3), read as a 1.8 m body: 69 / 1.8 = 38.333, the same reading as the Xonotic block
+    eye_height_default=35.0,            # sv_player_viewoffset "0 0 35" (defaultXonotic.cfg line 240); adapter eye_height 35.0, and the obs sends eye_height_now every step (20 crouched)
+    aim_height=10.5,                    # adapter TARGET_HEIGHT: the centre of the player box above the edict origin (ADAPTER.md section 9)
+    move_speed_u_s=360.0,               # sv_maxspeed 360 (physicsX.cfg in xonotic-20121231-data.pk3; the mod pk3 sets no other value outside defaultTCE.cfg, which is not loaded). Not yet read live from the game console
+    target_halfwidth_m=0.417,           # player box half width 16 units (sv_player_mins/maxs) = 0.417 human m at 38.333 units per metre
+    ticks_per_step=8.0,                 # the adapter and hook run 8 engine frames per control step (adapter FRAMES_PER_STEP = 8, ADAPTER.md section 5); the realised look lag is the Xonotic sibling's one frame of eight, to be confirmed on the smoke stream
+    mag_size=10.0,                      # g_balance_pistol_reload_ammo 10, the shipped start pistol (rollout proofs/cvars.log, in force cvars read from the game console 2026-11-08)
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "chaosesque_anthology": CHAOSESQUE}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -306,10 +318,18 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_chaosesque(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the ChaosEsque Anthology block alone, canonical JSON (like param_hash_cube1, it does not move when another game's block changes)."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "chaosesque_anthology": dataclasses.asdict(CHAOSESQUE)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "chaosesque_anthology": ("param_hash_chaosesque", param_hash_chaosesque)}.get(game)
     return None if fn is None else (fn[0], fn[1]())

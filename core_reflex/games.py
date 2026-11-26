@@ -70,6 +70,15 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["chaosesque_anthology"] = {
+    # ChaosEsque Anthology (R61943, DarkPlaces, Xonotic 2012 fork) lane (2026-11-26), the Xonotic shape: the adapter keeps USERDIR, PORT_BLOCK, GAME_UDP_PORT and XVFB_DISPLAY as module constants,
+    # so the lane sets all four. Ledger lane 46000..46019 (ADAPTER-STATUS.md): TCP 46000..46018 for the hook (find_free_port takes [lo, hi)), UDP 46019, Xvfb display 450, scratch home
+    # /tmp/core-chaosesque-home. Deathmatch with bots: the agent respawns on a fresh fire or jump press (the shipped join rule, ADAPTER.md section 2), so it is not documented as one life and restart is OFF.
+    "dev": tuple(range(475000, 475020)), "launch_seed": 4750009, "root": Path(r"D:\fps-slr\core-games-2026-11-26\chaosesque_anthology"),
+    "lane": {"USERDIR": "/tmp/core-chaosesque-home", "PORT_BLOCK": (46000, 46019), "GAME_UDP_PORT": 46019, "XVFB_DISPLAY": 450},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(475020, 475026)), "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +132,23 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # ChaosEsque Anthology (R61943, DarkPlaces) on the contract 1.4 code of adapters14.chaosesque_anthology (move_state only, built beside the shipped adapter, which has no c14.py). The clean hooked
+    # engine chaosesque-ufa-glx and the mod pk3 that carries the shipped progs.dat (no progs_dir, nothing armed) are hash pinned here, both read in WSL on 2026-11-26. The binary is the 2026-11-04 rebuild
+    # (pitch bound pass), not the 2026-11-03 hash that ADAPTER.md section 2 still prints. The gmqcc rebuild of the shipped progs (97d0cb13, byte identical to the shipped progs) is clean content and is not refused by hash;
+    # the one other progs on disk, the bad progs probe of the rollout (f24adfd5), is. No armed progs was ever built (ROLLOUT-RECORD-2026-11-08.md section 4), so any progs_dir is refused as a config key.
+    "chaosesque_anthology": {
+        "family": "Quake engine", "block": 475000, "wsl": True,
+        "adapter_module": "adapters14.chaosesque_anthology",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"wsl": {"/root/ufa-R61943/game/chaosesque-ufa-glx": "2fc1f19a14590f906cd22a750c3f28c6b61b54c2fae13d2a42f45cf6a6ca7b05",
+                                "/root/ufa-R61943/game/data/zzzzzz999999_xmod-chaos-esque-xonotic-full_source_and_exec_binaries.pk3":
+                                "ff110b12a71da236602ef3a878aedcffb06ce1ebca05b7ce5848b7c1cfcf60b0"}},
+        "refuse_hashes": {
+            "f24adfd530211e6f91161a399c8c07214b7379c3fd3e15f44a62e2d9f182e0d8": "bad progs probe (rollout 2026-11-08, /root/ufa-R61943/bugs/rollout1108-badprogs)"},
+        "refuse_config_keys": ("progs_dir", "ufa_bugs", "bug_obs", "claim_items", "src_root", "layer_inputs", "rt", "engine", "binary", "bin_dir", "data_dir", "bugs_bits", "item_list", "extra_env", "work_src", "wrap"),
+        "progs_sha256_must_be_none": True,
+        "source": "adapters14.chaosesque_anthology over ufa/adapters/chaosesque_anthology (clean hooked engine 2fc1f19a and shipped mod pk3 ff110b12 in /root/ufa-R61943/game, no bug build, no progs_dir)"},
 }
 
 
