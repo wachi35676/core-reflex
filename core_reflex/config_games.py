@@ -243,16 +243,31 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
-OPENARENA = GameConfigV3C(
-    # provisional, adapter engineer; the reflex worker owns the final values. GAME FACTS ONLY, every behaviour field is left at its default.
+OPENARENA = GameConfigV3W(
+    # checkpoint 1 starting block (reflex worker, 2026-11-26). Game facts come from the adapter (adapter.py, ADAPTER.md), behaviour values from the model games (World of Padman, same engine
+    # family) and are named as carried over. Nothing here comes from hits. The three iteration options of GameConfigV3W (hit_evade, hit_dir_cue_sd_deg, hit_drop_min), recoil_comp_gain and far_stop_p
+    # stay at their defaults until a measured problem asks for them.
     name="openarena",
     units_per_m=32.0,                   # adapter UNITS_PER_M: the 56 unit tall player box (mins z -24, maxs z 32, g_client.c playerMins/playerMaxs) read as about 1.75 m (the World of Padman convention, same engine family)
     eye_height_default=26.0,            # DEFAULT_VIEWHEIGHT standing (bg_public.h:54, adapter EYE_HEIGHT); the obs sends eye_height_now every step (12 crouched, bg_public.h:55)
     aim_height=4.0,                     # adapter TARGET_HEIGHT: centre of the standing player box above the origin (box -24..32)
-    move_speed_u_s=320.0,               # g_speed 320 (g_main.c:247 default), forward and strafe keys are +-127 of it
+    band_m=(3.0, 15.0),                 # carried over from World of Padman (the same engine, a mid sized deathmatch map, machinegun at the start): a person closes up beyond 15 m and backs off only inside 3 m
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=320.0,               # g_speed 320 (g_main.c:247 default), forward and strafe keys are +-127 of it. Checked on the smoke stream before it0 (see ISSUES-OPENARENA.md)
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as World of Padman, Dust, Cube 2)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
     target_halfwidth_m=0.469,           # player box half width 15 units (g_client.c playerMins/playerMaxs) = 0.469 m at 32 units per metre
-    ticks_per_step=1e9,                 # no unseen tick: the hook spreads each look over the 7 frames and the obs is read after the last (ADAPTER.md contract 1.1 pass: look 4.999 for a command of 5, no first step lag). To be confirmed on the smoke stream
+    ticks_per_step=1e9,                 # no unseen tick: the hook spreads each look over the 7 frames and the obs is read after the last (ADAPTER.md contract 1.1 pass: look 4.999 for a command of 5, no first step lag). Confirmed on the smoke stream with analysis/ticks_check.py (ISSUES-OPENARENA.md)
+    next_weapon_on_empty=True,          # next_weapon is a server side cycle over the carried weapons that still have ammo (ADAPTER.md section 2), so the reflex can leave an empty or skipped gun
     mag_size=0.0, reload_frac=0.0,      # one ammo pool per weapon, no magazine and no reload action (ADAPTER.md section 2)
+    skip_weapons=("grenade_launcher", "rocket_launcher", "bfg", "prox_launcher", "grappling_hook"),
+                                        # splash or lobbed projectiles that need a lead and an arc the reflex does not compute and that hurt the shooter at close range (grenade, rocket, bfg, prox mine),
+                                        # and the hook, which does no damage (the World of Padman rule). Plasma, nailgun, lightning, railgun, shotgun, chaingun and machinegun stay usable. Names are the adapter's WEAPONS strings
+    melee_weapons=("gauntlet",),        # the fist weapon: it reports ammo -1 and is fired only inside its reach
+    melee_range_m=1.5,                  # the gauntlet traces 32 units from the muzzle (g_weapon.c CheckGauntletAttack, GAUNTLET_RANGE) plus the 15 unit body half width = 1.47 m (as World of Padman punchy)
+    stuck_fast_steps=3,                 # carried over: a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s), the value of the other games
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    reload_key="reload_active", reload_key_fallback="reloading",
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
