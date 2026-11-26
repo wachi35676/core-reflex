@@ -235,24 +235,27 @@ CUBE1 = GameConfigV3V(
 
 ASSAULTCUBE = GameConfigV3V(
     name="assaultcube",
-    # PROVISIONAL block written for the connection smoke (2026-11-26). Stage 2 (config with measured ticks_per_step and reasons) is the next checkpoint. Values come from the adapter and the game source, never from hits.
     units_per_m=2.8,                    # adapter UNITS_PER_M: the standing eye 4.5 units read as a 1.6 m eye, 2.8 units per metre (the adapter's caps declare 2.8, the layer reads that one)
-    eye_height_default=4.5,             # playerent maxeyeheight (entity.h); the obs sends eye_height_now every step (it drops when crouched)
-    aim_height=2.25,                    # adapter TARGET_HEIGHT: middle of the body hit cylinder (feet to eye, weapon.cpp intersect)
-    band_m=(3.0, 12.0),                 # small close quarter maps (ac_complex): the starting band of the tight map games
+    eye_height_default=4.5,             # playerent maxeyeheight (entity.h); the obs sends eye_height_now every step (4.5 standing on the 600 step check)
+    aim_height=2.25,                    # adapter TARGET_HEIGHT: middle of the body hit cylinder (feet to eye, weapon.cpp intersect), a chest high aim point
+    band_m=(3.0, 15.0),                 # it1 change 1 of 2 (was 3 to 12): in it0 reflex_v3 spent 52 percent of its fight steps inside 8 m (coach 28 percent) and 18 of its 26 deaths with an enemy in view fell there (coach 8 of 15).
+                                        # Beyond the upper edge the body walks forward, so a short edge pulls it into close fights. 15 m keeps it standing at the 8 to 15 m range where the coach sits (its moving share there is 0.02)
     fire_tol_deg=3.0,                   # cap, the same as the other games
     move_speed_u_s=16.0,                # entity.h:461 playerent maxspeed 16 (units per second)
-    vel_scale=16.0,                     # the obs self.vel is the engine's dimensionless vel as in Cube, 1.0 is full speed (entity.h:461 maxspeed 16). Measured on the reflex_v3 smoke stream (983 alive step pairs): displacement / game time / vel read 15.8 at the 70th and 16.0 at the 90th percentile
+    vel_scale=16.0,                     # the obs self.vel is the engine's dimensionless vel as in Cube, 1.0 is full speed (entity.h:461 maxspeed 16). Measured on the it0 streams: displacement / game time / vel read 15.8 at the 70th and 16.0 at the 90th percentile;
+                                        # the own motion check on the d1 diag gave a speed ratio median 0.82 and p75 0.998 (the lower ratios are a body held against a wall)
     fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
     fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
     target_halfwidth_m=0.39,            # player radius 1.1 units (entity.h playerent) = 0.39 m
-    ticks_per_step=1e9,                 # the hook spreads each look as one eighth per engine frame over the 8 frames and the obs is read after the last (ADAPTER.md, contract 1.1): no unseen tick. To be measured before any development number is counted
-    next_weapon_on_empty=True,          # next_weapon is the game's own weapon cycle
-    mag_size=0.0, reload_frac=0.0,      # reload is left off until stage 2 (magazine sizes differ per gun)
-    melee_weapons=("knife",),           # the knife reports a null magazine and reserve under the events fix group; it is fired only inside melee_range_m
-    melee_range_m=1.5,
-    stuck_fast_steps=3,                 # as the other games
-    stuck_turn_min_deg=90.0,
+    far_stop_p=0.5,                     # it1 change 2 of 2: beyond 15 m the it0 reflex_v3 moved on 83 percent of its fight steps and fired on 27 percent, the coach stood (moving 0.10) and fired on 63 percent.
+                                        # A person stops to take a long shot (the same chance as close_stop_p 0.5, as Dust, Cube 2 and Xonotic)
+    ticks_per_step=1e9,                 # no unseen tick: the hook spreads each look as one eighth per engine frame over the 8 frames and the obs is read after the last. Measured on it0 (analysis/ticks_check.py): realised dy = 1.0000 x look this step + 0.0000 x look last step (34,666 reflex_v3 pairs, 2,368 coach pairs)
+    next_weapon_on_empty=True,          # next_weapon is the game's own weapon cycle, so the reflex can leave an empty gun
+    mag_size=0.0, reload_frac=0.0,      # reload is left off: magazine sizes differ per gun and the game reloads by itself on an empty magazine. Not changed in it1
+    melee_weapons=("knife",),           # the knife has no ammunition (the adapter reports a null magazine under the events fix group) and is fired only inside melee_range_m
+    melee_range_m=1.5,                  # knife reach is a few units plus the 1.1 unit radius of the target, about 1.5 human m
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps): the value of the other games
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
