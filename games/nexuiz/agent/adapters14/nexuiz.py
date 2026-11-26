@@ -31,6 +31,7 @@ from ufa.adapters.nexuiz import adapter as _base
 from ufa.contract_1_4 import mark_caps_1_4
 
 GROUP = "contract_1_4"
+HEALTH_START = 150.0      # balance25.cfg line 48, `set g_balance_health_start 150` (data20091001.pk3); the shipped hook sends hp_max as g_balance_health_limit 999, the pickup cap
 FL_ONGROUND = 512          # DarkPlaces server.h:342 (work/N0409/src/engine/darkplaces)
 
 CLAIMS = {
@@ -52,6 +53,9 @@ def post_obs(raw: Mapping[str, Any], obs: dict[str, Any]) -> dict[str, Any]:
     s = raw.get("self")
     on_ground = bool(int(s["flags"]) & FL_ONGROUND) if isinstance(s, Mapping) and "flags" in s else None
     obs["extra"]["move_state"] = {"on_ground": on_ground, "wall_contact": None, "on_ladder": None}
+    # H497: the coach reads hp / hp_max, so the cap 999 made it low on health all the time. Under the group hp_max is the normal full (spawn) health, as the Xonotic adapter does with HEALTH_START.
+    if isinstance(obs.get("self"), dict) and obs["self"].get("hp_max") is not None:
+        obs["self"]["hp_max"] = HEALTH_START
     return obs
 
 
