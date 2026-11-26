@@ -253,6 +253,15 @@ CHAOSESQUE = GameConfigV3X(
     target_halfwidth_m=0.417,           # player box half width 16 units (sv_player_mins/maxs) = 0.417 human m at 38.333 units per metre
     ticks_per_step=8.0,                 # the adapter and hook run 8 engine frames per control step (adapter FRAMES_PER_STEP = 8, ADAPTER.md section 5); the realised look lag is the Xonotic sibling's one frame of eight, to be confirmed on the smoke stream
     mag_size=10.0,                      # g_balance_pistol_reload_ammo 10, the shipped start pistol (rollout proofs/cvars.log, in force cvars read from the game console 2026-11-08)
+    # checkpoint 1 values, reflex worker 2026-11-26. Only the start pistol is carried in the smoke (obs weapon "pistol", ammo_mag 10, ammo_reserve 50), so no weapon is skipped and there is no melee.
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (the value of every other game block)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    reload_frac=0.4,                    # the pistol has a clip of 10 and a reserve of 50 (smoke obs): a person tops up in a lull when the clip is under 40 percent (the Red Eclipse value). The smoke coach emptied the clip 83 steps of 1000
+    reload_gap=4,                       # at least 4 steps between reload presses (default, as the other games)
+    next_weapon_on_empty=True,          # next_weapon is the game's own weapon cycle (impulse), harmless with one weapon
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving: the value of the other blocks
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees)
+    hit_drop_min=1.0,                   # same engine family and mod as the Xonotic block (hp_max 999, health above 100 rots 1 point a second there): only a drop of more than 1 health point in a step is a hit. Not yet confirmed by a measured rot on this game, to be checked on the baseline
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
