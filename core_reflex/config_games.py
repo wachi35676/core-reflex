@@ -54,6 +54,15 @@ class GameConfigV3V(GameConfigV3C):
     own_ff_gain_pitch: float = 1.0         # (1.0 = the v2 term unchanged). A person's efference copy is calibrated to how the body really moves, not to the nominal speed
 
 
+@dataclass(frozen=True)
+class GameConfigV3W(GameConfigV3V):
+    """GameConfigV3V plus the hit reaction options (2026-11-26, from the arena diagnosis: after a blow from an unseen attacker the frozen rule
+    stands still for the whole turn, 62 to 72 percent of the next steps). A further subclass, so every V3V game hash is unchanged."""
+    hit_evade: bool = False                # True: during the turn toward a hit, hold one strafe key (side drawn at the hit) instead of standing still
+    hit_dir_cue_sd_deg: float = 0.0        # > 0 ONLY when the game tells a player where a blow came from (HUD damage indicator, or the shot is heard):
+                                           # turn toward the attacker's bearing plus a Gaussian error of this sd, instead of a random way. 0 = off
+
+
 DUST_CORRIDOR = GameConfigV3G(
     name="dust_corridor",
     units_per_m=1.0,                    # adapter: metres
