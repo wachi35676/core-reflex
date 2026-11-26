@@ -70,6 +70,15 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["assaultcube"] = {
+    # AssaultCube 1.3.0.2 lane (2026-11-26). The adapter keeps PORT_BLOCK and XVFB_DISPLAY as module constants (UID N0041, TCP 40080..40099 and display 304 by default), so the lane sets the two:
+    # TCP 45140..45159 (find_free_port takes [lo, hi), the hook listens inside WSL), Xvfb display 406. Ledger lane of PORTS-LEDGER-CORE.md. Opponents are the shipped bots of the game's own Bot Deathmatch;
+    # the agent respawns through the game's own tryrespawn(), so it is not one life and restart is OFF.
+    "dev": tuple(range(471400, 471420)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\assaultcube"),
+    "lane": {"PORT_BLOCK": (45140, 45160), "XVFB_DISPLAY": 406},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(471420, 471426)), "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +132,21 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # AssaultCube 1.3.0.2 (N0041) on the contract 1.4 code of adapters14.assaultcube (move_state only, built beside the shipped adapter, which has no c14.py), the clean hooked client linux_64_client_ufa
+    # (the 2026-11-04 build in the shared work tree, no guards, nothing armed) pinned here. The three bug rollout builds are refused by hash. No ufa_bugs, no binary choice, no claim_items, no layer_inputs.
+    "assaultcube": {
+        "family": "Cube", "block": 471400, "wsl": True,
+        "adapter_module": "adapters14.assaultcube",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"wsl": {"/mnt/d/fps-slr/adapters/work/N0041/ac/bin_unix/linux_64_client_ufa":
+                                "c7acf662a7ae0c8bf35164d9c1ce346e3cb02dc1184d5f21ffc7ad8b4b3a081e"}},
+        "refuse_hashes": {
+            "4f742d3181d98f8a7c8d7959c23ec68995261215cfcfb2f02f354c223b4d7bb0": "rollout hook build, guards, nothing armed (N0041 bugs/rollout-2026-11-08/hook)",
+            "382f9c5de9277af1bff5914b25965fd553806fceb905f46ea7a300e41b34ad09": "patched build (N0041 bugs/rollout-2026-11-08/patched)",
+            "86076c0308313683f6a6feacd2b9cf4a8aa3ad018df3166786cb474bee4d00a5": "sabotage build (N0041 bugs/rollout-2026-11-08/sab)"},
+        "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
+        "source": "adapters14.assaultcube over ufa/adapters/assaultcube (clean hooked client c7acf662 in /mnt/d/fps-slr/adapters/work/N0041/ac/bin_unix, no bug build, no items claim)"},
 }
 
 

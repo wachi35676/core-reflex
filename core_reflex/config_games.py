@@ -231,9 +231,30 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+ASSAULTCUBE = GameConfigV3C(
+    name="assaultcube",
+    # PROVISIONAL block written for the connection smoke (2026-11-26). Stage 2 (config with measured ticks_per_step and reasons) is the next checkpoint. Values come from the adapter and the game source, never from hits.
+    units_per_m=2.8,                    # adapter UNITS_PER_M: the standing eye 4.5 units read as a 1.6 m eye, 2.8 units per metre (the adapter's caps declare 2.8, the layer reads that one)
+    eye_height_default=4.5,             # playerent maxeyeheight (entity.h); the obs sends eye_height_now every step (it drops when crouched)
+    aim_height=2.25,                    # adapter TARGET_HEIGHT: middle of the body hit cylinder (feet to eye, weapon.cpp intersect)
+    band_m=(3.0, 12.0),                 # small close quarter maps (ac_complex): the starting band of the tight map games
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=16.0,                # entity.h playerent maxspeed 16 (units per second). vel_scale is left at its default until the unit of the obs vel is measured on the smoke streams (ISSUES-ASSAULTCUBE.md)
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.39,            # player radius 1.1 units (entity.h playerent) = 0.39 m
+    ticks_per_step=1e9,                 # the hook spreads each look as one eighth per engine frame over the 8 frames and the obs is read after the last (ADAPTER.md, contract 1.1): no unseen tick. To be measured before any development number is counted
+    next_weapon_on_empty=True,          # next_weapon is the game's own weapon cycle
+    mag_size=0.0, reload_frac=0.0,      # reload is left off until stage 2 (magazine sizes differ per gun)
+    melee_weapons=("knife",),           # the knife reports a null magazine and reserve under the events fix group; it is fired only inside melee_range_m
+    melee_range_m=1.5,
+    stuck_fast_steps=3,                 # as the other games
+    stuck_turn_min_deg=90.0,
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "assaultcube": ASSAULTCUBE}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -294,10 +315,18 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_assaultcube(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the AssaultCube block alone, canonical JSON (like param_hash_cube1, it does not move when another game's block changes)."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "assaultcube": dataclasses.asdict(ASSAULTCUBE)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "assaultcube": ("param_hash_assaultcube", param_hash_assaultcube)}.get(game)
     return None if fn is None else (fn[0], fn[1]())
