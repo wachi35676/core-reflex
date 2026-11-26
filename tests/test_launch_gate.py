@@ -56,16 +56,30 @@ def test_no_fixed_cap_but_settle(gate, monkeypatch):
         g.acquire(lambda m: None, game="x", **Q)
 
 
-def test_first_come_first_served(gate, monkeypatch):
+def test_no_queue_a_fitting_launch_goes_past_a_waiter(gate, monkeypatch):
+    """Gate 2.5: an earlier waiter, even one that cannot fit, never blocks a launch that fits."""
     monkeypatch.setattr(g, "_live", lambda rec: True)
     monkeypatch.setattr(g, "memory_gib", lambda: (40.0, 30.0))
-    (gate / "wait-7-7.json").write_text(json.dumps({"pid": 7, "created": 7, "game": "y", "since": 1.0}))
-    with pytest.raises(SystemExit):
-        g.acquire(lambda m: None, game="x", **Q)
-    (gate / "wait-7-7.json").unlink()
+    g.record_peak("big", 50.0, None, None)                          # cannot fit in 30 GiB
+    (gate / "wait-7-7.json").write_text(json.dumps({"pid": 7, "created": 7, "game": "big", "since": 1.0}))
     assert g.acquire(lambda m: None, game="x", **Q)["others_held"] == 0
-    assert not list(gate.glob("wait-*"))
     g.release()
+    (gate / "wait-7-7.json").write_text(json.dumps({"pid": 7, "created": 7, "game": "y", "since": 1.0}))   # one that fits does not block either
+    assert g.acquire(lambda m: None, game="x", **Q)["others_held"] == 0
+    g.release()
+
+
+def test_lifted_cap_is_not_applied_or_reset(gate, monkeypatch):
+    g.record_peak("x", 1.0, 100.0, None)
+    led = g.load_ledger(); led["x"].update(max_concurrent=1, max_concurrent_lifted={"why": "lockstep"}); g.save_ledger(led)
+    monkeypatch.setattr(g, "_live", lambda rec: True)
+    monkeypatch.setattr(g, "memory_gib", lambda: (40.0, 30.0))
+    _slot(gate, 1, 1, at=0.0, game="x")
+    _slot(gate, 2, 2, at=0.0, game="y")
+    assert g.acquire(lambda m: None, game="x", **Q)["others_held"] == 2
+    g.release()
+    assert g.report_speed("x", 100, 10.0, lambda m: None).get("slow") is None
+    assert g.load_ledger()["x"]["max_concurrent"] == 1 and "slowdowns" not in g.load_ledger()["x"]
 
 
 def test_cpu_refusal(gate, monkeypatch):
@@ -138,3 +152,18 @@ def test_shared_gate_loads_one_module():
     from core_reflex.run import shared_gate
     m = shared_gate()
     assert m is shared_gate() and m.GATE_VERSION.startswith("gate-2")
+
+
+def test_low_priority_only_breaks_ties(gate, monkeypatch):
+    monkeypatch.setattr(g, "_live", lambda rec: True)
+    monkeypatch.setattr(g, "memory_gib", lambda: (40.0, 30.0))
+    (gate / "wait-7-7.json").write_text(json.dumps({"pid": 7, "created": 7, "game": "y", "since": 1.0, "prio": 1}))
+    assert g.acquire(lambda m: None, game="x", **Q)["others_held"] == 0         # a normal acquire goes before an older low priority waiter
+    g.release()
+    monkeypatch.setenv("CORE_GATE_PRIORITY", "low")
+    (gate / "wait-8-8.json").write_text(json.dumps({"pid": 8, "created": 8, "game": "z", "since": 2.0}))
+    with pytest.raises(SystemExit):
+        g.acquire(lambda m: None, game="x", **Q)                                  # a low one yields to a normal waiter that fits now
+    g.record_peak("z", 50.0, None, None)                                          # that normal waiter cannot fit
+    assert g.acquire(lambda m: None, game="x", **Q)["others_held"] == 0         # so the low one goes at once
+    g.release()

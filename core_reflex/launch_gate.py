@@ -12,10 +12,13 @@ a lot of RAM is free"):
   last 30 s is below 85 percent;
 * no fixed cap on how many games run at once. A game whose speed fell more than 30 percent under its solo rate while others ran gets a
   max_concurrent in the ledger, and is then launched only while at most max_concurrent games (itself included) run, and nothing joins it
-  beyond that;
+  beyond that. A lockstep game whose cap was lifted under H489 (ledger key max_concurrent_lifted, with the evidence) is exempt: the cap
+  is not applied and the guard does not set it again (gate 2.4);
 * guard: below 3 GiB free physical or 4 GiB commit, new launches pause (acquire waits). A running unit is never killed for memory;
 * a game granted in the last SETTLE_S seconds may not show its memory yet, so its peak is added to the need of the next grant (gate 2.2,
-  this replaced a flat settle wait that let one worker starve when others kept being granted); waiters are served first come first served;
+  this replaced a flat settle wait that let one worker starve when others kept being granted). Gate 2.5 (student, about 13:00): there is
+  no queue. Any launch that fits goes at once, even while an earlier, larger request still waits. CORE_GATE_PRIORITY=low only breaks a
+  tie, yielding to a normal waiter that itself fits now;
 * a slot file names its holder by pid AND process creation time. A slot whose holder is gone, or whose pid now belongs to another process,
   is stale and is removed;
 * the check and the grant happen under one mutex (an O_EXCL lock file), so two workers never both read enough memory and launch together.
@@ -33,7 +36,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-GATE_VERSION = "gate-2.2-per-game-2026-11-26"
+GATE_VERSION = "gate-2.5-per-game-2026-11-26"
 GIB = 1024 ** 3
 GATE_DIR = Path(os.environ.get("CORE_GATE_DIR", r"D:\fps-slr\core-gate"))
 DEFAULT_PEAK_GIB = 4.0
@@ -159,7 +162,7 @@ def report_speed(game: str, steps: int, wall_s: float, log: Callable[[str], None
         e = led.get(game) or {}
         solo = e.get("solo_sps")
         rec["solo_sps"] = solo
-        if solo and conc > 1 and sps < (1.0 - SLOW_FRAC) * float(solo):
+        if solo and conc > 1 and sps < (1.0 - SLOW_FRAC) * float(solo) and not e.get("max_concurrent_lifted"):
             new = max(1, min(int(e.get("max_concurrent") or 99), conc - 1))
             if new != e.get("max_concurrent"):
                 e["max_concurrent"] = new
@@ -247,7 +250,7 @@ def _pending_exclusive() -> list[tuple[Path, dict]]:
 
 
 def _waiters() -> list[dict]:
-    """Live waiting ordinary acquires (wait-*.json), oldest first. Grants go first come first served, so no worker starves."""
+    """Live waiting ordinary acquires (wait-*.json), normal priority first, then oldest. Used only for the low priority tie break (gate 2.5, no queue)."""
     out = []
     for f in GATE_DIR.glob("wait-*.json"):
         try:
@@ -261,7 +264,16 @@ def _waiters() -> list[dict]:
                 f.unlink()
             except OSError:
                 pass
-    return sorted(out, key=lambda r: (float(r.get("since", 0)), int(r.get("pid", 0))))
+    return sorted(out, key=lambda r: (int(r.get("prio", 0)), float(r.get("since", 0)), int(r.get("pid", 0))))   # normal before low (CORE_GATE_PRIORITY=low), then first come
+
+
+def _cap(e: dict | None) -> int:
+    """A game's slowdown cap. A cap lifted under H489 (lockstep game, rows identical alone and under load, ledger key
+    max_concurrent_lifted) is not applied, and report_speed does not set it again (gate 2.4)."""
+    e = e or {}
+    if e.get("max_concurrent_lifted"):
+        return 0
+    return int(e.get("max_concurrent") or 0)
 
 
 def _refusal(game: str, peak: float, live: list[dict], newest: float, exclusive: bool, v: float, p: float,
@@ -273,12 +285,12 @@ def _refusal(game: str, peak: float, live: list[dict], newest: float, exclusive:
     if pending and not exclusive:
         return "a game memory measurement is waiting for the machine to drain"
     led = load_ledger()
-    caps = [int((led.get(game) or {}).get("max_concurrent") or 0)] + [int((led.get(r.get("game")) or {}).get("max_concurrent") or 0) for r in live]
+    caps = [_cap(led.get(game))] + [_cap(led.get(r.get("game"))) for r in live]
     caps = [c for c in caps if c > 0]
     if caps and len(live) + 1 > min(caps):
         return f"max_concurrent {min(caps)} (slowdown ledger) with {len(live)} games running"
     if older_waiter:
-        return "an earlier waiter goes first (first come first served)"
+        return "tie break: a normal priority waiter that fits now goes first (low priority)"
     if p < GUARD_PHYS_GIB or v < GUARD_VIRT_GIB:
         return f"guard: physical {p:.2f} GiB or commit {v:.2f} GiB under {GUARD_PHYS_GIB}/{GUARD_VIRT_GIB}, new launches paused"
     need_p, need_v = peak + PHYS_MARGIN_GIB + recent_gib, peak + VIRT_MARGIN_GIB + recent_gib
@@ -305,9 +317,10 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
     last = ""
     pend = None
     waitf = None
-    if not exclusive:                                   # queue ticket: first come first served among ordinary acquires
+    if not exclusive:                                   # waiter ticket: visible in the status, used only for the low priority tie break
         waitf = GATE_DIR / f"wait-{me}-{created}.json"
-        waitf.write_text(json.dumps({"pid": me, "created": created, "game": game, "since": time.time()}))
+        waitf.write_text(json.dumps({"pid": me, "created": created, "game": game, "since": time.time(),
+                                     "prio": 1 if os.environ.get("CORE_GATE_PRIORITY") == "low" else 0}))
         atexit.register(lambda: waitf.exists() and waitf.unlink())
     if exclusive:                                       # announce the wait, so ordinary grants stop and the machine drains (no starvation)
         pend = GATE_DIR / f"pending-{me}-{created}.json"
@@ -334,8 +347,18 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
                         except OSError:
                             pass
                 v, p = memory_gib()
-                ws = _waiters()
-                older = bool(ws) and not exclusive and int(ws[0].get("pid", -1)) != me
+                older = False
+                if not exclusive and os.environ.get("CORE_GATE_PRIORITY") == "low":
+                    # gate 2.5 (student, 2026-11-26 about 13:00): no head of line blocking. A launch that fits goes at once. Low
+                    # priority is only a tie break: it yields to a normal waiter that ITSELF fits right now (and so launches within
+                    # one poll), never to one that is waiting for resources.
+                    npend = len(_pending_exclusive())
+                    for w in _waiters():
+                        if int(w.get("prio", 0)) == 0 and int(w.get("pid", -1)) != me:
+                            wpeak, _ = game_peak_gib(str(w.get("game", "?")), None)
+                            if _refusal(str(w.get("game", "?")), wpeak, live, newest, False, v, p, pending=npend, recent_gib=recent) is None:
+                                older = True
+                                break
                 why = _refusal(game, peak, live, newest, exclusive, v, p, pending=len(_pending_exclusive()), recent_gib=recent,
                                older_waiter=older)
                 if why is None:
