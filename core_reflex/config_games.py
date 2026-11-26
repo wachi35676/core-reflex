@@ -61,6 +61,7 @@ class GameConfigV3W(GameConfigV3V):
     hit_evade: bool = False                # True: during the turn toward a hit, hold one strafe key (side drawn at the hit) instead of standing still
     hit_dir_cue_sd_deg: float = 0.0        # > 0 ONLY when the game tells a player where a blow came from (HUD damage indicator, or the shot is heard):
                                            # turn toward the attacker's bearing plus a Gaussian error of this sd, instead of a random way. 0 = off
+    hit_drop_min: float = 0.0              # as on GameConfigV3X (Xonotic): a health drop of at most this much in one step is not a hit (health rot). 0 = any drop
 
 
 DUST_CORRIDOR = GameConfigV3G(
