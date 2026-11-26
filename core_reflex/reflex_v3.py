@@ -39,6 +39,8 @@ neutral default, so Open Quartz and Cube 2 (plain GameConfigV3) take exactly the
   9. Stuck bodies (stuck_fast_steps, stuck_turn_min_deg). A person notices within about half a second that the body is not moving
      and turns away from the wall or corner: the stuck test runs over the last stuck_fast_steps steps instead of 6, the new heading
      is 90 to 180 degrees off (never the last seen enemy), and a blocked walk to the last seen point is given up.
+  11. Hit threshold (hit_drop_min, Xonotic only). A person feels a blow, not the slow rotting of health above 100 (1 point a second, so under
+      one point a step). Only a health drop of more than hit_drop_min in one step starts the turn toward a hit. 0 keeps the frozen rule (any drop).
   10. Weapon preference (cube-dev, weapon_slots and weapon_pref, only on the Cube 2 config). In a lull (no perceived enemy) a body that
       owns a gun it would rather hold than the one in hand (the game's per gun ammo list, extra.ammo_all) presses next_weapon every
       next_weapon_gap steps until it holds the best one. Pick-ups do not select the gun in Cube 2. Guns not on the list that the cycle
@@ -75,6 +77,7 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         self._stuck_n = min(sf, self.p.stuck_steps) if sf > 0 else self.p.stuck_steps    # steps without moving that make a body stuck
         self._stuck_turn = float(getattr(c, "stuck_turn_min_deg", 0.0))     # 0 = the frozen heading choice
         self._far_stop_p = float(getattr(c, "far_stop_p", 0.0))             # 0 = no stop and shoot beyond the band (the frozen rule)
+        self._hit_min = float(getattr(c, "hit_drop_min", 0.0))              # 0 = any health drop is a hit (the frozen rule). Xonotic: health rot is not a hit
         self._w_slots = tuple(getattr(c, "weapon_slots", ()))               # () = no weapon preference (Open Quartz, Dust Corridor)
         self._w_pref = tuple(getattr(c, "weapon_pref", ()))
         self._w_key = str(getattr(c, "weapon_ammo_key", "ammo_all"))
@@ -293,7 +296,7 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         eye_h = float(eh) if _num(eh) else cfg.eye_height_default
         eye = (px, py, pz + eye_h)
         hp = s.get("hp")
-        hp_dropped = _num(hp) and self.prev_hp is not None and float(hp) < self.prev_hp - 1e-9
+        hp_dropped = _num(hp) and self.prev_hp is not None and float(hp) < self.prev_hp - max(1e-9, self._hit_min)
         self.prev_hp = float(hp) if _num(hp) else None
 
         self.pos_hist.append((px, py))

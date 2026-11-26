@@ -39,6 +39,12 @@ class GameConfigV3C(GameConfigV3G):
     weapon_ammo_key: str = "ammo_all"      # obs extra key of the per gun ammo list
 
 
+@dataclass(frozen=True)
+class GameConfigV3X(GameConfigV3C):
+    """GameConfigV3C plus the Xonotic feature. A further subclass, so asdict() of every earlier game config (and every frozen game hash) is unchanged."""
+    hit_drop_min: float = 0.0              # a health drop of at most this much in one step is not a hit (no turn toward it). 0 = any drop is a hit (the frozen rule)
+
+
 DUST_CORRIDOR = GameConfigV3G(
     name="dust_corridor",
     units_per_m=1.0,                    # adapter: metres
@@ -160,7 +166,7 @@ RED_ECLIPSE = GameConfigV3C(
     reload_key="reload_active", reload_key_fallback="reloading",
 )
 
-XONOTIC = GameConfigV3C(
+XONOTIC = GameConfigV3X(
     name="xonotic",
     units_per_m=38.333,                 # the shipped player box is -24..45 = 69 units tall (xonotic-server.cfg sv_player_mins/maxs). The adapter's 32 units per metre would make the body 2.16 m,
                                         # so, as for Cube 2 and Red Eclipse, the body is read as 1.8 m: 69 / 1.8 = 38.333 units per human metre. Every metre figure below is a body scaled human metre
@@ -185,6 +191,9 @@ XONOTIC = GameConfigV3C(
     melee_weapons=(),                   # Xonotic has no melee weapon in the loadout (the shotgun's secondary is not mapped)
     stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of Dust, Cube 2, WoP, Red Eclipse
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    hit_drop_min=1.0,                   # it1 (change 1 of 1, health rot): health above 100 rots by 1 point a second (0.13 a step, never over 0.37 in it0), and the frozen rule read every drop as a hit. In it0 reflex_v3
+                                        # the rot made 10,935 step drops against 469 real damage events, started the 180 degree turn toward a hit again and again, and 31.7 percent of the alive steps
+                                        # were turn_hit (344 runs, mean 32 steps, longest 264). A person feels a blow, not the slow rot: only a drop of more than 1 health point in a step is a hit (469 real damage drops, 467 of them over 2, the smallest 1.2)
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,

@@ -7,6 +7,7 @@ import pytest
 from core_reflex import arms as core_arms
 from core_reflex import games as G
 from core_reflex import run as R
+from core_reflex.config_games import RED_ECLIPSE as RED_ECLIPSE_CFG
 from core_reflex.config_games import (CUBE2, DUST_CORRIDOR, GAME_CONFIGS_V3, XONOTIC, WORLD_OF_PADMAN, param_hash_cube,
                                       param_hash_dust, param_hash_xonotic, param_hash_wop)
 from core_reflex.config_v3 import param_hash_v3
@@ -105,3 +106,20 @@ def test_plan_registration_is_contract_1_4_on_the_shipped_progs_without_bug_or_l
     assert "dust_corridor" in P.GAMES and "cube_2_sauerbraten" in P.GAMES            # the plan's own games are untouched
     with pytest.raises(Exception):
         L.check_launch_config("xonotic", {**lc, "layer_inputs": True, P.LOG_KEY: "x"}, lc, ".")
+
+
+def test_hit_threshold_ignores_health_rot_but_not_a_blow():
+    assert XONOTIC.hit_drop_min == 1.0
+    assert not hasattr(CUBE2, "hit_drop_min") and not hasattr(RED_ECLIPSE_CFG, "hit_drop_min")       # the earlier game configs are untouched
+
+    def spin(cfg, hp_before, hp_after):
+        r = ProgrammedReflexV3(cfg, XO_CAPS)
+        r.reset(1)
+        o = lambda hp: {"self": {"pos": [0, 0, 0], "yaw_deg": 0.0, "pitch_deg": 0.0, "hp": hp, "alive": True, "weapon": "shotgun", "ammo_mag": None,
+                                 "ammo_reserve": 15}, "actors": [], "perceived": [], "extra": {"eye_height_now": 35.0}, "events": []}
+        r.step(o(hp_before), owns=True)
+        r.step(o(hp_after), owns=True)
+        return r.hit_left > 0.0 or r.info.get("mode") == "turn_hit"
+    assert not spin(XONOTIC, 120.0, 119.87)             # rot: no turn
+    assert spin(XONOTIC, 120.0, 110.0)                  # a blow: the turn toward it
+    assert spin(CUBE2, 100.0, 99.9)                     # the frozen rule on another game: any drop is a hit
