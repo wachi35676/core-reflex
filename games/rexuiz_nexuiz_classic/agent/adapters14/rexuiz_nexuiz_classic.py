@@ -32,6 +32,8 @@ from ufa.contract_1_4 import mark_caps_1_4
 
 GROUP = "contract_1_4"
 FL_ONGROUND = 512          # DarkPlacesRM server.h:386 (work/R64445/src/engine)
+SPAWN_HEALTH = 150.0      # g_balance_health_start 150 (rexuiz-extra.cfg line 3913 in rexuiz.pk3). The shipped adapter reports hp_max = g_balance_health_limit 999 (the pickup cap), which
+                          # makes the frozen coach read hp / hp_max as always low (coach_v2.py line 313), so the wrapper reports the spawn health as hp_max (engineer ruling H497, 2026-11-26)
 
 CLAIMS = {
     "extra.move_state": ("on_ground from bit FL_ONGROUND (512) of the player edict's flags (hook self.flags, ufa_hook.c:377,388), "
@@ -68,6 +70,9 @@ class Rexuiz14Adapter(_base.RexuizAdapter):
 
     def _to_canonical(self, raw: dict[str, Any]) -> dict[str, Any]:
         obs = super()._to_canonical(raw)
+        s = obs.get("self")
+        if isinstance(s, dict) and s.get("hp_max") is not None:
+            s["hp_max"] = SPAWN_HEALTH
         if on(self):
             post_obs(raw, obs)
         return obs
