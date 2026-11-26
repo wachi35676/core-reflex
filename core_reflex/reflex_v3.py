@@ -78,6 +78,9 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         self._stuck_turn = float(getattr(c, "stuck_turn_min_deg", 0.0))     # 0 = the frozen heading choice
         self._far_stop_p = float(getattr(c, "far_stop_p", 0.0))             # 0 = no stop and shoot beyond the band (the frozen rule)
         self._hit_min = float(getattr(c, "hit_drop_min", 0.0))              # 0 = any health drop is a hit (the frozen rule). Xonotic: health rot is not a hit
+        self._hit_evade = bool(getattr(c, "hit_evade", False))              # False = stand still during the turn toward a hit (the frozen rule)
+        self._hit_cue_sd = float(getattr(c, "hit_dir_cue_sd_deg", 0.0))     # 0 = turn a random way (the frozen rule). > 0: coarse damage direction cue
+        self._hit_strafe = MOVE_NONE
         self._w_slots = tuple(getattr(c, "weapon_slots", ()))               # () = no weapon preference (Open Quartz, Dust Corridor)
         self._w_pref = tuple(getattr(c, "weapon_pref", ()))
         self._w_key = str(getattr(c, "weapon_ammo_key", "ammo_all"))
@@ -96,6 +99,21 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         if gy != 1.0 or gp != 1.0:
             ff = (ff[0] * gy, ff[1] * gp)
         return ff
+
+    def _hit_source(self, obs: Mapping[str, Any]):
+        """Aim point of the body that dealt this step's damage, from the game's own damage_taken event (source id) and that actor's position.
+        Used ONLY by the hit cue (hit_dir_cue_sd_deg > 0), which a game config turns on only when the game itself tells a player where a blow
+        came from (a HUD damage indicator, or the shot is heard), and only as a noisy bearing. None when the event or the actor is missing."""
+        src = None
+        for e in obs.get("events") or ():
+            if e.get("type") == "damage_taken" and e.get("source") is not None:
+                src = e.get("source")
+        if src is None:
+            return None
+        for a in obs.get("actors") or ():
+            if a.get("id") == src and isinstance(a.get("pos"), (list, tuple)) and len(a["pos"]) >= 3:
+                return (float(a["pos"][0]), float(a["pos"][1]), float(a["pos"][2]) + self.cfg.aim_height)
+        return None
 
     def _usable_gun_owned(self, extra: Mapping[str, Any]) -> bool | None:
         """Does the body own a gun it would fire (not a melee weapon, not a skip weapon) with ammo? None when the game gives no per gun
@@ -437,6 +455,15 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
             if hp_dropped and self.hit_left <= 0.0:
                 self.hit_left = p.hit_turn_deg
                 self.hit_sign = self.rng.choice((-1.0, 1.0))
+                if self._hit_cue_sd > 0.0:                   # v3 hit cue (config, default off): the game shows where the blow came from (a HUD
+                    src = self._hit_source(obs)              # damage indicator or the shot's sound), read coarsely, with a person's error
+                    if src is not None:
+                        by_s, _, _ = direction(eye, src)
+                        e = wrap_deg(by_s - yaw) + self.rng.gauss(0.0, self._hit_cue_sd)
+                        self.hit_sign = 1.0 if e >= 0.0 else -1.0
+                        self.hit_left = min(180.0, abs(e))
+                if self._hit_evade:                          # v3 hit evade (config, default off): a person hit by fire they cannot see sidesteps
+                    self._hit_strafe = self.rng.choice(STRAFE)    # while turning, instead of standing still in the line of fire
             if stuck and self._stuck_turn > 0.0:
                 self.mem_left = 0                                   # a blocked walk to the last seen point is given up
             if self.hit_left > 0.0:
@@ -444,7 +471,7 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
                 d = min(p.hit_turn_max, self.hit_left)
                 self.hit_left -= d
                 look = self._look(self.hit_sign * d, self._clamp_pitch_cmd(pitch, p.hit_level_gain * (0.0 - pitch)))
-                move = MOVE_NONE
+                move = self._hit_strafe if self._hit_evade else MOVE_NONE
                 self.heading = None
             elif self.mem_left > 0 and self.mem_point is not None:
                 mode = "memory"

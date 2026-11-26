@@ -48,9 +48,24 @@ def test_no_fixed_cap_but_settle(gate, monkeypatch):
         _slot(gate, 100 + i, i, at=0.0)
     assert g.acquire(lambda m: None, game="x", **Q)["others_held"] == 5
     g.release()
-    _slot(gate, 200, 9, at=time.time())
+    _slot(gate, 200, 9, at=time.time())                             # granted just now, default peak 4: reserved, 4+3+4 <= 30 still grants
+    assert g.acquire(lambda m: None, game="x", **Q)["reserved_recent_gib"] == 4.0
+    g.release()
+    _slot(gate, 201, 10, at=time.time(), peak_gib=25.0)              # 4+3+4+25 > 30: refused until its memory shows or 90 s pass
     with pytest.raises(SystemExit):
         g.acquire(lambda m: None, game="x", **Q)
+
+
+def test_first_come_first_served(gate, monkeypatch):
+    monkeypatch.setattr(g, "_live", lambda rec: True)
+    monkeypatch.setattr(g, "memory_gib", lambda: (40.0, 30.0))
+    (gate / "wait-7-7.json").write_text(json.dumps({"pid": 7, "created": 7, "game": "y", "since": 1.0}))
+    with pytest.raises(SystemExit):
+        g.acquire(lambda m: None, game="x", **Q)
+    (gate / "wait-7-7.json").unlink()
+    assert g.acquire(lambda m: None, game="x", **Q)["others_held"] == 0
+    assert not list(gate.glob("wait-*"))
+    g.release()
 
 
 def test_cpu_refusal(gate, monkeypatch):
