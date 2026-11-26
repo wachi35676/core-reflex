@@ -301,6 +301,9 @@ def main(argv=None) -> int:
                "param_hash": param_hash(), "param_hash_v2": param_hash_v2(), "param_hash_v3": param_hash_v3(),
                "reflex_version": a.arm.rsplit("_", 1)[-1] if a.arm.endswith(("_v1", "_v2", "_v3")) else "v1", "code_hashes": code_hashes(), "started": time.strftime("%F %T"),
                "obsguard": "not used", "mem_floor_gib": "launch gate (H481, H482)", "relaunches": 0, "launch_seed": a.launch_seed, "tmp": a.tmp}
+    from . import render
+    arm_rec["render"] = render.install(render.mode_for(spec))       # browser games only: swiftshader (default, the adapter's own flags) or gpu (H487)
+    log(f"render {arm_rec['render']}")
     if (out / "arm.json").exists():
         old = json.loads((out / "arm.json").read_text(encoding="utf-8"))
         arm_rec["launches"] = old.get("launches", [])
