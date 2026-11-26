@@ -251,13 +251,13 @@ AUDIOQUAKE = GameConfigV3W(
     aim_height=4.0,                     # adapter target_height: the centre of the player hull above the origin (-24..+32), the torso middle third of it. The shot is traced against that hull
     band_m=(3.0, 12.0),                 # small close quarter maps and a spawn shotgun (agdm01 to agdm03): a person closes up beyond about 12 m and backs off only inside 3 m (the starting band of the tight map games)
     fire_tol_deg=3.0,                   # cap, the same as the other games
-    move_speed_u_s=200.0,               # the forward key gives cl_forwardspeed 200 units per second (zquake cl_input.c:327, no +speed key, no override in data/oq cfgs): 6.4 body scaled human m/s. To be checked on the smoke stream
-    vel_scale=1.0,                      # the obs self.vel is the server edict velocity in units per second (adapter ADAPTER.md section 3), so no scale. Checked with analysis/ff_check.py on the checkpoint 1 diag
+    move_speed_u_s=200.0,               # the forward key gives cl_forwardspeed 200 units per second (zquake cl_input.c:327, no +speed key, no override in data/oq cfgs): 6.4 body scaled human m/s. Measured on d1 (5115 forward key steps): displacement / (move_speed x step) median 1.005
+    vel_scale=1.0,                      # the obs self.vel is the server edict velocity in units per second (adapter ADAPTER.md section 3), so no scale. Measured on the checkpoint 1 diag (ff_check, 5442 step pairs): displacement / (|vel| x step) median 0.998
     fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
     fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
     target_halfwidth_m=0.514,           # player hull half width 16 units (-16..+16) = 0.514 human m. 16.2 deg at 3 m, 4.9 deg at 10 m
     ticks_per_step=8.0,                 # the engine's frame order makes the server read each frame's view angle one frame late (ADAPTER.md section 10), so one eighth of the last look is unseen: the realised dy is
-                                        # 7/8 of this step's look plus 1/8 of the last. To be confirmed with analysis/ticks_check.py on the smoke stream (8 ticks as Open Quartz and Xonotic)
+                                        # 7/8 of this step's look plus 1/8 of the last. Measured with analysis/ticks_check.py on it0: coach 0.8750 and 0.1250 (6,937 pairs), reflex_v3 0.8750 and 0.1250 (33,272 pairs), exactly 8 ticks as Open Quartz and Xonotic
     next_weapon_on_empty=True,          # next_weapon is the game's own impulse 10 (CycleWeaponCommand): it cycles the carried weapons, so the reflex can leave an empty gun or the axe
     mag_size=0.0, reload_frac=0.0,      # Quake has no magazines and no reload (ammo_mag is null)
     skip_weapons=("grenade_launcher",), # the grenade launcher lobs bouncing grenades that need an arc the reflex does not compute and that hurt the shooter at close range: never fired, passed over by the weapon cycle.
