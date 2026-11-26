@@ -70,8 +70,19 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["openfire"] = {
+    # OpenFire (Godot 4.6, the Stage 3 arcade game) lane (2026-11-26). The shipped adapter keeps PORT_BLOCK as a module constant (isolation.apply sets it), headless so no display.
+    # TCP 46140..46159 for the bridge (the adapter takes the first port whose TCP port AND UDP port 30000 + port % 10000 are free, so the game's ENet host binds UDP 36140..36159,
+    # a LANE EXTENSION the adapter cannot move; free on 2026-11-26, recorded in ADAPTER-NOTES-OPENFIRE.md). Runs a local copy of the runtime tree under the lane root, never the
+    # frozen thesis-env-eval tree. Bots respawn in team deathmatch, so restart is OFF.
+    "dev": tuple(range(475700, 475720)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\openfire"),
+    "lane": {"PORT_BLOCK": (46140, 46160)},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(475720, 475726)), "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
+_OFR = r"D:\fps-slr\core-games-2026-11-26\openfire\runtime"
 PLAN_ENTRIES: dict[str, dict] = {
     "world_of_padman": {
         "family": "ioquake3", "block": 470600, "wsl": True,
@@ -123,6 +134,66 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # OpenFire on the contract 1.4 code of adapters14.openfire (move_state only, built beside the shipped adapter, which has no c14.py). The game runs from a LOCAL COPY of
+    # thesis-env-eval/runtime/openfire (tree minus .git hash-checked equal to the source) under the lane root; its bridge and the patched game scripts
+    # (guards disarmed, bugs ()) are hash pinned here. Every bug or build selector the shipped adapter reads is refused as a config key, and the other OpenFire
+    # runtime builds (arcade, ahl2, brhl, humanlike) are refused by hash.
+    "openfire": {
+        "family": "Godot", "block": 475700, "wsl": False,
+        "adapter_module": "adapters14.openfire",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"windows": {
+            _OFR + r"\bridge\of_bridge.gd": "5164b0f1ce205d73445b85781700487421cf4c49de54fb1c7485e2217e08672d",
+            _OFR + r"\bridge\of_bugs.gd": "bed045eaa4043dec164036594072b5dbb75eb90b8ff190909455dd1f15a1591f",
+            _OFR + r"\project.godot": "19a9b17dd4a138c9c0deb7e08fa16a41bb4f42d34ab5418c0afb91fda04648ff",
+            _OFR + r"\scripts\ai\bot.gd": "1681b876c621ffb4e7b2bdd7143294db20ea8490cdae6214d2e10e45cff824c8",
+            _OFR + r"\scripts\player\player.gd": "aa23f8032b5500b3908faa0795f646e3c4712475d90014e9b308cf578ab74f70",
+            _OFR + r"\scripts\player\weapon_manager.gd": "1f0f0e35990b18accc6cc3d86cd42c8fecfa6fd07f6b9ad57d8e897addfd1ea5",
+            _OFR + r"\scripts\world\pickup.gd": "2e94319e519b3106cbfa8b4ad4e6e63cfe417e19a4660fffd4b04b269ee3f9d5",
+            _OFR + r"\scripts\world\world.gd": "486b0b3735d676a24b84cd1a2fa44d7684fb48b5a3686fcc45af4d3d7d885606",
+        }},
+        "refuse_hashes": {
+            "1c8af55f4f65ac5ec8fd50de2997fb21d1cd3fc0edf75be9adfe92fb56d73ded": "other OpenFire runtime build (openfire-ahl2-f3/bridge/of_bridge.gd)",
+            "4f06b61850dd09b7c758720d9e5e34f0cfa1ee25615788f7029e16bb70652cbe": "other OpenFire runtime build (openfire-ahl2-f3/scripts/ai/bot.gd)",
+            "020f36c7196babfd1bdacf43546303ddcf94e7412aafd40bc8d0cbf3e34f300a": "other OpenFire runtime build (openfire-ahl2-f3/scripts/player/player.gd)",
+            "a677269375da17693cfaa4c3f6a464c438bfcc53cb864d62c6cf14751c4d6fc5": "other OpenFire runtime build (openfire-ahl2-f3/scripts/player/weapon_manager.gd)",
+            "167e1fa94cd7f94586bedf5fb9d1909989f6896cf828ad5e2ec53322258ec627": "other OpenFire runtime build (openfire-ahl2-f3/scripts/world/pickup.gd)",
+            "15528d2679ad89398bc928c3be5777b968859a97e89669882323b293f2052588": "other OpenFire runtime build (openfire-ahl2-f3/scripts/world/world.gd)",
+            "3097c79643651ec295ae7c50ff72826d68b845182c823d50d0386962baa98493": "other OpenFire runtime build (openfire-ahl2-f3-ref/bridge/of_bridge.gd)",
+            "9741225e9e71af08da5eddbaa41dd4887ad84a6acb4f3f6bbb5abb5cf22ec8b8": "other OpenFire runtime build (openfire-ahl2-f3-v1ref/bridge/of_bridge.gd)",
+            "3e99342655ae6e7811944d0bd24b55c31fda8002e07457123445bceda6746aa1": "other OpenFire runtime build (openfire-ahl2-f4/scripts/player/player.gd)",
+            "c291537a977b3c8199e023071c6adaed71994e777cabb970516654f70ca584be": "other OpenFire runtime build (openfire-ahl2-f4/scripts/player/weapon_manager.gd)",
+            "537d8dcc8ce667d3b922f6d4aa6a6d4e67a4014e06a1484a934e187280ba4003": "other OpenFire runtime build (openfire-ahl2-f4/scripts/world/pickup.gd)",
+            "04335c1b5d3f4a5787d56136d3542a2a1b939e428a4159df008466eddd2f2bde": "other OpenFire runtime build (openfire-ahl2-f4-sab/scripts/ai/bot.gd)",
+            "8683b333ed9001733af93d076c64cf621e4f36a991cfada7b7869da593504621": "other OpenFire runtime build (openfire-ahl2-f4-sab/scripts/player/player.gd)",
+            "4ad5e72ee831b67f8a42390e10529074e725e3781b4265bc2e830e0ac7d0278f": "other OpenFire runtime build (openfire-ahl2-f4-sab/scripts/player/weapon_manager.gd)",
+            "d09c87dcf7d3ebfacd9e4594dbb49f95a31a0337f79c843fe30e0b3b30b90bc9": "other OpenFire runtime build (openfire-ahl2-f4-sab/scripts/world/pickup.gd)",
+            "f63e4dbb87f423d8a60a274269f5ffaf52c83dbdbce13fd364ef037239ffe214": "other OpenFire runtime build (openfire-ahl2-f4-sab/scripts/world/world.gd)",
+            "efd2a44239bf65b1263c70db462d4707bf817413a336b4d9a8880b34f9fdc1b5": "other OpenFire runtime build (openfire-arcade-f3/scripts/player/player.gd)",
+            "8a860435698f7ef3cf8671b9863d1a4643613b7ee4e6c8d0ec0f758362146491": "other OpenFire runtime build (openfire-arcade-f3/scripts/player/weapon_manager.gd)",
+            "e5d952615d16e0904784469c8f1a140b9ab8432d53707bad1c78dbb75ed66c8a": "other OpenFire runtime build (openfire-arcade-f3/scripts/world/pickup.gd)",
+            "031d66571c42f981a79f647dbbd97bbb680dee60e03e11221f203a6e188795f7": "other OpenFire runtime build (openfire-arcade-f3/scripts/world/world.gd)",
+            "f7e76d65bc9084fed1216fc77e125a6ba05ba99fe295795653f1624977708696": "other OpenFire runtime build (openfire-arcade-sab/scripts/player/player.gd)",
+            "f77da7206d612d2465eed02305ec5027eda0a28641782d7438a630ba45ddfeaf": "other OpenFire runtime build (openfire-arcade-sab/scripts/player/weapon_manager.gd)",
+            "1cb858458ccb9b3545edbb03998d6960a8729a141e1cb4f578226faa60297fec": "other OpenFire runtime build (openfire-arcade-sab/scripts/world/pickup.gd)",
+            "d89cdf1a5a34b0a490c1f16d40e4f76e2d210e5db32aec727cf0cfd507e5958d": "other OpenFire runtime build (openfire-br-hl-f4/bridge/of_bridge.gd)",
+            "4b53e5b22531c358abc21e9280b79e55adc98ca3f99d8be0e19dfd88d4ee8dac": "other OpenFire runtime build (openfire-br-humanlike/scripts/world/world.gd)",
+            "5c3f0b7d2cf94fbb5694e7b8ccc7ee2ac85734e8510b38d12a4bb27b745f4027": "other OpenFire runtime build (openfire-brhl-f4/scripts/ai/bot.gd)",
+            "02ecd57e1df1c57f4837a7ca9afecd12608c9a6d39073eb25298a3b743814767": "other OpenFire runtime build (openfire-brhl-f4/scripts/player/player.gd)",
+            "e885aeb405d26efab226418c25f0ffbbb429be21d8a935fb9f24c98d16101d8d": "other OpenFire runtime build (openfire-brhl-f4/scripts/player/weapon_manager.gd)",
+            "486622bdadde8ff53596921c5f2bed0f80b787353320b2680f6105c34b27f99a": "other OpenFire runtime build (openfire-brhl-f4/scripts/world/pickup.gd)",
+            "d0f488fae91a06d62dc92f92047a0d1de449e02555d43f4597aec4466b021fbf": "other OpenFire runtime build (openfire-brhl-f4/scripts/world/world.gd)",
+            "153753515fd59a12bcd111f0c7c6fe5f6524bd06e18b854acdaab512541a3f6b": "other OpenFire runtime build (openfire-brhl-f4-sab/scripts/ai/bot.gd)",
+            "088b741d20a089ec7d2c4cdf0734c7142cc8b35569780f34ffc91d89177ce594": "other OpenFire runtime build (openfire-brhl-f4-sab/scripts/player/player.gd)",
+            "70e6688a503f861f6cf01c2e49f24408b993224962f09580dde2808ea5c2f0f0": "other OpenFire runtime build (openfire-brhl-f4-sab/scripts/player/weapon_manager.gd)",
+            "44b9b3d1c53ea64fc8f490198f142233ac6102f5c2b314d83fe73b069d93a99a": "other OpenFire runtime build (openfire-brhl-f4-sab/scripts/world/pickup.gd)",
+            "809e95970f25412da019fc4bc3702409a269a08f568b86526293e1377f283aaa": "other OpenFire runtime build (openfire-brhl-f4-sab/scripts/world/world.gd)",
+            "7fee175cc71c5684f7658d2eb241579be95a98edbe2a933eb8eda875c8b55d96": "other OpenFire runtime build (openfire-brhl-j2probe/bridge/of_bridge.gd)",
+        },
+        "refuse_config_keys": ("runtime", "ufa_bugs", "bug_numbers", "s3_raw", "smooth_look", "bug_obs", "claim_items", "src_root", "layer_inputs", "rt", "mode", "map", "bots", "skill",
+                               "port_block", "verb_policy", "engine", "binary", "item_list", "bugs_bits"),
+        "source": "adapters14.openfire over ufa/adapters/openfire (local runtime copy of thesis-env-eval/runtime/openfire, bridge 5164b0f1, no bug armed, no item claim)"},
 }
 
 
