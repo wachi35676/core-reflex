@@ -243,9 +243,19 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+XO_BETA = GameConfigV3W(
+    # provisional, adapter engineer; the reflex worker owns the final values. GAME FACTS ONLY, every behaviour field is at its default.
+    name="xo_beta",
+    units_per_m=1.0,                    # adapter units "m" (ADAPTER.md)
+    eye_height_default=1.72,            # standing eye above the feet (adapter capabilities eye_height; 1.35 crouched, the obs sends eye_height_now every step)
+    aim_height=1.30,                    # adapter TARGET_HEIGHT: torso centre above the feet, the chest and abdomen hit boxes (physics.ts 608 and 609)
+    move_speed_u_s=6.6,                 # MOVE.walkSpeed, src/core/balance.ts line 271 (no sprint without the shipped held key)
+    target_halfwidth_m=0.34,            # chest hit capsule radius, physics.ts line 608 (abdomen 0.32)
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "xo_beta": XO_BETA}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -306,10 +316,18 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_xo_beta(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the xo_beta block alone, canonical JSON (does not move when another game's block changes)."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "xo_beta": dataclasses.asdict(XO_BETA)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "xo_beta": ("param_hash_xo_beta", param_hash_xo_beta)}.get(game)
     return None if fn is None else (fn[0], fn[1]())

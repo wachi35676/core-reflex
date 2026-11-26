@@ -70,6 +70,16 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["xo_beta"] = {
+    # xo_beta (R64399, three.js and Rapier match simulation run in Node, no browser, no display, no UDP game port) lane (2026-11-26). The adapter keeps PORT_BLOCK as a module constant (default 41440..41459),
+    # so the lane sets it: TCP 46280..46299 (find_free_port takes [lo, hi)). Ledger lane of PORTS-LEDGER-CORE.md and ADAPTER-STATUS.md. One life: the episode ends when the agent is eliminated (reason "death")
+    # or the match is decided (round_end, a real end that stays), ADAPTER.md section 6, so the in-episode restart is ON for death only. The match starts aboard a transport: the shipped default skip_drop false is kept
+    # (the policy plays the drop), skip_drop true is refused as a diagnostic.
+    "dev": tuple(range(476400, 476420)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\xo_beta"),
+    "lane": {"PORT_BLOCK": (46280, 46300)}, "restart": {"reasons": ("death",)},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(476420, 476426)), "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +133,28 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # xo_beta (R64399, Node, tier T1) on the contract 1.4 code of adapters14.xo_beta (move_state and outcome, built beside the shipped adapter, which has no c14.py). Clean build: the shipped bridge source
+    # hook/ufa_bridge.ts (apply_hook copies it into the working copy at launch, so the hook source is what is loaded), the working copy's src tree (byte equal to the pristine game src, no guard code) and its package.json.
+    # Refused by hash: the rollout patched and sabotage src trees and their bridges (R64399 bugs/rollout-2026-11-08/build). Refused by key: every bug, build and diagnostic selector the shipped adapter reads
+    # (game_root, ufa_bugs, bug_obs, loadout, skip_drop, auto_sprint, layer_inputs, port_block) plus the usual set.
+    "xo_beta": {
+        "family": "three.js", "block": 476400, "wsl": False,
+        "adapter_module": "adapters14.xo_beta",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"tree": {r"D:\fps-slr\adapters\work\R64399\game\src":
+                                 "ff6108ca8d8737d2322b6ac2882f1dc115a236fc58a1ce09a55e5a047ab753c9"},
+                        "windows": {r"D:\wt\r1c-prep\ufa\adapters\xo_beta\hook\ufa_bridge.ts":
+                                    "5c5757d6fc9354f5a3cba99bf01c4be072fa4e2d431a61365156a5f572720a28",
+                                    r"D:\fps-slr\adapters\work\R64399\game\package.json":
+                                    "81a315a70fbbb34f32415b15ddba0e1d79ace8e987d4ec32ef1b7430ef1b00f4"}},
+        "refuse_hashes": {
+            "cc19001fa6212fc389b57019a3c12f4edeca19c3226be39c7c1ab25a04ae6051": "patched src tree (R64399 bugs/rollout-2026-11-08/build/patched)",
+            "8e17aa83c1cabaa049652f386f049cf4039ea25b178a24fa453374c1fec5c7da": "sabotage src tree (R64399 bugs/rollout-2026-11-08/build/sabotage)",
+            "cf62a9f9fa81bef5ad35d06e111d476ec072a7228e91ecdc4ed9a14e52125280": "patched bridge (rollout build/patched/tests/ufa/ufa_bridge.ts)",
+            "9de7783cab722d9a6db269f9d41f23b4e8eb989bf7e4ad2a982f70c38015a4ef": "sabotage bridge (rollout build/sabotage/tests/ufa/ufa_bridge.ts)"},
+        "refuse_config_keys": ("game_root", "ufa_bugs", "bug_obs", "loadout", "skip_drop", "auto_sprint", "layer_inputs", "port_block", "claim_items", "src_root", "rt", "binary", "progs_dir", "engine", "item_list", "extra_env"),
+        "source": "adapters14.xo_beta over ufa/adapters/xo_beta (hook bridge 5c5757d6, src tree ff6108ca in D:/fps-slr/adapters/work/R64399/game, no bug build)"},
 }
 
 
