@@ -156,7 +156,8 @@ def mem_floor_gib() -> float:
 
 def gate_config_hash(game: str) -> str:
     """The hash the GAME-MEMORY ledger keys a game's measured peak on: the game's own block hash, param_hash_v3 for Open Quartz."""
-    from .config_games import game_param_hash, param_hash_v3
+    from .config_games import game_param_hash
+    from .config_v3 import param_hash_v3
     gh = game_param_hash(game)
     return param_hash_v3() if gh is None else gh[1]
 

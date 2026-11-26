@@ -99,3 +99,10 @@ def test_guard(gate, monkeypatch):
     monkeypatch.setattr(g, "memory_gib", lambda: (3.9, 10.0))
     with pytest.raises(SystemExit):
         g.acquire(lambda m: None, game="x", **Q)
+
+
+def test_gate_config_hash_every_game():
+    from core_reflex import games as G
+    from core_reflex.run import gate_config_hash
+    for game in G.GAMES:
+        assert len(gate_config_hash(game)) == 64
