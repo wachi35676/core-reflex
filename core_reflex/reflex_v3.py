@@ -90,7 +90,12 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         vel = s.get("vel")
         if vs != 1.0 and isinstance(vel, (list, tuple)):
             s = {**s, "vel": [float(v) * vs if _num(v) else v for v in vel]}
-        return super()._own_ff(s, move, yaw, eye, tpt, by, fallback)
+        ff = super()._own_ff(s, move, yaw, eye, tpt, by, fallback)
+        gy = float(getattr(self.cfg, "own_ff_gain_yaw", 1.0))        # measured fraction of the predicted own motion bearing change that the body
+        gp = float(getattr(self.cfg, "own_ff_gain_pitch", 1.0))      # really realises in one step (1.0 = the unchanged v2 term, every earlier game)
+        if gy != 1.0 or gp != 1.0:
+            ff = (ff[0] * gy, ff[1] * gp)
+        return ff
 
     def _usable_gun_owned(self, extra: Mapping[str, Any]) -> bool | None:
         """Does the body own a gun it would fire (not a melee weapon, not a skip weapon) with ammo? None when the game gives no per gun
