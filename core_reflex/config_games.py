@@ -243,7 +243,7 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
-ALIEN_ARENA = GameConfigV3X(
+ALIEN_ARENA = GameConfigV3W(
     name="alien_arena",
     units_per_m=31.111,                 # the shipped player box is mins z -24, maxs z 32 = 56 units tall (p_client.c, the adapter says 32 units per metre by the Quake II convention). As for Xonotic,
                                         # Cube 2 and Red Eclipse the body is read as 1.8 m: 56 / 1.8 = 31.111 units per human metre. Every metre figure below is a body scaled human metre
