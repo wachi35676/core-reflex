@@ -78,6 +78,8 @@ GAMES["ashworth_station"] = {
     "lane": {"PORT_BLOCK": (45120, 45140)}, "watch_lane": None, "blind": False,
     "test_block": tuple(range(471320, 471326)), "disclosure": None,
     "restart": {"reasons": ("death",)},
+    # H487 renderer proof (drivers/render_proof_ashworth_station.py, group 471309, coach k 1 + reflex_v3 k 2): episode rows and action files identical between swiftshader and gpu, so the page is drawn on the graphics card.
+    "render": "gpu",
 }
 
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
