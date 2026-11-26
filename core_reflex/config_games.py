@@ -243,9 +243,20 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+WARSOW = GameConfigV3W(
+    name="warsow",
+    # Provisional, adapter engineer; the reflex worker owns the final values. Game facts only, every behaviour field at its default.
+    units_per_m=32.0,                   # adapter units_per_m 32 (the Quake convention, assumed and not measured, ADAPTER.md section 3)
+    eye_height_default=30.0,            # playerbox_stand_viewheight 30 (qfusion gameshared/gs_pmove.c, adapter EYE_HEIGHT); the obs sends eye_height_now every step (12 crouched)
+    aim_height=8.0,                     # adapter target_height 8: the middle of playerbox_stand (z -24 to 40) above the origin that pos reports
+    target_halfwidth_m=0.5,             # playerbox_stand mins and maxs x and y -16 to 16 (gs_pmove.c:31): 16 units half width = 0.5 m at 32 units per metre
+    move_speed_u_s=320.0,               # DEFAULT_PLAYERSPEED_STANDARD 320 units per second (gameshared/gs_public.h:69), to be checked on the smoke stream
+    mag_size=0.0, reload_frac=0.0,      # Warsow has no magazines and no reload (adapter: ammo_mag is the weapon's ammo count)
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "warsow": WARSOW}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -306,10 +317,18 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_warsow(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Warsow block alone, canonical JSON (like param_hash_cube1, it does not move when another game's block changes)."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "warsow": dataclasses.asdict(WARSOW)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "warsow": ("param_hash_warsow", param_hash_warsow)}.get(game)
     return None if fn is None else (fn[0], fn[1]())

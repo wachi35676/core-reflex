@@ -70,6 +70,15 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["warsow"] = {
+    # Warsow 2.1.2 (N0036, Qfusion) lane (2026-11-26). The adapter keeps its ports in PORT_LO/PORT_HI (a UDP game port, then the TCP hook port, both inside the block) and XVFB_DISPLAY as module constants,
+    # so the lane sets those. Block 46260..46279 (find_free_port takes [lo, hi)), Xvfb display 463. Ledger lane of PORTS-LEDGER-CORE.md. Opponents are the game's own shipped bots (3 on wdm2, free for all).
+    # The agent respawns by the shipped bot rule 3 s after death (ADAPTER.md section 2), so it is not one life and restart is OFF.
+    "dev": tuple(range(476300, 476320)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\warsow"),
+    "lane": {"PORT_LO": 46260, "PORT_HI": 46280, "XVFB_DISPLAY": 463},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(476320, 476326)), "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +132,34 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # Warsow 2.1.2 (N0036) on the contract 1.4 code of adapters14.warsow (the capabilities record only, no field claimed, built beside the shipped adapter, which has no c14.py). Pinned clean files, all in WSL:
+    # the LD_PRELOAD shim ufa_preload.so (module constant PRELOAD of the shipped adapter), the game module pk3 modules_21.pk3 (holds the hooked libgame_x86_64.so the engine extracts and loads), the server binary,
+    # the AngelScript library that runs the gametype, and the shipped data pk3s that carry the gametype script. The rollout bug builds (bugs/rollout1108-*) are refused by hash, and every key that selects a different
+    # runtime, preload, home, log folder, argv wrapper or bug list is refused.
+    "warsow": {
+        "family": "Qfusion", "block": 476300, "wsl": True,
+        "adapter_module": "adapters14.warsow",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"wsl": {
+            "/root/ufa-N0036/ufa_preload.so": "1a6b3b41eff1f69657fe1b5ed36fc38a7bf1b9903a7ea51af590a9507bf0bce5",
+            "/root/ufa-N0036/rt/basewsw/modules_21.pk3": "1cdda5e18a759fd50408d1bd908fafe127e8c62f9f9e8855c7d7d42d8e0a1edb",
+            "/root/ufa-N0036/rt/wsw_server.x86_64": "cad46ca6c53e987bf569fb6ced10d520a031a0c2e18076e638a78615ab791b13",
+            "/root/ufa-N0036/rt/warsow.x86_64": "399bbad3e45fcc24fcbf40377df80874fc0731e470272856954bf9074f41f1a3",
+            "/root/ufa-N0036/rt/libs/libangelwrap_x86_64.so": "8a721664133e173ce2615050ba346a6df579a3e1a3ca5a4e726841d9de80ad99",
+            "/root/ufa-N0036/rt/basewsw/data0_21pure.pk3": "7e3c70bcc41761fecdb3d012b317d594515dee58ad189dcaf23c6c69613efe5d",
+            "/root/ufa-N0036/rt/basewsw/data1_21pure.pk3": "77a800b26eacc5401f46d8a603a275811e9ee6a7ef324b3431135aacb4c18169",
+            "/root/ufa-N0036/rt/basewsw/data2_21pure.pk3": "8a48e5f20dcec065c064c1c6b4b3dc04c5410e204e1a96204ddddaf713518899"}},
+        "refuse_hashes": {
+            "3b8ce3d21645703681e8f06d1964c2f9e333963829fe82d5e394e8aed49bd5ff": "rollout 2026-11-08 hook build libgame (bugs/rollout1108-hook)",
+            "c5546c661e92d4911cfc0065654e58aa6e95d1922d8478258b98db94cf9c5d74": "rollout 2026-11-08 patched libgame",
+            "84798370eb52d1c4fe594058181e39f4b48f49d2e7fce10088e053c40da0f090": "rollout 2026-11-08 sabotage libgame",
+            "4c5db1edca4980365c620ad2288fdefc9f9f0ca22c5a67281acce67700c7197c": "rollout 2026-11-08 hook build modules_21.pk3",
+            "fd86ad018d3bf9e61891ac0ca93d3178207ba93d1fb2205b756e048317c9ae28": "rollout 2026-11-08 patched modules_21.pk3",
+            "5fc95028d332d2fbb433f901bd0a527f9421f30234628a1f326722cc7c2ffc28": "rollout 2026-11-08 sabotage modules_21.pk3"},
+        "refuse_config_keys": ("rt", "home", "logs", "ufa_bugs", "argv_prefix", "client_prefix", "engine", "binary", "bin_dir", "progs_dir", "data_dir", "work_src", "extra_env", "bugs_bits",
+                               "item_list", "claim_items", "bug_obs", "src_root", "layer_inputs"),
+        "source": "adapters14.warsow over ufa/adapters/warsow (clean runtime /root/ufa-N0036/rt, module pk3 1cdda5e1, preload 1a6b3b41, no bug build)"},
 }
 
 
