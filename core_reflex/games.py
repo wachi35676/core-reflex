@@ -70,6 +70,15 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["nexuiz"] = {
+    # Nexuiz 2.5.2 (DarkPlaces, adapter engineer lane, 2026-11-26). The adapter keeps USERDIR, PORT_BLOCK, GAME_UDP_PORT and XVFB_DISPLAY as module constants (the Xonotic shape), so the lane sets all four.
+    # TCP 46100..46117 for the hook (find_free_port takes [lo, hi)), UDP 46119 for the game's listen server, Xvfb display 455, scratch home /tmp/core-nexuiz-home. Lane of ADAPTER-STATUS.md (block 46100..46119).
+    # Deathmatch: bots respawn and the agent respawns on a fresh fire press (ADAPTER.md section 3, fire must be released and pressed again while dead), so it is not one life and restart is OFF.
+    "dev": tuple(range(475500, 475520)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\nexuiz"),
+    "lane": {"USERDIR": "/tmp/core-nexuiz-home", "PORT_BLOCK": (46100, 46118), "GAME_UDP_PORT": 46119, "XVFB_DISPLAY": 455},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(475520, 475526)), "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +132,25 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # Nexuiz 2.5.2 (DarkPlaces) on the contract 1.4 code of adapters14.nexuiz (move_state only, built beside the shipped adapter, which has no c14.py). The SHIPPED progs (inside data20091001.pk3, no compiler on disk
+    # rebuilds them byte for byte), the clean hooked engine nexuiz-ufa-glx and the two pk3 files are hash pinned in the WSL mirror /root/ufa-N0409-run that the adapter prefers. The three rollout progs.dat builds and the h20
+    # engine are refused by hash (bugs/ROLLOUT-RECORD-2026-11-08.md). Every bug selector the shipped adapter reads (progs_dir, engine, item_list, ufa_bugs) is refused as a config key.
+    "nexuiz": {
+        "family": "Quake engine", "block": 475500, "wsl": True,
+        "adapter_module": "adapters14.nexuiz",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"wsl": {"/root/ufa-N0409-run/nexuiz-ufa-glx": "a6b1da9e707d114fe925bb9af6d0302bed184a3171edf4763579bcb7271dd4a0",
+                                "/root/ufa-N0409-run/data/data20091001.pk3": "3ec238441a4886b44a12134cf89f45b3d9be59359d4a089773f7996b8d4bd6c0",
+                                "/root/ufa-N0409-run/data/common-spog.pk3": "d098b071c88447914ec6e9f17f8b57327399e91b011699d20a39e6452949780c"}},
+        "refuse_hashes": {
+            "0cede457c38e0ab517d29699ba648e5a79866d0398899b8e4a00ba9354ab9f4f": "h20 engine with the item list (bugs/h20-2026-11-10, /root/ufa-N0409-h20-build/darkplaces-glx)",
+            "9713c525c4c5db9fee31f6f24ce29bc72fb120b607320d4bd68a19ebe8e50d44": "rollout hook only progs.dat (rollout1108-hook, a compiler rebuild, not the shipped progs)",
+            "0f638120e26301f1e66a9fc39483b61f40a5a86e9716f39dc3f49818025c3e30": "patched progs.dat (rollout1108-patched)",
+            "a8aa81d0cf445d0bc3710ab9a32f679337b82d9defeee7440a46e47357a2942c": "sabotage progs.dat (rollout1108-sabotage)"},
+        "refuse_config_keys": ("progs_dir", "engine", "item_list", "ufa_bugs", "bug_obs", "claim_items", "src_root", "layer_inputs", "rt", "bugs_bits", "binary", "data_dir"),
+        "progs_sha256_must_be_none": True,
+        "source": "adapters14.nexuiz over ufa/adapters/nexuiz (shipped progs in data20091001.pk3, clean hooked engine a6b1da9e in /root/ufa-N0409-run, no bug build, no item list)"},
 }
 
 
