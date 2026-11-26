@@ -70,6 +70,17 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["sandstorm_cla_go"] = {
+    # Sandstorm / Cla-Go (R49872, Three.js in headless Edge on Windows) lane, 2026-11-26. Adapter reads PORT_BLOCK module constant (HTTP server + Edge CDP).
+    # Reserved TCP block 45380..45399 (find_free_port takes [lo, hi)), verified free with netstat on Windows.
+    # Default adapter config has end_on_death=True (one life per round: death emits done=True, reason="death"), so in-episode restart is ON for reason "death"
+    # while round endings (victory, defeat, time_limit) remain real episode ends (RESTART-SIGNALS.md).
+    "dev": tuple(range(472700, 472720)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\sandstorm_cla_go"),
+    "lane": {"PORT_BLOCK": (45380, 45400)},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(472720, 472726)), "disclosure": None,
+    "restart": {"reasons": ("death",)},
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +134,21 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # Sandstorm / Cla-Go (R49872, Three.js in headless Edge) on contract 1.4 (c14.py evaluated over CDP, served tree untouched).
+    # Clean served tree D:/fps-slr/adapters/work/R49872/src (35 files) is pinned by tree hash; gates hook variant and bug build trees are refused.
+    "sandstorm_cla_go": {
+        "family": "three.js", "block": 472700, "wsl": False,
+        "adapter_module": "ufa.adapters.sandstorm_cla_go.adapter",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"tree": {r"D:\fps-slr\adapters\work\R49872\src":
+                                 "184eae41fd4e762b180fe98164e3f9c1b83b81dbf927c5e5bee074da5f33fea5"}},
+        "refuse_hashes": {
+            "88ba37317773c55416f7599077f1cfaed41c2701d2d1ccdce3f0a6c1cc8d3084": "gates hook variant tree (R49872/src-gates)",
+            "f939566c04e336205c58823030a7f7714fe7789e832d2aaceafe8239b4c194b5": "patched bug build tree (R49872/bugs/build/patched)",
+            "5f6c30d78eeaf55e8764ce056f0ba1caacff812ec3be552256979616fd7e5e3a": "sabotage bug build tree (R49872/bugs/build/sabotage)"},
+        "refuse_config_keys": ("ufa_bugs", "bug_obs", "src_root", "hook_variant", "buy", "skip_freeze", "layer_inputs", "mode"),
+        "source": "ufa/adapters/sandstorm_cla_go (clean served tree 184eae41 in D:/fps-slr/adapters/work/R49872/src, 35 files, no bug build, no buy opt-in)"},
 }
 
 

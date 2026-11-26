@@ -243,9 +243,34 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+SANDSTORM_CLA_GO = GameConfigV3W(
+    name="sandstorm_cla_go",
+    units_per_m=1.0,                    # adapter declares units="m", units_per_m=1.0 (core.js U = 0.0254 m/inch, standing hull 72 * U = 1.829 m)
+    eye_height_default=1.6256,          # PHYS.standEye = 64 * 0.0254 m (adapter STAND_EYE); obs also reports live extra.eye_height_now (1.168 m crouched)
+    aim_height=1.30,                    # adapter TARGET_H = 1.30 m: measured game.aimPoint(chest) minus actor pos on standing bots
+    band_m=(3.0, 18.0),                 # tactical 5v5 shooter with starting pistol (USP-S): a person closes up beyond 18 m and backs off only inside 3 m
+    fire_tol_deg=3.0,                   # cap, the same as every other game
+    move_speed_u_s=6.096,               # pistol carry speed 240 * 0.0254 = 6.096 m/s (weapons.js usp/glock speed)
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold above 0.5 deg tremor, the same value as the other games
+    target_halfwidth_m=0.4064,          # PHYS.hullHalf = 16 * 0.0254 = 0.4064 m (32u wide player hull in core.js)
+    ticks_per_step=1e9,                 # ufa_hook.js adds 1/8 of the look before each of the 8 frames and reads P.yaw/P.pitch after the 8th frame (no unseen tick lag, ADAPTER.md sec 8)
+    next_weapon_on_empty=True,          # next_weapon cycles available slots (primary, secondary, knife, nade, c4), so the reflex can leave an empty or skipped slot
+    mag_size=12.0, reload_frac=0.4,     # starting CT pistol USP-S holds 12 rounds (weapons.js); a person tops up in a lull under 40 percent (under 5 rounds)
+    reload_gap=4,                       # standard 4-step lull before reloading
+    skip_weapons=("he", "flash", "smoke", "c4"),
+                                        # grenades and C4 are not direct-fire guns: never fired by the reflex and passed over by the weapon cycle
+    melee_weapons=("knife", "butterfly"),
+                                        # melee knives (weapons.js): fired only inside melee_range_m
+    melee_range_m=1.5,                  # knife reach about 1.5 m (same standard melee reach as Cube 2 and Cube 1)
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s)
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    reload_key="reload_active", reload_key_fallback="reloading",
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "sandstorm_cla_go": SANDSTORM_CLA_GO}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -306,10 +331,18 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_sandstorm_cla_go(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Sandstorm / Cla-Go block alone, canonical JSON. Does not move when another game's block is developed."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "sandstorm_cla_go": dataclasses.asdict(SANDSTORM_CLA_GO)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "sandstorm_cla_go": ("param_hash_sandstorm_cla_go", param_hash_sandstorm_cla_go)}.get(game)
     return None if fn is None else (fn[0], fn[1]())
