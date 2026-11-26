@@ -154,6 +154,27 @@ def mem_floor_gib() -> float:
     return float(os.environ.get("CORE_MEM_FLOOR_GIB", "10"))
 
 
+_GATE_MOD = None
+SHARED_GATE = r"D:\wt\core-reflex\core_reflex\launch_gate.py"
+
+
+def shared_gate():
+    """The ONE shared launch gate module for every worktree (H481): loaded by file path from the engineer's live tree (env CORE_GATE_MODULE
+    overrides), so every worker's run.py uses the same gate version. The local copy is used only when that file is missing. The gate decides
+    only when a unit starts, never what it plays."""
+    global _GATE_MOD
+    if _GATE_MOD is None:
+        import importlib.util
+        f = Path(os.environ.get("CORE_GATE_MODULE", SHARED_GATE))
+        if f.exists():
+            spec = importlib.util.spec_from_file_location("core_shared_launch_gate", f)
+            _GATE_MOD = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(_GATE_MOD)
+        else:
+            from . import launch_gate as _GATE_MOD
+    return _GATE_MOD
+
+
 def gate_config_hash(game: str) -> str:
     """The hash the GAME-MEMORY ledger keys a game's measured peak on: the game's own block hash, param_hash_v3 for Open Quartz."""
     from .config_games import game_param_hash
@@ -166,7 +187,7 @@ def wait_memory_floor(log, limit_s=1800, game: str = GAME) -> dict:
     """Take a slot of the shared launch gate (core_reflex/launch_gate.py, H481 and H482): per game memory check, the game's measured peak plus
     3 GiB free physical, plus 4 GiB commit, CPU under 85 percent over 30 s, no fixed cap on games at once. Held until this process exits.
     CORE_GATE_EXCLUSIVE=1 (memory measurement only) holds the machine alone. Replaces the earlier per process wait (CORE_MEM_FLOOR_GIB)."""
-    from . import launch_gate
+    launch_gate = shared_gate()
     g = launch_gate.acquire(log, game=game, config_hash=gate_config_hash(game), tag=f"{os.environ.get('CORE_GATE_TAG', '')} pid {os.getpid()}",
                             limit_s=limit_s, exclusive=os.environ.get("CORE_GATE_EXCLUSIVE") == "1")
     return {"free_virtual_gib": g["free_virtual_gib"], "free_physical_gib": g["free_physical_gib"], "gate_version": launch_gate.GATE_VERSION,
@@ -393,7 +414,7 @@ def main(argv=None) -> int:
                 with open(jl, "a", encoding="utf-8") as f:
                     f.write(json.dumps(r, default=str) + "\n")
                 try:
-                    from . import launch_gate
+                    launch_gate = shared_gate()
                     launch_gate.report_speed(GAME, int(r.get("steps") or 0), float(r.get("wall_s") or 0), log)
                 except Exception as e:                                  # noqa: BLE001 (the speed ledger never stops a unit)
                     log(f"gate speed report failed {e!r}")
