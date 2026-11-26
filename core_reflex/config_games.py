@@ -242,13 +242,12 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
-ASSAULTCUBE = GameConfigV3V(
+ASSAULTCUBE = GameConfigV3W(
     name="assaultcube",
     units_per_m=2.8,                    # adapter UNITS_PER_M: the standing eye 4.5 units read as a 1.6 m eye, 2.8 units per metre (the adapter's caps declare 2.8, the layer reads that one)
     eye_height_default=4.5,             # playerent maxeyeheight (entity.h); the obs sends eye_height_now every step (4.5 standing on the 600 step check)
     aim_height=2.25,                    # adapter TARGET_HEIGHT: middle of the body hit cylinder (feet to eye, weapon.cpp intersect), a chest high aim point
-    band_m=(3.0, 15.0),                 # it1 change 1 of 2 (was 3 to 12): in it0 reflex_v3 spent 52 percent of its fight steps inside 8 m (coach 28 percent) and 18 of its 26 deaths with an enemy in view fell there (coach 8 of 15).
-                                        # Beyond the upper edge the body walks forward, so a short edge pulls it into close fights. 15 m keeps it standing at the 8 to 15 m range where the coach sits (its moving share there is 0.02)
+    band_m=(3.0, 12.0),                 # small close quarter maps (ac_complex): a person closes up beyond about 12 m and backs off only inside 3 m (the starting band of the tight map games). it1 tried (3, 15) with far_stop_p 0.5: no effect, reverted
     fire_tol_deg=3.0,                   # cap, the same as the other games
     move_speed_u_s=16.0,                # entity.h:461 playerent maxspeed 16 (units per second)
     vel_scale=16.0,                     # the obs self.vel is the engine's dimensionless vel as in Cube, 1.0 is full speed (entity.h:461 maxspeed 16). Measured on the it0 streams: displacement / game time / vel read 15.8 at the 70th and 16.0 at the 90th percentile;
@@ -256,8 +255,9 @@ ASSAULTCUBE = GameConfigV3V(
     fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
     fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
     target_halfwidth_m=0.39,            # player radius 1.1 units (entity.h playerent) = 0.39 m
-    far_stop_p=0.5,                     # it1 change 2 of 2: beyond 15 m the it0 reflex_v3 moved on 83 percent of its fight steps and fired on 27 percent, the coach stood (moving 0.10) and fired on 63 percent.
-                                        # A person stops to take a long shot (the same chance as close_stop_p 0.5, as Dust, Cube 2 and Xonotic)
+    hit_evade=True,                     # it2: in it0 reflex_v3 had 12 more deaths than the coach with no enemy in view (29 against 17), 9 of them in turn_hit: the frozen rule stands still for the whole turn toward a blow. A person hit by fire they cannot see sidesteps
+    hit_dir_cue_sd_deg=30.0,            # it2: the game shows a damage direction indicator in eight 45 degree sectors (updatedmgindicator, clientgame.cpp:928 calls it on every hit, renderhud.cpp:254 to 260 sets the sector from the attacker's bearing, the indicator is on by default, renderhud.cpp:246 to 250),
+                                        # so a player knows roughly where a blow came from: the turn goes toward the attacker's bearing with a 30 degree person's error (about one sector)
     ticks_per_step=1e9,                 # no unseen tick: the hook spreads each look as one eighth per engine frame over the 8 frames and the obs is read after the last. Measured on it0 (analysis/ticks_check.py): realised dy = 1.0000 x look this step + 0.0000 x look last step (34,666 reflex_v3 pairs, 2,368 coach pairs)
     next_weapon_on_empty=True,          # next_weapon is the game's own weapon cycle, so the reflex can leave an empty gun
     mag_size=0.0, reload_frac=0.0,      # reload is left off: magazine sizes differ per gun and the game reloads by itself on an empty magazine. Not changed in it1
