@@ -250,7 +250,7 @@ BLUE_NEBULA = GameConfigV3W(
     aim_height=0.9625,                  # torso centre: gameent::hitboxes() puts it at the eye minus 0.45 of the body height = 0.55 x 14 units = 0.9625 obs units above the feet (adapter TARGET_HEIGHT_M)
     band_m=(3.0, 18.0),                 # a person closes up beyond 18 m and backs off only inside 3 m: the band of the other games (human metres)
     fire_tol_deg=3.0,                   # cap, the same as the other games
-    move_speed_u_s=6.25,                # player speed 50 units/s (player.h APFVAR speed, 50 for the player and the bot) = 6.25 obs units/s = 6.25 human m/s; the forward key is the walk, sprint and dash are outside the contract
+    move_speed_u_s=10.71,               # it1 (change 1 of 2): the realised forward speed, measured: median |displacement| / (step time) with only the forward key held is 1.714 x the old 6.25 = 10.71 obs units/s (it0-diag, analysis/ff_check.py, 2603 steps, speed against logged vel 1.001). The old 6.25 was the shipped speed field of the player and the bot; the realised walk is faster (player.h speed 50 is scaled by the game in the move code)
     fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as Dust, Cube 2, World of Padman, Red Eclipse)
     fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
     target_halfwidth_m=0.375,           # body radius 3 units (player.h actor[] xradius, yradius) = 0.375 obs units = 0.375 human m. 12.0 deg at 3 m, 3.6 deg at 10 m (the torso hit box is the target, this is its outer width)
@@ -267,6 +267,8 @@ BLUE_NEBULA = GameConfigV3W(
     stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
     reload_key="reload_active", reload_key_fallback="reloading",
+    hit_evade=True,                     # it1 (change 2 of 2): a person hit by fire they cannot see sidesteps while turning. From the it0 death diagnosis: 56 percent of reflex_v3 deaths had no enemy perceived in the 8 steps before, and the stand still turn is the frozen rule
+    hit_dir_cue_sd_deg=30.0,            # the game shows the attacker's direction: the radar damage blip (hud.cpp drawdamageblips, radardamage default 1 at hud.cpp:502, blip placed along the attacker direction d.dir). 30 deg is the value the other games use for a coarse screen damage cue
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
