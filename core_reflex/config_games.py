@@ -243,9 +243,34 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+NAZI_ZOMBIES_PORTABLE = GameConfigV3W(
+    name="nazi_zombies_portable",
+    units_per_m=32.0,                   # adapter units_per_m=32.0 (Quake convention, standing hull -32..40 = 72 units)
+    eye_height_default=32.0,            # adapter eye_height=32.0 (view_ofs z standing, obs sends extra.eye_height_now every step)
+    aim_height=8.0,                     # adapter TARGET_HEIGHT=8.0 (upper torso above zombie origin, box -32..30, dog -32..16)
+    band_m=(3.0, 15.0),                 # melee zombies in warehouse rooms: a person closes beyond 15 m and backs off inside 3 m before melee reach
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=190.0,               # normal standing walk maxspeed in server/player/player_core.qc (self.maxspeed = 190 = 5.94 m/s)
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair width
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.25,            # zombie collision box half width 8 units (zombie_core.qc setsize '-8 -8 -32' '8 8 30') = 0.25 m
+    ticks_per_step=1e9,                 # bridge integrates look over all 8 ticks before obs read with zero first step lag (ADAPTER.md sec 1.1)
+    next_weapon_on_empty=True,          # swaps to a second weapon if owned (harmless no-op while only the starting colt is held)
+    mag_size=8.0, reload_frac=0.4,      # starting colt M1911 holds 8 rounds per magazine, a person tops up in a lull below 40 percent
+    reload_gap=4,
+    skip_weapons=("panzer", "grenade", "betty", "ray_gun", "ray_gun_mk2"),
+                                        # splash and explosive weapons that hurt the shooter at close range or need a lead or arc
+    melee_weapons=("bowie", "ballistic_knife"),
+                                        # melee tools fired only inside melee_range_m
+    melee_range_m=1.5,                  # close melee reach about 1.5 m
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees)
+    reload_key="reload_active", reload_key_fallback="reloading",
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "nazi_zombies_portable": NAZI_ZOMBIES_PORTABLE}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -306,10 +331,19 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_nazi_zombies_portable(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Nazi Zombies: Portable block alone, canonical JSON."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3),
+                       "nazi_zombies_portable": dataclasses.asdict(NAZI_ZOMBIES_PORTABLE)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "nazi_zombies_portable": ("param_hash_nazi_zombies_portable", param_hash_nazi_zombies_portable)}.get(game)
     return None if fn is None else (fn[0], fn[1]())

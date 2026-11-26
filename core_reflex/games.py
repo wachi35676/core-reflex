@@ -70,6 +70,20 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["nazi_zombies_portable"] = {
+    # Nazi Zombies: Portable (UID N0305, FTEQW dedicated server bridge in WSL) lane, 2026-11-26.
+    # Adapter module constants PORT_BLOCK (TCP=port, UDP sv_port=port+1) and XVFB_DISPLAY (screenshot client only).
+    # TCP/UDP 45360..45379 and Xvfb display 417 verified free with netstat (Windows), ss -ltnu and /tmp/.X11-unix (WSL).
+    # Solo classic mode on nzp_warehouse is one life: going down without Quick Revive triggers gameover (episode.done=True,
+    # episode.reason="gameover", c14 outcome="lost"), so in-episode restart is ON for reason "gameover".
+    "dev": tuple(range(472600, 472620)), "launch_seed": None,
+    "root": Path(r"D:\fps-slr\core-games-2026-11-26\nazi_zombies_portable"),
+    "lane": {"PORT_BLOCK": (45360, 45380), "XVFB_DISPLAY": 417},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(472620, 472626)),
+    "restart": {"reasons": ("gameover",)},
+    "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +137,30 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # Nazi Zombies: Portable (N0305, FTEQW f937b9d dedicated server bridge in WSL) on contract 1.4 (c14.py, objective and outcome),
+    # clean bridge binary fteqw-sv64.bridge and clean shipped qwprogs.dat hash pinned here. Rollout bug progs under /root/ufa-N0305/bugs/rollout1108 refused.
+    "nazi_zombies_portable": {
+        "family": "FTEQW", "block": 472600, "wsl": True,
+        "adapter_module": "ufa.adapters.nazi_zombies_portable.adapter",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"windows": {
+            r"D:\fps-slr\adapters\work\N0305\bin\fteqw-sv64.bridge":
+                "1f0e887b464bc9fb92a78fe2ebbd74f428afeda5f740e1a703b61f5527bfc4fb",
+            r"D:\fps-slr\adapters\work\N0305\game\nzp\qwprogs.dat":
+                "2863e8901324d5321025540a8b44f69498e3deeb7ba8b8ebdcdda202b8481d56",
+        }},
+        "refuse_hashes": {
+            "e87406caa1137cf2d71b3aa5ce0ae0e23e94685390572557f0b9d47ac86d0c6a":
+                "rollout hook only qwprogs.dat (/root/ufa-N0305/bugs/rollout1108/game/nzp_ufahook)",
+            "32def8d94b37959f6b378a32b0dd7c3e5d8575d9d9d5cef8efc72c19d682af0a":
+                "patched armed qwprogs.dat (/root/ufa-N0305/bugs/rollout1108/game/nzp_ufaarmed43)",
+            "e4e936f3eb47bb797af8eef542aeb0f1cc2f2e399f901192e50be1ffc312e82c":
+                "sabotage qwprogs.dat (/root/ufa-N0305/bugs/rollout1108/game/nzp_ufasab43)",
+        },
+        "refuse_config_keys": ("game_root", "manifest", "bugs_masks", "ufa_bugs", "extra_cvars", "nzpi",
+                               "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
+        "source": "ufa/adapters/nazi_zombies_portable (clean bridge 1f0e887b and shipped qwprogs 2863e890 in D:/fps-slr/adapters/work/N0305, no bug build)"},
 }
 
 
