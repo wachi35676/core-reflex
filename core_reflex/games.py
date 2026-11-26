@@ -70,6 +70,16 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["astra_floor"] = {
+    # Astra Floor lane (2026-11-26, ledger PORTS-LEDGER-CORE.md): a three.js game served by its own vinext dev server and driven in headless Microsoft Edge over CDP (no WSL, no Xvfb, no display). The adapter keeps its
+    # ports in the module constant PORT_BLOCK (dev server, then the DevTools port), so the lane is one block (45160, 45180). 45160..45179 verified free with netstat 2026-11-26 (no other worktree uses it).
+    # ONE LIFE: the episode ends on the agent's death (mode dead), on victory (wave 7 boss) or on the time limit, so restart is ON (RESTART-SIGNALS.md: reason death only). Every reset reloads the page.
+    "dev": tuple(range(471500, 471520)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\astra_floor"),
+    "lane": {"PORT_BLOCK": (45160, 45180)}, "watch_lane": None, "blind": False,
+    "test_block": tuple(range(471520, 471526)), "disclosure": None,
+    "restart": {"reasons": ("death",)},
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +133,29 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # Astra Floor (R15350, three.js on vinext, headless Edge, no WSL) on the contract 1.4 code of its adapter (c14.py), through the label only wrapper adapters14/astra_floor.py (detail.kind renamed to enemy_kind, see its docstring). The served game is the adapter's working copy D:\fps-slr\adapters\work\R15350\src, which carries
+    # node_modules and the dev server's own caches (.vinext, .next, .wrangler), so a whole tree hash would move on every run. The pin is therefore the game's own source trees (lib, app, components, hooked working copy),
+    # three files outside them that the dev server reads (lib/game.ts again as a file so a patched copy is refused by name, vite.config.ts, package.json) and the two hook files the adapter injects over CDP
+    # (ufa_hook.js, ufa_c14.js, in the read only r1c-prep tree). The patched and sabotage copies of the 2026-11-08 rollout are on the refusal list by their lib/game.ts hash.
+    "astra_floor": {
+        "family": "three.js", "block": 471500, "wsl": False,
+        "adapter_module": "adapters14.astra_floor",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {
+            "tree": {r"D:\fps-slr\adapters\work\R15350\src\lib": "d5720fe93855779b8be74a392e219160fe55ed9e6a6e44434991afacc8b3b41b",
+                     r"D:\fps-slr\adapters\work\R15350\src\app": "dc9c2fa028dfa7c51bb0c2341f85abfac63bb53aa1b6292fd5111c498f9d53b9",
+                     r"D:\fps-slr\adapters\work\R15350\src\components": "3fe7eb79866b82e3f9a35d32a68aef9fe0c27eebb2dbd647f1c9bd43b1da1125"},
+            "windows": {r"D:\fps-slr\adapters\work\R15350\src\lib\game.ts": "e6db1ed172d5a0b7c1b86fc76d1f8577ab646a18ca9371c629c1a1228b259095",
+                        r"D:\fps-slr\adapters\work\R15350\src\vite.config.ts": "8f90871f0b9d18faf266850f5457a0afddc277cc978c9eb3c83f142962874edc",
+                        r"D:\fps-slr\adapters\work\R15350\src\package.json": "7b64aaeb89b0680ef6ce3664396030a27a7d85c23e9ca33d03073aeca414fbdd",
+                        r"D:\wt\r1c-prep\ufa\adapters\astra_floor\hook\ufa_hook.js": "5f9e2bbbe351f245170279ed4b559c017d0acb5a381ccf8754d2507fd9f5b939",
+                        r"D:\wt\r1c-prep\ufa\adapters\astra_floor\hook\ufa_c14.js": "be2ff725896d28b569ab21106dd7bf677e475fcc517315634db69e4b7ff0ea1f"}},
+        "refuse_hashes": {
+            "0b37e82374f6adfe70d3a054b23e7090cefe5e6d529c63b5ef5612f98a286495": "patched lib/game.ts, causes armed (R15350 bugs/rollout-2026-11-08/build/patched)",
+            "93e7de6217b3dba3ee13cc1a55ad7abea73207e777adb5578a4abd5e6d08531a": "sabotage lib/game.ts (R15350 bugs/rollout-2026-11-08/build/sabotage)"},
+        "refuse_config_keys": ("bug_obs", "ufa_bugs", "src_root", "layer_inputs", "rt", "port_block", "buy", "shop_ammo", "difficulty"),
+        "source": "ufa/adapters/astra_floor (hooked working copy D:/fps-slr/adapters/work/R15350/src, game commit 28cf7b24, no bug build, default normal difficulty, pistol only, shop skipped)"},
 }
 
 

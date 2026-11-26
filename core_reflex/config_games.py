@@ -242,9 +242,40 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+ASTRA_FLOOR = GameConfigV3W(
+    name="astra_floor",
+    units_per_m=1.0,                    # adapter: metres (units "m", units_per_m 1.0). The camera stands 1.7 m over the feet, a person's eye height, so no body scaling is needed
+    eye_height_default=1.7,             # adapter EYE (lib/game.ts camera over the feet); the obs sends eye_height_now every step (1.68 to 1.72 m with the walking bob). The game has no stances
+    aim_height=1.2,                     # adapter TARGET_H: torso centre of the commonest walker (torso joint 0.93 m plus about 0.3 m of mesh). The adapter also sends the measured aim_height per actor
+                                        # (Clot 0.83 to Scrake 1.79, Crawler 0.39 m) and the reflex reads that first, so this is only the fallback
+    band_m=(4.0, 16.0),                 # melee zombies (reach 1.35 m for a Clot, 3.0 to 3.9 m for the drill and chainsaw kinds) that walk at 1.0 to 2.7 m/s against the player's 3.7 m/s: a person keeps them off
+                                        # at range, closes up beyond about 16 m and backs off only inside 4 m, where a swing can land
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=3.7,                 # forward key = 3.7 m/s (lib/game.ts: sprint 6.2 needs shift and aiming slows to 2.3, neither is in the contract)
+    vel_scale=1.0,                      # the obs self.vel is in metres per second (adapter), every earlier game's reading. Not touched
+    own_ff_gain_yaw=1.0,                # the own motion term at the v2 nominal strength. The engineer calibrates this from analysis/ff_check.py, no value is set here
+    own_ff_gain_pitch=1.0,
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.30,            # Clot chest: the torso ellipsoid is 0.68 x 0.74 = 0.50 m wide (lib/graphics.ts enemyTemplate), plus the upper arms at its sides, so a body hit reaches about 0.3 m from
+                                        # the centre line. 8.5 deg at 2 m, 3.4 deg at 5 m, 1.7 deg at 10 m (before k)
+    ticks_per_step=1e9,                 # no unseen tick: the hook applies one eighth of the look before each of the 8 frames and the obs is read after the last one (ADAPTER.md section 9). The connection
+                                        # smoke measures it (analysis/ticks_check.py) before any development number is counted; 1e9 turns the 1/ticks lag term off, as for World of Padman
+    next_weapon_on_empty=False,         # by default only the pistol is owned (no shop, config buy refused), so next_weapon has no effect and an empty magazine is cured by reload
+    mag_size=12.0, reload_frac=0.4,     # H1 service pistol magazine 12, reserve 48 (lib/game.ts WEAPONS[0]): a person tops up in a lull when the magazine is under 40 percent (5 rounds)
+    reload_gap=4,
+    reload_key="reload_active", reload_key_fallback="reloading",     # the adapter publishes extra.reloading every step (reload_active only under a flag that is refused here)
+    skip_weapons=(),                    # no grenade or launcher is ever owned by the contract's pistol only body
+    melee_weapons=(),                   # the katana and grenade keys are outside the contract
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    hit_evade=False,                    # off at the first pass. The game has no hit direction cue (the damage overlay components/game-hud.tsx is a full screen red flash with an opacity only, no side), so
+    hit_dir_cue_sd_deg=0.0,             # hit_dir_cue_sd_deg stays 0 (off) and no value is invented for it
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "astra_floor": ASTRA_FLOOR}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -305,10 +336,19 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_astra_floor(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Astra Floor block alone, canonical JSON. Like param_hash_cube1() it does not move when another game's
+    block is developed, so it is the hash a FREEZE-ASTRA_FLOOR.json would pin."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "astra_floor": dataclasses.asdict(ASTRA_FLOOR)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "astra_floor": ("param_hash_astra_floor", param_hash_astra_floor)}.get(game)
     return None if fn is None else (fn[0], fn[1]())
