@@ -267,9 +267,9 @@ AUDIOQUAKE = GameConfigV3W(
     melee_range_m=2.0,
     stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
-    # Iteration 1 (2026-11-26, engineer go): two changes, both existing fields.
+    # Iteration 2 (2026-11-26, engineer ruling): it1 had two changes, it2 keeps only the pitch gain.
     own_ff_gain_pitch=0.63,             # measured: the realised own motion pitch change over the predicted one, slope 0.633 on 587 fight pairs of diag d1 (correlation 0.655): a person's efference copy follows how the body really moves
-    hit_evade=True,                     # during the turn toward a hit, hold one strafe key instead of standing still (a person under fire does not freeze)
+    # hit_evade stays off from it2: it1 (pitch 0.63 and hit_evade together) cut visible hits 33.28 to 23.89 here (ISSUES-AUDIOQUAKE.md section 8)
     # hit_dir_cue_sd_deg stays unset: the hook sends no attacker bearing and the build runs -nosound, so a person would get no direction cue either (ISSUES-AUDIOQUAKE.md)
 )
 
