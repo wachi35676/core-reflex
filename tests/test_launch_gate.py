@@ -1,0 +1,101 @@
+"""The shared launch gate, per game version (H481, H482): peaks, margins, CPU, guard, settle time, stale slots, slowdown cap."""
+import json
+import os
+import time
+
+import pytest
+
+from core_reflex import launch_gate as g
+
+Q = dict(limit_s=0, poll_s=0, cpu_window_s=0)
+
+
+@pytest.fixture
+def gate(tmp_path, monkeypatch):
+    monkeypatch.setattr(g, "GATE_DIR", tmp_path)
+    monkeypatch.setattr(g, "_held", None)
+    monkeypatch.setattr(g.atexit, "register", lambda f: None)
+    return tmp_path
+
+
+def _slot(d, pid, created, at, game="other", **kw):
+    (d / f"slot-{pid}-{created}.json").write_text(json.dumps({"pid": pid, "created": created, "at": at, "game": game, **kw}))
+
+
+def test_default_peak_4_until_measured(gate, monkeypatch):
+    monkeypatch.setattr(g, "memory_gib", lambda: (8.5, 7.5))       # needs 4+3 physical, 4+4 commit
+    r = g.acquire(lambda m: None, game="x", **Q)
+    assert r["peak_gib"] == 4.0 and "default" in r["peak_source"]
+    assert g.acquire(lambda m: None, game="x", **Q)["reused"] is True
+    g.release()
+    monkeypatch.setattr(g, "memory_gib", lambda: (8.5, 6.9))
+    with pytest.raises(SystemExit):
+        g.acquire(lambda m: None, game="x", **Q)
+
+
+def test_measured_peak_and_config_hash(gate, monkeypatch):
+    g.record_peak("x", 1.5, 120.0, "abcd" * 16)
+    monkeypatch.setattr(g, "memory_gib", lambda: (5.6, 4.6))
+    assert g.acquire(lambda m: None, game="x", config_hash="abcd" * 16, **Q)["peak_gib"] == 1.5
+    g.release()
+    assert g.game_peak_gib("x", "ffff" * 16)[0] == 4.0               # config changed: the peak is void
+
+
+def test_no_fixed_cap_but_settle(gate, monkeypatch):
+    monkeypatch.setattr(g, "_live", lambda rec: True)
+    monkeypatch.setattr(g, "memory_gib", lambda: (40.0, 30.0))
+    for i in range(5):
+        _slot(gate, 100 + i, i, at=0.0)
+    assert g.acquire(lambda m: None, game="x", **Q)["others_held"] == 5
+    g.release()
+    _slot(gate, 200, 9, at=time.time())
+    with pytest.raises(SystemExit):
+        g.acquire(lambda m: None, game="x", **Q)
+
+
+def test_cpu_refusal(gate, monkeypatch):
+    monkeypatch.setattr(g, "memory_gib", lambda: (40.0, 30.0))
+    monkeypatch.setattr(g, "cpu_load", lambda w: 0.9)
+    with pytest.raises(SystemExit):
+        g.acquire(lambda m: None, game="x", limit_s=0, poll_s=0, cpu_window_s=1)
+
+
+def test_stale_slot_removed(gate, monkeypatch):
+    monkeypatch.setattr(g, "memory_gib", lambda: (20.0, 9.0))
+    _slot(gate, os.getpid(), 12345, at=0.0)                        # live pid, wrong creation time: pid reuse, stale
+    r = g.acquire(lambda m: None, game="x", **Q)
+    assert r["others_held"] == 0 and not (gate / f"slot-{os.getpid()}-12345.json").exists()
+    g.release()
+
+
+def test_exclusive(gate, monkeypatch):
+    monkeypatch.setattr(g, "_live", lambda rec: True)
+    monkeypatch.setattr(g, "memory_gib", lambda: (40.0, 30.0))
+    _slot(gate, 1, 1, at=0.0)
+    with pytest.raises(SystemExit):
+        g.acquire(lambda m: None, game="x", exclusive=True, **Q)
+    (gate / "slot-1-1.json").unlink()
+    _slot(gate, 2, 2, at=0.0, exclusive=True)
+    with pytest.raises(SystemExit):
+        g.acquire(lambda m: None, game="x", **Q)
+
+
+def test_slowdown_lowers_max_concurrent(gate, monkeypatch):
+    g.record_peak("x", 1.0, 100.0, None)
+    monkeypatch.setattr(g, "_live", lambda rec: True)
+    _slot(gate, 1, 1, at=0.0, game="x")
+    _slot(gate, 2, 2, at=0.0, game="y")
+    _slot(gate, 3, 3, at=0.0, game="z")
+    r = g.report_speed("x", 600, 10.0, lambda m: None)              # 60 steps/s against solo 100, 3 running
+    assert r["slow"] and g.load_ledger()["x"]["max_concurrent"] == 2
+    monkeypatch.setattr(g, "memory_gib", lambda: (40.0, 30.0))
+    with pytest.raises(SystemExit):                                 # 3 run, x caps at 2: nothing more joins
+        g.acquire(lambda m: None, game="w", **Q)
+    assert g.report_speed("x", 900, 10.0, lambda m: None).get("slow") is None
+
+
+def test_guard(gate, monkeypatch):
+    g.record_peak("x", 0.0, None, None)
+    monkeypatch.setattr(g, "memory_gib", lambda: (3.9, 10.0))
+    with pytest.raises(SystemExit):
+        g.acquire(lambda m: None, game="x", **Q)

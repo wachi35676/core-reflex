@@ -154,20 +154,22 @@ def mem_floor_gib() -> float:
     return float(os.environ.get("CORE_MEM_FLOOR_GIB", "10"))
 
 
-def wait_memory_floor(log, limit_s=1800) -> dict:
-    """Same wait as oq_trial.trialrun.wait_memory, with the physical floor from mem_floor_gib() (virtual stays 15 GiB). Default 10 = identical."""
-    from ufa.reflex.machine import memory
-    gib = 1024 ** 3
-    floor = mem_floor_gib()
-    t0 = time.time()
-    while True:
-        v, p = memory()
-        if v is not None and p is not None and p >= floor * gib and v >= 15 * gib:
-            return {"free_virtual_gib": round(v / gib, 2), "free_physical_gib": round(p / gib, 2), "floor_gib": floor}
-        log(f"memory low: virtual {v and round(v / gib, 2)} physical {p and round(p / gib, 2)} (floor {floor}); waiting")
-        if time.time() - t0 > limit_s:
-            raise SystemExit("memory stayed low for 30 minutes; stopping")
-        time.sleep(60)
+def gate_config_hash(game: str) -> str:
+    """The hash the GAME-MEMORY ledger keys a game's measured peak on: the game's own block hash, param_hash_v3 for Open Quartz."""
+    from .config_games import game_param_hash, param_hash_v3
+    gh = game_param_hash(game)
+    return param_hash_v3() if gh is None else gh[1]
+
+
+def wait_memory_floor(log, limit_s=1800, game: str = GAME) -> dict:
+    """Take a slot of the shared launch gate (core_reflex/launch_gate.py, H481 and H482): per game memory check, the game's measured peak plus
+    3 GiB free physical, plus 4 GiB commit, CPU under 85 percent over 30 s, no fixed cap on games at once. Held until this process exits.
+    CORE_GATE_EXCLUSIVE=1 (memory measurement only) holds the machine alone. Replaces the earlier per process wait (CORE_MEM_FLOOR_GIB)."""
+    from . import launch_gate
+    g = launch_gate.acquire(log, game=game, config_hash=gate_config_hash(game), tag=f"{os.environ.get('CORE_GATE_TAG', '')} pid {os.getpid()}",
+                            limit_s=limit_s, exclusive=os.environ.get("CORE_GATE_EXCLUSIVE") == "1")
+    return {"free_virtual_gib": g["free_virtual_gib"], "free_physical_gib": g["free_physical_gib"], "gate_version": launch_gate.GATE_VERSION,
+            "peak_gib": g["peak_gib"], "peak_source": g["peak_source"], "others": g["others"], "cpu_load": g["cpu_load"]}
 
 
 def main(argv=None) -> int:
@@ -273,7 +275,7 @@ def main(argv=None) -> int:
     arm_rec = {"arm": a.arm, "launches": [], "lane": lane, "contract": "1.4", "frozen_coach": frozen_coach.hashes(),
                "param_hash": param_hash(), "param_hash_v2": param_hash_v2(), "param_hash_v3": param_hash_v3(),
                "reflex_version": a.arm.rsplit("_", 1)[-1] if a.arm.endswith(("_v1", "_v2", "_v3")) else "v1", "code_hashes": code_hashes(), "started": time.strftime("%F %T"),
-               "obsguard": "not used", "mem_floor_gib": mem_floor_gib(), "relaunches": 0, "launch_seed": a.launch_seed, "tmp": a.tmp}
+               "obsguard": "not used", "mem_floor_gib": "launch gate (H481, H482)", "relaunches": 0, "launch_seed": a.launch_seed, "tmp": a.tmp}
     if (out / "arm.json").exists():
         old = json.loads((out / "arm.json").read_text(encoding="utf-8"))
         arm_rec["launches"] = old.get("launches", [])
@@ -330,7 +332,7 @@ def main(argv=None) -> int:
 
     def fresh():
         close()
-        mem = wait_memory_floor(log)
+        mem = wait_memory_floor(log, game=GAME)
         adapter = load_adapter_class(P.GAMES[GAME]["adapter_module"])()
         if GAME == "open_quartz":
             res = trialrun.apply_lane(adapter)
@@ -389,6 +391,11 @@ def main(argv=None) -> int:
                 st["meter"].flush(out / "core" / f"{a.arm}_g{g}_e{k}.jsonl.gz")
                 with open(jl, "a", encoding="utf-8") as f:
                     f.write(json.dumps(r, default=str) + "\n")
+                try:
+                    from . import launch_gate
+                    launch_gate.report_speed(GAME, int(r.get("steps") or 0), float(r.get("wall_s") or 0), log)
+                except Exception as e:                                  # noqa: BLE001 (the speed ledger never stops a unit)
+                    log(f"gate speed report failed {e!r}")
                 if blind:      # blind wall: no hit, kill, death or damage number reaches any console or log line
                     log(f"g{g} e{k}: steps {r.get('steps')} wall {r['wall_s']}s (blind wall, counts in episodes.jsonl only)")
                 else:
