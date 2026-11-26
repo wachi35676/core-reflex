@@ -50,6 +50,8 @@ class GameConfigV3V(GameConfigV3C):
     """GameConfigV3C plus the original Cube feature. A further subclass, so asdict() of every earlier game config (and every frozen game hash) is unchanged."""
     vel_scale: float = 1.0                 # factor from the observation's self.vel to game units per second. 1.0 = obs vel already is units per second (every earlier game). Cube 2005 reports the engine's
                                            # dimensionless vel (1.0 = full maxspeed), so its scale is the player maxspeed of 22 units per second
+    own_ff_gain_yaw: float = 1.0           # scale on the own motion yaw term: the measured slope of the REALISED own motion bearing change on the predicted one
+    own_ff_gain_pitch: float = 1.0         # (1.0 = the v2 term unchanged). A person's efference copy is calibrated to how the body really moves, not to the nominal speed
 
 
 DUST_CORRIDOR = GameConfigV3G(
