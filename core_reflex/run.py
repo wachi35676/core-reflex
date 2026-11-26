@@ -290,6 +290,9 @@ def main(argv=None) -> int:
         if GAME == "world_of_padman":
             from .config_games import param_hash_wop
             arm_rec["param_hash_wop"] = param_hash_wop()
+        if GAME == "red_eclipse":
+            from .config_games import param_hash_red_eclipse
+            arm_rec["param_hash_red_eclipse"] = param_hash_red_eclipse()
         if spec["disclosure"]:
             log("NOTE: " + spec["disclosure"])
         if _restart_cfg(spec) is not None:

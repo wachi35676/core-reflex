@@ -128,8 +128,37 @@ WORLD_OF_PADMAN = GameConfigV3C(
     reload_key="reload_active", reload_key_fallback="reloading",
 )
 
+RED_ECLIPSE = GameConfigV3C(
+    name="red_eclipse",
+    units_per_m=1.875,                  # obs positions are the game's own metres (engine units / 8, the HUD scale). The body is 27 units = 3.375 of them tall, so a 1.8 m person
+                                        # is taken as 3.375 obs units: 1.875 obs units per human metre (the Cube 2 way, a body height read as 1.8 m). Every distance, speed and
+                                        # band below is in these human metres. Angles do not depend on the scale.
+    eye_height_default=3.375,           # standing eye 27 units above the feet (game.h actors[] height); the obs sends eye_height_now every step (2.6 to 2.9 crouched)
+    aim_height=1.856,                   # torso centre: gameent::torsotag() = eye minus 0.45 of the body height = 0.55 x 27 units above the feet (adapter TARGET_HEIGHT_M)
+    band_m=(3.0, 18.0),                 # a person closes up beyond 18 m and backs off only inside 3 m: the same band as the Open Quartz v3 block (human metres)
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=11.9,                # player speed 95 units/s (player.h APFVAR speed, 95 for the player and the bot) = 11.9 obs units/s = 6.3 human m/s, a sprint
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as Dust, Cube 2, World of Padman)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.367,           # body radius 5.5 units (player.h actors[] radius) = 0.6875 obs units = 0.367 human m. 11.6 deg at 3 m, 3.5 deg at 10 m
+    ticks_per_step=1e9,                 # the hook adds one eighth of the look before each of the 8 frames and the obs is read after the last, so there is no unseen tick
+                                        # (the World of Padman fact, to be checked on the dev steps: realised dy = 1.0 x look this step + 0.0 x look last step). 1e9 turns the lag term off
+    next_weapon_on_empty=True,          # next_weapon is the game's own `weapon -1 1`: it cycles the carried weapons, so the reflex can leave an empty or skipped gun
+    mag_size=30.0, reload_frac=0.4,     # the loadout smg has a clip of 30 (weapons.h ammoclip) and a store: a person tops up in a lull when the clip is under 40 percent
+    reload_gap=4,
+    skip_weapons=("grenade", "mine", "rocket"),
+                                        # thrown and trap explosives and the rocket are splash weapons that need a lob or a lead the reflex does not compute and hurt the
+                                        # shooter at close range: never fired, passed over by the weapon cycle
+    melee_weapons=("claw", "sword", "melee"),
+                                        # melee tools: fired only inside melee_range_m
+    melee_range_m=2.0,                  # a sword swing reaches about two body widths (not measured, the body only holds one when it picks one up)
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of Dust, Cube 2, WoP
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    reload_key="reload_active", reload_key_fallback="reloading",
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
-                                         "world_of_padman": WORLD_OF_PADMAN}
+                                         "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -161,5 +190,13 @@ def param_hash_wop(params: ReflexParamsV3 | None = None) -> str:
     """sha256 of the v3 reflex parameters and the World of Padman block alone, canonical JSON. Like param_hash_dust() and param_hash_cube() it does not
     move when another game's block is developed, so it is the hash FREEZE-WOP.json pins."""
     blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "world_of_padman": dataclasses.asdict(WORLD_OF_PADMAN)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
+def param_hash_red_eclipse(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Red Eclipse block alone, canonical JSON. Like param_hash_wop() it does not move when another game's
+    block is developed, so it is the hash FREEZE-RED_ECLIPSE.json pins."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "red_eclipse": dataclasses.asdict(RED_ECLIPSE)},
                       sort_keys=True, default=list)
     return hashlib.sha256(blob.encode()).hexdigest()
