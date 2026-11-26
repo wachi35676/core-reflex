@@ -267,6 +267,9 @@ ALIEN_ARENA = GameConfigV3W(
     melee_range_m=0.8,                  # 6.4 + 16 units = 22.4 units = 0.72 human m, so inside about 0.8 m a swing can land
     stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    hit_drop_min=1.0,                   # it1 (change 1 of 2 allowed, health rot): bodies spawn near 125 health and decay to 100 by 1 point, and the frozen rule read every drop as a hit. In it0 reflex_v3 spent 38.5 percent
+                                        # of all its steps in turn_hit (13,869 of 36,000). Step to step drops with no damage_taken event: 2,365, every one exactly 1.0; drops with a damage_taken event: 1,453, median 6.0, only 23 of them at 1.0.
+                                        # A person feels a blow, not the slow rot: a drop of at most 1.0 is not a hit (loses 23 of 1,476 real blows)
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
