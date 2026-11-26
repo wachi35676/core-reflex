@@ -250,7 +250,7 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
-NAZI_ZOMBIES_PORTABLE = GameConfigV3W(
+NAZI_ZOMBIES_PORTABLE = GameConfigV3S(
     name="nazi_zombies_portable",
     units_per_m=32.0,                   # adapter units_per_m=32.0 (Quake convention, standing hull -32..40 = 72 units)
     eye_height_default=32.0,            # adapter eye_height=32.0 (view_ofs z standing, obs sends extra.eye_height_now every step)
@@ -273,6 +273,7 @@ NAZI_ZOMBIES_PORTABLE = GameConfigV3W(
     stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees)
     reload_key="reload_active", reload_key_fallback="reloading",
+    fire_release_pulse=True,            # it1: starting colt M1911 is semi automatic (extra.fire_needs_release=True); a person clicks between shots instead of holding the trigger
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
