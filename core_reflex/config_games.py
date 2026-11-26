@@ -243,9 +243,19 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+IRR_CHUNG = GameConfigV3W(
+    # provisional, adapter engineer; the reflex worker owns the final values. Game facts only, every behaviour field left at its default (the units are game units)
+    name="irr_chung",
+    units_per_m=90.625,                 # ruling H46 estimate, ufa/adapter_fixes.py SCALE_ESTIMATES irr_chung: eye 145 units above the terrain (irr_chung.bas 1254-1255) over an assumed 1.6 m eye height; the shipped caps carry units_per_m None unless the scale_estimate group is on
+    eye_height_default=0.0,             # adapter eye_height 0.0: pos is the eye (ADAPTER.md section 3); the game has no stances and yh is a constant 145 (irr_chung.bas 1254), extra.eye_height_now is 0.0 every step
+    aim_height=60.0,                    # adapter TARGET_HEIGHT 60.0 above the monster pos (adapter.py 54), the fallback; the obs also sends actors[].aim_height per monster kind (adapter.py AIM_HEIGHT, 20 to 150)
+    move_speed_u_s=550.0,               # forward 25 x kfps units per game frame (irr_chung.bas 2007-2009), kfps = 22 / fps (3693), fps 20 at the hook's 50 ms frame, so 27.5 units a frame, 550 units per second (the same number the scale estimate check uses)
+    melee_weapons=("axe", "axe2", "epee", "marteau", "masse", "epee2", "epee3", "epee4", "axe3"),   # weapon names of the nine melee weapons, irr_chung.bas 1483-1491 (typeweap 0 to 8); the only ranged weapon is gun2 (typeweap 9, line 1492), and the weapon names are the adapter's self.weapon
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "irr_chung": IRR_CHUNG}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -306,10 +316,18 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_irr_chung(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the irr_chung block alone, canonical JSON (like param_hash_cube1, it does not move when another game's block changes)."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "irr_chung": dataclasses.asdict(IRR_CHUNG)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "irr_chung": ("param_hash_irr_chung", param_hash_irr_chung)}.get(game)
     return None if fn is None else (fn[0], fn[1]())

@@ -70,6 +70,15 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["irr_chung"] = {
+    # irr chung (FreeBASIC plus Irrlicht, native Windows, UID R61954) lane (2026-11-26, adapter engineer, ADAPTER-STATUS.md). The adapter keeps its one TCP hook port range in the module constant PORTS
+    # (find_free_port takes [lo, hi), so the block 46080..46099 is the pair (46080, 46100)); the game has no UDP port and no Xvfb (hidden OpenGL window on Windows), so display 454 of the ledger is unused.
+    # Opponents are 20 single player monsters that stay harmless until hurt (ADAPTER.md section 6). A death shows as a death and respawn pair in place and the episode continues, so it is not one life and restart is OFF.
+    "dev": tuple(range(475400, 475420)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\irr_chung"),
+    "lane": {"PORTS": (46080, 46100)},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(475420, 475426)), "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +132,25 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # irr chung (R61954) on the contract 1.4 code of adapters14.irr_chung (the capabilities record only, no field claimed, built beside the shipped adapter, which has no c14.py). Clean build: the hook working
+    # copy that the shipped adapter applies and uses (D:/fps-slr/adapters/work/R61954/game), with the exe, the proxy wrapper dll, the original wrapper dll and Irrlicht.dll each hash pinned. The exe equals the
+    # shipped pristine exe. The rebuilt exes of the bug rollout (hook only rebuild, patched, sabotage) are refused by hash, and the keys that choose a private build or arm a cause (game_dir, ufa_bugs) by name.
+    "irr_chung": {
+        "family": "Irrlicht", "block": 475400, "wsl": False,
+        "adapter_module": "adapters14.irr_chung",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"windows": {
+            r"D:\fps-slr\adapters\work\R61954\game\irr_chung.exe": "7c07d657dbd50a374f70324bd8501c60aa12da7d96e4df90c811136bd90757ce",
+            r"D:\fps-slr\adapters\work\R61954\game\my_irr_wrapper.dll": "ef28a2bf9c80cac5dc030fd17f1677e40f200175f5361487f819237f8d707e68",
+            r"D:\fps-slr\adapters\work\R61954\game\my_irr_wrapper_orig.dll": "de01188f932b63a0c801a06ce142e73acc7665e1e8beab6d018202374d3173ff",
+            r"D:\fps-slr\adapters\work\R61954\game\Irrlicht.dll": "1b575a6408e6357695116ede8b45478a021f01bc22cac82a6c5ecdeb74455b10"}},
+        "refuse_hashes": {
+            "e6d53e3bb2acca316344ab33907e1359eaa471107023a38db956efac6a5591b0": "hook only fbc rebuild of irr_chung.exe (R61954 bugs/rollout-2026-11-08 trees/hook and builds/hook)",
+            "85852a1d4d0d33b04304713e344d96c8a2fd1c5109d0ec2f4a420bf5a8ef1496": "patched irr_chung.exe, guarded bug patches (R61954 bugs/rollout-2026-11-08 trees/patched and builds/patched)",
+            "8dd52d27ef67f83d86b5350ca5cee58433334f55e57def5d8859e622ccea3738": "sabotage irr_chung.exe (R61954 bugs/rollout-2026-11-08 trees/sabotage and builds/sabotage)"},
+        "refuse_config_keys": ("game_dir", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "binary", "progs_dir", "engine", "item_list"),
+        "source": "adapters14.irr_chung over ufa/adapters/irr_chung (clean hooked working copy R61954/game: exe 7c07d657 equal to the shipped exe, proxy dll ef28a2bf, original dll de01188f, Irrlicht.dll 1b575a64; no game_dir, no ufa_bugs)"},
 }
 
 
