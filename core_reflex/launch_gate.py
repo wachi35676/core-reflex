@@ -14,7 +14,8 @@ a lot of RAM is free"):
   max_concurrent in the ledger, and is then launched only while at most max_concurrent games (itself included) run, and nothing joins it
   beyond that;
 * guard: below 3 GiB free physical or 4 GiB commit, new launches pause (acquire waits). A running unit is never killed for memory;
-* after any grant, new grants wait SETTLE_S seconds, so the next reading sees the memory the last game took;
+* a game granted in the last SETTLE_S seconds may not show its memory yet, so its peak is added to the need of the next grant (gate 2.2,
+  this replaced a flat settle wait that let one worker starve when others kept being granted); waiters are served first come first served;
 * a slot file names its holder by pid AND process creation time. A slot whose holder is gone, or whose pid now belongs to another process,
   is stale and is removed;
 * the check and the grant happen under one mutex (an O_EXCL lock file), so two workers never both read enough memory and launch together.
@@ -32,7 +33,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-GATE_VERSION = "gate-2.1-per-game-2026-11-26"
+GATE_VERSION = "gate-2.2-per-game-2026-11-26"
 GIB = 1024 ** 3
 GATE_DIR = Path(os.environ.get("CORE_GATE_DIR", r"D:\fps-slr\core-gate"))
 DEFAULT_PEAK_GIB = 4.0
@@ -245,8 +246,26 @@ def _pending_exclusive() -> list[tuple[Path, dict]]:
     return out
 
 
+def _waiters() -> list[dict]:
+    """Live waiting ordinary acquires (wait-*.json), oldest first. Grants go first come first served, so no worker starves."""
+    out = []
+    for f in GATE_DIR.glob("wait-*.json"):
+        try:
+            rec = json.loads(f.read_text())
+        except (OSError, ValueError):
+            continue
+        if _live(rec):
+            out.append(rec)
+        else:
+            try:
+                f.unlink()
+            except OSError:
+                pass
+    return sorted(out, key=lambda r: (float(r.get("since", 0)), int(r.get("pid", 0))))
+
+
 def _refusal(game: str, peak: float, live: list[dict], newest: float, exclusive: bool, v: float, p: float,
-             pending: int = 0) -> str | None:
+             pending: int = 0, recent_gib: float = 0.0, older_waiter: bool = False) -> str | None:
     if exclusive and live:
         return f"exclusive measurement needs the machine alone, {len(live)} games run"
     if any(r.get("exclusive") for r in live):
@@ -258,13 +277,14 @@ def _refusal(game: str, peak: float, live: list[dict], newest: float, exclusive:
     caps = [c for c in caps if c > 0]
     if caps and len(live) + 1 > min(caps):
         return f"max_concurrent {min(caps)} (slowdown ledger) with {len(live)} games running"
-    if time.time() - newest < SETTLE_S:
-        return f"last grant {time.time() - newest:.0f} s ago (settle {SETTLE_S:.0f} s)"
+    if older_waiter:
+        return "an earlier waiter goes first (first come first served)"
     if p < GUARD_PHYS_GIB or v < GUARD_VIRT_GIB:
         return f"guard: physical {p:.2f} GiB or commit {v:.2f} GiB under {GUARD_PHYS_GIB}/{GUARD_VIRT_GIB}, new launches paused"
-    if p < peak + PHYS_MARGIN_GIB or v < peak + VIRT_MARGIN_GIB:
-        return (f"memory: physical {p:.2f} GiB (needs {peak + PHYS_MARGIN_GIB:.2f}), commit {v:.2f} GiB (needs {peak + VIRT_MARGIN_GIB:.2f}), "
-                f"{game} peak {peak:.2f}")
+    need_p, need_v = peak + PHYS_MARGIN_GIB + recent_gib, peak + VIRT_MARGIN_GIB + recent_gib
+    if p < need_p or v < need_v:
+        return (f"memory: physical {p:.2f} GiB (needs {need_p:.2f}), commit {v:.2f} GiB (needs {need_v:.2f}), "
+                f"{game} peak {peak:.2f}, not yet visible peaks of grants in the last {SETTLE_S:.0f} s {recent_gib:.2f}")
     return None
 
 
@@ -284,6 +304,11 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
     t0 = time.time()
     last = ""
     pend = None
+    waitf = None
+    if not exclusive:                                   # queue ticket: first come first served among ordinary acquires
+        waitf = GATE_DIR / f"wait-{me}-{created}.json"
+        waitf.write_text(json.dumps({"pid": me, "created": created, "game": game, "since": time.time()}))
+        atexit.register(lambda: waitf.exists() and waitf.unlink())
     if exclusive:                                       # announce the wait, so ordinary grants stop and the machine drains (no starvation)
         pend = GATE_DIR / f"pending-{me}-{created}.json"
         pend.write_text(json.dumps({"pid": me, "created": created, "game": game, "at_text": time.strftime("%F %T")}))
@@ -296,24 +321,31 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
             why = f"CPU load {load:.0%} over the last {cpu_window_s:.0f} s (max {CPU_MAX:.0%})"
         else:
             with _Mutex():
-                live, newest = [], 0.0
+                live, newest, recent = [], 0.0, 0.0
                 for path, rec in _slots():
                     if _live(rec):
                         live.append(rec)
                         newest = max(newest, float(rec.get("at", 0)))
+                        if time.time() - float(rec.get("at", 0)) < SETTLE_S:      # granted lately: its memory may not show yet, reserve it
+                            recent += float(rec.get("peak_gib") or DEFAULT_PEAK_GIB)
                     else:
                         try:
                             path.unlink()
                         except OSError:
                             pass
                 v, p = memory_gib()
-                why = _refusal(game, peak, live, newest, exclusive, v, p, pending=len(_pending_exclusive()))
+                ws = _waiters()
+                older = bool(ws) and not exclusive and int(ws[0].get("pid", -1)) != me
+                why = _refusal(game, peak, live, newest, exclusive, v, p, pending=len(_pending_exclusive()), recent_gib=recent,
+                               older_waiter=older)
                 if why is None:
+                    if waitf is not None and waitf.exists():
+                        waitf.unlink()
                     if pend is not None and pend.exists():
                         pend.unlink()
                     rec = {"pid": me, "created": created, "host": socket.gethostname(), "game": game, "tag": tag, "at": time.time(),
                            "at_text": time.strftime("%F %T"), "others_held": len(live), "others": sorted({r.get("game", "?") for r in live}),
-                           "peak_gib": peak, "peak_source": src, "cpu_load": round(load, 3), "exclusive": exclusive,
+                           "peak_gib": peak, "peak_source": src, "cpu_load": round(load, 3), "exclusive": exclusive, "reserved_recent_gib": round(recent, 2),
                            "free_virtual_gib": round(v, 2), "free_physical_gib": round(p, 2), "gate_version": GATE_VERSION}
                     path = GATE_DIR / f"slot-{me}-{created}.json"
                     path.write_text(json.dumps(rec))
@@ -327,7 +359,7 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
             last = why
         if time.time() - t0 > limit_s:
             raise SystemExit(f"gate: no slot for {game} in {limit_s / 60:.0f} minutes ({why}); stopping")
-        time.sleep(poll_s)
+        time.sleep(poll_s if cpu_window_s <= 0 else min(poll_s, 5.0))
 
 
 def release() -> None:
