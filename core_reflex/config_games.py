@@ -266,7 +266,10 @@ AUDIOQUAKE = GameConfigV3W(
     melee_range_m=2.0,
     stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
-    # hit_evade and hit_dir_cue_sd_deg stay off (ISSUES-AUDIOQUAKE.md): the sound is off in this build and the hook sends no damage direction
+    # Iteration 1 (2026-11-26, engineer go): two changes, both existing fields.
+    own_ff_gain_pitch=0.63,             # measured: the realised own motion pitch change over the predicted one, slope 0.633 on 587 fight pairs of diag d1 (correlation 0.655): a person's efference copy follows how the body really moves
+    hit_evade=True,                     # during the turn toward a hit, hold one strafe key instead of standing still (a person under fire does not freeze)
+    # hit_dir_cue_sd_deg stays unset: the hook sends no attacker bearing and the build runs -nosound, so a person would get no direction cue either (ISSUES-AUDIOQUAKE.md)
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
