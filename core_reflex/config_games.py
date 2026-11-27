@@ -250,9 +250,36 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+SURVIVE_THE_NIGHT = GameConfigV3S(
+    name="survive_the_night",
+    units_per_m=1.0,                    # adapter declares units="m", units_per_m=1.0 (PLAYER_HEIGHT = 1.8 m in shared/constants.js)
+    eye_height_default=1.62,            # standing EYE_HEIGHT in shared/constants.js; obs sends extra.eye_height_now every step (1.62 standing, 1.05 crouched, 0.55 downed)
+    aim_height=1.0,                     # adapter target_height=1.0 m above feet (walker body cylinder 0..1.4 m)
+    band_m=(3.0, 18.0),                 # open island with pistol (120 m range) and melee zombies: close up beyond 18 m and back off only inside 3 m
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=4.6,                 # WALK_SPEED = 4.6 m/s (shared/constants.js:39); sprint is outside the contract and stays off
+    vel_scale=1.0,                      # obs self.vel is in m/s (stn_hook.mjs:324)
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.33,            # walker hitbox cylinder radius 0.38 x 0.88 = 0.334 m (shared/defs/zombies.js:53, shared/hitbox.js:31)
+    ticks_per_step=1e9,                 # hook spreads look evenly over the 6 or 9 commands and reads state after the last tick, no unseen lag (verified on smoke)
+    next_weapon_on_empty=True,          # next_weapon cycles [0, 1, 2] (primary, pistol, melee) so the body leaves the spawn Knife for the Pistol or an empty gun
+    mag_size=12.0, reload_frac=0.4,     # spawn Pistol holds 12 rounds (shared/weapons/pistol.js): top up in a lull when under 40 percent
+    reload_gap=4,
+    skip_weapons=("RPG", "Flare Gun", "Hammer"),
+                                        # RPG is a splash projectile, Flare Gun does no damage, Hammer is the build tool: never fired, passed over by weapon cycle
+    melee_weapons=("Knife", "Baseball Bat", "Spiked Bat", "Machete", "Nunchucks"),
+                                        # melee weapons in shared/weapons/: fired only inside melee_range_m, left for a firearm via next_weapon
+    melee_range_m=2.0,                  # Knife melee reach is 2.0 m (shared/weapons/knife.js)
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees)
+    fire_release_pulse=True,            # spawn Pistol and other semi-auto guns set extra.fire_needs_release=True: release trigger 1 step after firing for a rising edge
+    reload_key="reload_active", reload_key_fallback="reloading",
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "survive_the_night": SURVIVE_THE_NIGHT}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -313,10 +340,18 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_survive_the_night(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Survive The Night block alone, canonical JSON."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "survive_the_night": dataclasses.asdict(SURVIVE_THE_NIGHT)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "survive_the_night": ("param_hash_survive_the_night", param_hash_survive_the_night)}.get(game)
     return None if fn is None else (fn[0], fn[1]())

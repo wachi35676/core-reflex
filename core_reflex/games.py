@@ -70,6 +70,16 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["survive_the_night"] = {
+    # Survive The Night (R26731, headless Node lockstep server/game.js) lane, 2026-11-27.
+    # TCP 45440..45459 (PORT_BLOCK (45440, 45460)), no WSL or Xvfb needed. Verified free with netstat 2026-11-27.
+    # One-life island zombie survival (RESTART-SIGNALS.md: done+death, reason "death"), so in-episode restart is ON.
+    "dev": tuple(range(473000, 473020)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\survive_the_night"),
+    "lane": {"PORT_BLOCK": (45440, 45460)}, "watch_lane": None, "blind": False,
+    "test_block": tuple(range(473020, 473026)), "disclosure": None,
+    "restart": {"reasons": ("death",)},
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +133,25 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # Survive The Night (R26731, headless Node lockstep server/game.js) on contract 1.4 (c14.py), shipped hook stn_hook.mjs and pristine working copy.
+    # No bug guard list, no work_root override, no gameplay overrides (god_mode, start_weapon, difficulty, day_length, start_day, themes), no layer_inputs.
+    "survive_the_night": {
+        "family": "three.js+node", "block": 473000, "wsl": False,
+        "adapter_module": "ufa.adapters.survive_the_night.adapter",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"windows": {
+            r"D:\wt\r1c-prep\ufa\adapters\survive_the_night\hook\stn_hook.mjs":
+                "937fb563e42ec8a66383935b1502ded19ecd1486a0887751fb6c7acc2bf5df0e",
+            r"D:\fps-slr\adapters\work\R26731\src\server\game.js":
+                "accd33ca37c7bc39d650ae5f84ab13b27a01058aed6b4fd133c51cc35765910d",
+            r"D:\fps-slr\adapters\work\R26731\src\shared\constants.js":
+                "2893079a107972f3ca67b3b6efdc7fef03966fac8031143d8452a4bf016503f7",
+        }},
+        "refuse_hashes": {},
+        "refuse_config_keys": ("work_root", "ufa_bugs", "bug_obs", "god_mode", "start_weapon",
+                               "difficulty", "day_length", "start_day", "themes", "src_root", "layer_inputs"),
+        "source": "ufa/adapters/survive_the_night (shipped hook stn_hook.mjs + pristine working copy D:/fps-slr/adapters/work/R26731/src, no bug build)"},
 }
 
 
