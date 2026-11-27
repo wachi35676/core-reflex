@@ -18,7 +18,8 @@ a lot of RAM is free"):
 * a game granted in the last SETTLE_S seconds may not show its memory yet, so its peak is added to the need of the next grant (gate 2.2,
   this replaced a flat settle wait that let one worker starve when others kept being granted). Gate 2.5 (student, about 13:00): there is
   no queue. Any launch that fits goes at once, even while an earlier, larger request still waits. CORE_GATE_PRIORITY=low only breaks a
-  tie, yielding to a normal waiter that itself fits now;
+  tie, yielding to a normal waiter that itself fits now. Gate 2.9 (student, about 14:30, H494): CORE_GATE_SMOKE=1, for adapter
+  connection smokes only, skips both CPU checks. The memory checks stay;
 * a slot file names its holder by pid AND process creation time. A slot whose holder is gone, or whose pid now belongs to another process,
   is stale and is removed;
 * the check and the grant happen under one mutex (an O_EXCL lock file), so two workers never both read enough memory and launch together.
@@ -36,10 +37,11 @@ import time
 from pathlib import Path
 from typing import Callable
 
-GATE_VERSION = "gate-2.5-per-game-2026-11-26"
+GATE_VERSION = "gate-2.12-per-game-2026-11-26"
 GIB = 1024 ** 3
 GATE_DIR = Path(os.environ.get("CORE_GATE_DIR", r"D:\fps-slr\core-gate"))
 DEFAULT_PEAK_GIB = 4.0
+SMOKE_DEFAULT_PEAK_GIB = 1.5   # an unmeasured connection smoke (CORE_GATE_SMOKE=1, three short episodes), gate 2.11, H495
 PHYS_MARGIN_GIB = 3.0
 VIRT_MARGIN_GIB = 4.0
 GUARD_PHYS_GIB = 3.0
@@ -130,10 +132,56 @@ def game_peak_gib(game: str, config_hash: str | None = None) -> tuple[float, str
     e = load_ledger().get(game) or {}
     pk = e.get("peak_gib")
     if pk is None:
+        obs = observed_peak_gib(game)
+        if obs is not None:
+            return obs
         return DEFAULT_PEAK_GIB, "default (not measured)"
     if config_hash and e.get("config_hash") and e["config_hash"] != config_hash:
         return DEFAULT_PEAK_GIB, f"default (measured peak void: config {e['config_hash'][:8]} is not {config_hash[:8]})"
     return float(pk), f"measured {e.get('measured_at', '?')}"
+
+
+OBS_MIN_SLOTS = 2          # finished slots needed before an observed peak is used
+OBS_MIN_HELD_S = 120.0     # each held at least this long (a real run, not a smoke that died); 300 until gate 2.12 excluded fast games
+OBS_FACTOR, OBS_PAD_GIB = 1.25, 0.25
+
+
+def observed_peak_gib(game: str) -> tuple[float, str] | None:
+    """Gate 2.6 (H491): the peak seen by drivers/gate_peak_watch.py, the largest private bytes sum over a holder's Windows process tree,
+    used only when there is no exclusive measurement. Only Windows native trees count (a tree with wsl.exe undercounts, its memory sits in
+    the WSL VM, so such a game keeps the default). Needs OBS_MIN_SLOTS finished slots held OBS_MIN_HELD_S or longer. Uses the largest
+    reading seen at all (finished or not) times OBS_FACTOR plus OBS_PAD_GIB, never above DEFAULT_PEAK_GIB. A reading that rises raises it
+    at once."""
+    f = GATE_DIR / "observed" / f"{game}.jsonl"
+    try:
+        rows = [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines() if x.strip()]
+    except (OSError, ValueError):
+        return None
+    if not rows or any(r.get("wsl") for r in rows):
+        return None
+    full = {r.get("slot") for r in rows if r.get("final") and float(r.get("held_s") or 0) >= OBS_MIN_HELD_S}
+    if len(full) < OBS_MIN_SLOTS:
+        return None
+    top = max(float(r.get("peak_gib") or 0) for r in rows)
+    pk = min(DEFAULT_PEAK_GIB, round(top * OBS_FACTOR + OBS_PAD_GIB, 3))
+    return pk, f"observed {top:.2f} GiB max over {len(full)} full slots (x{OBS_FACTOR} + {OBS_PAD_GIB})"
+
+
+DEFAULT_CPU_SHARE = 0.10   # share of all CPUs a unit is assumed to take until observed (gate 2.8, H493)
+
+
+def observed_cpu_share(game: str) -> float:
+    """Gate 2.8 (H493): the largest mean CPU share of the machine seen for one slot of this game by drivers/gate_peak_watch.py (slots held
+    60 s or longer). A tree that reaches into WSL undercounts, so such a game keeps DEFAULT_CPU_SHARE, as does a game never observed."""
+    f = GATE_DIR / "observed" / f"{game}.jsonl"
+    try:
+        rows = [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines() if x.strip()]
+    except (OSError, ValueError):
+        return DEFAULT_CPU_SHARE
+    rows = [r for r in rows if float(r.get("held_s") or 0) >= 60 and r.get("cpu_share") is not None]
+    if not rows or any(r.get("wsl") for r in rows):
+        return DEFAULT_CPU_SHARE
+    return round(max(float(r["cpu_share"]) for r in rows), 4)
 
 
 def record_peak(game: str, peak_gib: float, solo_sps: float | None, config_hash: str | None, note: str = "") -> None:
@@ -313,6 +361,9 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
     me = os.getpid()
     created = _creation_time(me)
     peak, src = game_peak_gib(game, config_hash)
+    if os.environ.get("CORE_GATE_SMOKE") == "1" and not exclusive and src.startswith("default"):
+        peak, src = SMOKE_DEFAULT_PEAK_GIB, f"smoke default {SMOKE_DEFAULT_PEAK_GIB} (H495, unmeasured; {src})"   # gate 2.11
+    my_cpu = observed_cpu_share(game)
     t0 = time.time()
     last = ""
     pend = None
@@ -320,7 +371,8 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
     if not exclusive:                                   # waiter ticket: visible in the status, used only for the low priority tie break
         waitf = GATE_DIR / f"wait-{me}-{created}.json"
         waitf.write_text(json.dumps({"pid": me, "created": created, "game": game, "since": time.time(),
-                                     "prio": 1 if os.environ.get("CORE_GATE_PRIORITY") == "low" else 0}))
+                                     "prio": 1 if os.environ.get("CORE_GATE_PRIORITY") == "low" else 0,
+                                     "smoke": os.environ.get("CORE_GATE_SMOKE") == "1"}))
         atexit.register(lambda: waitf.exists() and waitf.unlink())
     if exclusive:                                       # announce the wait, so ordinary grants stop and the machine drains (no starvation)
         pend = GATE_DIR / f"pending-{me}-{created}.json"
@@ -330,17 +382,19 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
         why = None
         # CPU first, outside the mutex (it takes a window of seconds), then the memory and slot check under the mutex
         load = cpu_load(cpu_window_s) if cpu_window_s > 0 else 0.0
-        if load >= CPU_MAX:
+        smoke = os.environ.get("CORE_GATE_SMOKE") == "1" and not exclusive   # H494: adapter connection smokes skip the CPU checks
+        if load >= CPU_MAX and not smoke:
             why = f"CPU load {load:.0%} over the last {cpu_window_s:.0f} s (max {CPU_MAX:.0%})"
         else:
             with _Mutex():
-                live, newest, recent = [], 0.0, 0.0
+                live, newest, recent, recent_cpu = [], 0.0, 0.0, 0.0
                 for path, rec in _slots():
                     if _live(rec):
                         live.append(rec)
                         newest = max(newest, float(rec.get("at", 0)))
                         if time.time() - float(rec.get("at", 0)) < SETTLE_S:      # granted lately: its memory may not show yet, reserve it
                             recent += float(rec.get("peak_gib") or DEFAULT_PEAK_GIB)
+                            recent_cpu += float(rec.get("cpu_share") if rec.get("cpu_share") is not None else DEFAULT_CPU_SHARE)
                     else:
                         try:
                             path.unlink()
@@ -356,11 +410,16 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
                     for w in _waiters():
                         if int(w.get("prio", 0)) == 0 and int(w.get("pid", -1)) != me:
                             wpeak, _ = game_peak_gib(str(w.get("game", "?")), None)
-                            if _refusal(str(w.get("game", "?")), wpeak, live, newest, False, v, p, pending=npend, recent_gib=recent) is None:
+                            w_cpu_ok = bool(w.get("smoke")) or cpu_window_s <= 0 or (load < CPU_MAX and load + recent_cpu < CPU_MAX)
+                            if w_cpu_ok and _refusal(str(w.get("game", "?")), wpeak, live, newest, False, v, p, pending=npend,
+                                                     recent_gib=recent) is None:      # gate 2.10: that waiter's CPU check counts too
                                 older = True
                                 break
                 why = _refusal(game, peak, live, newest, exclusive, v, p, pending=len(_pending_exclusive()), recent_gib=recent,
                                older_waiter=older)
+                if why is None and cpu_window_s > 0 and not exclusive and not smoke and load + recent_cpu >= CPU_MAX:
+                    why = (f"CPU load {load:.0%} plus {recent_cpu:.0%} reserved for grants of the last {SETTLE_S:.0f} s that may not show yet "
+                           f"(max {CPU_MAX:.0%})")
                 if why is None:
                     if waitf is not None and waitf.exists():
                         waitf.unlink()
@@ -368,7 +427,7 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
                         pend.unlink()
                     rec = {"pid": me, "created": created, "host": socket.gethostname(), "game": game, "tag": tag, "at": time.time(),
                            "at_text": time.strftime("%F %T"), "others_held": len(live), "others": sorted({r.get("game", "?") for r in live}),
-                           "peak_gib": peak, "peak_source": src, "cpu_load": round(load, 3), "exclusive": exclusive, "reserved_recent_gib": round(recent, 2),
+                           "peak_gib": peak, "peak_source": src, "cpu_load": round(load, 3), "cpu_share": my_cpu, "smoke_cpu_skip": smoke, "exclusive": exclusive, "reserved_recent_gib": round(recent, 2),
                            "free_virtual_gib": round(v, 2), "free_physical_gib": round(p, 2), "gate_version": GATE_VERSION}
                     path = GATE_DIR / f"slot-{me}-{created}.json"
                     path.write_text(json.dumps(rec))
@@ -380,7 +439,11 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
         if why != last:
             log(f"gate: {game} waiting, {why}")
             last = why
-        if time.time() - t0 > limit_s:
+        # gate 2.7: a positive limit no longer stops a unit. Frozen run.py copies pass 1800 s, and under H490's parallel load units died
+        # after 30 minutes of waiting (identity proof, 13:36). They now wait until resources free. CORE_GATE_LIMIT_S restores a limit.
+        # limit_s == 0 (tests, one check) still returns at once.
+        eff = float(os.environ.get("CORE_GATE_LIMIT_S", "0") or 0) if limit_s > 0 else 0.0
+        if (limit_s <= 0 or eff > 0) and time.time() - t0 > (eff if limit_s > 0 else limit_s):
             raise SystemExit(f"gate: no slot for {game} in {limit_s / 60:.0f} minutes ({why}); stopping")
         time.sleep(poll_s if cpu_window_s <= 0 else min(poll_s, 5.0))
 
