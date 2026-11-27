@@ -257,7 +257,7 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
-DEAD_SIGNAL = GameConfigV3W(
+DEAD_SIGNAL = GameConfigV3S(
     name="dead_signal_exclusion_zone",
     units_per_m=1.0,                    # adapter: metres (units "m", units_per_m 1.0). The game's constants are metric and the body is 1.75 m tall, a person's size
     eye_height_default=1.63,            # adapter EYE_HEIGHT: standHeight 1.75 minus eyeOffset 0.12 (config.ts PLAYER). The obs sends eye_height_now every step (1.63 standing, 0.98 crouched)
@@ -284,6 +284,7 @@ DEAD_SIGNAL = GameConfigV3W(
     melee_weapons=(),                   # no melee weapon in the loadout
     stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    fire_release_pulse=True,            # adapter sends fire_needs_release=True for pistol and shotgun (semi-auto, WeaponSystem.ts semiBuffer); rifle is auto
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,

@@ -78,6 +78,7 @@ GAMES["dead_signal_exclusion_zone"] = {
     "lane": {"PORT_BLOCK": (45340, 45360)}, "watch_lane": None, "blind": False,
     "test_block": tuple(range(472520, 472526)), "disclosure": None,
     "restart": {"reasons": ("death",)},
+    "render": "gpu",
 }
 
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
