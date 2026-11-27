@@ -64,6 +64,27 @@ class GameConfigV3W(GameConfigV3V):
     hit_drop_min: float = 0.0              # as on GameConfigV3X (Xonotic): a health drop of at most this much in one step is not a hit (health rot). 0 = any drop
 
 
+@dataclass(frozen=True)
+class GameConfigV3S(GameConfigV3W):
+    """GameConfigV3W plus generic semi-auto trigger release pulsing (2026-11-26, from sandstorm_cla_go / semi-auto pistol diagnosis).
+    A further subclass, so asdict() of every earlier game config (and every frozen game hash) is unchanged."""
+    fire_release_pulse: bool = False       # True: when obs extra.fire_needs_release is truthy and the reflex fired on the previous step, release fire for one step so the next step is a rising edge
+
+
+@dataclass(frozen=True)
+class GameConfigV3M(GameConfigV3S):
+    """GameConfigV3S plus generic melee closing (2026-11-27, from xo_beta / melee-start diagnosis: holding a melee weapon while band_m keeps
+    the body beyond melee_range_m prevents any swing). A further subclass, so every earlier config hash is unchanged."""
+    melee_close: bool = False              # True: when holding a melee weapon outside melee_range_m, close in (MOVE_FORWARD) and do not back off out of reach
+
+
+@dataclass(frozen=True)
+class GameConfigV3R(GameConfigV3M):
+    """GameConfigV3M plus generic dead-step jump press for games that require jump to tap out / respawn (2026-11-27, from et_legacy diagnosis:
+    g_forcerespawn -1 leaves downed bodies dead until jump is pressed). A further subclass, so every earlier config hash is unchanged."""
+    respawn_jump: bool = False             # True: ReflexArm alternates jump=1 alongside fire=1 on dead steps so downed bodies tap out cleanly
+
+
 DUST_CORRIDOR = GameConfigV3G(
     name="dust_corridor",
     units_per_m=1.0,                    # adapter: metres
