@@ -37,7 +37,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-GATE_VERSION = "gate-2.11-per-game-2026-11-26"
+GATE_VERSION = "gate-2.12-per-game-2026-11-26"
 GIB = 1024 ** 3
 GATE_DIR = Path(os.environ.get("CORE_GATE_DIR", r"D:\fps-slr\core-gate"))
 DEFAULT_PEAK_GIB = 4.0
@@ -142,7 +142,7 @@ def game_peak_gib(game: str, config_hash: str | None = None) -> tuple[float, str
 
 
 OBS_MIN_SLOTS = 2          # finished slots needed before an observed peak is used
-OBS_MIN_HELD_S = 300.0     # each held at least this long (a real run, not a smoke that died)
+OBS_MIN_HELD_S = 120.0     # each held at least this long (a real run, not a smoke that died); 300 until gate 2.12 excluded fast games
 OBS_FACTOR, OBS_PAD_GIB = 1.25, 0.25
 
 
