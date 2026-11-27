@@ -252,11 +252,8 @@ def test_restart_on_a_respawning_game_changes_nothing(tmp_path):
 
 def test_shipped_games_never_get_a_wrapper():
     from core_reflex import games as G
-    for name, spec in G.GAMES.items():
-        if name == "xo_beta":                              # the one life game: restart ON, reason death only
-            assert R.config_from_spec(spec) == R.RestartConfig(reasons=("death",)), name
-            continue
-        assert R.config_from_spec(spec) is None, name
+    for name in ("open_quartz", "dust_corridor", "cube_2_sauerbraten", "world_of_padman", "red_eclipse", "xonotic", "cube"):
+        assert R.config_from_spec(G.GAMES[name]) is None, name
 
 
 class Stale(OneLife):

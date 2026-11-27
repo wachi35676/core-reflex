@@ -84,6 +84,7 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         self._w_slots = tuple(getattr(c, "weapon_slots", ()))               # () = no weapon preference (Open Quartz, Dust Corridor)
         self._w_pref = tuple(getattr(c, "weapon_pref", ()))
         self._w_key = str(getattr(c, "weapon_ammo_key", "ammo_all"))
+        self._fire_pulse = bool(getattr(c, "fire_release_pulse", False))    # False = hold fire during burst (frozen rule). True = release 1 step when obs extra.fire_needs_release is True
 
     def _own_ff(self, s: Mapping[str, Any], move: int, yaw: float, eye, tpt, by: float,
                 fallback: tuple[float, float]) -> tuple[float, float]:
@@ -183,6 +184,7 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         self.latched = False
         self._lead = (0.0, 0.0)
         self._last_rl = -10 ** 6
+        self._prev_fire = 0
 
     def _drop_track(self) -> None:
         self._rate = self._rate_prev = None
@@ -505,6 +507,10 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         if fire and (reloading or holding_skip
                      or (holding_melee and info.get("dist_m", 1e9) >= cfg.melee_range_m)):
             fire = 0                       # not while reloading, never a skip weapon, a melee weapon only close
+        if self._fire_pulse and fire and self._prev_fire and bool(extra.get("fire_needs_release")):
+            fire = 0                       # semi-auto weapon (fire_needs_release): release trigger for one step so the next press is a rising edge
+        if self._fire_pulse:
+            self._prev_fire = int(fire)
         if self.can["next_weapon"] and cfg.next_weapon_on_empty:
             gap = cfg.melee_leave_gap if holding_melee else p.next_weapon_gap
             want_pref = chosen is None and not reloading and self._prefers_other_weapon(extra, weapon)   # a person changes guns in a lull

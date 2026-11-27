@@ -64,6 +64,13 @@ class GameConfigV3W(GameConfigV3V):
     hit_drop_min: float = 0.0              # as on GameConfigV3X (Xonotic): a health drop of at most this much in one step is not a hit (health rot). 0 = any drop
 
 
+@dataclass(frozen=True)
+class GameConfigV3S(GameConfigV3W):
+    """GameConfigV3W plus generic semi-auto trigger release pulsing (2026-11-26, from sandstorm_cla_go / semi-auto pistol diagnosis).
+    A further subclass, so asdict() of every earlier game config (and every frozen game hash) is unchanged."""
+    fire_release_pulse: bool = False       # True: when obs extra.fire_needs_release is truthy and the reflex fired on the previous step, release fire for one step so the next step is a rising edge
+
+
 DUST_CORRIDOR = GameConfigV3G(
     name="dust_corridor",
     units_per_m=1.0,                    # adapter: metres
