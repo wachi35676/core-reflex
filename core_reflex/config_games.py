@@ -78,6 +78,13 @@ class GameConfigV3M(GameConfigV3S):
     melee_close: bool = False              # True: when holding a melee weapon outside melee_range_m, close in (MOVE_FORWARD) and do not back off out of reach
 
 
+@dataclass(frozen=True)
+class GameConfigV3R(GameConfigV3M):
+    """GameConfigV3M plus generic dead-step jump press for games that require jump to tap out / respawn (2026-11-27, from et_legacy diagnosis:
+    g_forcerespawn -1 leaves downed bodies dead until jump is pressed). A further subclass, so every earlier config hash is unchanged."""
+    respawn_jump: bool = False             # True: ReflexArm alternates jump=1 alongside fire=1 on dead steps so downed bodies tap out cleanly
+
+
 DUST_CORRIDOR = GameConfigV3G(
     name="dust_corridor",
     units_per_m=1.0,                    # adapter: metres
