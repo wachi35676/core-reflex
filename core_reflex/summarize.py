@@ -790,13 +790,14 @@ def main(argv=None) -> None:
         arms = [x for x in ARM_ORDER if x in found] + sorted(x for x in found if x not in ARM_ORDER)
     eg, ek = (int(x) for x in a.expect.split("x"))
     text, J = summarize(root, arms, eg, ek)
-    if J.get("game") == "cube_2_sauerbraten":
-        from .games import is_blind_root
+    from .games import GAMES, is_blind_root
+    is_blind = bool(GAMES.get(J.get("game"), {}).get("blind"))
+    if is_blind:
         if not is_blind_root(root):
-            raise SystemExit("Cube 2 results are behind the blind wall: the root must be under the blind folders")
+            raise SystemExit(f"{J.get('game')} results are behind the blind wall: the root must be under the blind folders")
     (root / "summary.md").write_text(text, encoding="utf-8")
     (root / "summary.json").write_text(json.dumps(J, indent=1, default=str), encoding="utf-8")
-    if J.get("game") == "cube_2_sauerbraten":       # blind wall: the summary stays in the blind folder, nothing is printed
+    if is_blind:       # blind wall: the summary stays in the blind folder, nothing is printed
         print(f"blind wall: summary written to {root / 'summary.md'}, not printed")
     else:
         print(text)

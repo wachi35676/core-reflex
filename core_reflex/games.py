@@ -75,9 +75,9 @@ GAMES["openfire"] = {
     # TCP 46140..46159 for the bridge (the adapter takes the first port whose TCP port AND UDP port 30000 + port % 10000 are free, so the game's ENet host binds UDP 36140..36159,
     # a LANE EXTENSION the adapter cannot move; free on 2026-11-26, recorded in ADAPTER-NOTES-OPENFIRE.md). Runs a local copy of the runtime tree under the lane root, never the
     # frozen thesis-env-eval tree. Bots respawn in team deathmatch, so restart is OFF.
-    "dev": tuple(range(475700, 475720)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\openfire"),
+    "dev": tuple(range(475700, 475720)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-openfire-BLIND\run"),
     "lane": {"PORT_BLOCK": (46140, 46160)},
-    "watch_lane": None, "blind": False, "test_block": tuple(range(475720, 475726)), "disclosure": None,
+    "watch_lane": None, "blind": True, "test_block": tuple(range(475720, 475726)), "disclosure": None,
 }
 
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
@@ -204,7 +204,13 @@ def register_plan(game: str) -> None:
         P.GAMES.setdefault(game, PLAN_ENTRIES[game])
 
 
-BLIND_ROOTS = (Path(r"D:\fps-slr\core-cube2-BLIND"), Path(r"D:\wt\core-reflex\blind"), Path(r"D:\wt\core-reflex-cube\blind"))
+BLIND_ROOTS = (
+    Path(r"D:\fps-slr\core-cube2-BLIND"),
+    Path(r"D:\wt\core-reflex\blind"),
+    Path(r"D:\wt\core-reflex-cube\blind"),
+    Path(r"D:\fps-slr\core-openfire-BLIND"),
+    Path(r"D:\wt\core-reflex-openfire\blind"),
+)
 SEED_BASE = {"cube_2_sauerbraten": 470300, "dust_corridor": 470400}
 
 
