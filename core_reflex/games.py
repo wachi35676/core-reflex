@@ -70,6 +70,16 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["unvanquished"] = {
+    # Unvanquished 0.56.2 (UID N0035, humans vs aliens with base buildables, Daemon / id Tech 3 derived, WSL) lane, 2026-11-27.
+    # The adapter keeps PORT_LO, PORT_HI, and XVFB_DISPLAY as module constants (TCP control port then UDP server port inside [PORT_LO, PORT_HI),
+    # Xvfb display for optional screenshot only). Assigned lane 45560..45579 and display 427 (PORTS-LEDGER-CORE.md / SEED-LEDGER-CORE.md).
+    # Respawns are automatic (stock G_BotSpectatorThink queues the agent for a telenode after death), so it is not one-life and restart is OFF.
+    "dev": tuple(range(473600, 473620)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\unvanquished"),
+    "lane": {"PORT_LO": 45560, "PORT_HI": 45580, "XVFB_DISPLAY": 427},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(473620, 473626)), "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +133,25 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # Unvanquished 0.56.2 (N0035) on the clean native sgame + official daemonded in /root/ufa-N0035/rt/bin, wrapped by adapters14.unvanquished for
+    # contract_1_4 event/id normalization without editing r1c-prep. All four rollout1108 bug builds are refused by SHA256.
+    "unvanquished": {
+        "family": "Daemon", "block": 473600, "wsl": True,
+        "adapter_module": "adapters14.unvanquished",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"wsl": {
+            "/root/ufa-N0035/rt/bin/sgame-native-exe": "9ad3bbe35460e5eabf1f2f44c3418bea782f1b483499bccc6986437778ccff9f",
+            "/root/ufa-N0035/rt/bin/daemonded": "98ce3b40a8b7161172d33ba011e920a428daabfd68a4204edbb9adfdcb037b09",
+        }},
+        "refuse_hashes": {
+            "45cf086691d22912c36804ccd0adcc6fb6b9127ea2c0a3b937ffebb1ba504495": "rollout1108-hook sgame (N0035 bugs)",
+            "adab8511a4dd7d3a6c0925b5ff5d0832c12c3400cb3e140dd4ff25478736f7f7": "rollout1108-meas sgame (N0035 bugs)",
+            "f1f1f68bf4aacc1190ebcd49811cd9d8b75e922a474cb3b3624c75c1927c6558": "rollout1108-patched sgame (N0035 bugs)",
+            "0777920a686487e2f50e5e1ab521f467e852ec98bc9910567be10c96d86f9686": "rollout1108-sabotage sgame (N0035 bugs)",
+        },
+        "refuse_config_keys": ("ufa_bugs", "bug_obs", "src_root", "layer_inputs", "rt", "home"),
+        "source": "adapters14/unvanquished (clean native sgame 9ad3bbe3 and daemonded 98ce3b40 in /root/ufa-N0035/rt/bin, no bug build)"},
 }
 
 

@@ -264,9 +264,31 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+UNVANQUISHED = GameConfigV3V(
+    name="unvanquished",
+    units_per_m=40.0,                   # adapter UNITS_PER_M: 40 game units per metre (a 72 unit scale read as 1.8 m, approximate)
+    eye_height_default=24.0,            # human standing viewheight (human_naked.model.cfg); extra.eye_height_now updates to 7 crouched
+    aim_height=0.0,                     # adapter TARGET_HEIGHT: dretch (level0) box -15..15 and armed buildables centre at 0 above entity origin
+    band_m=(3.0, 15.0),                 # human SMG against fast melee aliens (dretches): back off inside 3 m, close up beyond 15 m
+    fire_tol_deg=3.0,                   # cap, same as the other games
+    move_speed_u_s=320.0,               # g_speed 320 (sg_main.cpp) x human_naked speed 1.0 (human_naked.attr.cfg)
+    fire_tol_k=1.5,                     # fire when crosshair is roughly over target, within about a crosshair width
+    fire_tol_min_deg=0.8,               # floor of the fire window a hand can hold (0.5 deg tremor), same as earlier games
+    target_halfwidth_m=0.375,           # dretch/human box half-width 15 units (level0.model.cfg mins/maxs -15..15) / 40 = 0.375 m
+    ticks_per_step=1e9,                 # hook spreads dyaw/dpitch evenly over the 7 frames and reads obs after frame 7 (no unseen tick lag)
+    next_weapon_on_empty=True,          # next_weapon toggles rifle <-> blaster (infinite ammo) when rifle runs out of clips
+    mag_size=30.0, reload_frac=0.4,     # rifle (SMG) has maxAmmo 30, maxClips 6 (rifle.attr.cfg): top up in a lull under 40 percent
+    reload_gap=4,
+    skip_weapons=(),                    # agent carries rifle and blaster (both hitscan/direct ranged weapons)
+    melee_weapons=(),                   # human loadout has no melee weapon
+    stuck_fast_steps=3,                 # notice within half a second when stuck against a wall or buildable
+    stuck_turn_min_deg=90.0,            # turn 90 to 180 deg away from obstacle
+    reload_key="reload_active", reload_key_fallback="reloading",
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "unvanquished": UNVANQUISHED}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -327,10 +349,18 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_unvanquished(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Unvanquished block alone, canonical JSON."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "unvanquished": dataclasses.asdict(UNVANQUISHED)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
-    no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
+    no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube), param_hash_unvanquished."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "unvanquished": ("param_hash_unvanquished", param_hash_unvanquished)}.get(game)
     return None if fn is None else (fn[0], fn[1]())
