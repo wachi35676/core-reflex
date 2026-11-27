@@ -257,8 +257,8 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
-XO_BETA = GameConfigV3W(
-    # worker config block, checkpoint 1 (2026-11-26). Every behaviour field not named here is at its default.
+XO_BETA = GameConfigV3M(
+    # worker config block, it1 (2026-11-27). Every behaviour field not named here is at its default.
     name="xo_beta",
     units_per_m=1.0,                    # adapter units "m" (ADAPTER.md): obs positions and velocities are metres and metres per second
     eye_height_default=1.72,            # standing eye above the feet (adapter capabilities eye_height; 1.35 crouched, the obs sends eye_height_now every step)
@@ -269,13 +269,13 @@ XO_BETA = GameConfigV3W(
     fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
     fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
     target_halfwidth_m=0.34,            # chest hit capsule radius, physics.ts line 608 (abdomen 0.32)
-    ticks_per_step=1e9,                 # PROVISIONAL, to be measured by analysis/ticks_check.py on the baseline: the hook spreads each look evenly over the 8 ticks (ADAPTER.md section 2) and the obs is
-                                        # read after the last, so no unseen tick is expected (the World of Padman fact). 1e9 turns the lag term off
+    ticks_per_step=1e9,                 # measured on it0 (analysis/ticks_check.py): realised dy = 1.0000 x look this step + 0.0000 x look last step across coach (5125 pairs), reflex_v3 (8950) and random (550). 1e9 turns the lag term off
     next_weapon_on_empty=True,          # next_weapon is the game's own slot request for the next occupied slot: it cycles the carried weapons and the fists, so the reflex can leave an empty gun
     mag_size=30.0, reload_frac=0.3,     # magazines are 32 smg, 30 ar, 15 pistol, 6 shotgun, 5 sniper (balance.ts WEAPONS): a person tops up a rifle clip in a lull under 30 percent. The reflex also reloads
                                         # at an empty magazine, which is the only trigger for the 5 and 6 round guns
     melee_weapons=("fists",),           # the permanent fists pseudo weapon (obs self.weapon "fists", ammo null): fired only inside melee_range_m
     melee_range_m=2.8,                  # MELEE.range 2.4 plus the target capsule radius 0.42 (combat.ts 344, balance.ts MELEE and capsuleRadius) = 2.82 m
+    melee_close=True,                   # it1 (change 1 of 1): agent starts unarmed on fists and reflex never presses use, so band_m=(3.0, 18.0) deadlocked outside melee_range_m=2.8 (0 shots, 0 hits, min dm 3.46 m in it0). Close straight in while holding fists
     stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
     reload_key="reload_active", reload_key_fallback="reloading",   # the adapter's extra.reload_active (contract 1.4 key) and the bridge's own reloading flag
