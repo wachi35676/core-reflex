@@ -85,6 +85,7 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
         self._w_pref = tuple(getattr(c, "weapon_pref", ()))
         self._w_key = str(getattr(c, "weapon_ammo_key", "ammo_all"))
         self._fire_pulse = bool(getattr(c, "fire_release_pulse", False))    # False = hold fire during burst (frozen rule). True = release 1 step when obs extra.fire_needs_release is True
+        self._melee_close = bool(getattr(c, "melee_close", False))          # False = frozen band_m movement. True = close in when holding a melee weapon outside melee_range_m
 
     def _own_ff(self, s: Mapping[str, Any], move: int, yaw: float, eye, tpt, by: float,
                 fallback: tuple[float, float]) -> tuple[float, float]:
@@ -401,6 +402,11 @@ class ProgrammedReflexV3(ProgrammedReflexV2):
             self.latched = latched
             fire, plant_now = self._fire3(err_deg, latched, tol)
             move = self._fight_move3(dist_m, stuck, err_deg, latched, tol)
+            if self._melee_close and holding_melee:
+                if dist_m >= cfg.melee_range_m * 0.85:
+                    move, plant_now = MOVE_FORWARD, False
+                elif move == MOVE_BACK:
+                    move = self.strafe_dir
             why = None
             if plant_now:
                 move, why = MOVE_NONE, "plant"

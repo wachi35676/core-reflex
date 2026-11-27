@@ -71,6 +71,13 @@ class GameConfigV3S(GameConfigV3W):
     fire_release_pulse: bool = False       # True: when obs extra.fire_needs_release is truthy and the reflex fired on the previous step, release fire for one step so the next step is a rising edge
 
 
+@dataclass(frozen=True)
+class GameConfigV3M(GameConfigV3S):
+    """GameConfigV3S plus generic melee closing (2026-11-27, from xo_beta / melee-start diagnosis: holding a melee weapon while band_m keeps
+    the body beyond melee_range_m prevents any swing). A further subclass, so every earlier config hash is unchanged."""
+    melee_close: bool = False              # True: when holding a melee weapon outside melee_range_m, close in (MOVE_FORWARD) and do not back off out of reach
+
+
 DUST_CORRIDOR = GameConfigV3G(
     name="dust_corridor",
     units_per_m=1.0,                    # adapter: metres
