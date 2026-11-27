@@ -264,16 +264,20 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
-ET_LEGACY = GameConfigV3W(
+ET_LEGACY = GameConfigV3R(
     name="et_legacy",
-    # provisional, adapter engineer; the reflex worker owns the final values. Game facts only, every behaviour field is left at its default.
     units_per_m=40.0,                   # adapter UNITS_PER_M: the 72 unit tall body (playerMins z -24 to playerMaxs z 48, g_client.c:53-54) is read as 1.8 m (approximate, ADAPTER.md section 3)
     eye_height_default=40.0,            # adapter EYE_HEIGHT: DEFAULT_VIEWHEIGHT 40 above the origin (bg_public.h:72). The obs sends eye_height_now every step (16 crouched)
     aim_height=20.0,                    # adapter TARGET_HEIGHT: the upper chest of the standing body hitbox, 20 above the origin. Prone and crouched actors carry their own aim_height in the obs
     move_speed_u_s=260.0,               # it0 fact check on the connection smoke stream (2 arms, 1970 alive steps): the 2D speed of the coach reads p75 256.4 and p90 264.9 (random p90 209.5), so a held forward key runs at about 260 units per second, not the 320 of g_speed (the medic class and the stance scale the shipped speed). 6.5 m per second at 40 units per m
     target_halfwidth_m=0.45,            # the player collision box is 36 wide (playerMins and playerMaxs x and y +-18, g_client.c:53-54): 0.45 m at 40 units per m. The shot hitboxes are separate boxes (ClientHitboxMaxZ, g_client.c:3747), so this is the widest the target is
     mag_size=30.0,                      # MP40 clip 30 (bg_classes.c:75, the medic starts with the clip full and 0 reserve as shipped, so a reload finds nothing to load)
-    ticks_per_step=1e9,                 # no unseen tick (adapter fact, ADAPTER.md pass 2 and 3): the hook spreads each look over the 4 server frames of a step and the obs is read after the last, the look probe realised 5.0, 5.0 and 5.0 degrees for commands of +5 with no first step lag. 1e9 turns the lag term off. To be confirmed by analysis/ticks_check.py on it0
+    ticks_per_step=1e9,                 # no unseen tick: confirmed by analysis/ticks_check.py on it0 (reflex_v3 5333 pairs: realised dy = 0.9999 x look this step + 0.0001 x look last step; coach 291 pairs: 1.0002 and 0.0001). 1e9 turns the lag term off
+    respawn_jump=True,                  # it1: g_forcerespawn -1 requires a jump press while downed to tap out to limbo. In it0 reflex_v3 spent 3637 of 9000 steps dead (40.4 percent, 5 of 9 episodes ended dead) against coach 92 (1.0 percent) and random 91 (1.0 percent)
+    stuck_fast_steps=3,                 # it1: in it0 reflex_v3 spent 33.0 percent of alive steps stuck in runs of 6 or more (1772 of 5363, max 68) against coach 9.7 percent (max 11). A person notices within about half a second that the body is not moving
+    stuck_turn_min_deg=90.0,            # it1: and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+    fire_tol_k=1.5,                     # it1: in it0 reflex_v3 fired on 0.304 of steps with an enemy against coach 0.569 while hitting 0.768 per shot against coach 0.615 (43.5 percent of enemy steps within default tol). A person fires when the crosshair is roughly over the target
+    fire_tol_min_deg=0.8,               # it1: floor of the fire window a hand can hold (0.5 deg tremor), the same value as Dust, Cube 2, WoP, Red Eclipse, Xonotic, and Cube 1
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
