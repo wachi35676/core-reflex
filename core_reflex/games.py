@@ -70,6 +70,16 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["last_line"] = {
+    # Last Line (uid R49685, 50-actor Battle Royale, pure TypeScript/Node lockstep sim, coach HELD_OUT list) lane, 2026-11-27.
+    # The adapter keeps PORT_BLOCK as a module constant (40680..40699 by default) and runs Node locally on Windows (no WSL/Xvfb).
+    # TCP 45420..45439 verified free with netstat 2026-11-27. One-life game (RESTART-SIGNALS.md: done+death, reason "death").
+    "dev": tuple(range(472900, 472920)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\last_line"),
+    "lane": {"PORT_BLOCK": (45420, 45440)},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(472920, 472926)), "disclosure": None,
+    "restart": {"reasons": ("death",)},
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +133,20 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # Last Line (uid R49685, coach HELD_OUT) on contract 1.4 (c14.py: safe_zone, objective, outcome), clean Node harness bundle b94421db pinned here,
+    # no bug build, no bundle override, no full loot prelude (refused by adapter and config keys).
+    "last_line": {
+        "family": "TypeScript/Node", "block": 472900, "wsl": False,
+        "adapter_module": "ufa.adapters.last_line.adapter",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"windows": {r"D:\fps-slr\adapters\work\R49685\harness.mjs":
+                                    "b94421dbfb71bfb6cd11135e15001f091848a1efb4d01eba2dfe4b529c272b9c"}},
+        "refuse_hashes": {
+            "1dcd246297a7912ef6d1ee8d1bb52e4d9bf4e51aed7ce89fb3cfe9337768e9cb": "patched bundle (R49685 bugs/rollout-2026-11-08/build/patched)",
+            "3c908c3dba3bb0dcaf88565320dd2a50f0b39141aad3d114b14453d85fa821fa": "sabotage bundle (R49685 bugs/rollout-2026-11-08/build/sabotage)"},
+        "refuse_config_keys": ("bundle", "ufa_bugs", "bug_obs", "src_root", "layer_inputs", "prelude_full_loot", "prelude_full_loot_in_obs"),
+        "source": "ufa/adapters/last_line (clean Node harness bundle b94421db in D:/fps-slr/adapters/work/R49685, no bug build, no full loot prelude)"},
 }
 
 

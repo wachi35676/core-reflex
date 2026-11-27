@@ -250,9 +250,32 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+LAST_LINE = GameConfigV3S(
+    name="last_line",
+    units_per_m=1.0,                    # adapter units are metres (ACTOR_HEIGHT 1.8 m in actorGeometry.ts)
+    eye_height_default=1.76,            # ACTOR_EYE_HEIGHT 1.76 m (adapter EYE, constant, no crouch)
+    aim_height=0.9,                     # adapter TORSO_ABOVE_FEET: capsule segment runs feet+0.42 to feet+1.38, centre feet+0.9
+    band_m=(3.0, 18.0),                 # a person closes up beyond 18 m and backs off only inside 3 m: standard mid range engagement band
+    fire_tol_deg=3.0,                   # cap, the same as every other game
+    move_speed_u_s=8.7,                 # WALK_SPEED 8.7 m/s (MovementSystem.ts, forward and strafe keys, no sprint in contract)
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair width
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.42,            # ACTOR_RADIUS 0.42 m (actorGeometry.ts)
+    ticks_per_step=1e9,                 # harness applies all 4 sim ticks of look before observe() reads e.yaw, so no unseen last tick (verified on smoke)
+    next_weapon_on_empty=True,          # next_weapon toggles the two weapon slots, so the reflex can leave an empty gun
+    mag_size=15.0, reload_frac=0.4,     # smallest mags are sniper 8 and shotgun 9 (rifle 45, smg 48): 6-round threshold tops up in a lull without reloading a full gun
+    reload_gap=4,
+    skip_weapons=(),                    # all four weapons (rifle, smg, shotgun, sniper) are direct fire with no splash self damage
+    melee_weapons=(),                   # no melee weapon in weapons.ts
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150
+    reload_key="reload_active", reload_key_fallback="reloading",
+    fire_release_pulse=False,           # held-fire cooldown weapons (ADAPTER.md sec 9), no fire_needs_release
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "last_line": LAST_LINE}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -313,10 +336,18 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_last_line(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Last Line block alone, canonical JSON."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "last_line": dataclasses.asdict(LAST_LINE)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "last_line": ("param_hash_last_line", param_hash_last_line)}.get(game)
     return None if fn is None else (fn[0], fn[1]())
