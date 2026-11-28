@@ -264,9 +264,29 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+DUNGEON_OF_QUAKE = GameConfigV3R(
+    name="dungeon_of_quake",
+    units_per_m=2.5,                    # shipped player box is 4.5 units tall (PLAYER_SIZE.y 2.25 half height, player.odin:14-20), read as a 1.8 m body: 4.5 / 1.8 = 2.5 units per human metre
+    eye_height_default=3.15,            # adapter EYE_HEIGHT (PLAYER_HALF_Y 2.25 + PLAYER_HEAD_CENTER_OFFSET 0.9, constant, no crouch)
+    aim_height=3.35,                    # adapter TARGET_HEIGHT: midway between knight (3.0) and grunt (3.7) box centres above feet
+    band_m=(3.0, 18.0),                 # standard band: close up beyond 18 m (45 units), back off inside 3 m (7.5 units, outside knight melee range 5.0)
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=100.0,               # PLAYER_SPEED 100 units/s (player.odin:24)
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.60,            # knight box half width 1.5 units (enemy.odin:24, 8 of 9 enemies on ARENA; grunts are 2.5 units) / 2.5 upm = 0.60 human m
+    ticks_per_step=1e9,                 # hook applies 1/8 of the step's look on each of the 8 frames and reads obs after the last (ADAPTER.md: 4.9999 deg on 5.0 commanded, no lag)
+    next_weapon_on_empty=True,          # next_weapon sends key 1/2/3 to switch guns
+    mag_size=0.0, reload_frac=0.0,      # one ammo pool per gun, no magazines and no reload action
+    skip_weapons=(),                    # shotgun, machinegun and laserrifle are all direct-fire guns without self-damage splash
+    melee_weapons=(),                   # no melee weapon in the game
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees)
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "dungeon_of_quake": DUNGEON_OF_QUAKE}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -327,10 +347,18 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_dungeon_of_quake(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Dungeon of Quake block alone, canonical JSON."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "dungeon_of_quake": dataclasses.asdict(DUNGEON_OF_QUAKE)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "dungeon_of_quake": ("param_hash_dungeon_of_quake", param_hash_dungeon_of_quake)}.get(game)
     return None if fn is None else (fn[0], fn[1]())

@@ -70,6 +70,17 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["dungeon_of_quake"] = {
+    # Dungeon of Quake 0.1-alpha (R00105, win64 release under Wine on Xvfb in WSL). The adapter keeps PORT_BLOCK and DISPLAY
+    # (not XVFB_DISPLAY) as module constants, so the lane sets PORT_BLOCK (45580, 45600) and DISPLAY 428.
+    # Adapter reports done=True reason="death" when hp <= 0 at step end (observed on smoke g473700 e0 at step 559),
+    # so in-episode restart is enabled for reason "death" while "level_finished" stays a real end.
+    "dev": tuple(range(473700, 473720)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\dungeon_of_quake"),
+    "lane": {"PORT_BLOCK": (45580, 45600), "DISPLAY": 428},
+    "restart": {"reasons": ("death",)},
+    "watch_lane": None, "blind": False, "test_block": tuple(range(473720, 473726)), "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +134,24 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # Dungeon of Quake 0.1-alpha (R00105) on the contract 1.4 code of its adapter (c14.py, move_state, objective and outcome),
+    # the clean release exe, renamed-import dq_ufa.exe and hook UFAHK.dll pinned in /root/r00105/game, nothing armed.
+    "dungeon_of_quake": {
+        "family": "Odin / raylib", "block": 473700, "wsl": True,
+        "adapter_module": "ufa.adapters.dungeon_of_quake.adapter",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"wsl": {
+            "/root/r00105/game/dungeon_of_quake.orig": "2909f4e4a4cfec834bfcef2c37831b510fb0173b0d80e0b4b058c02df47de98a",
+            "/root/r00105/game/dq_ufa.exe": "5155fb8a8cc9d4224dfcdf01f6a0b44b23680eae8031f5c6280ccfcb9f6c4bfe",
+            "/root/r00105/game/UFAHK.dll": "39ec1a44120799b460cb513971b6ea4c9f9d7f369efc6880dd7782895fb56078",
+        }},
+        "refuse_hashes": {
+            "f148c1107fe730bf353946b245a04c2e9bf77ee57dbfae774da8ae4b3fa42555": "patched hook DLL (R00105 bugs/rollout-2026-11-08/patched)",
+            "91ac4dac17b36ba915934fc46d01afc6e22f312523393530ab25593754ae4b8c": "sabotage hook DLL (R00105 bugs/rollout-2026-11-08/sabotage)",
+        },
+        "refuse_config_keys": ("ufa_bugs", "game_dir", "wine_prefix", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list", "binary", "claim_items"),
+        "source": "ufa/adapters/dungeon_of_quake (clean release exe 2909f4e4, dq_ufa.exe 5155fb8a and UFAHK.dll 39ec1a44 in /root/r00105/game, no bug build)"},
 }
 
 
