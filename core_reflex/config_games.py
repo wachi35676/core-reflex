@@ -264,9 +264,37 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+NQUAKE = GameConfigV3V(
+    name="nquake",
+    units_per_m=32.0,                   # adapter units_per_m 32.0: the shipped Quake player box is -24..+32 about the origin = 56 units tall (KTX client.c VEC_HULL_MIN and VEC_HULL_MAX), read as a 1.75 m body (56 / 1.75 = 32, the body scaled way of
+                                        # World of Padman and the Quake 3 games, which share this body). Every metre figure below is a body scaled human metre
+    eye_height_default=22.0,            # adapter EYE and the obs eye_height_now: view_ofs 22 above the origin while alive, no stances in Quake
+    aim_height=4.0,                     # adapter TARGET_H: centre of the player box above the origin (the box runs -24..+32), a chest-high aim point
+    band_m=(3.0, 18.0),                 # a person closes up beyond 18 m and backs off only inside 3 m: the same band as the other arena games (aerowalk is a small map, most sight lines are shorter than 18 m)
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=320.0,               # sv_maxspeed 320 caps the ground speed (adapter SPEED 400 is the always-run command value): 10 human m/s
+    vel_scale=1.0,                      # the obs self.vel is the edict velocity in game units per second (hook s.vel)
+    own_ff_gain_yaw=1.0,                # neutral until the smoke slope of realised on predicted own motion is measured (analysis/ff_check.py)
+    own_ff_gain_pitch=1.0,              # same
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.5,             # player box half width 16 units (VEC_HULL_MIN and VEC_HULL_MAX -16..+16 in x and y) / 32 = 0.5 human m: 9.5 deg at 3 m, 2.9 deg at 10 m (before k)
+    ticks_per_step=1e9,                 # no unseen tick: the hook adds one tenth of the look on each of the step's 10 server frames and the obs is read after the last one (ADAPTER.md section 8 look probe: 5.0, 5.0, 5.0 realised for three
+                                        # commands of 5 deg). To be measured on the connection smoke before any development number is counted (analysis/ticks_check.py); 1e9 turns the 1/ticks lag term off, as for World of Padman
+    next_weapon_on_empty=True,          # next_weapon is the game's own impulse 10 (next weapon): it cycles the carried weapons, so the reflex can leave an empty or skipped gun. The agent is a bot client, so the game never auto-switches on a pickup (ADAPTER.md section 6)
+    mag_size=0.0, reload_frac=0.0,      # one shared ammunition pool per ammo type, no magazine and no reload action in Quake
+    skip_weapons=("grenade_launcher", "rocket_launcher", "hook"),
+                                        # the grenade launcher (bouncing, splash) and the rocket launcher (slow splash projectile) need a lead and a lob the reflex does not compute and hurt the shooter at close range, and the grapple hook does no damage:
+                                        # never fired, passed over by the weapon cycle. The shotgun, super shotgun, nailgun, super nailgun and lightning gun are fired
+    melee_weapons=("axe",),             # the axe is the spawn melee weapon: fired only inside its reach
+    melee_range_m=2.5,                  # the axe traces 64 units from the player origin (KTX weapons.c W_FireAxe) plus the 16 unit body half width = 80 units = 2.5 human m
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "nquake": NQUAKE}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -327,10 +355,19 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_nquake(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the nQuake block alone, canonical JSON. Like param_hash_cube1() it does not move when another game's
+    block is developed, so it is the hash FREEZE-NQUAKE.json pins."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "nquake": dataclasses.asdict(NQUAKE)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "nquake": ("param_hash_nquake", param_hash_nquake)}.get(game)
     return None if fn is None else (fn[0], fn[1]())

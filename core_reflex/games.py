@@ -70,6 +70,15 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["nquake"] = {
+    # nQuake (R63090, QuakeWorld deathmatch: mvdsv and KTX built from upstream source, shipped aerowalk map and frogbot waypoints, 3 skill 5 frogbots, free for all). Lockstep inside the server (10 frames of 1/75 s per step), Linux processes in WSL, no display.
+    # The shipped adapter keeps its hook port in self.port (PORT_BASE 40800) and writes one shared server.cfg, so adapters14.nquake takes the first port of the lane's PORT_BLOCK (the hook, mvdsv UDP on port + 1) and a private checked copy of the clean data
+    # directory per port. Lane TCP 45720..45739 (PORTS-LEDGER-CORE.md). Deathmatch with respawns: the agent respawns on a fresh fire or jump press, so it is not one life and restart is OFF.
+    "dev": tuple(range(474400, 474420)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\nquake"),
+    "lane": {"PORT_BLOCK": (45720, 45740)}, "watch_lane": None, "blind": False,
+    "test_block": tuple(range(474420, 474426)), "disclosure": None,
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +132,26 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # nQuake (R63090) on the contract 1.4 code of its adapter (c14.py: move_state only) through adapters14.nquake (lane port and a private checked data copy, no observation change), the clean hooked game module
+    # qw/qwprogs.so and server mvdsv of the working copy /root/ufa-R63090/data, hash pinned here. The six bug builds of the 2026-11-08 rollout and the 2026-11-10 H20 round (hook only, patched, sabotage) are refused by their game module hash.
+    "nquake": {
+        "family": "Quake engine", "block": 474400, "wsl": True,
+        "adapter_module": "adapters14.nquake",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"wsl": {
+            "/root/ufa-R63090/data/qw/qwprogs.so": "2509572111909e890cdc57d03bea5d41ff08e4dd70b1e19e91f7129e8151b16a",
+            "/root/ufa-R63090/data/mvdsv": "8e77bcecf9a8ffc49afc5ed998ba39191d882c2c3f4bed8b8265afb6558dcb5f",
+        }},
+        "refuse_hashes": {
+            "9bf1a51bf6bdba23be56a037181e7c2f8cac3c290fd91872ee07765aa12a05fc": "H20 patched module (R63090 bugs h20-1110-h20patched)",
+            "9a31181cccc59517460078ad4b431c00072b650460b0051754d7495b608c29c0": "H20 hook module with item list (R63090 bugs h20-1110-h20hook)",
+            "bca802e02838b16a10f8d8a19acf8025144dc16113a322a7a3b760a9af7d1341": "rollout patched module (R63090 bugs rollout1108-patched)",
+            "898c2ba5c72db00f47348aa911804e5e03c09a7fc41b64fad9d178a9253ea40d": "rollout hook only module (R63090 bugs rollout1108-hook)",
+            "14297a79d6a71ddad4953f6e25de9d233b7c35b301a297f8ad5e0b1427f9d39a": "rollout sabotage module (R63090 bugs rollout1108-sabotage)",
+            "0004333af0ec9644e38643ad36e1b51a3002d482a64d958635c66f80a0298412": "H20 sabotage module (R63090 bugs h20-1110-h20sabotage)"},
+        "refuse_config_keys": ("data_root", "ufa_bugs", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list", "binary", "claim_items"),
+        "source": "ufa/adapters/nquake (clean hooked KTX module 25095721 and mvdsv 8e77bcec in /root/ufa-R63090/data, no bug build, no item list)"},
 }
 
 
