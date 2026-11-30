@@ -70,6 +70,19 @@ GAMES["cube"] = {
     "watch_lane": None, "blind": False, "test_block": tuple(range(470920, 470926)), "disclosure": None,
 }
 
+GAMES["theasis"] = {
+    # Theasis lane (2026-11-30, ledger PORTS-LEDGER-CORE.md): a Babylon.js 4 first person shooter against 19 monsters in headless Microsoft Edge driven over the Chrome DevTools Protocol, on Windows (no WSL, no Xvfb,
+    # no display). The adapter keeps its ports in the module constant PORT_BLOCK (the served HTTP port, then the CDP port above it, both from find_free_port in [lo, hi)), so the lane is one block (45740, 45760);
+    # 45740..45759 is the ledger block. Every Edge gets its own profile folder profile-<cdp port> under D:\fps-slr\adapters\work\R00162, so side by side copies in their own sub blocks share nothing but the
+    # read only served working copy (apply_hook.apply() rewrites it only when it differs from the patched build, and the clean pin below keeps it identical).
+    # ONE LIFE: the shipped game never ends on death (its Game Over alert is commented out), the ADAPTER ends the episode at health 0 (adapter.py line 523, reason death), on clearing the 19 monsters
+    # (victory) or at max_steps, so restart is ON for death only. Every reset reloads the page (several seconds, the 1.7 GB of assets are read from the pristine tree).
+    "dev": tuple(range(474500, 474520)), "launch_seed": None, "root": Path(r"D:\fps-slr\core-games-2026-11-26\theasis"),
+    "lane": {"PORT_BLOCK": (45740, 45760)}, "watch_lane": None, "blind": False,
+    "test_block": tuple(range(474520, 474526)), "disclosure": None,
+    "restart": {"reasons": ("death",)},
+}
+
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:
 # run.py registers the entry at run time. layer_inputs stays absent from the launch config (World of Padman is held out of that fix).
 PLAN_ENTRIES: dict[str, dict] = {
@@ -123,6 +136,20 @@ PLAN_ENTRIES: dict[str, dict] = {
             "e607553e8ff6c131a087c5efa10566c63f4ee861434cfcac16616c095e6df674": "sabotage build (R61859 bugs/rollout-2026-11-08/sab)"},
         "refuse_config_keys": ("binary", "ufa_bugs", "claim_items", "bug_obs", "src_root", "layer_inputs", "rt", "progs_dir", "engine", "item_list"),
         "source": "ufa/adapters/cube (clean hooked client 12773417 in D:/fps-slr/adapters/work/R61859/cube/bin_unix, no bug build, no items claim)"},
+    # Theasis (R00162, Babylon.js 4, headless Edge over CDP, no WSL) on the contract 1.4 code of its adapter (c14.py, all values already sent by the shipped hook), the served working copy tree
+    # D:\fps-slr\adapters\work\R00162\src\dist (tree hash 115632cf, index.html and main.js, identical to the hook only dist of the 2026-11-08 rollout), hash pinned here, nothing armed (no ufa_bugs, no bug_obs, no
+    # src_root, no layer_inputs). The patched and sabotage dist trees of that rollout are on the refusal list by tree hash.
+    "theasis": {
+        "family": "Babylon.js", "block": 474500, "wsl": False,
+        "adapter_module": "ufa.adapters.theasis.adapter",
+        "launch_config": {"adapter_fixes": ["contract_1_4"], "max_steps": 0},
+        "own_log_wsl": None,
+        "clean_files": {"tree": {r"D:\fps-slr\adapters\work\R00162\src\dist": "115632cf7939e6f5146d694f615cf39b1274dfdf419584f8751dbfef39c77e2a"}},
+        "refuse_hashes": {
+            "5617fc07e8594729ac7d2c9cd515adb48218ccd225e52ae1412c36e9d86c13a2": "patched dist, causes armed (R00162 bugs/rollout-2026-11-08/patched/dist)",
+            "9dae3fde1e2c20b9c9200154c2e2ef16a3c885691d7b00d216ef85af1ed2af7e": "sabotage dist (R00162 bugs/rollout-2026-11-08/sabotage/dist)"},
+        "refuse_config_keys": ("bug_obs", "ufa_bugs", "src_root", "layer_inputs", "rt"),
+        "source": "ufa/adapters/theasis (working copy dist tree 115632cf, hook only, no bug build, quality low)"},
 }
 
 

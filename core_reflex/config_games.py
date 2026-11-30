@@ -264,9 +264,35 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
+THEASIS = GameConfigV3V(
+    name="theasis",
+    units_per_m=1.25,                   # adapter caps units_per_m None; the ufa scale estimate (adapter_fixes SCALE_ESTIMATES, ruling H46) is the standing eye 2.0 units (engine.js 34, camera ellipsoid) over an assumed 1.6 m eye: 1.25 units per human metre.
+                                        # The estimate is marked held (the shipped run speed reads 20 m/s), so every metre figure below is a body scaled human metre and is only as good as that scale
+    eye_height_default=2.0,             # adapter STAND_EYE: constant standing eye above the feet (no crouch, no stances); the obs sends eye_height_now every step
+    aim_height=0.0,                     # adapter target_height 0.0: the actor pos is already the centre of the box the game's shot ray can hit (the hook computes it from the collision mesh), so nothing is added
+    band_m=(2.5, 9.0),                  # a small village level and short weapons (pistol range 15 units, shotgun 20, ak47 25: weapon.js, engine.js 471 to 476, 12 to 20 m): a person closes up beyond about 9 m, and backs off only inside 2.5 m
+                                        # (skeletons, zombies and dragons melee, skulls shoot from range)
+    fire_tol_deg=3.0,                   # cap, the same as the other games
+    move_speed_u_s=12.65,               # walk speed: camera.speed 0.4 (character.js 342), 12.65 units per second after the Babylon speed law and inertia 0.9 (adapter_fixes check: run 0.8 is 25.3 units per second). The smoke measures it (ff_check)
+    vel_scale=1.0,                      # the obs self.vel is derived in game units per second from the hook (adapter vel); the speed ratio is measured in the smoke (ff_check displacement over vel x step)
+    own_ff_gain_yaw=1.0,                # neutral until the smoke slope of realised on predicted own motion is measured (analysis/ff_check.py)
+    own_ff_gain_pitch=1.0,              # same
+    fire_tol_k=1.5,                     # a person fires when the crosshair is roughly over the target, within about a crosshair's width (as the other games)
+    fire_tol_min_deg=0.8,               # floor of the window a hand can hold (0.5 deg tremor), the same value as the other games
+    target_halfwidth_m=0.5,             # provisional half width of the box the shot ray hits (the hook reports half_h per actor, read in the smoke before any development number is counted)
+    ticks_per_step=1e9,                 # no unseen tick: ufa_hook.js runFrames adds one eighth of the look before each of the 8 frames and the obs is read after the last one (contract 1.1 pass, look probe no first step lag, ruling R10).
+                                        # The connection smoke measures it (analysis/theasis_ticks_check.py) before any development number is counted; 1e9 turns the 1/ticks lag term off
+    next_weapon_on_empty=True,          # next_weapon is the game's own keys 1 to 5 handler: five guns each with their own ammo pool, so the reflex can leave an empty gun
+    mag_size=0.0, reload_frac=0.0,      # one ammo pool per gun, no magazine and no reload action in Theasis
+    skip_weapons=(),                    # every gun fires at a monster, no grenade or other self hurting weapon
+    melee_weapons=(),                   # no melee weapon in the loadout
+    stuck_fast_steps=3,                 # a person notices within about half a second that the body is not moving (the frozen rule needs 7 steps, 0.9 s): the value of the other games
+    stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
+)
+
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
                                          "world_of_padman": WORLD_OF_PADMAN, "red_eclipse": RED_ECLIPSE, "xonotic": XONOTIC,
-                                         "cube": CUBE1}
+                                         "cube": CUBE1, "theasis": THEASIS}
 ALL_CONFIGS_V3: dict[str, GameConfigV3] = {**CONFIGS_V3, **GAME_CONFIGS_V3}
 
 
@@ -327,10 +353,19 @@ def param_hash_cube1(params: ReflexParamsV3 | None = None) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def param_hash_theasis(params: ReflexParamsV3 | None = None) -> str:
+    """sha256 of the v3 reflex parameters and the Theasis block alone, canonical JSON. Like param_hash_cube1() it does not move when another game's
+    block is developed, so it is the hash a FREEZE-THEASIS.json would pin."""
+    blob = json.dumps({"params": dataclasses.asdict(params or PARAMS_V3), "theasis": dataclasses.asdict(THEASIS)},
+                      sort_keys=True, default=list)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
 def game_param_hash(game: str):
     """(arm.json key, hash) of the game's own frozen block, or None (Open Quartz keeps param_hash_v3 only). One lookup for every added game, so run.py has
     no game named branch. The keys are the ones the earlier runs wrote: param_hash_dust, param_hash_cube, param_hash_wop, param_hash_red_eclipse, param_hash_xonotic, param_hash_cube1 (the original Cube)."""
     fn = {"dust_corridor": ("param_hash_dust", param_hash_dust), "cube_2_sauerbraten": ("param_hash_cube", param_hash_cube),
           "world_of_padman": ("param_hash_wop", param_hash_wop), "red_eclipse": ("param_hash_red_eclipse", param_hash_red_eclipse),
-          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1)}.get(game)
+          "xonotic": ("param_hash_xonotic", param_hash_xonotic), "cube": ("param_hash_cube1", param_hash_cube1),
+          "theasis": ("param_hash_theasis", param_hash_theasis)}.get(game)
     return None if fn is None else (fn[0], fn[1]())
