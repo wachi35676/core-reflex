@@ -21,3 +21,10 @@ def test_mode_for(monkeypatch):
     assert render.mode_for({}) == "swiftshader" and render.mode_for({"render": "gpu"}) == "gpu"
     monkeypatch.setenv("CORE_RENDER", "gpu")
     assert render.mode_for({}) == "gpu"
+
+
+def test_ballpoint_breach_renders_on_gpu(monkeypatch):
+    from core_reflex import games as G
+    monkeypatch.delenv("CORE_RENDER", raising=False)
+    assert G.GAMES["ballpoint_breach"]["render"] == "gpu"
+    assert render.mode_for(G.GAMES["ballpoint_breach"]) == "gpu"

@@ -78,6 +78,7 @@ GAMES["ballpoint_breach"] = {
     "lane": {"PORT_BLOCK": (45200, 45220)}, "watch_lane": None, "blind": False,
     "test_block": tuple(range(471720, 471726)), "disclosure": None,
     "restart": {"reasons": ("death",)},
+    "render": "gpu",     # H487: the GPU render proof passed IDENTICAL (episode rows and action files) against swiftshader, about 16 times faster (coach 38 s against 613 s)
 }
 
 # Plan entries (ufa.r1f.plan_f.GAMES shape) for games the R-1f plan never listed. plan_f is outside this repo and is never edited:

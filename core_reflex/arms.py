@@ -106,7 +106,8 @@ class ReflexArm(_CoreArm):
             press = self.dead_run % 2 == 0       # same as the trial's reflex arms: fire on alternate dead steps
             self.dead_run += 1
             self.info = {"owner": "reflex_dead"}
-            return Action(fire=1 if press else 0)
+            rj = bool(getattr(self.reflex.cfg, "respawn_jump", False))
+            return Action(fire=1 if press else 0, jump=1 if (rj and press) else 0)
         self.dead_run = 0
         a = self.reflex.step(obs, owns=True)
         self.counters["reflex_owned"] += 1
