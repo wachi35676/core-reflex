@@ -264,15 +264,15 @@ CUBE1 = GameConfigV3V(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
 )
 
-ASTRA_FLOOR = GameConfigV3W(
+ASTRA_FLOOR = GameConfigV3S(
     name="astra_floor",
     units_per_m=1.0,                    # adapter: metres (units "m", units_per_m 1.0). The camera stands 1.7 m over the feet, a person's eye height, so no body scaling is needed
     eye_height_default=1.7,             # adapter EYE (lib/game.ts camera over the feet); the obs sends eye_height_now every step (1.68 to 1.72 m with the walking bob). The game has no stances
     aim_height=1.2,                     # adapter TARGET_H: torso centre of the commonest walker (torso joint 0.93 m plus about 0.3 m of mesh). The adapter also sends the measured aim_height per actor
-                                        # (Clot 0.83 to Scrake 1.79, Crawler 0.39 m) and the reflex reads that first, so this is only the fallback
+                                        # (Clot 0.83 to Scrake 1.79, Crawler 0.39 m) but reflex_v3 reads only this config value (checked 2026-11-30 in reflex_v3.py), so it aims at 1.2 m for every kind. Left as is: a shared code change is the engineer's
     band_m=(4.0, 16.0),                 # melee zombies (reach 1.35 m for a Clot, 3.0 to 3.9 m for the drill and chainsaw kinds) that walk at 1.0 to 2.7 m/s against the player's 3.7 m/s: a person keeps them off
                                         # at range, closes up beyond about 16 m and backs off only inside 4 m, where a swing can land
-    fire_tol_deg=3.0,                   # cap, the same as the other games
+    fire_tol_deg=6.0,                   # cap. it0 diag (analysis/astra_floor_diag_bands.py): 45 percent of fight rows are inside 3 m, where the median aim error is 4.9 deg and the 3 deg cap fires on 21 percent of rows (hits per shot step 0.15 against the coach 0.97). The body is 0.3 m half wide, 5.7 deg at 3 m, so a 6 deg window still lies on the body there. Beyond 7 m the k x atan window is under 6 deg, so only close fights change
     move_speed_u_s=3.7,                 # forward key = 3.7 m/s (lib/game.ts: sprint 6.2 needs shift and aiming slows to 2.3, neither is in the contract)
     vel_scale=1.0,                      # the obs self.vel is in metres per second (adapter), every earlier game's reading. Not touched
     own_ff_gain_yaw=1.0,                # the own motion term at the v2 nominal strength. The engineer calibrates this from analysis/ff_check.py, no value is set here
@@ -293,6 +293,7 @@ ASTRA_FLOOR = GameConfigV3W(
     stuck_turn_min_deg=90.0,            # and turns away from the wall or corner (90 to 180 degrees) instead of 30 to 150 or back toward the last seen enemy
     hit_evade=False,                    # off at the first pass. The game has no hit direction cue (the damage overlay components/game-hud.tsx is a full screen red flash with an opacity only, no side), so
     hit_dir_cue_sd_deg=0.0,             # hit_dir_cue_sd_deg stays 0 (off) and no value is invented for it
+    fire_release_pulse=True,            # the service pistol is semi automatic: it0 reflex_v3 pressed fire on 8,845 steps for 4,858 weapon_fired events (0.55 a step) while the coach, which presses for one step at a time, got 4,183 shots from 5,012 steps (0.83). Releasing for one step after a fire step gives the next press a rising edge
 )
 
 GAME_CONFIGS_V3: dict[str, GameConfigV3] = {"dust_corridor": DUST_CORRIDOR, "cube_2_sauerbraten": CUBE2,
