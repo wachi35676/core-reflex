@@ -13,7 +13,10 @@ a lot of RAM is free"):
 * no fixed cap on how many games run at once. A game whose speed fell more than 30 percent under its solo rate while others ran gets a
   max_concurrent in the ledger, and is then launched only while at most max_concurrent games (itself included) run, and nothing joins it
   beyond that. A lockstep game whose cap was lifted under H489 (ledger key max_concurrent_lifted, with the evidence) is exempt: the cap
-  is not applied and the guard does not set it again (gate 2.4);
+  is not applied and the guard does not set it again (gate 2.4). Gate 2.13 (H505, 2026-12-01): a cap is never a hard block on other
+  games. A grant that would put more games beside a capped game than its cap (the requester's own cap, or the cap of a live game) goes
+  only while the total CPU load is under CAP_CPU_MAX (70 percent), so a capped game is protected under load but never stops the pool
+  while the machine is lightly used (on 2026-12-01 one real time game with cap 1 held every other game for nine hours at 14 percent CPU);
 * guard: below 3 GiB free physical or 4 GiB commit, new launches pause (acquire waits). A running unit is never killed for memory;
 * a game granted in the last SETTLE_S seconds may not show its memory yet, so its peak is added to the need of the next grant (gate 2.2,
   this replaced a flat settle wait that let one worker starve when others kept being granted). Gate 2.5 (student, about 13:00): there is
@@ -37,7 +40,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-GATE_VERSION = "gate-2.12-per-game-2026-11-26"
+GATE_VERSION = "gate-2.13-per-game-2026-12-01"
 GIB = 1024 ** 3
 GATE_DIR = Path(os.environ.get("CORE_GATE_DIR", r"D:\fps-slr\core-gate"))
 DEFAULT_PEAK_GIB = 4.0
@@ -47,6 +50,7 @@ VIRT_MARGIN_GIB = 4.0
 GUARD_PHYS_GIB = 3.0
 GUARD_VIRT_GIB = 4.0
 CPU_MAX = 0.85
+CAP_CPU_MAX = 0.70   # gate 2.13 (H505): a grant beyond a slowdown cap goes only while total CPU load is under this
 CPU_WINDOW_S = 30.0
 SLOW_FRAC = 0.30
 SETTLE_S = 90.0
@@ -325,7 +329,7 @@ def _cap(e: dict | None) -> int:
 
 
 def _refusal(game: str, peak: float, live: list[dict], newest: float, exclusive: bool, v: float, p: float,
-             pending: int = 0, recent_gib: float = 0.0, older_waiter: bool = False) -> str | None:
+             pending: int = 0, recent_gib: float = 0.0, older_waiter: bool = False, load: float | None = None) -> str | None:
     if exclusive and live:
         return f"exclusive measurement needs the machine alone, {len(live)} games run"
     if any(r.get("exclusive") for r in live):
@@ -333,10 +337,13 @@ def _refusal(game: str, peak: float, live: list[dict], newest: float, exclusive:
     if pending and not exclusive:
         return "a game memory measurement is waiting for the machine to drain"
     led = load_ledger()
-    caps = [_cap(led.get(game))] + [_cap(led.get(r.get("game"))) for r in live]
-    caps = [c for c in caps if c > 0]
-    if caps and len(live) + 1 > min(caps):
-        return f"max_concurrent {min(caps)} (slowdown ledger) with {len(live)} games running"
+    capped = [(c, n) for c, n in [(_cap(led.get(game)), game)] + [(_cap(led.get(r.get("game"))), r.get("game")) for r in live] if c > 0]
+    over = [(c, n) for c, n in capped if len(live) + 1 > c]
+    if over and (load is None or load >= CAP_CPU_MAX):      # gate 2.13: a cap binds only under load, never a hard block
+        c, n = min(over)
+        lt = "unknown" if load is None else f"{load:.0%}"
+        return (f"max_concurrent {c} of {n} (slowdown ledger) with {len(live)} games running, CPU load {lt} not under "
+                f"{CAP_CPU_MAX:.0%}")
     if older_waiter:
         return "tie break: a normal priority waiter that fits now goes first (low priority)"
     if p < GUARD_PHYS_GIB or v < GUARD_VIRT_GIB:
@@ -412,11 +419,11 @@ def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: st
                             wpeak, _ = game_peak_gib(str(w.get("game", "?")), None)
                             w_cpu_ok = bool(w.get("smoke")) or cpu_window_s <= 0 or (load < CPU_MAX and load + recent_cpu < CPU_MAX)
                             if w_cpu_ok and _refusal(str(w.get("game", "?")), wpeak, live, newest, False, v, p, pending=npend,
-                                                     recent_gib=recent) is None:      # gate 2.10: that waiter's CPU check counts too
+                                                     recent_gib=recent, load=load + recent_cpu) is None:      # gate 2.10: that waiter's CPU check counts too
                                 older = True
                                 break
                 why = _refusal(game, peak, live, newest, exclusive, v, p, pending=len(_pending_exclusive()), recent_gib=recent,
-                               older_waiter=older)
+                               older_waiter=older, load=load + recent_cpu)
                 if why is None and cpu_window_s > 0 and not exclusive and not smoke and load + recent_cpu >= CPU_MAX:
                     why = (f"CPU load {load:.0%} plus {recent_cpu:.0%} reserved for grants of the last {SETTLE_S:.0f} s that may not show yet "
                            f"(max {CPU_MAX:.0%})")
