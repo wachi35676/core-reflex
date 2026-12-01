@@ -272,7 +272,7 @@ INEXOR = GameConfigV3W(
     aim_height=7.5,                     # adapter TARGET_HEIGHT (adapter.py:39): the centre of the collision box above the feet (feet to eye 14 plus aboveeye 1)
     target_halfwidth_m=0.492,           # body radius 4.1 units (ents.hpp:151, radius and xradius 4.1) / 8.33 units per m = 0.492 m
     move_speed_u_s=100.0,               # physent maxspeed 100 units per second (ents.hpp:133 and :150). Checked on the smoke coach stream (adapt-smoke-coach2, 421 moving step pairs): speed p50 12.9, p90 94.4, p99 126.3 units/s, obs vel magnitude p90 96.5, so 100 is the running speed (jumps and slopes give the tail)
-    ticks_per_step=8.0,                 # 8 engine frames per control step (ADAPTER.md section 4, hook spread of the look over 8 frames)
+    ticks_per_step=1e9,                 # tuning iteration 1 (2026-12-01): analysis/ticks_check.py on the it0 dev streams read realised dy = 1.0000 x look this step + 0.0000 x look last step (coach 3076 pairs, reflex_v3 5477 pairs), so there is no unseen tick and the lag term is off, as for OpenArena and World of Padman. Was 8.0 (8 engine frames, adapter fact)
     mag_size=0.0, reload_frac=0.0,      # no magazines and no reload action (ADAPTER.md section 2)
     vel_scale=1.0,                      # measured on the smoke coach stream: displacement per step over mean obs vel read 0.72, 0.90, 1.00, 1.03, 1.20 at the 10th, 25th, 50th, 75th, 90th percentile (421 pairs), so obs vel is already in units per second (default 1.0)
     next_weapon_on_empty=True,          # next_weapon is the Cube 2 engine selectgun (the first other gun with ammo), the same code as Cube 2, so the reflex can leave an empty gun
