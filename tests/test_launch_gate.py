@@ -118,9 +118,33 @@ def test_slowdown_lowers_max_concurrent(gate, monkeypatch):
     r = g.report_speed("x", 600, 10.0, lambda m: None)              # 60 steps/s against solo 100, 3 running
     assert r["slow"] and g.load_ledger()["x"]["max_concurrent"] == 2
     monkeypatch.setattr(g, "memory_gib", lambda: (40.0, 30.0))
-    with pytest.raises(SystemExit):                                 # 3 run, x caps at 2: nothing more joins
-        g.acquire(lambda m: None, game="w", **Q)
+    monkeypatch.setattr(g, "cpu_load", lambda w: 0.75)
+    with pytest.raises(SystemExit):                                 # 3 run, x caps at 2: nothing more joins under load (gate 2.13)
+        g.acquire(lambda m: None, game="w", limit_s=0, poll_s=0, cpu_window_s=1)
     assert g.report_speed("x", 900, 10.0, lambda m: None).get("slow") is None
+
+
+def test_cap_never_blocks_the_pool_at_low_load(gate, monkeypatch):
+    """Gate 2.13 (H505): a live game's cap of 1 no longer stops another game while total CPU load is under 70 percent, and a capped
+    game's own launch beside others follows the same rule."""
+    g.record_peak("rt", 1.0, 7.4, None)
+    led = g.load_ledger(); led["rt"]["max_concurrent"] = 1; g.save_ledger(led)
+    monkeypatch.setattr(g, "_live", lambda rec: True)
+    monkeypatch.setattr(g, "memory_gib", lambda: (40.0, 30.0))
+    _slot(gate, 1, 1, at=0.0, game="rt")
+    monkeypatch.setattr(g, "cpu_load", lambda w: 0.20)
+    assert g.acquire(lambda m: None, game="w", limit_s=0, poll_s=0, cpu_window_s=1)["others_held"] == 1
+    g.release()
+    monkeypatch.setattr(g, "cpu_load", lambda w: 0.72)
+    with pytest.raises(SystemExit):
+        g.acquire(lambda m: None, game="w", limit_s=0, poll_s=0, cpu_window_s=1)
+    (gate / "slot-1-1.json").unlink()
+    _slot(gate, 2, 2, at=0.0, game="w")
+    with pytest.raises(SystemExit):                                 # its own launch beside others, under load: waits
+        g.acquire(lambda m: None, game="rt", limit_s=0, poll_s=0, cpu_window_s=1)
+    monkeypatch.setattr(g, "cpu_load", lambda w: 0.30)
+    assert g.acquire(lambda m: None, game="rt", limit_s=0, poll_s=0, cpu_window_s=1)["others_held"] == 1
+    g.release()
 
 
 def test_guard(gate, monkeypatch):
