@@ -227,7 +227,7 @@ def main(argv=None) -> int:
     if a.arm == "random" and not a.supplementary:
         raise SystemExit("the random arm is supplementary (added after the rules): pass --supplementary")
     if GAME != "open_quartz":
-        if not (a.arm in ("coach", "random") or a.arm.endswith(("_v3", "_v4"))):
+        if not (a.arm in ("coach", "random") or a.arm.endswith("_v3")):
             raise SystemExit(f"{GAME}: only the coach and the _v3 arms (and the supplementary random arm) are configured for this game")
         if a.v2set:
             raise SystemExit("--v2set is for Open Quartz only")
@@ -323,7 +323,7 @@ def main(argv=None) -> int:
     arm_rec = {"arm": a.arm, "launches": [], "lane": lane, "contract": "1.4", "build_hashes": _builds, "build_check": "clean (H496)",
                "frozen_coach": frozen_coach.hashes(),
                "param_hash": param_hash(), "param_hash_v2": param_hash_v2(), "param_hash_v3": param_hash_v3(),
-               "reflex_version": a.arm.rsplit("_", 1)[-1] if a.arm.endswith(("_v1", "_v2", "_v3", "_v4")) else "v1", "code_hashes": code_hashes(), "started": time.strftime("%F %T"),
+               "reflex_version": a.arm.rsplit("_", 1)[-1] if a.arm.endswith(("_v1", "_v2", "_v3")) else "v1", "code_hashes": code_hashes(), "started": time.strftime("%F %T"),
                "obsguard": "not used", "mem_floor_gib": "launch gate (H481, H482)", "relaunches": 0, "launch_seed": a.launch_seed, "tmp": a.tmp}
     from . import render
     arm_rec["render"] = render.install(render.mode_for(spec))       # browser games only: swiftshader (default, the adapter's own flags) or gpu (H487)
@@ -362,9 +362,6 @@ def main(argv=None) -> int:
         arm.reflex_params = _dc.replace(PARAMS_V2, **{k: float(v) for k, v in (x.split("=") for x in a.v2set.split(","))})
         arm_rec["v2set"] = a.v2set
         arm_rec["param_hash_v2_run"] = param_hash_v2(arm.reflex_params)
-    if a.arm.endswith("_v4"):                 # the game's v4 weapon table (config_v4), opt in games only
-        from .config_v4 import param_hash_v4
-        arm_rec["param_hash_v4"] = param_hash_v4(GAME)
     if a.v3set:
         import dataclasses as _dc
         from .config_v3 import PARAMS_V3
