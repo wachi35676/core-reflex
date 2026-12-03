@@ -145,6 +145,7 @@ def shop_class():
             self.sh_paid: dict[int, float] = {}                # wall buy ent -> cost paid this life
             self.sh_pending: dict[str, Any] | None = None      # a wall buy paid for, weapon not yet in hand
             self.sh_doors_bought = 0
+            self.sh_perk_pending: dict[str, Any] | None = None  # a perk paid for, its bit not yet in extra.perks
             self.sh_it = None
             self.sh_fail = {}
             self.sh_cool = {}
@@ -205,6 +206,8 @@ def shop_class():
             perks, power = self._perks(), self._power()
 
             def perk_owned(cls: str) -> bool:
+                if self.sh_perk_pending is not None and self.sh_perk_pending["cls"] == cls:
+                    return True                                # paid for, the drink animation is still running
                 bit = self.sh_perk_bit.get(cls)
                 return bit is not None and bool(perks & bit)
             revive = [("perk", r, float(r[7])) for r in rows if s.revive_perk and r[1] == s.revive_perk
@@ -269,6 +272,14 @@ def shop_class():
                     self.sh_pending = None
                 elif self.t - pend["t"] > 60:
                     self.sh_pending = None
+            pp = self.sh_perk_pending
+            if pp is not None:
+                gained = self._perks() & ~pp["perks0"]
+                if gained:
+                    self.sh_perk_bit[pp["cls"]] = gained       # the bit arrives about 20 steps after the points drop
+                    self.sh_perk_pending = None
+                elif self.t - pp["t"] > 60:
+                    self.sh_perk_pending = None
             it = self.sh_it
             # did the last use buy it? (points fell while the intention was in its use phase)
             if it is not None and it["phase"] == "use" and self._points() < it["pts0"] - 0.5:
@@ -341,8 +352,11 @@ def shop_class():
 
         def _sh_done(self, it, how: str) -> None:
             gained = self._perks() & ~it["perks0"]
-            if it["kind"] == "perk" and gained:
-                self.sh_perk_bit[it["cls"]] = gained
+            if it["kind"] == "perk":
+                if gained:
+                    self.sh_perk_bit[it["cls"]] = gained
+                else:
+                    self.sh_perk_pending = {"cls": it["cls"], "perks0": it["perks0"], "t": self.t}
             if it["kind"] == "door":
                 self.sh_doors_bought += 1
             if it["kind"] == "wall_weapon":
