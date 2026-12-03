@@ -214,6 +214,8 @@ def main(argv=None) -> int:
     ap.add_argument("--tmp", default=DEFAULT_TMP)
     ap.add_argument("--v2set", default="", help="iteration override of v2 params, k=v,k=v (development only)")
     ap.add_argument("--supplementary", action="store_true", help="required for the random arm (added after the rules)")
+    ap.add_argument("--coach", default=None, help="coach version: s2.8 (the frozen coach) or s2.9-shop (only for a game in "
+                    "coach_shop.SHOP_GAMES, its default there)")
     ap.add_argument("--v3set", default="", help="iteration override of v3 params, k=v,k=v (development only)")
     a = ap.parse_args(argv)
     from . import games as G
@@ -225,7 +227,7 @@ def main(argv=None) -> int:
     if a.arm == "random" and not a.supplementary:
         raise SystemExit("the random arm is supplementary (added after the rules): pass --supplementary")
     if GAME != "open_quartz":
-        if not (a.arm in ("coach", "random") or a.arm.endswith("_v3")):
+        if not (a.arm in ("coach", "random") or a.arm.endswith(("_v3", "_v4"))):
             raise SystemExit(f"{GAME}: only the coach and the _v3 arms (and the supplementary random arm) are configured for this game")
         if a.v2set:
             raise SystemExit("--v2set is for Open Quartz only")
@@ -321,7 +323,7 @@ def main(argv=None) -> int:
     arm_rec = {"arm": a.arm, "launches": [], "lane": lane, "contract": "1.4", "build_hashes": _builds, "build_check": "clean (H496)",
                "frozen_coach": frozen_coach.hashes(),
                "param_hash": param_hash(), "param_hash_v2": param_hash_v2(), "param_hash_v3": param_hash_v3(),
-               "reflex_version": a.arm.rsplit("_", 1)[-1] if a.arm.endswith(("_v1", "_v2", "_v3")) else "v1", "code_hashes": code_hashes(), "started": time.strftime("%F %T"),
+               "reflex_version": a.arm.rsplit("_", 1)[-1] if a.arm.endswith(("_v1", "_v2", "_v3", "_v4")) else "v1", "code_hashes": code_hashes(), "started": time.strftime("%F %T"),
                "obsguard": "not used", "mem_floor_gib": "launch gate (H481, H482)", "relaunches": 0, "launch_seed": a.launch_seed, "tmp": a.tmp}
     from . import render
     arm_rec["render"] = render.install(render.mode_for(spec))       # browser games only: swiftshader (default, the adapter's own flags) or gpu (H487)
@@ -346,6 +348,11 @@ def main(argv=None) -> int:
             log("NOTE: in-episode restart is ON for this game (one life); restart steps are flagged and excluded")
     if a.arm == "random":
         arm_rec["supplementary"] = "added after the rule, 2026-11-26"
+    from . import coach_shop
+    coach_shop.SELECTED[GAME] = coach_shop.resolve_version(GAME, a.coach)
+    arm_rec["coach_version"] = coach_shop.SELECTED[GAME]
+    if GAME in coach_shop.SHOP_GAMES:
+        log(f"coach version {arm_rec['coach_version']} (shop declared for {GAME})")
     arm = core_arms.make_arm(a.arm, a.launch_seed, GAME)
     arm.launch_seed = a.launch_seed
     if a.v2set:
@@ -355,6 +362,9 @@ def main(argv=None) -> int:
         arm.reflex_params = _dc.replace(PARAMS_V2, **{k: float(v) for k, v in (x.split("=") for x in a.v2set.split(","))})
         arm_rec["v2set"] = a.v2set
         arm_rec["param_hash_v2_run"] = param_hash_v2(arm.reflex_params)
+    if a.arm.endswith("_v4"):                 # the game's v4 weapon table (config_v4), opt in games only
+        from .config_v4 import param_hash_v4
+        arm_rec["param_hash_v4"] = param_hash_v4(GAME)
     if a.v3set:
         import dataclasses as _dc
         from .config_v3 import PARAMS_V3
@@ -434,6 +444,11 @@ def main(argv=None) -> int:
                     continue
                 r.update(st["meter"].extra())
                 r["arm"] = a.arm
+                r["coach_version"] = arm_rec["coach_version"]
+                _sh = getattr(getattr(arm, "coach", None), "sh_log", None)
+                if _sh is not None:
+                    r["shop_log"] = list(_sh)
+                    _sh.clear()
                 if GAME != "open_quartz":
                     r["game"] = GAME
                     if spec["disclosure"]:

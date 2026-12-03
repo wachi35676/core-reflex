@@ -33,6 +33,14 @@ ENGAGE = "R3_ENGAGE"
 TRAVEL = "travel_aiming"
 
 
+def _coach_for(game, caps, seed):
+    """The frozen coach (make_coach) for every game, the shop coach s2.9-shop only for a game in coach_shop.SHOP_GAMES."""
+    from .coach_shop import SHOP_GAMES, make_game_coach
+    if game not in SHOP_GAMES:
+        return make_coach(caps, seed)
+    return make_game_coach(game, caps, seed)
+
+
 def is_travel_engage(trace) -> bool:
     """Amendment 2a. The frozen coach returns rule R3_ENGAGE with intention "travel_aiming" (also last_trace
     ["fighter"]["posture"]) when it judges the enemy no threat and keeps travelling. That is not a decision to fight."""
@@ -72,7 +80,7 @@ class _CoreArm(TrialArm):
     def bind(self, env: Any, caps: Mapping[str, Any]) -> None:
         self.env = env
         cfg = self.cfgs.get(self.game)
-        if cfg is None and self.reflex_version == "v3":
+        if cfg is None and self.reflex_version in ("v3", "v4"):     # v4 (opt in, config_v4.V4_GAMES) reads the same v3 game config
             from .config_games import GAME_CONFIGS_V3     # Dust Corridor and Cube 2: kept out of the frozen CONFIGS_V3 and its hash
             cfg = GAME_CONFIGS_V3[self.game]
         if cfg is None:
@@ -91,7 +99,7 @@ class _CoreArm(TrialArm):
 
     def _own(self, move: bool, view: bool) -> None:
         """Tell a v2 reflex which parts of this step it will actually drive (see ProgrammedReflexV2.own_now_*)."""
-        if self.reflex_version in ("v2", "v3"):
+        if self.reflex_version in ("v2", "v3", "v4"):
             self.reflex.own_now_move, self.reflex.own_now_view = bool(move), bool(view)
 
 
@@ -117,7 +125,7 @@ class ReflexArm(_CoreArm):
 class _MixCore(_CoreArm):
     def bind(self, env, caps) -> None:
         super().bind(env, caps)
-        self.coach = make_coach(caps, self.launch_seed)
+        self.coach = _coach_for(self.game, caps, self.launch_seed)
 
     def reset(self, seed: int) -> None:
         super().reset(seed)
@@ -250,6 +258,12 @@ def with_version(arm: _CoreArm, version: str) -> _CoreArm:
         arm.reflex_cls, arm.cfgs, arm.reflex_version = ProgrammedReflexV2, CONFIGS_V2, "v2"
     elif version == "v3":
         arm.reflex_cls, arm.cfgs, arm.reflex_version = ProgrammedReflexV3, CONFIGS_V3, "v3"
+    elif version == "v4":                 # opt in per game (2026-12-03, REFLEX-V4-WEAPON-SKILL-2026-12-03.md): any other game raises
+        from .config_v4 import V4_GAMES
+        from .reflex_v4 import ProgrammedReflexV4
+        if getattr(arm, "game", None) not in V4_GAMES:
+            raise ValueError(f"reflex v4 is opt in and {getattr(arm, 'game', None)!r} is not in config_v4.V4_GAMES")
+        arm.reflex_cls, arm.cfgs, arm.reflex_version = ProgrammedReflexV4, CONFIGS_V3, "v4"
     elif version != "v1":
         raise ValueError(version)
     arm.name = f"{arm.name}_{version}"
@@ -259,13 +273,14 @@ def with_version(arm: _CoreArm, version: str) -> _CoreArm:
 def make_arm(name: str, launch_seed: int = LAUNCH_SEED, game: str = "open_quartz"):
     """Arm names: reflex coach fix025.. fixall025.. handover, built with the frozen v1 reflex (unchanged), and the same
     names with a _v1 or _v2 suffix (reflex_v1, reflex_v2, fix050_v2, handover_v2, ...)."""
-    if name.endswith(("_v1", "_v2", "_v3")):
+    if name.endswith(("_v1", "_v2", "_v3", "_v4")):
         arm = make_arm(name[:-3], launch_seed, game)
         if isinstance(arm, CoachArm):
             raise ValueError("the coach has no reflex version")
         return with_version(arm, name[-2:])
     if name == "coach":
-        return CoachArm()
+        from .coach_shop import coach_arm
+        return coach_arm(game)        # oq_trial's CoachArm() itself unless the game declares a shop (coach_shop.py)
     if name == "random":      # supplementary arm, added after the rule (2026-11-26)
         from .random_arm import RandomArm
         arm = RandomArm(game)
