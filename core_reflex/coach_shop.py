@@ -283,7 +283,7 @@ def shop_class():
                     return None
                 k, r, c = wants[0]
                 it = self.sh_it = {"kind": k, "ent": int(r[0]), "cls": r[1], "cost": c, "phase": "travel",
-                                   "since": self.t, "best_d": None, "best_t": self.t, "uses": 0,
+                                   "since": self.t, "best_d": None, "best_t": 0, "clock": 0, "uses": 0,
                                    "pts0": self._points(), "perks0": self._perks()}
             row = next((x for x in self._rows() if int(x[0]) == it["ent"]), None)
             if row is None or (it["kind"] == "door" and not self._closed(row)) or \
@@ -298,17 +298,18 @@ def shop_class():
                 return None                                    # the fight first; the intention waits
             if self.intention is not None:
                 self._drop("preempted_by_shop")
+            it["clock"] += 1                                   # the intention's own clock runs only on shop steps
             tgt = (float(row[2]), float(row[3]), float(row[4]))
             me = b["pos"]
             d = math.hypot(tgt[0] - me[0], tgt[1] - me[1])
-            if self.t - it["since"] > 400:
+            if it["clock"] > 400:
                 return self._sh_give_up(it, "timeout")
             tb = math.degrees(math.atan2(tgt[1] - me[1], tgt[0] - me[0]))
             if d > self.shop.reach_u:
                 it["phase"] = "travel"
                 if it["best_d"] is None or d < it["best_d"] - 16.0:
-                    it["best_d"], it["best_t"] = d, self.t
-                elif self.t - it["best_t"] > 60:
+                    it["best_d"], it["best_t"] = d, it["clock"]
+                elif it["clock"] - it["best_t"] > 60:
                     return self._sh_give_up(it, "no_progress")
                 esc = self._escape()
                 self.why = f"shop: walking to {it['cls']} {it['ent']} ({it['kind']}, {it['cost']:.0f} points)"
