@@ -214,6 +214,9 @@ def main(argv=None) -> int:
     ap.add_argument("--tmp", default=DEFAULT_TMP)
     ap.add_argument("--v2set", default="", help="iteration override of v2 params, k=v,k=v (development only)")
     ap.add_argument("--supplementary", action="store_true", help="required for the random arm (added after the rules)")
+    ap.add_argument("--coach", default=None, help="coach version: s2.8 (the frozen coach), s2.9-shop (a game in "
+                    "coach_shop.SHOP_GAMES) or the game's own coach_obj version (a game in coach_obj.OBJ_GAMES); default "
+                    "the declared version, else s2.8")
     ap.add_argument("--v3set", default="", help="iteration override of v3 params, k=v,k=v (development only)")
     a = ap.parse_args(argv)
     from . import games as G
@@ -346,6 +349,12 @@ def main(argv=None) -> int:
             log("NOTE: in-episode restart is ON for this game (one life); restart steps are flagged and excluded")
     if a.arm == "random":
         arm_rec["supplementary"] = "added after the rule, 2026-11-26"
+    from . import coach_shop, coach_versions
+    arm_rec["coach_version"] = coach_versions.select(GAME, a.coach)
+    if GAME in coach_shop.SHOP_GAMES:
+        log(f"coach version {arm_rec['coach_version']} (shop declared for {GAME})")
+    elif coach_versions.declared(GAME):
+        log(f"coach version {arm_rec['coach_version']} (objective skill declared for {GAME})")
     arm = core_arms.make_arm(a.arm, a.launch_seed, GAME)
     arm.launch_seed = a.launch_seed
     if a.v2set:
@@ -434,6 +443,16 @@ def main(argv=None) -> int:
                     continue
                 r.update(st["meter"].extra())
                 r["arm"] = a.arm
+                r["coach_version"] = arm_rec["coach_version"]
+                _sh = getattr(getattr(arm, "coach", None), "sh_log", None)
+                if _sh is not None:
+                    r["shop_log"] = list(_sh)
+                    _sh.clear()
+                _ob = getattr(getattr(arm, "coach", None), "ob_log", None)
+                if _ob is not None:
+                    r["obj_log"] = list(_ob)
+                    _ob.clear()
+                    r["obj_counts"] = {**arm.coach.ob_counts, **arm.coach.skill.counts()}
                 if GAME != "open_quartz":
                     r["game"] = GAME
                     if spec["disclosure"]:

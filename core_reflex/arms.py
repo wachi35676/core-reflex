@@ -33,6 +33,15 @@ ENGAGE = "R3_ENGAGE"
 TRAVEL = "travel_aiming"
 
 
+def _coach_for(game, caps, seed):
+    """The frozen coach (make_coach) for every game; a per game skill coach (coach_versions: s2.9-shop, the coach_obj versions) only for a
+    game that declares one."""
+    from .coach_versions import declared, make_game_coach
+    if not declared(game):
+        return make_coach(caps, seed)
+    return make_game_coach(game, caps, seed)
+
+
 def is_travel_engage(trace) -> bool:
     """Amendment 2a. The frozen coach returns rule R3_ENGAGE with intention "travel_aiming" (also last_trace
     ["fighter"]["posture"]) when it judges the enemy no threat and keeps travelling. That is not a decision to fight."""
@@ -117,7 +126,7 @@ class ReflexArm(_CoreArm):
 class _MixCore(_CoreArm):
     def bind(self, env, caps) -> None:
         super().bind(env, caps)
-        self.coach = make_coach(caps, self.launch_seed)
+        self.coach = _coach_for(self.game, caps, self.launch_seed)
 
     def reset(self, seed: int) -> None:
         super().reset(seed)
@@ -265,7 +274,8 @@ def make_arm(name: str, launch_seed: int = LAUNCH_SEED, game: str = "open_quartz
             raise ValueError("the coach has no reflex version")
         return with_version(arm, name[-2:])
     if name == "coach":
-        return CoachArm()
+        from .coach_versions import coach_arm
+        return coach_arm(game)        # oq_trial's CoachArm() itself unless the game declares a skill coach (coach_versions.py)
     if name == "random":      # supplementary arm, added after the rule (2026-11-26)
         from .random_arm import RandomArm
         arm = RandomArm(game)
