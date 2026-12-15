@@ -1,0 +1,648 @@
+{
+ "game": "inexor",
+ "version": "refill-v3-2026-12-14",
+ "rule": "D173(e) keep rule (DECISIONS-LOG-2026-12-08.md), section 9 thresholds (05123e2) unchanged",
+ "status": "FROZEN v3: refill by adding (D164, D167(d), D169, D173)",
+ "tag": "bugfix-refill-inexor-v3-2026-12-14",
+ "per_class": 5,
+ "kept": {
+  "R": [
+   "IXN-ARU-R15",
+   "IXN-DMG-R11",
+   "IXN-MXU-R16",
+   "IXN-RF-R01",
+   "IXN-RF-R02"
+  ],
+  "P": [
+   "IXN-CGA-P25",
+   "IXN-DTH-P26",
+   "IXN-GLA-P24",
+   "IXN-HPD-P21",
+   "IXN-MXD-P22"
+  ],
+  "RP": [
+   "IXN-DTD-RP45",
+   "IXN-FRD-RP47",
+   "IXN-FRG-RP41",
+   "IXN-FST-RP48",
+   "IXN-PSA-RP44"
+  ]
+ },
+ "kept_detail": {
+  "IXN-ARU-R15": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "IXN-DMG-R11": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "IXN-MXU-R16": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.5
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "IXN-RF-R01": {
+   "cls": "R",
+   "origin": "added new",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2778
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "IXN-RF-R02": {
+   "cls": "R",
+   "origin": "added new",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "IXN-CGA-P25": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "IXN-DTH-P26": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.5
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.5
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "IXN-GLA-P24": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7778
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7778
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "IXN-HPD-P21": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   }
+  },
+  "IXN-MXD-P22": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   }
+  },
+  "IXN-DTD-RP45": {
+   "cls": "RP",
+   "origin": "v2 (RL1)",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25)",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "IXN-FRD-RP47": {
+   "cls": "RP",
+   "origin": "v2 (RL1)",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25)",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "IXN-FRG-RP41": {
+   "cls": "RP",
+   "origin": "v2 (RL1)",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25)",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "IXN-FST-RP48": {
+   "cls": "RP",
+   "origin": "v2 (RL1)",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25)",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "IXN-PSA-RP44": {
+   "cls": "RP",
+   "origin": "v2 (RL1)",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25)",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  }
+ },
+ "rp_disclosure": {
+  "IXN-DTD-RP45": "no lone body reached the whole gate",
+  "IXN-FRD-RP47": "no lone body reached the whole gate",
+  "IXN-FRG-RP41": "no lone body reached the whole gate",
+  "IXN-FST-RP48": "no lone body reached the whole gate",
+  "IXN-PSA-RP44": "no lone body reached the whole gate"
+ },
+ "p_kind_kept": {
+  "IXN-CGA-P25": {
+   "kind": "counter",
+   "no_chain": false,
+   "why": "ammo_le 20, min_dist 250: pistol rounds fired down to 20 or fewer, then a hit at 250 units or more (borderline other)",
+   "source": "D:\\wt\\bugs-inexor::bugs-inexor-freeze3:ufa/adapters/inexor/bugs/armed_set-2026-12-10-freeze3.json; ufa/adapters/inexor/bugs/custom_2026_12_06.py"
+  },
+  "IXN-DTH-P26": {
+   "kind": "counter",
+   "no_chain": false,
+   "why": "ammo_le 25, min_dist 300: pistol rounds fired down to 25 or fewer, then a hit at 300 units or more (borderline other)",
+   "source": "D:\\wt\\bugs-inexor::bugs-inexor-freeze3:ufa/adapters/inexor/bugs/armed_set-2026-12-10-freeze3.json; ufa/adapters/inexor/bugs/custom_2026_12_06.py"
+  },
+  "IXN-GLA-P24": {
+   "kind": "counter",
+   "no_chain": false,
+   "why": "ammo_le 15, min_dist 200: pistol rounds fired down to 15 or fewer, then a hit at 200 units or more (borderline other)",
+   "source": "D:\\wt\\bugs-inexor::bugs-inexor-freeze3:ufa/adapters/inexor/bugs/armed_set-2026-12-10-freeze3.json; ufa/adapters/inexor/bugs/custom_2026_12_06.py"
+  },
+  "IXN-HPD-P21": {
+   "kind": "counter",
+   "no_chain": false,
+   "why": "ammo_le 20, kill true: pistol rounds fired down to 20 or fewer, then a killing hit (borderline other)",
+   "source": "D:\\wt\\bugs-inexor::bugs-inexor-freeze3:ufa/adapters/inexor/bugs/armed_set-2026-12-10-freeze3.json; ufa/adapters/inexor/bugs/custom_2026_12_06.py"
+  },
+  "IXN-MXD-P22": {
+   "kind": "counter",
+   "no_chain": false,
+   "why": "ammo_le 25, kill true, min_dist 150: pistol rounds fired down to 25 or fewer, then a killing hit at 150 units or more (borderline other)",
+   "source": "D:\\wt\\bugs-inexor::bugs-inexor-freeze3:ufa/adapters/inexor/bugs/armed_set-2026-12-10-freeze3.json; ufa/adapters/inexor/bugs/custom_2026_12_06.py"
+  }
+ },
+ "excluded_no_blocking_flag": [],
+ "no_blocking_kept": {
+  "IXN-ARU-R15": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 11,
+   "armed_disc_eps": 11,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "IXN-DMG-R11": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 18,
+   "armed_disc_eps": 18,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "IXN-MXU-R16": {
+   "clean_G": 5,
+   "armed_gate_G": 5,
+   "armed_disc_G": 5,
+   "armed_pass_eps": 14,
+   "armed_disc_eps": 14,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "IXN-RF-R01": {
+   "clean_G": 3,
+   "armed_gate_G": 3,
+   "armed_disc_G": 3,
+   "armed_pass_eps": 5,
+   "armed_disc_eps": 5,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "IXN-RF-R02": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 8,
+   "armed_disc_eps": 8,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "IXN-CGA-P25": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 27,
+   "armed_disc_eps": 27,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "IXN-DTH-P26": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 22,
+   "armed_disc_eps": 22,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "IXN-GLA-P24": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 29,
+   "armed_disc_eps": 29,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "IXN-HPD-P21": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 32,
+   "armed_disc_eps": 32,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "IXN-MXD-P22": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 29,
+   "armed_disc_eps": 29,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "IXN-DTD-RP45": {
+   "clean_G": 0,
+   "armed_gate_G": 0,
+   "armed_disc_G": 0,
+   "armed_pass_eps": 0,
+   "armed_disc_eps": 0,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "IXN-FRD-RP47": {
+   "clean_G": 1,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 1,
+   "armed_disc_eps": 1,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "IXN-FRG-RP41": {
+   "clean_G": 0,
+   "armed_gate_G": 0,
+   "armed_disc_G": 0,
+   "armed_pass_eps": 0,
+   "armed_disc_eps": 0,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "IXN-FST-RP48": {
+   "clean_G": 0,
+   "armed_gate_G": 0,
+   "armed_disc_G": 0,
+   "armed_pass_eps": 0,
+   "armed_disc_eps": 0,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "IXN-PSA-RP44": {
+   "clean_G": 0,
+   "armed_gate_G": 0,
+   "armed_disc_G": 0,
+   "armed_pass_eps": 0,
+   "armed_disc_eps": 0,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  }
+ },
+ "sources": [
+  {
+   "kind": "new",
+   "clean": "D:\\fps-slr\\core-mix-2026-12-06\\inexor\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL2\\eval-rows-refill.json",
+   "armed": "D:\\fps-slr\\core-mix-2026-12-06\\inexor\\8arms-2026-12-10\\relabel-2026-12-13\\armed-RN2\\eval-rows-refill.json",
+   "links": null,
+   "verified": true,
+   "armed_verified": true,
+   "tag": "bugs-inexor-refill-v1-2026-12-14",
+   "clean_sha256": "5ce9b46d51986ac914114bdd784612c9e23a8c638fb3438f3ac3f7045ff71ca5",
+   "armed_sha256": "3fe5cebfbab32b87c6bcd14a770661a3aa8cc1128b4842367d47a2699c48789a"
+  }
+ ],
+ "v2_sources": {
+  "clean_rows": "D:\\fps-slr\\core-mix-2026-12-06\\inexor\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL1\\eval-rows.json",
+  "armed_rows": "D:\\fps-slr\\core-mix-2026-12-06\\inexor\\8arms-2026-12-10\\relabel-2026-12-13\\armed-RL1\\eval-rows.json",
+  "clean_sha256": "56a346770db0615de99e9ff593eeacacef4c3129528aa264cf495ff6a06166c1"
+ }
+}

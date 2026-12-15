@@ -1,0 +1,648 @@
+{
+ "game": "cube_2_sauerbraten",
+ "version": "refill-v3-2026-12-14",
+ "rule": "D173(e) keep rule (DECISIONS-LOG-2026-12-08.md), section 9 thresholds (05123e2) unchanged",
+ "status": "FROZEN v3: refill by adding (D164, D167(d), D169, D173)",
+ "tag": "bugfix-refill-cube_2_sauerbraten-v3-2026-12-14",
+ "per_class": 5,
+ "kept": {
+  "R": [
+   "SB-R04",
+   "SB-R07",
+   "SB-RF-R01",
+   "SB-RF-R02",
+   "SB-RF-R03"
+  ],
+  "P": [
+   "SB-R01",
+   "SB-R03",
+   "SB-R08",
+   "SB-R09",
+   "SB-R13"
+  ],
+  "RP": [
+   "SB-RF-RP01",
+   "SB-RF-RP02",
+   "SB-RF-RP03",
+   "SB-RF-RP06",
+   "SB-RF-RP08"
+  ]
+ },
+ "kept_detail": {
+  "SB-R04": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "coach5l_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SB-R07": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2778
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SB-RF-R01": {
+   "cls": "R",
+   "origin": "added new",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "coach5l_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SB-RF-R02": {
+   "cls": "R",
+   "origin": "added new",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "coach5l_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SB-RF-R03": {
+   "cls": "R",
+   "origin": "added new",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "coach5l_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7778
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SB-R01": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 3: a coach >= 0.50, g_random < 0.25",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SB-R03": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 3: a coach >= 0.50, g_random < 0.25",
+   "lone_reach": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "reflex_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2778
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    }
+   }
+  },
+  "SB-R08": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 3: a coach >= 0.50, g_random < 0.25",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SB-R09": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 3: a coach >= 0.50, g_random < 0.25",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    }
+   }
+  },
+  "SB-R13": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 3: a coach >= 0.50, g_random < 0.25",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8333
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SB-RF-RP01": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SB-RF-RP02": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SB-RF-RP03": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SB-RF-RP06": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SB-RF-RP08": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  }
+ },
+ "rp_disclosure": {
+  "SB-RF-RP01": "partial lone reach",
+  "SB-RF-RP02": "partial lone reach",
+  "SB-RF-RP03": "partial lone reach",
+  "SB-RF-RP06": "partial lone reach",
+  "SB-RF-RP08": "partial lone reach"
+ },
+ "p_kind_kept": {
+  "SB-R01": {
+   "kind": "other",
+   "no_chain": true,
+   "why": "NO CHAIN: \"sb_hd[6] >= 62500.0 && sb_spd2 >= 8100.0\": one spawn pistol hit at 250 units or more while running",
+   "source": "D:\\wt\\bugs-cube_2_sauerbraten::bugs-cube_2_sauerbraten-freeze1:ufa/adapters/cube_2_sauerbraten/bugs/armed_set_2026-12-10.json"
+  },
+  "SB-R03": {
+   "kind": "other",
+   "no_chain": true,
+   "why": "NO CHAIN: \"sb_hd[6] >= 62500.0 && sb_react\": one spawn pistol hit at 250 units or more with damage taken in the 8 steps before",
+   "source": "D:\\wt\\bugs-cube_2_sauerbraten::bugs-cube_2_sauerbraten-freeze1:ufa/adapters/cube_2_sauerbraten/bugs/armed_set_2026-12-10.json"
+  },
+  "SB-R08": {
+   "kind": "counter",
+   "no_chain": false,
+   "why": "\"sb_bu[6] && sb_hd[6] >= 40000.0\": a pistol hit with an earlier pistol hit within 5 steps before (hit burst)",
+   "source": "D:\\wt\\bugs-cube_2_sauerbraten::bugs-cube_2_sauerbraten-freeze1:ufa/adapters/cube_2_sauerbraten/bugs/armed_set_2026-12-10.json"
+  },
+  "SB-R09": {
+   "kind": "other",
+   "no_chain": true,
+   "why": "NO CHAIN: \"sb_hmv[6] >= 90000.0\": one pistol hit at 300 units or more on a moving target",
+   "source": "D:\\wt\\bugs-cube_2_sauerbraten::bugs-cube_2_sauerbraten-freeze1:ufa/adapters/cube_2_sauerbraten/bugs/armed_set_2026-12-10.json"
+  },
+  "SB-R13": {
+   "kind": "other",
+   "no_chain": true,
+   "why": "NO CHAIN: \"sb_hmv[6] >= 40000.0 && sb_spd2 >= 8100.0\": one pistol hit at 200 units or more on a moving target while running",
+   "source": "D:\\wt\\bugs-cube_2_sauerbraten::bugs-cube_2_sauerbraten-freeze1:ufa/adapters/cube_2_sauerbraten/bugs/armed_set_2026-12-10.json"
+  }
+ },
+ "excluded_no_blocking_flag": [],
+ "no_blocking_kept": {
+  "SB-R04": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 25,
+   "armed_disc_eps": 25,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SB-R07": {
+   "clean_G": 3,
+   "armed_gate_G": 3,
+   "armed_disc_G": 3,
+   "armed_pass_eps": 8,
+   "armed_disc_eps": 8,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SB-RF-R01": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 23,
+   "armed_disc_eps": 23,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SB-RF-R02": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 18,
+   "armed_disc_eps": 18,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SB-RF-R03": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 22,
+   "armed_disc_eps": 22,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SB-R01": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 38,
+   "armed_disc_eps": 38,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SB-R03": {
+   "clean_G": 5,
+   "armed_gate_G": 5,
+   "armed_disc_G": 5,
+   "armed_pass_eps": 25,
+   "armed_disc_eps": 25,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SB-R08": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 49,
+   "armed_disc_eps": 49,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SB-R09": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 49,
+   "armed_disc_eps": 49,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SB-R13": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 43,
+   "armed_disc_eps": 43,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SB-RF-RP01": {
+   "clean_G": 1,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 4,
+   "armed_disc_eps": 4,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SB-RF-RP02": {
+   "clean_G": 2,
+   "armed_gate_G": 2,
+   "armed_disc_G": 2,
+   "armed_pass_eps": 2,
+   "armed_disc_eps": 2,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SB-RF-RP03": {
+   "clean_G": 1,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 1,
+   "armed_disc_eps": 1,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SB-RF-RP06": {
+   "clean_G": 2,
+   "armed_gate_G": 2,
+   "armed_disc_G": 2,
+   "armed_pass_eps": 2,
+   "armed_disc_eps": 2,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SB-RF-RP08": {
+   "clean_G": 1,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 1,
+   "armed_disc_eps": 1,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  }
+ },
+ "sources": [
+  {
+   "kind": "new",
+   "clean": "D:\\fps-slr\\core-mix-2026-12-06\\cube_2_sauerbraten\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL2\\eval-rows-refill.json",
+   "armed": "D:\\fps-slr\\core-mix-2026-12-06\\cube_2_sauerbraten\\8arms-2026-12-10\\relabel-2026-12-13\\armed-RN2\\eval-rows-refill.json",
+   "links": "D:\\fps-slr\\core-mix-2026-12-06\\cube_2_sauerbraten\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL2\\links-rows-refill.json",
+   "verified": true,
+   "armed_verified": true,
+   "tag": "bugs-cube_2_sauerbraten-refill-v1-2026-12-14",
+   "clean_sha256": "635587654e775bda5b27820fb5a4f58e210e42bad86750d491c5b49ab4515a0c",
+   "armed_sha256": "d22ba00bce4c1e31c8fc7d9ade058890d072c83c35965cca995e9b56f4fa58c8"
+  }
+ ],
+ "v2_sources": {
+  "clean_rows": "D:\\fps-slr\\core-mix-2026-12-06\\cube_2_sauerbraten\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL1\\eval-rows.json",
+  "armed_rows": "D:\\fps-slr\\core-mix-2026-12-06\\cube_2_sauerbraten\\8arms-2026-12-10\\relabel-2026-12-13\\armed-RL1\\eval-rows.json",
+  "clean_sha256": "190d9b2960239a58a26db75ca2bfac360bde79a636084b543c2716c97a02cf6d"
+ }
+}

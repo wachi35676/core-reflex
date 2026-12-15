@@ -1,0 +1,645 @@
+{
+ "game": "chaosesque_anthology",
+ "version": "refill-v3-2026-12-14",
+ "rule": "D173(e) keep rule (DECISIONS-LOG-2026-12-08.md), section 9 thresholds (05123e2) unchanged",
+ "status": "FROZEN v3: refill by adding (D164, D167(d), D169, D173)",
+ "tag": "bugfix-refill-chaosesque_anthology-v3-2026-12-14",
+ "per_class": 5,
+ "kept": {
+  "R": [
+   "CE8-R08",
+   "CE8-R09",
+   "CE8-R10",
+   "CE8-R11",
+   "CE8-R12"
+  ],
+  "P": [
+   "CE8-P17",
+   "CE8-P18",
+   "CE8-RF-P43",
+   "CE8-RF-P44",
+   "CE8-RF-P45"
+  ],
+  "RP": [
+   "CE8-RF-RP32",
+   "CE8-RF-RP33",
+   "CE8-RF-RP35",
+   "CE8-RF-RP36",
+   "CE8-RF-RP37"
+  ]
+ },
+ "kept_detail": {
+  "CE8-R08": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "coach5l_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   }
+  },
+  "CE8-R09": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2778
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "CE8-R10": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3889
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "CE8-R11": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "coach5l_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "CE8-R12": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "coach5l_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "CE8-P17": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "reflex_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "CE8-P18": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.3889
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    }
+   }
+  },
+  "CE8-RF-P43": {
+   "cls": "P",
+   "origin": "added new",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "reflex_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "CE8-RF-P44": {
+   "cls": "P",
+   "origin": "added new",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "reflex_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "CE8-RF-P45": {
+   "cls": "P",
+   "origin": "added new",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "reflex_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "CE8-RF-RP32": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "CE8-RF-RP33": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "CE8-RF-RP35": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "CE8-RF-RP36": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "CE8-RF-RP37": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  }
+ },
+ "rp_disclosure": {
+  "CE8-RF-RP32": "partial lone reach",
+  "CE8-RF-RP33": "partial lone reach",
+  "CE8-RF-RP35": "partial lone reach",
+  "CE8-RF-RP36": "partial lone reach",
+  "CE8-RF-RP37": "partial lone reach"
+ },
+ "p_kind_kept": {
+  "CE8-P17": {
+   "kind": "other",
+   "no_chain": false,
+   "why": "\"f[K] and f[magR]\": shot, reload, then a kill with the reloaded magazine; one earlier reload, no repeated event (borderline counter)",
+   "source": "D:\\wt\\bugs-chaosesque_anthology::bugs-chaosesque_anthology-freeze1:ufa/adapters/chaosesque_anthology/bugs/armed_set-2026-12-08.json; ufa/adapters/chaosesque_anthology/bugs/custom_2026_12_08.py"
+  },
+  "CE8-P18": {
+   "kind": "other",
+   "no_chain": false,
+   "why": "\"f[H] and f[magR]\": shot, reload, then a hit with the reloaded magazine; one earlier reload, no repeated event (borderline counter)",
+   "source": "D:\\wt\\bugs-chaosesque_anthology::bugs-chaosesque_anthology-freeze1:ufa/adapters/chaosesque_anthology/bugs/armed_set-2026-12-08.json; ufa/adapters/chaosesque_anthology/bugs/custom_2026_12_08.py"
+  },
+  "CE8-RF-P43": {
+   "kind": "counter",
+   "why": "FR2H: \"a hit with fr0 >= 2\" (two match kill credits, then a hit)",
+   "source": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\chaosesque_anthology\\DESIGN.md"
+  },
+  "CE8-RF-P44": {
+   "kind": "counter",
+   "why": "KL2: \"a direct kill with an earlier kill credit of this life\"",
+   "source": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\chaosesque_anthology\\DESIGN.md"
+  },
+  "CE8-RF-P45": {
+   "kind": "counter",
+   "why": "FR1K: \"a direct kill with fr0 >= 1\" (second kill credit of the match)",
+   "source": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\chaosesque_anthology\\DESIGN.md"
+  }
+ },
+ "excluded_no_blocking_flag": [],
+ "no_blocking_kept": {
+  "CE8-R08": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 19,
+   "armed_disc_eps": 19,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "CE8-R09": {
+   "clean_G": 1,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 1,
+   "armed_disc_eps": 1,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "CE8-R10": {
+   "clean_G": 4,
+   "armed_gate_G": 4,
+   "armed_disc_G": 4,
+   "armed_pass_eps": 8,
+   "armed_disc_eps": 8,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "CE8-R11": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 17,
+   "armed_disc_eps": 17,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "CE8-R12": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 24,
+   "armed_disc_eps": 24,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "CE8-P17": {
+   "clean_G": 5,
+   "armed_gate_G": 5,
+   "armed_disc_G": 5,
+   "armed_pass_eps": 18,
+   "armed_disc_eps": 18,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "CE8-P18": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 28,
+   "armed_disc_eps": 28,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "CE8-RF-P43": {
+   "clean_G": 5,
+   "armed_gate_G": 5,
+   "armed_disc_G": 5,
+   "armed_pass_eps": 25,
+   "armed_disc_eps": 25,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "CE8-RF-P44": {
+   "clean_G": 5,
+   "armed_gate_G": 5,
+   "armed_disc_G": 5,
+   "armed_pass_eps": 28,
+   "armed_disc_eps": 28,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "CE8-RF-P45": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 30,
+   "armed_disc_eps": 30,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "CE8-RF-RP32": {
+   "clean_G": 1,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 3,
+   "armed_disc_eps": 3,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "CE8-RF-RP33": {
+   "clean_G": 1,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 2,
+   "armed_disc_eps": 2,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "CE8-RF-RP35": {
+   "clean_G": 1,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 1,
+   "armed_disc_eps": 1,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "CE8-RF-RP36": {
+   "clean_G": 1,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 3,
+   "armed_disc_eps": 3,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "CE8-RF-RP37": {
+   "clean_G": 1,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 2,
+   "armed_disc_eps": 2,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  }
+ },
+ "sources": [
+  {
+   "kind": "new",
+   "clean": "D:\\fps-slr\\core-mix-2026-12-06\\chaosesque_anthology\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL2\\eval-rows-refill.json",
+   "armed": "D:\\fps-slr\\core-mix-2026-12-06\\chaosesque_anthology\\8arms-2026-12-10\\relabel-2026-12-13\\armed-RN2\\eval-rows-refill.json",
+   "links": "D:\\fps-slr\\core-mix-2026-12-06\\chaosesque_anthology\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL2\\links-rows-refill.json",
+   "verified": true,
+   "armed_verified": true,
+   "tag": "bugs-chaosesque_anthology-refill-v1-2026-12-14",
+   "clean_sha256": "fe78b7b54fe0e6aa1cd408d657abafb3b3cca33b221d151b8e760ea85f71bd65",
+   "armed_sha256": "ed3b369b47d35c7b16eeb44ab0c08cd729f0e43527c12dd2d7f24c1d625b9b81"
+  }
+ ],
+ "v2_sources": {
+  "clean_rows": "D:\\fps-slr\\core-mix-2026-12-06\\chaosesque_anthology\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL1\\eval-rows.json",
+  "armed_rows": "D:\\fps-slr\\core-mix-2026-12-06\\chaosesque_anthology\\8arms-2026-12-10\\relabel-2026-12-13\\armed-RL1\\eval-rows.json",
+  "clean_sha256": "472cba1bfe51da1978aac02452bb5c43abba9c62aa2bcd239c3df793d87023ba"
+ }
+}

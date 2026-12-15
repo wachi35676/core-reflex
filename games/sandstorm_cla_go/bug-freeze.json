@@ -1,0 +1,526 @@
+{
+ "game": "sandstorm_cla_go",
+ "version": "refill-v3-2026-12-14",
+ "rule": "D173(e) keep rule (DECISIONS-LOG-2026-12-08.md), section 9 thresholds (05123e2) unchanged",
+ "status": "FROZEN v3: refill by adding (D164, D167(d), D169, D173)",
+ "tag": "bugfix-refill-sandstorm_cla_go-v3-2026-12-14",
+ "per_class": 4,
+ "kept": {
+  "R": [
+   "SS9-R-02",
+   "SS9-R-06",
+   "SS9-R-09",
+   "SS9-R-10"
+  ],
+  "P": [
+   "SS9-P-01",
+   "SS9-P-02",
+   "SS9-P-03",
+   "SS9-P-04"
+  ],
+  "RP": [
+   "SS9-RP-02",
+   "SS9-RP-06",
+   "SS9-RP-18",
+   "SS9-RP-20"
+  ]
+ },
+ "kept_detail": {
+  "SS9-R-02": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SS9-R-06": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2778
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SS9-R-09": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SS9-R-10": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "coach5l_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3889
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SS9-P-01": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SS9-P-02": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "reflex_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.3333
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SS9-P-03": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "reflex_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.3333
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SS9-P-04": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.5
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SS9-RP-02": {
+   "cls": "RP",
+   "origin": "v2 (RL1)",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25)",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SS9-RP-06": {
+   "cls": "RP",
+   "origin": "v2 (RL1)",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: not standalone, item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SS9-RP-18": {
+   "cls": "RP",
+   "origin": "v2 (RL1)",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25)",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "SS9-RP-20": {
+   "cls": "RP",
+   "origin": "v2 (RL1)",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25)",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  }
+ },
+ "rp_disclosure": {
+  "SS9-RP-02": "partial lone reach",
+  "SS9-RP-06": "partial lone reach",
+  "SS9-RP-18": "partial lone reach",
+  "SS9-RP-20": "partial lone reach"
+ },
+ "p_kind_kept": {
+  "SS9-P-01": {
+   "kind": "other",
+   "no_chain": false,
+   "why": "RDONE: shot, then one usp reload completes; no count (borderline counter)",
+   "source": "D:\\wt\\bugs-sandstorm_cla_go::bugs-sandstorm_cla_go-freeze6:ufa/adapters/sandstorm_cla_go/bugs/armed_set-2026-12-08.json; ufa/adapters/sandstorm_cla_go/bugs/custom_2026_12_08.py; bugs-work/repair/LABEL-AUDIT-SS9-2026-12-08.md"
+  },
+  "SS9-P-02": {
+   "kind": "counter",
+   "no_chain": false,
+   "why": "RDONE take 12: 12 rounds fired, then the empty reload completes (borderline other)",
+   "source": "D:\\wt\\bugs-sandstorm_cla_go::bugs-sandstorm_cla_go-freeze6:ufa/adapters/sandstorm_cla_go/bugs/armed_set-2026-12-08.json; ufa/adapters/sandstorm_cla_go/bugs/custom_2026_12_08.py; bugs-work/repair/LABEL-AUDIT-SS9-2026-12-08.md"
+  },
+  "SS9-P-03": {
+   "kind": "counter",
+   "no_chain": false,
+   "why": "RDONE rle 12: reserve 24 down to 12 or less, so 12 rounds fired and reloaded (borderline other)",
+   "source": "D:\\wt\\bugs-sandstorm_cla_go::bugs-sandstorm_cla_go-freeze6:ufa/adapters/sandstorm_cla_go/bugs/armed_set-2026-12-08.json; ufa/adapters/sandstorm_cla_go/bugs/custom_2026_12_08.py; bugs-work/repair/LABEL-AUDIT-SS9-2026-12-08.md"
+  },
+  "SS9-P-04": {
+   "kind": "counter",
+   "no_chain": false,
+   "why": "RSTART mag_eq 0: 12 rounds fired, then a reload starts on the empty magazine (borderline other)",
+   "source": "D:\\wt\\bugs-sandstorm_cla_go::bugs-sandstorm_cla_go-freeze6:ufa/adapters/sandstorm_cla_go/bugs/armed_set-2026-12-08.json; ufa/adapters/sandstorm_cla_go/bugs/custom_2026_12_08.py; bugs-work/repair/LABEL-AUDIT-SS9-2026-12-08.md"
+  }
+ },
+ "excluded_no_blocking_flag": [],
+ "no_blocking_kept": {
+  "SS9-R-02": {
+   "clean_G": 3,
+   "armed_gate_G": 3,
+   "armed_disc_G": 3,
+   "armed_pass_eps": 4,
+   "armed_disc_eps": 4,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SS9-R-06": {
+   "clean_G": 5,
+   "armed_gate_G": 5,
+   "armed_disc_G": 5,
+   "armed_pass_eps": 5,
+   "armed_disc_eps": 5,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SS9-R-09": {
+   "clean_G": 3,
+   "armed_gate_G": 3,
+   "armed_disc_G": 3,
+   "armed_pass_eps": 3,
+   "armed_disc_eps": 3,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SS9-R-10": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 10,
+   "armed_disc_eps": 10,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SS9-P-01": {
+   "clean_G": 5,
+   "armed_gate_G": 5,
+   "armed_disc_G": 5,
+   "armed_pass_eps": 25,
+   "armed_disc_eps": 25,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SS9-P-02": {
+   "clean_G": 5,
+   "armed_gate_G": 5,
+   "armed_disc_G": 5,
+   "armed_pass_eps": 23,
+   "armed_disc_eps": 23,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SS9-P-03": {
+   "clean_G": 5,
+   "armed_gate_G": 5,
+   "armed_disc_G": 5,
+   "armed_pass_eps": 23,
+   "armed_disc_eps": 23,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SS9-P-04": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 31,
+   "armed_disc_eps": 31,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SS9-RP-02": {
+   "clean_G": 0,
+   "armed_gate_G": 0,
+   "armed_disc_G": 0,
+   "armed_pass_eps": 0,
+   "armed_disc_eps": 0,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SS9-RP-06": {
+   "clean_G": 1,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 1,
+   "armed_disc_eps": 1,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SS9-RP-18": {
+   "clean_G": 0,
+   "armed_gate_G": 0,
+   "armed_disc_G": 0,
+   "armed_pass_eps": 0,
+   "armed_disc_eps": 0,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "SS9-RP-20": {
+   "clean_G": 1,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 2,
+   "armed_disc_eps": 2,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  }
+ },
+ "sources": [
+  {
+   "kind": "spare",
+   "clean": "D:\\fps-slr\\core-mix-2026-12-06\\sandstorm_cla_go\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL2\\refill-rows.json",
+   "armed": "D:\\fps-slr\\core-mix-2026-12-06\\sandstorm_cla_go\\8arms-2026-12-10\\relabel-2026-12-13\\armed-RF2\\refill-rows.json",
+   "links": "D:\\fps-slr\\core-mix-2026-12-06\\sandstorm_cla_go\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL2\\refill-rows.json",
+   "verified": true,
+   "armed_verified": true,
+   "clean_sha256": "6930336b85b98a1a11df37fdf0bf60a9126aee721905ee292eb126e7a6a656e1",
+   "armed_sha256": "4a6f688cd2eb7fad05f8afa21589d67ab861daa321c053a2bb8b42a3f6975b7a"
+  }
+ ],
+ "v2_sources": {
+  "clean_rows": "D:\\fps-slr\\core-mix-2026-12-06\\sandstorm_cla_go\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL1\\eval-rows.json",
+  "armed_rows": "D:\\fps-slr\\core-mix-2026-12-06\\sandstorm_cla_go\\8arms-2026-12-10\\relabel-2026-12-13\\armed-RL1\\eval-rows.json",
+  "clean_sha256": "1fb6d0161593df16a4c8d45ac37871861dfc0b44ecf4ea3121a0156ba5a33a7a"
+ }
+}

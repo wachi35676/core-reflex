@@ -1,0 +1,526 @@
+{
+ "game": "dungeon_of_quake",
+ "version": "refill-v3-2026-12-14",
+ "rule": "D173(e) keep rule (DECISIONS-LOG-2026-12-08.md), section 9 thresholds (05123e2) unchanged",
+ "status": "FROZEN v3: refill by adding (D164, D167(d), D169, D173)",
+ "tag": "bugfix-refill-dungeon_of_quake-v3-2026-12-14",
+ "per_class": 4,
+ "kept": {
+  "R": [
+   "DQ8-P01",
+   "DQ8-R01",
+   "DQ8-RF-R01",
+   "DQ8-RF-R02"
+  ],
+  "P": [
+   "DQ8-RF2-P01",
+   "DQ8-RF2-P02",
+   "DQ8-RF2-P03",
+   "DQ8-RF2-P04"
+  ],
+  "RP": [
+   "DQ8-RF2-RP01",
+   "DQ8-RF2-RP02",
+   "DQ8-RF2-RP03",
+   "DQ8-RF2-RP04"
+  ]
+ },
+ "kept_detail": {
+  "DQ8-P01": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 5: reflex leads by 2+, both coaches < 0.25, item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "DQ8-R01": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "DQ8-RF-R01": {
+   "cls": "R",
+   "origin": "added new",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "DQ8-RF-R02": {
+   "cls": "R",
+   "origin": "added new",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7778
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "DQ8-RF2-P01": {
+   "cls": "P",
+   "origin": "added new2",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8333
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "DQ8-RF2-P02": {
+   "cls": "P",
+   "origin": "added new2",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.5
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "DQ8-RF2-P03": {
+   "cls": "P",
+   "origin": "added new2",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3889
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "DQ8-RF2-P04": {
+   "cls": "P",
+   "origin": "added new2",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "DQ8-RF2-RP01": {
+   "cls": "RP",
+   "origin": "added new2",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "DQ8-RF2-RP02": {
+   "cls": "RP",
+   "origin": "added new2",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "coach5l_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "DQ8-RF2-RP03": {
+   "cls": "RP",
+   "origin": "added new2",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "coach5l_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "DQ8-RF2-RP04": {
+   "cls": "RP",
+   "origin": "added new2",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  }
+ },
+ "rp_disclosure": {
+  "DQ8-RF2-RP01": "partial lone reach",
+  "DQ8-RF2-RP02": "partial lone reach",
+  "DQ8-RF2-RP03": "partial lone reach",
+  "DQ8-RF2-RP04": "partial lone reach"
+ },
+ "p_kind_kept": {
+  "DQ8-RF2-P01": "counter",
+  "DQ8-RF2-P02": "other",
+  "DQ8-RF2-P03": "counter",
+  "DQ8-RF2-P04": "counter",
+  "DQ8-RF2-RP01": "counter",
+  "DQ8-RF2-RP02": "counter",
+  "DQ8-RF2-RP03": "other",
+  "DQ8-RF2-RP04": "other"
+ },
+ "excluded_no_blocking_flag": [],
+ "no_blocking_kept": {
+  "DQ8-P01": {
+   "clean_G": 3,
+   "armed_gate_G": 3,
+   "armed_disc_G": 3,
+   "armed_pass_eps": 8,
+   "armed_disc_eps": 8,
+   "armed_viol": 0,
+   "flag": false,
+   "leg": "RN3",
+   "source": "refill armed leg RN3"
+  },
+  "DQ8-R01": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 10,
+   "armed_disc_eps": 10,
+   "armed_viol": 0,
+   "flag": false,
+   "leg": "RN3",
+   "source": "refill armed leg RN3"
+  },
+  "DQ8-RF-R01": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 15,
+   "armed_disc_eps": 15,
+   "armed_viol": 0,
+   "flag": false,
+   "leg": "RN3",
+   "source": "refill armed leg RN3"
+  },
+  "DQ8-RF-R02": {
+   "clean_G": 5,
+   "armed_gate_G": 5,
+   "armed_disc_G": 5,
+   "armed_pass_eps": 13,
+   "armed_disc_eps": 13,
+   "armed_viol": 0,
+   "flag": false,
+   "leg": "RN3",
+   "source": "refill armed leg RN3"
+  },
+  "DQ8-RF2-P01": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 49,
+   "armed_disc_eps": 49,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "DQ8-RF2-P02": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 43,
+   "armed_disc_eps": 43,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "DQ8-RF2-P03": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 29,
+   "armed_disc_eps": 29,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "DQ8-RF2-P04": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 33,
+   "armed_disc_eps": 33,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "DQ8-RF2-RP01": {
+   "clean_G": 1,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 5,
+   "armed_disc_eps": 5,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "DQ8-RF2-RP02": {
+   "clean_G": 2,
+   "armed_gate_G": 2,
+   "armed_disc_G": 2,
+   "armed_pass_eps": 5,
+   "armed_disc_eps": 5,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "DQ8-RF2-RP03": {
+   "clean_G": 2,
+   "armed_gate_G": 2,
+   "armed_disc_G": 2,
+   "armed_pass_eps": 8,
+   "armed_disc_eps": 8,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "DQ8-RF2-RP04": {
+   "clean_G": 1,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 6,
+   "armed_disc_eps": 6,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  }
+ },
+ "sources": [
+  {
+   "kind": "new",
+   "clean": "D:\\fps-slr\\core-mix-2026-12-06\\dungeon_of_quake\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL2\\eval-rows-refill.json",
+   "armed": "D:\\fps-slr\\core-mix-2026-12-06\\dungeon_of_quake\\8arms-2026-12-10\\relabel-2026-12-13\\armed-RN2\\eval-rows-refill.json",
+   "links": "D:\\fps-slr\\core-mix-2026-12-06\\dungeon_of_quake\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL2\\links-rows-refill.json",
+   "verified": true,
+   "armed_verified": true,
+   "tag": "bugs-dungeon_of_quake-refill-v1-2026-12-14",
+   "clean_sha256": "96bd7965276771599e12fa779f057e676de8267c2cbc68e1a4aa0b44b5de6651",
+   "armed_sha256": "6b78d20c40101d2e9cf22d1b65135db6d165cab74d8aebe6ca87db415c34f9a8"
+  },
+  {
+   "kind": "new2",
+   "clean": "D:\\fps-slr\\core-mix-2026-12-06\\dungeon_of_quake\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL3\\eval-rows-refill.json",
+   "armed": "D:\\fps-slr\\core-mix-2026-12-06\\dungeon_of_quake\\8arms-2026-12-10\\relabel-2026-12-13\\armed-RN3\\eval-rows-refill.json",
+   "links": "D:\\fps-slr\\core-mix-2026-12-06\\dungeon_of_quake\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL3\\links-rows-refill.json",
+   "verified": true,
+   "armed_verified": true,
+   "tag": "bugs-dungeon_of_quake-refill-v2-2026-12-15",
+   "clean_sha256": "756786d590447f317e5c6210ec38d562ba1d2415144642f8ca7fe14cc30efe08",
+   "armed_sha256": "e863eb12ad965cbd2a77a3e7d07bffd535b2d6f64f6f8687c28ec5073cdf0edb"
+  }
+ ],
+ "v2_sources": {
+  "clean_rows": "D:\\fps-slr\\core-mix-2026-12-06\\dungeon_of_quake\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL1\\eval-rows.json",
+  "armed_rows": "D:\\fps-slr\\core-mix-2026-12-06\\dungeon_of_quake\\8arms-2026-12-10\\relabel-2026-12-13\\armed-RL1\\eval-rows.json",
+  "clean_sha256": "de38977d78fb53f280621888cdd86186be5e385dd834df067ad8cdae519a6afa"
+ }
+}

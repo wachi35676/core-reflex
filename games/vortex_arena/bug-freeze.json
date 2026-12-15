@@ -1,0 +1,1433 @@
+{
+ "game": "vortex_arena",
+ "version": "refill-v3-2026-12-14",
+ "rule": "D173(e) keep rule (DECISIONS-LOG-2026-12-08.md), section 9 thresholds (05123e2) unchanged",
+ "status": "FROZEN v3: refill by adding (D164, D167(d), D169, D173)",
+ "tag": "bugfix-refill-vortex_arena-v3-2026-12-14",
+ "per_class": 11,
+ "kept": {
+  "R": [
+   "VA8-R02",
+   "VA8-R12",
+   "VA8-RF-R01",
+   "VA8-RF-R02",
+   "VA8-RF-R03",
+   "VA8-RF-R04",
+   "VA8-RF-R05",
+   "VA8-RF-R06",
+   "VA8-RF-R07",
+   "VA8-RF-R08",
+   "VA8-RF-R10"
+  ],
+  "P": [
+   "VA8-P01",
+   "VA8-P02",
+   "VA8-P03",
+   "VA8-P04",
+   "VA8-P09",
+   "VA8-R01",
+   "VA8-R03",
+   "VA8-R04",
+   "VA8-R05",
+   "VA8-R06",
+   "VA8-R08"
+  ],
+  "RP": [
+   "VA8-RF-RP03",
+   "VA8-RF-RP05",
+   "VA8-RF-RP06",
+   "VA8-RF-RP07",
+   "VA8-RF-RP09",
+   "VA8-RF-RP10",
+   "VA8-RF-RP11",
+   "VA8-RF-RP15",
+   "VA8-RF-RP16",
+   "VA8-RF-RP17",
+   "VA8-RF-RP18"
+  ]
+ },
+ "kept_detail": {
+  "VA8-R02": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "VA8-R12": {
+   "cls": "R",
+   "origin": "v2 (RL1)",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "VA8-RF-R01": {
+   "cls": "R",
+   "origin": "added new",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   }
+  },
+  "VA8-RF-R02": {
+   "cls": "R",
+   "origin": "added new",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    }
+   }
+  },
+  "VA8-RF-R03": {
+   "cls": "R",
+   "origin": "added new",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8333
+    },
+    "random": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    }
+   }
+  },
+  "VA8-RF-R04": {
+   "cls": "R",
+   "origin": "added new",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.3889
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "VA8-RF-R05": {
+   "cls": "R",
+   "origin": "added new",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    }
+   }
+  },
+  "VA8-RF-R06": {
+   "cls": "R",
+   "origin": "added new",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "random": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2222
+    }
+   }
+  },
+  "VA8-RF-R07": {
+   "cls": "R",
+   "origin": "added new",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "VA8-RF-R08": {
+   "cls": "R",
+   "origin": "added new",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    }
+   }
+  },
+  "VA8-RF-R10": {
+   "cls": "R",
+   "origin": "added new",
+   "why": "item 2 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    }
+   }
+  },
+  "VA8-P01": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "reflex_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2778
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "VA8-P02": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "VA8-P03": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "reflex_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.5
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   }
+  },
+  "VA8-P04": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7778
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   }
+  },
+  "VA8-P09": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 5 holds",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "reflex_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2778
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "VA8-R01": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 3: a coach >= 0.50, g_random < 0.25",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3333
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "VA8-R03": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 3: a coach >= 0.50, g_random < 0.25",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3333
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "VA8-R04": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 3: a coach >= 0.50, g_random < 0.25",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "VA8-R05": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 3: a coach >= 0.50, g_random < 0.25",
+   "lone_reach": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3889
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "reflex_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2778
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "VA8-R06": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 3: a coach >= 0.50, g_random < 0.25",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    }
+   }
+  },
+  "VA8-R08": {
+   "cls": "P",
+   "origin": "v2 (RL1)",
+   "why": "item 3: a coach >= 0.50, g_random < 0.25",
+   "lone_reach": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3889
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   }
+  },
+  "VA8-RF-RP03": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   }
+  },
+  "VA8-RF-RP05": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "VA8-RF-RP06": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   }
+  },
+  "VA8-RF-RP07": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "VA8-RF-RP09": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   }
+  },
+  "VA8-RF-RP10": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "VA8-RF-RP11": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "VA8-RF-RP15": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "coach5l_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "reflex_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "VA8-RF-RP16": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   }
+  },
+  "VA8-RF-RP17": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   }
+  },
+  "VA8-RF-RP18": {
+   "cls": "RP",
+   "origin": "added new",
+   "why": "item 6 holds (P prefix item 5, R link item 2, whole gate < 0.25) [R link equals the whole gate on every episode: item 2 not applied to it (D167)]",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   }
+  }
+ },
+ "rp_disclosure": {
+  "VA8-RF-RP03": "partial lone reach",
+  "VA8-RF-RP05": "partial lone reach",
+  "VA8-RF-RP06": "partial lone reach",
+  "VA8-RF-RP07": "partial lone reach",
+  "VA8-RF-RP09": "partial lone reach",
+  "VA8-RF-RP10": "partial lone reach",
+  "VA8-RF-RP11": "partial lone reach",
+  "VA8-RF-RP15": "partial lone reach",
+  "VA8-RF-RP16": "partial lone reach",
+  "VA8-RF-RP17": "partial lone reach",
+  "VA8-RF-RP18": "partial lone reach"
+ },
+ "p_kind_kept": {
+  "VA8-P01": {
+   "kind": "item_then_kill",
+   "no_chain": false,
+   "why": "\"whit and arm\": an armour item taken (armour starts at 0), then a weapon hit",
+   "source": "D:\\wt\\bugs-vortex_arena::bugs-vortex_arena-freeze1:ufa/adapters/vortex_arena/bugs/armed_set_2026-12-08.json; ufa/adapters/vortex_arena/bugs/custom_2026_12_08.py; bugs-work/more1208/DESIGN-TABLE-2026-12-08.md"
+  },
+  "VA8-P02": {
+   "kind": "item_then_kill",
+   "no_chain": false,
+   "why": "\"whit and over\": a health item taken (health above 100), then a weapon hit",
+   "source": "D:\\wt\\bugs-vortex_arena::bugs-vortex_arena-freeze1:ufa/adapters/vortex_arena/bugs/armed_set_2026-12-08.json; ufa/adapters/vortex_arena/bugs/custom_2026_12_08.py; bugs-work/more1208/DESIGN-TABLE-2026-12-08.md"
+  },
+  "VA8-P03": {
+   "kind": "other",
+   "no_chain": false,
+   "why": "\"armor_up and over\": a health item taken, then an armour item; two different pickups, no kill or hit",
+   "source": "D:\\wt\\bugs-vortex_arena::bugs-vortex_arena-freeze1:ufa/adapters/vortex_arena/bugs/armed_set_2026-12-08.json; ufa/adapters/vortex_arena/bugs/custom_2026_12_08.py; bugs-work/more1208/DESIGN-TABLE-2026-12-08.md"
+  },
+  "VA8-P04": {
+   "kind": "other",
+   "no_chain": false,
+   "why": "\"over_up and arm\": an armour item taken, then a health item; two different pickups, no kill or hit",
+   "source": "D:\\wt\\bugs-vortex_arena::bugs-vortex_arena-freeze1:ufa/adapters/vortex_arena/bugs/armed_set_2026-12-08.json; ufa/adapters/vortex_arena/bugs/custom_2026_12_08.py; bugs-work/more1208/DESIGN-TABLE-2026-12-08.md"
+  },
+  "VA8-P09": {
+   "kind": "item_then_kill",
+   "no_chain": false,
+   "why": "\"whit and arm and life2\": death, respawn, an armour item taken, then a weapon hit; mixed, the item then the hit do most of the sequencing",
+   "source": "D:\\wt\\bugs-vortex_arena::bugs-vortex_arena-freeze1:ufa/adapters/vortex_arena/bugs/armed_set_2026-12-08.json; ufa/adapters/vortex_arena/bugs/custom_2026_12_08.py; bugs-work/more1208/DESIGN-TABLE-2026-12-08.md"
+  },
+  "VA8-R01": {
+   "kind": "other",
+   "no_chain": true,
+   "why": "NO CHAIN: \"dh_far\": one direct Blaster hit at 800 units or more",
+   "source": "D:\\wt\\bugs-vortex_arena::bugs-vortex_arena-freeze1:ufa/adapters/vortex_arena/bugs/armed_set_2026-12-08.json; ufa/adapters/vortex_arena/bugs/custom_2026_12_08.py; bugs-work/more1208/DESIGN-TABLE-2026-12-08.md"
+  },
+  "VA8-R03": {
+   "kind": "counter",
+   "no_chain": false,
+   "why": "\"dh and (t - self.last_dh) <= WIN_HIT\": a direct hit within 6 steps after the previous direct hit",
+   "source": "D:\\wt\\bugs-vortex_arena::bugs-vortex_arena-freeze1:ufa/adapters/vortex_arena/bugs/armed_set_2026-12-08.json; ufa/adapters/vortex_arena/bugs/custom_2026_12_08.py; bugs-work/more1208/DESIGN-TABLE-2026-12-08.md"
+  },
+  "VA8-R04": {
+   "kind": "other",
+   "no_chain": true,
+   "why": "NO CHAIN: \"dh_mid and fast\": one direct hit at 500 units or more while moving fast",
+   "source": "D:\\wt\\bugs-vortex_arena::bugs-vortex_arena-freeze1:ufa/adapters/vortex_arena/bugs/armed_set_2026-12-08.json; ufa/adapters/vortex_arena/bugs/custom_2026_12_08.py; bugs-work/more1208/DESIGN-TABLE-2026-12-08.md"
+  },
+  "VA8-R05": {
+   "kind": "other",
+   "no_chain": true,
+   "why": "NO CHAIN: \"dh_mid and air\": one direct hit at 500 units or more while airborne",
+   "source": "D:\\wt\\bugs-vortex_arena::bugs-vortex_arena-freeze1:ufa/adapters/vortex_arena/bugs/armed_set_2026-12-08.json; ufa/adapters/vortex_arena/bugs/custom_2026_12_08.py; bugs-work/more1208/DESIGN-TABLE-2026-12-08.md"
+  },
+  "VA8-R06": {
+   "kind": "other",
+   "no_chain": true,
+   "why": "NO CHAIN: \"dh and 1 <= (t - self.last_dmg) <= WIN_DMG\": one direct hit 1 to 8 steps after damage taken",
+   "source": "D:\\wt\\bugs-vortex_arena::bugs-vortex_arena-freeze1:ufa/adapters/vortex_arena/bugs/armed_set_2026-12-08.json; ufa/adapters/vortex_arena/bugs/custom_2026_12_08.py; bugs-work/more1208/DESIGN-TABLE-2026-12-08.md"
+  },
+  "VA8-R08": {
+   "kind": "other",
+   "no_chain": true,
+   "why": "NO CHAIN: \"win_dmg and dh_mid\": one direct hit at 500 units or more, 1 to 8 steps after damage taken",
+   "source": "D:\\wt\\bugs-vortex_arena::bugs-vortex_arena-freeze1:ufa/adapters/vortex_arena/bugs/armed_set_2026-12-08.json; ufa/adapters/vortex_arena/bugs/custom_2026_12_08.py; bugs-work/more1208/DESIGN-TABLE-2026-12-08.md"
+  },
+  "VA8-RF-RP03": {
+   "kind": "other",
+   "why": "prefix lao: armour above 0 and health above 100 held together earlier in the same life, so an armour item and a health item above the 100 base were both taken in that life (armour starts at 0 and never regenerates, health regenerates only to 100); two different item pickups held together, not a count of one repeated event, and the last link is a Blaster hit, not a hit with the item, so neither counter nor item_then_kill",
+   "source": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\vortex_arena\\DESIGN.md"
+  },
+  "VA8-RF-RP05": {
+   "kind": "other",
+   "why": "prefix lao: armour above 0 and health above 100 held together earlier in the same life, so an armour item and a health item above the 100 base were both taken in that life (armour starts at 0 and never regenerates, health regenerates only to 100); two different item pickups held together, not a count of one repeated event, and the last link is a Blaster hit, not a hit with the item, so neither counter nor item_then_kill",
+   "source": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\vortex_arena\\DESIGN.md"
+  },
+  "VA8-RF-RP06": {
+   "kind": "other",
+   "why": "prefix lao: armour above 0 and health above 100 held together earlier in the same life, so an armour item and a health item above the 100 base were both taken in that life (armour starts at 0 and never regenerates, health regenerates only to 100); two different item pickups held together, not a count of one repeated event, and the last link is a Blaster hit, not a hit with the item, so neither counter nor item_then_kill",
+   "source": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\vortex_arena\\DESIGN.md"
+  },
+  "VA8-RF-RP07": {
+   "kind": "other",
+   "why": "prefix lao: armour above 0 and health above 100 held together earlier in the same life, so an armour item and a health item above the 100 base were both taken in that life (armour starts at 0 and never regenerates, health regenerates only to 100); two different item pickups held together, not a count of one repeated event, and the last link is a Blaster hit, not a hit with the item, so neither counter nor item_then_kill",
+   "source": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\vortex_arena\\DESIGN.md"
+  },
+  "VA8-RF-RP09": {
+   "kind": "other",
+   "why": "prefix lao: armour above 0 and health above 100 held together earlier in the same life, so an armour item and a health item above the 100 base were both taken in that life (armour starts at 0 and never regenerates, health regenerates only to 100); two different item pickups held together, not a count of one repeated event, and the last link is a Blaster hit, not a hit with the item, so neither counter nor item_then_kill",
+   "source": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\vortex_arena\\DESIGN.md"
+  },
+  "VA8-RF-RP10": {
+   "kind": "other",
+   "why": "prefix lao: armour above 0 and health above 100 held together earlier in the same life, so an armour item and a health item above the 100 base were both taken in that life (armour starts at 0 and never regenerates, health regenerates only to 100); two different item pickups held together, not a count of one repeated event, and the last link is a Blaster hit, not a hit with the item, so neither counter nor item_then_kill",
+   "source": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\vortex_arena\\DESIGN.md"
+  },
+  "VA8-RF-RP11": {
+   "kind": "other",
+   "why": "prefix lao: armour above 0 and health above 100 held together earlier in the same life, so an armour item and a health item above the 100 base were both taken in that life (armour starts at 0 and never regenerates, health regenerates only to 100); two different item pickups held together, not a count of one repeated event, and the last link is a Blaster hit, not a hit with the item, so neither counter nor item_then_kill",
+   "source": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\vortex_arena\\DESIGN.md"
+  },
+  "VA8-RF-RP15": {
+   "kind": "other",
+   "why": "prefix lao: armour above 0 and health above 100 held together earlier in the same life, so an armour item and a health item above the 100 base were both taken in that life (armour starts at 0 and never regenerates, health regenerates only to 100); two different item pickups held together, not a count of one repeated event, and the last link is a Blaster hit, not a hit with the item, so neither counter nor item_then_kill",
+   "source": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\vortex_arena\\DESIGN.md"
+  },
+  "VA8-RF-RP16": {
+   "kind": "other",
+   "why": "prefix lao: armour above 0 and health above 100 held together earlier in the same life, so an armour item and a health item above the 100 base were both taken in that life (armour starts at 0 and never regenerates, health regenerates only to 100); two different item pickups held together, not a count of one repeated event, and the last link is a Blaster hit, not a hit with the item, so neither counter nor item_then_kill",
+   "source": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\vortex_arena\\DESIGN.md"
+  },
+  "VA8-RF-RP17": {
+   "kind": "other",
+   "why": "prefix lao: armour above 0 and health above 100 held together earlier in the same life, so an armour item and a health item above the 100 base were both taken in that life (armour starts at 0 and never regenerates, health regenerates only to 100); two different item pickups held together, not a count of one repeated event, and the last link is a Blaster hit, not a hit with the item, so neither counter nor item_then_kill",
+   "source": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\vortex_arena\\DESIGN.md"
+  },
+  "VA8-RF-RP18": {
+   "kind": "other",
+   "why": "prefix lao: armour above 0 and health above 100 held together earlier in the same life, so an armour item and a health item above the 100 base were both taken in that life (armour starts at 0 and never regenerates, health regenerates only to 100); two different item pickups held together, not a count of one repeated event, and the last link is a Blaster hit, not a hit with the item, so neither counter nor item_then_kill",
+   "source": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\vortex_arena\\DESIGN.md"
+  }
+ },
+ "excluded_no_blocking_flag": [
+  "VA8-RF-RP04",
+  "VA8-RF-RP08",
+  "VA8-RF-RP12"
+ ],
+ "no_blocking_kept": {
+  "VA8-R02": {
+   "clean_G": 5,
+   "armed_gate_G": 5,
+   "armed_disc_G": 5,
+   "armed_pass_eps": 12,
+   "armed_disc_eps": 12,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-R12": {
+   "clean_G": 3,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 4,
+   "armed_disc_eps": 4,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-R01": {
+   "clean_G": 5,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 13,
+   "armed_disc_eps": 13,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-R02": {
+   "clean_G": 5,
+   "armed_gate_G": 5,
+   "armed_disc_G": 5,
+   "armed_pass_eps": 16,
+   "armed_disc_eps": 16,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-R03": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 21,
+   "armed_disc_eps": 21,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-R04": {
+   "clean_G": 6,
+   "armed_gate_G": 5,
+   "armed_disc_G": 5,
+   "armed_pass_eps": 10,
+   "armed_disc_eps": 10,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-R05": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 15,
+   "armed_disc_eps": 15,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-R06": {
+   "clean_G": 6,
+   "armed_gate_G": 4,
+   "armed_disc_G": 4,
+   "armed_pass_eps": 14,
+   "armed_disc_eps": 14,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-R07": {
+   "clean_G": 5,
+   "armed_gate_G": 3,
+   "armed_disc_G": 3,
+   "armed_pass_eps": 7,
+   "armed_disc_eps": 7,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-R08": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 21,
+   "armed_disc_eps": 21,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-R10": {
+   "clean_G": 5,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 17,
+   "armed_disc_eps": 17,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-P01": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 30,
+   "armed_disc_eps": 30,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-P02": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 31,
+   "armed_disc_eps": 31,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-P03": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 24,
+   "armed_disc_eps": 24,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-P04": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 32,
+   "armed_disc_eps": 32,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-P09": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 24,
+   "armed_disc_eps": 24,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-R01": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 30,
+   "armed_disc_eps": 30,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-R03": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 23,
+   "armed_disc_eps": 23,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-R04": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 43,
+   "armed_disc_eps": 43,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-R05": {
+   "clean_G": 6,
+   "armed_gate_G": 5,
+   "armed_disc_G": 5,
+   "armed_pass_eps": 24,
+   "armed_disc_eps": 24,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-R06": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 40,
+   "armed_disc_eps": 40,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-R08": {
+   "clean_G": 6,
+   "armed_gate_G": 6,
+   "armed_disc_G": 6,
+   "armed_pass_eps": 28,
+   "armed_disc_eps": 28,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-RP03": {
+   "clean_G": 2,
+   "armed_gate_G": 2,
+   "armed_disc_G": 2,
+   "armed_pass_eps": 3,
+   "armed_disc_eps": 3,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-RP05": {
+   "clean_G": 4,
+   "armed_gate_G": 2,
+   "armed_disc_G": 2,
+   "armed_pass_eps": 3,
+   "armed_disc_eps": 3,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-RP06": {
+   "clean_G": 2,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 1,
+   "armed_disc_eps": 1,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-RP07": {
+   "clean_G": 3,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 1,
+   "armed_disc_eps": 1,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-RP09": {
+   "clean_G": 2,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 1,
+   "armed_disc_eps": 1,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-RP10": {
+   "clean_G": 1,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 1,
+   "armed_disc_eps": 1,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-RP11": {
+   "clean_G": 3,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 1,
+   "armed_disc_eps": 1,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-RP15": {
+   "clean_G": 2,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 1,
+   "armed_disc_eps": 1,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-RP16": {
+   "clean_G": 4,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 1,
+   "armed_disc_eps": 1,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-RP17": {
+   "clean_G": 2,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 1,
+   "armed_disc_eps": 1,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  },
+  "VA8-RF-RP18": {
+   "clean_G": 2,
+   "armed_gate_G": 1,
+   "armed_disc_G": 1,
+   "armed_pass_eps": 2,
+   "armed_disc_eps": 2,
+   "armed_viol": 0,
+   "flag": false,
+   "source": "refill armed leg RN2/RF2"
+  }
+ },
+ "sources": [
+  {
+   "kind": "new",
+   "clean": "D:\\fps-slr\\core-mix-2026-12-06\\vortex_arena\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL2\\eval-rows-refill.json",
+   "armed": "D:\\fps-slr\\core-mix-2026-12-06\\vortex_arena\\8arms-2026-12-10\\relabel-2026-12-13\\armed-RN2\\eval-rows-refill.json",
+   "links": "D:\\fps-slr\\core-mix-2026-12-06\\vortex_arena\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL2\\links-rows-refill.json",
+   "verified": true,
+   "armed_verified": true,
+   "tag": "bugs-vortex_arena-refill-v1-2026-12-14",
+   "clean_sha256": "8f5cfa00d4c6c2b0849034b12f7556ece21ee2f9ad760f88ed8365b2c3e0dace",
+   "armed_sha256": "1344d8f1fe14d8d7cc131f7b95a41e025cbf20661abbfc08320dba1c451d3696"
+  }
+ ],
+ "v2_sources": {
+  "clean_rows": "D:\\fps-slr\\core-mix-2026-12-06\\vortex_arena\\8arms-2026-12-10\\relabel-2026-12-13\\clean-RL1\\eval-rows.json",
+  "armed_rows": "D:\\fps-slr\\core-mix-2026-12-06\\vortex_arena\\8arms-2026-12-10\\relabel-2026-12-13\\armed-RL1\\eval-rows.json",
+  "clean_sha256": "bcdf68ac085aade821c559e8b8f2a6d67ac02d602f0d728685dbfbd0c2f1d418"
+ }
+}
