@@ -1,7 +1,9 @@
 r"""PLAN BUG ROUND COPY (2026-12-16, D193o) of mix_ds8_rf_run.py. Changes, nothing else: (a) mixlab = the 12 files vendored in this folder
 (vendor_pb/mixlab: the eight D25 files plus variants_improve9, coach_v6, variants_improve10, coach_v7 pinned by armv4/V4-PINS.json), all imported
-so that coach7_v3 is registered; (b) ALLOWED = RL2 (the coach7_v3 design leg) and PB1P..PB2C 562538..562561; (c) OUT_BASE = planbugs-2026-12-16.
-The armed build is still the refill build: phase B points SPEC_REL, TAG, the tree hash and the id list at the plan bug build.
+so that coach7_v3 is registered; (b) ALLOWED = PB1P, PB1C, PB2P and PB2C, 562538..562561; (c) OUT_BASE = planbugs-2026-12-16.
+(d) BUGS_WT, SPEC_REL, TAG, the patched build and its tree hash = the plan bug round's (worktree bugs-dead_signal_exclusion_zone-pb, 67 armed ids = the
+refill's 63 followed by DS8-PB-R01..R04; the refill spec's causes, armed list and support asserted unchanged); (e) an armed set that holds DS8-R10 is
+refused (never_armed). What the refill header below says about these is replaced by (d).
 REFILL COPY (dead_signal_exclusion_zone, 2026-12-15, BRIEF-NEWCAUSES-2026-12-14 + addendum lead3) of mix_ds8_rl_run.py. Changes, nothing else:
   (1) BUGS_WT = the refill worktree D:\wt\bugs-dead_signal_exclusion_zone-refill, SPEC_REL = armed_set-refill-2026-12-14.json,
       TAG and TAG_COMMIT = the refill commit 9b8bb50ed1382423159ceb6d3bbea3cf467328b9;
@@ -49,27 +51,29 @@ from pathlib import Path
 
 GAME = "dead_signal_exclusion_zone"
 ARCH = Path(r"D:\wt\core-verify-arch\dead_signal_exclusion_zone")
-BUGS_WT = Path(r"D:\wt\bugs-dead_signal_exclusion_zone-refill")   # REFILL
-TAG = "9b8bb50ed1382423159ceb6d3bbea3cf467328b9"   # REFILL: the refill commit
-TAG_COMMIT = "9b8bb50ed1382423159ceb6d3bbea3cf467328b9"   # REFILL
-SPEC_REL = "ufa/adapters/dead_signal_exclusion_zone/bugs/armed_set-refill-2026-12-14.json"   # REFILL
+BUGS_WT = Path(r"D:\wt\bugs-dead_signal_exclusion_zone-pb")   # PB
+TAG = "a6603d2b1288c0fc2b8906437bdf9bfa2dc71fd9"   # PB: the plan bug build commit (the tag bugs-dead_signal_exclusion_zone-planbugs-v1-2026-12-16 is made on it or a descendant)
+TAG_COMMIT = "a6603d2b1288c0fc2b8906437bdf9bfa2dc71fd9"
+REFILL_TAG = "bugs-dead_signal_exclusion_zone-refill-v1-2026-12-14"
+REFILL_SPEC_REL = "ufa/adapters/dead_signal_exclusion_zone/bugs/armed_set-refill-2026-12-14.json"
+SPEC_REL = "ufa/adapters/dead_signal_exclusion_zone/bugs/armed_set-planbugs-2026-12-16.json"   # PB
 FROZEN_WT = Path(r"D:\wt\bugs-dead_signal_exclusion_zone")
 FROZEN_TAG = "bugs-dead_signal_exclusion_zone-freeze1"
 FROZEN_COMMIT = "9e1995f031b376c4a369ba0f9c067992b2ed8e0f"
 FROZEN_SPEC_REL = "ufa/adapters/dead_signal_exclusion_zone/bugs/armed_set-2026-12-08.json"
 OUT_BASE = Path(r"D:\fps-slr\core-mix-2026-12-06\dead_signal_exclusion_zone\planbugs-2026-12-16")   # PB
 BUILD = OUT_BASE / "build"                      # Edge profile folders (and the adapter's own http/edge logs) only
-PATCHED_ROOT = Path(r"D:\fps-slr\bugs-2026-12\dead_signal_exclusion_zone\refill-2026-12-14\patched\dist-ufa")   # REFILL
+PATCHED_ROOT = Path(r"D:\fps-slr\bugs-2026-12\dead_signal_exclusion_zone\planbugs-2026-12-16\patched\dist-ufa")   # PB
 CLEAN_ROOT = Path(r"D:\fps-slr\adapters\work\R26875\game\dist-ufa")
-PATCHED_SHA = "420b2f29bd8fd834e756194d53ae4b4518b2334d2c92282ed8541967c4e77aaf"   # REFILL
+PATCHED_SHA = "40e6a4365c5cefabe337d79e0cbc6af6eb543710f519dd71bee36399127fafbb"   # PB
 FROZEN_PATCHED_SHA = "d2f5cd35aa4adc02fe7bdbd109d49a9efd08e732fe62173e96915103839408cb"
 CLEAN_SHA = "5dea708a13c75778880acd6e97ef037ce7717672cc4037449bd9a16e1a51345e"
 ARM_KEYS = ("dist_root", "ufa_bugs")
 # named in SEED-LEDGER-CORE.md before any run: NEW DEV block DS8M = 532500..532505 (launch 5325009); proofs replay the SPENT unit 502520
 # e0..e2 (launch 5025209, block L8 of the bug worker's freeze1 live set test) and the SPENT unit 472519 e0 (launch 4725199, the
 # 2026-12-02 verification run's recorded handover_v3 episode)
-ALLOWED = [range(562506, 562512), range(562538, 562562)]   # PB: RL2 (design leg) and PB1P, PB1C, PB2P, PB2C   # REFILL: RL2 562506..562511 and RLP 562512..562517 only;   # BUGFIX COPY (D153): relabel tier RL1, RL2, RLP only; original line: [range(532500, 532506), range(502520, 502521), range(472519, 472520)]
-DRIVER_VERSION = "PLANBUGS COPY of REFILL COPY of mix_ds8_rl_run (2026-12-15, DS8 + DS8-RF refill tree 420b2f29)"
+ALLOWED = [range(562538, 562562)]   # PB: PB1P, PB1C, PB2P, PB2C   # REFILL: RL2 562506..562511 and RLP 562512..562517 only;   # BUGFIX COPY (D153): relabel tier RL1, RL2, RLP only; original line: [range(532500, 532506), range(502520, 502521), range(472519, 472520)]
+DRIVER_VERSION = "PLANBUGS COPY of REFILL COPY of mix_ds8_rl_run (2026-12-15, DS8 + DS8-RF + DS8-PB plan bug tree 40e6a436)"
 MIX_WT = Path(__file__).resolve().parent / "vendor_pb"
 ARM_PINS = {
     "variants_improve8.py": "c02e551744daac509f61409c1b86b0561749356aa4c2a3f55ca18f50d647b35e",
@@ -100,12 +104,23 @@ def tree(p: Path) -> str:
     return tree_hash(Path(p)).get("sha256")
 
 
+NEVER_ARMED = {"DS8-R10": "its Python gate and its page patch disagree on a reused zombie object (old-gates-compare.json)"}   # PB
+
+
+def never_armed(ids, where) -> None:
+    bad = {b: NEVER_ARMED[b] for b in ids if b in NEVER_ARMED}
+    if bad:
+        raise SystemExit(f"refused: {where} holds a bug that must never be armed in this round: {bad}")
+
+
+
 def check_armed() -> dict:
     tc = subprocess.run(["git", "-C", str(BUGS_WT), "rev-parse", f"{TAG}^{{commit}}"], capture_output=True, text=True, check=True).stdout.strip()
     assert tc == TAG_COMMIT, tc
     spec_t = subprocess.run(["git", "-C", str(BUGS_WT), "show", f"{TAG}:{SPEC_REL}"], capture_output=True, check=True).stdout
     sp = json.loads(spec_t)
-    kept = list(sp["armed"])                         # REFILL: the frozen 27 in frozen order, then the 36 DS8-RF ids
+    kept = list(sp["armed"])                         # PB: the frozen 27 in frozen order, the 36 DS8-RF ids, the 4 DS8-PB ids
+    never_armed(kept, "the armed list of the spec")
     fc = subprocess.run(["git", "-C", str(FROZEN_WT), "rev-parse", f"{FROZEN_TAG}^{{commit}}"], capture_output=True, text=True, check=True).stdout.strip()
     assert fc == FROZEN_COMMIT, fc
     fz = json.loads(subprocess.run(["git", "-C", str(FROZEN_WT), "show", f"{FROZEN_TAG}:{FROZEN_SPEC_REL}"], capture_output=True, check=True).stdout)
@@ -116,13 +131,15 @@ def check_armed() -> dict:
     for b in f27:
         fcls[fby[b]["class"]] = fcls.get(fby[b]["class"], 0) + 1
     assert fcls == {"R": 9, "P": 9, "RP": 9}, fcls
-    assert sp["causes"][:38] == fz["causes"] and sp["support"] == fz["support"], "REFILL: frozen causes or support changed"
-    assert kept == f27 + ['DS8-RF-R01', 'DS8-RF-R02', 'DS8-RF-R03', 'DS8-RF-R04', 'DS8-RF-R05', 'DS8-RF-R06', 'DS8-RF-R07', 'DS8-RF-R08', 'DS8-RF-R09', 'DS8-RF-R10', 'DS8-RF-R11', 'DS8-RF-R12', 'DS8-RF-R13', 'DS8-RF-R14', 'DS8-RF-R15', 'DS8-RF-R16', 'DS8-RF-RP01', 'DS8-RF-RP02', 'DS8-RF-RP03', 'DS8-RF-RP04', 'DS8-RF-RP05', 'DS8-RF-RP06', 'DS8-RF-RP07', 'DS8-RF-RP08', 'DS8-RF-RP09', 'DS8-RF-RP10', 'DS8-RF-RP11', 'DS8-RF-RP12', 'DS8-RF-RP13', 'DS8-RF-RP14', 'DS8-RF-RP15', 'DS8-RF-RP16', 'DS8-RF-RP17', 'DS8-RF-RP18', 'DS8-RF-RP19', 'DS8-RF-RP20'], kept
+    assert sp["causes"][:38] == fz["causes"] and sp["support"][:7] == fz["support"] and len(sp["support"]) == 9, "frozen causes or support changed"
+    rf = json.loads(subprocess.run(["git", "-C", str(BUGS_WT), "show", f"{REFILL_TAG}:{REFILL_SPEC_REL}"], capture_output=True, check=True).stdout)   # PB
+    assert sp["causes"][:74] == rf["causes"] and kept[:63] == list(rf["armed"]) and sp["support"][:7] == rf["support"], "refill causes, armed list or support changed"
+    assert kept == f27 + ['DS8-RF-R01', 'DS8-RF-R02', 'DS8-RF-R03', 'DS8-RF-R04', 'DS8-RF-R05', 'DS8-RF-R06', 'DS8-RF-R07', 'DS8-RF-R08', 'DS8-RF-R09', 'DS8-RF-R10', 'DS8-RF-R11', 'DS8-RF-R12', 'DS8-RF-R13', 'DS8-RF-R14', 'DS8-RF-R15', 'DS8-RF-R16', 'DS8-RF-RP01', 'DS8-RF-RP02', 'DS8-RF-RP03', 'DS8-RF-RP04', 'DS8-RF-RP05', 'DS8-RF-RP06', 'DS8-RF-RP07', 'DS8-RF-RP08', 'DS8-RF-RP09', 'DS8-RF-RP10', 'DS8-RF-RP11', 'DS8-RF-RP12', 'DS8-RF-RP13', 'DS8-RF-RP14', 'DS8-RF-RP15', 'DS8-RF-RP16', 'DS8-RF-RP17', 'DS8-RF-RP18', 'DS8-RF-RP19', 'DS8-RF-RP20'] + ['DS8-PB-R01', 'DS8-PB-R02', 'DS8-PB-R03', 'DS8-PB-R04'], kept
     byid = {c["id"]: c for c in sp["causes"]}
-    assert len(kept) == 63 and len(set(kept)) == 63 and len(byid) == 74
+    assert len(kept) == 67 and len(set(kept)) == 67 and len(byid) == 78 and all(byid[b]["class"] == "R" for b in kept[63:])
     assert all(byid[b]["class"] == ("RP" if "-RP" in b else "R") for b in ['DS8-RF-R01', 'DS8-RF-R02', 'DS8-RF-R03', 'DS8-RF-R04', 'DS8-RF-R05', 'DS8-RF-R06', 'DS8-RF-R07', 'DS8-RF-R08', 'DS8-RF-R09', 'DS8-RF-R10', 'DS8-RF-R11', 'DS8-RF-R12', 'DS8-RF-R13', 'DS8-RF-R14', 'DS8-RF-R15', 'DS8-RF-R16', 'DS8-RF-RP01', 'DS8-RF-RP02', 'DS8-RF-RP03', 'DS8-RF-RP04', 'DS8-RF-RP05', 'DS8-RF-RP06', 'DS8-RF-RP07', 'DS8-RF-RP08', 'DS8-RF-RP09', 'DS8-RF-RP10', 'DS8-RF-RP11', 'DS8-RF-RP12', 'DS8-RF-RP13', 'DS8-RF-RP14', 'DS8-RF-RP15', 'DS8-RF-RP16', 'DS8-RF-RP17', 'DS8-RF-RP18', 'DS8-RF-RP19', 'DS8-RF-RP20'])
-    assert sp["builds"]["patchedrf"]["sha256"] == PATCHED_SHA and sp["builds"]["patched"]["sha256"] == FROZEN_PATCHED_SHA, sp["builds"]
-    assert sp["builds"]["patchedrf"]["dist_root"].replace("/", "\\") == str(PATCHED_ROOT), sp["builds"]["patchedrf"]
+    assert sp["builds"]["patchedpb"]["sha256"] == PATCHED_SHA and sp["builds"]["patched"]["sha256"] == FROZEN_PATCHED_SHA, sp["builds"]
+    assert sp["builds"]["patchedpb"]["dist_root"].replace("/", "\\") == str(PATCHED_ROOT), sp["builds"]["patchedpb"]
     assert sp["builds"]["hook_only"]["sha256"] == CLEAN_SHA, sp["builds"]
     return {"kept": kept, "spec_sha256": hashlib.sha256(spec_t).hexdigest(), "tag": TAG}
 
@@ -167,6 +184,7 @@ def main(argv=None) -> int:
     if mode in ("armed", "disarmed"):
         src, want_sha = PATCHED_ROOT, PATCHED_SHA
         bugs = list(info["kept"]) if mode == "armed" else []
+        never_armed(bugs, "the list for the page")   # PB
     else:
         src, want_sha = CLEAN_ROOT, CLEAN_SHA
         bugs = None

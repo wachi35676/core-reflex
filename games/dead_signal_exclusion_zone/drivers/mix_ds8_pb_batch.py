@@ -26,6 +26,10 @@ ap.add_argument("--root", required=True); ap.add_argument("--arms", required=Tru
 ap.add_argument("--k", type=int, default=3); ap.add_argument("--steps", type=int, default=1000)
 ap.add_argument("--launch-seed", required=True); ap.add_argument("--mode", required=True, choices=("armed", "disarmed", "clean"))
 a = ap.parse_args()
+if a.mode == "armed":   # PB: the armed set is checked before anything is written or started (never DS8-R10)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import mix_ds8_pb_run as RUN
+    RUN.check_armed()
 root = Path(a.root); root.mkdir(parents=True, exist_ok=True)
 for m in ("DONE", "FAILED"):
     if (root / m).exists():
