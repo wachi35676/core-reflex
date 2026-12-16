@@ -1,0 +1,66 @@
+# Analysis script of the full runs
+
+Implements sections 7 to 11 of `D:\wt\core-reflex\REGISTRATION-FULL-RUNS-2026-12-17.md` (written against its commit e6f8742).
+Written and tested on synthetic data and on spent development units only, before any reserved group was opened.
+
+| file | what |
+|---|---|
+| `analyse_full_runs.py` | the analysis (`make-manifest`, `analyse`) |
+| `test_analyse_full_runs.py` | 29 unit tests on synthetic data with known answers (`python test_analyse_full_runs.py`) |
+| `make_dev_plan.py` | writes the development dry run plan and stand in lists under `dev-dryrun/` (not committed) |
+
+Interpreter: `C:\Users\wasif\Documents\GitHub\thesis-env-eval\bridges\piqueserver\.venv\Scripts\python.exe` (numpy 1.26.4).
+
+## How it is used for the full runs
+
+1. Write a plan JSON: `mode` `final`, `registry` (the final `REGISTRY-F4.json`), `clean_mode` (C2), `decision_time` (one entry per
+   timing table: `path`, `sweep`), `fairness` (true to read core and stream files for 9.4 item 12), optional `pins` (path to sha256, refused
+   on difference), and per game `list` (the main comparison list of 6.3), `armed_root`, `clean_root` (the runner units under `OUT/full/<game>`).
+2. `analyse_full_runs.py make-manifest --plan plan.json --out manifest.json` hashes exactly the files the analysis reads.
+3. `analyse_full_runs.py analyse --manifest manifest.json --out DIR` refuses on any missing or changed file and reads nothing outside the
+   manifest. It writes `DIR/results.json` (with the sha256 of every input and of the script) and `DIR/TABLES.md`.
+
+## List file schema (fixed here, the registration does not give one)
+
+```
+{"game": "<game>", "confirmed": [every confirmed bug, 6.1], "P": [...], "R": [...], "RP": [...]}
+```
+Refused if a bug repeats, if two kinds share a bug, if a kind holds an unconfirmed bug, or if a confirmed bug is not on the registry row's
+armed list. Confirmed bugs in no kind are "other": they enter T1 and item 14 and are reported separately. Kinds always come from this file;
+the registry's `kept` keys follow the older class rule and are used only as the set of kept bugs (9.2).
+
+## Guards
+
+- Development mode: before anything below a path is opened, the path may not name a reserved group of the game (B+70..99, B+30070..99,
+  B+60070..93, as a group or as a seed 10 x group + k) and may not lie under a `full` folder. The unit record (`unit-f4.json`) is then
+  checked: no reserved group, no registration file. Only then are evaluator rows read, and each row's group is checked again.
+- Final mode: groups must be exactly B+60070..79 (armed) or ..72 (clean), launch seed 10 x (B+60070) + 9; B+60080..93 and the other
+  reserved ranges are refused always. Unit mode must be `armed`, or the plan's clean mode for the clean leg.
+- Every unit's `row_sha256` must equal the runner's hash of the supplied registry row.
+
+## Choices made where the registration is silent
+
+1. Monte Carlo draws (n above 20): `rng = numpy.random.default_rng([20261217, i])` with i the test number (T1 = 1), each pattern a row of
+   `rng.random((rows, n))`, sign plus where the value is below 0.5, drawn in chunks in row order (same numbers as one draw).
+   p = (1 + count) / (1 + 1,000,000). Exact case: all 2^n patterns. T and every T* by the same expression; T* >= T - 1e-12 counts.
+2. Bootstrap: `rng.integers(0, n, size=(10000, n))` from `default_rng([20261218, i])`; `numpy.percentile` default linear interpolation.
+3. A test whose kind has no game keeps its place in the Holm family with p = 1.
+4. "Found by step t" (9.4 item 1): the first discovery step in the episode is at most t. Recorded steps run 1 to 1000.
+5. An incomplete game in final mode (2.2 item 5): the script refuses, naming the game and the cause; `--apply-leave-rule` applies 2.2 item 5
+   and records the game under `games_left`. Runner exit code 0 is read as `DONE` present and `rc` 0 in every arm's `runner_f4.json`;
+   evaluator exit code 0 as `kept-f4.json` complete with no evaluator errors; steps from the evaluator row, else from `episodes.jsonl`.
+6. 9.4 item 9, T7 and T9: the label uses the unshifted run differences; the shifted not worse p is printed beside it. Per engine family:
+   for each run position the mean of the family's games' run differences, then the same exact test over the 10 values.
+7. 9.4 item 12: readings ported from `armv4/tools/v4stats.py` (alive steps per weapon and the next weapon, reload and jump presses from the
+   streams; reflex seat share of alive steps and deaths from the core rows) and the K8 bounds as written in FACTS-CH3 K8, which marks them
+   PENDING for the full runs. Needs `fairness: true` in the plan (about 3 GB of core and stream files to hash for 33 games).
+8. 9.4 item 13: no `coach` body plays in the full runs; `coach5l_v3` is the coach (>= 0.50 for P), `coach7_v3` is required low for R and
+   RP where it plays. Shares use the evaluator rows' gate passes (`passes`) where present, else discoveries.
+9. RQ1 time part: a game with no timing row makes the time part "missing" and RQ1 at best inconclusive (fail closed).
+10. Repeat one "agrees" compares its decision at 0.05 with the main Holm rejection.
+11. Unregistered seeds for descriptive comparisons: item 8 uses `[20261299, i]` (permutation) and `[20261300, i]` (bootstrap), item 14
+    uses `[20261301, i]` and `[20261302, i]`; the clean leg reprint (item 7), the second reading (item 15) and T10 on the games with an
+    accepted control (item 12) reuse the main seeds.
+12. Item 15: the second reading adds, per episode, every armed bug of a published listed case the server acted on (`standing-f4.json`
+    `listed`, `server_acted` true), not only kept causes.
+13. Machine time: `runner_f4.json` `ended` minus `at` per arm, and the sum of `episodes.jsonl` `wall_s`; replay folders are not read.

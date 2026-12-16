@@ -1,0 +1,443 @@
+r"""Tests of analyse_full_runs.py on synthetic data with known answers. No game data is read.
+
+  python -m pytest -q test_analyse_full_runs.py      or      python test_analyse_full_runs.py"""
+import gzip
+import itertools
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import analyse_full_runs as A  # noqa: E402
+
+
+def brute_p(d):
+    """Independent brute force: every sign pattern by itertools, mean compared with the observed mean."""
+    d = list(d)
+    T = sum(d) / len(d)
+    c = sum(1 for s in itertools.product((1, -1), repeat=len(d)) if sum(a * b for a, b in zip(s, d)) / len(d) >= T - 1e-12)
+    return c / 2 ** len(d)
+
+
+class Stats(unittest.TestCase):
+    def test_hand_cases(self):
+        # (0.3, 0.2, 0.1): only the all plus pattern reaches T = 0.2, so 1/8
+        self.assertEqual(A.signflip_p([0.3, 0.2, 0.1])["p"], 1 / 8)
+        # (0.3, 0.2, -0.1): T = 0.1333; all plus, and (+,+,+) with the third flipped gives 0.2, so 2/8
+        self.assertEqual(A.signflip_p([0.3, 0.2, -0.1])["p"], 2 / 8)
+        # (0.2, 0): flipping the zero changes nothing, 2/4
+        self.assertEqual(A.signflip_p([0.2, 0.0])["p"], 2 / 4)
+        # all zero: every pattern ties, p = 1
+        self.assertEqual(A.signflip_p([0.0, 0.0, 0.0])["p"], 1.0)
+        # one unit, positive: patterns +0.5 and -0.5, p = 1/2
+        self.assertEqual(A.signflip_p([0.5])["p"], 0.5)
+        # four positive: smallest p 1/16 = 0.0625 (registration 8.2 item 7)
+        self.assertEqual(A.signflip_p([0.1, 0.2, 0.3, 0.4])["p"], 1 / 16)
+        self.assertEqual(A.signflip_p([])["p"], 1.0)
+
+    def test_exact_against_brute_force(self):
+        rng = np.random.default_rng(7)
+        for n in range(1, 11):
+            for _ in range(5):
+                d = np.round(rng.normal(0.05, 0.2, n), 2)        # rounded, so ties occur
+                self.assertAlmostEqual(A.signflip_p(d)["p"], brute_p(d), places=12, msg=str(d))
+
+    def test_ties_with_float_noise(self):
+        # 0.1 + 0.2 style rounding: the pattern equal to T in exact arithmetic must count
+        d = [0.1, 0.2, 0.3]
+        self.assertEqual(A.signflip_p(d)["p"], brute_p(d))
+        d = [1 / 3, 1 / 3, -1 / 3, 2 / 3 - 1 / 3]
+        self.assertEqual(A.signflip_p(d)["p"], brute_p(d))
+
+    def test_monte_carlo_close_to_exact(self):
+        d = np.array([0.2, 0.1, -0.05, 0.15, 0.0, 0.3, -0.1, 0.05, 0.12, 0.08, -0.02, 0.2])
+        ex = A.signflip_p(d)["p"]
+        mc = A.signflip_p(d, exact_max=0, draws=200_000, seed=[20261217, 1])
+        self.assertEqual(mc["method"], "monte carlo")
+        se = (ex * (1 - ex) / 200_000) ** 0.5
+        self.assertLess(abs(mc["p"] - ex), 5 * se + 1e-5)
+
+    def test_monte_carlo_reproducible_and_formula(self):
+        d = [0.3, -0.1, 0.2, 0.05]
+        a = A.signflip_p(d, exact_max=0, draws=1000, seed=[20261217, 3])
+        b = A.signflip_p(d, exact_max=0, draws=1000, seed=[20261217, 3])
+        self.assertEqual(a["p"], b["p"])
+        self.assertEqual(a["p"], (1 + a["count"]) / 1001)
+        # brute force count with the same draws, one shot, independent code path
+        rng = np.random.default_rng([20261217, 3])
+        u = rng.random((1000, 4))
+        T = np.mean(d)
+        c = sum(1 for row in u if np.mean([(1 if x < 0.5 else -1) * y for x, y in zip(row, d)]) >= T - 1e-12)
+        self.assertEqual(a["count"], c)
+
+    def test_monte_carlo_chunk_invariance(self):
+        d = list(np.linspace(-0.2, 0.4, 25))
+        old = A.MC_CHUNK
+        try:
+            A.MC_CHUNK = 777
+            a = A.signflip_p(d, exact_max=20, draws=5000, seed=[20261217, 5])
+            A.MC_CHUNK = 5000
+            b = A.signflip_p(d, exact_max=20, draws=5000, seed=[20261217, 5])
+        finally:
+            A.MC_CHUNK = old
+        self.assertEqual(a["count"], b["count"])
+        self.assertEqual(a["method"], "monte carlo")
+
+    def test_exact_threshold(self):
+        self.assertEqual(A.signflip_p(np.ones(20) * 0.1)["method"], "exact")
+        self.assertEqual(A.signflip_p(np.ones(20) * 0.1)["p"], 1 / 2 ** 20)
+        r = A.signflip_p(np.ones(21) * 0.1, draws=1000, seed=[1, 1])
+        self.assertEqual(r["method"], "monte carlo")
+        self.assertEqual(r["p"], 1 / 1001)
+        with self.assertRaises(A.Refused):
+            A.signflip_p(np.ones(21), draws=10, seed=None)
+
+    def test_bootstrap_fixed_seed(self):
+        d = [0.1, 0.2, 0.3, -0.1, 0.0]
+        a = A.bootstrap_ci(d, [20261218, 1])
+        b = A.bootstrap_ci(d, [20261218, 1])
+        self.assertEqual((a["lo"], a["hi"]), (b["lo"], b["hi"]))
+        rng = np.random.default_rng([20261218, 1])
+        idx = rng.integers(0, 5, size=(10000, 5))
+        means = np.array(d)[idx].mean(axis=1)
+        self.assertAlmostEqual(a["lo"], float(np.percentile(means, 2.5)), places=15)
+        self.assertAlmostEqual(a["hi"], float(np.percentile(means, 97.5)), places=15)
+        self.assertLessEqual(a["lo"], np.mean(d))
+        self.assertGreaterEqual(a["hi"], np.mean(d))
+        c = A.bootstrap_ci([0.4], [1, 1])
+        self.assertEqual((c["lo"], c["hi"]), (0.4, 0.4))
+
+    def test_holm_known_example(self):
+        # classic example: p = 0.01, 0.04, 0.03, 0.005 with m = 4
+        h = A.holm({"a": 0.01, "b": 0.04, "c": 0.03, "d": 0.005})
+        self.assertTrue(h["d"]["rejected"])    # 0.005 <= 0.0125
+        self.assertTrue(h["a"]["rejected"])    # 0.01 <= 0.0167
+        self.assertFalse(h["c"]["rejected"])   # 0.03 > 0.025, stop
+        self.assertFalse(h["b"]["rejected"])   # after the stop, even though 0.04 <= 0.05
+        self.assertAlmostEqual(h["d"]["p_adjusted"], 0.02)
+        self.assertAlmostEqual(h["a"]["p_adjusted"], 0.03)
+        self.assertAlmostEqual(h["c"]["p_adjusted"], 0.06)
+        self.assertAlmostEqual(h["b"]["p_adjusted"], 0.06)
+        # ten tests, thresholds 0.005 .. 0.05
+        p = {f"T{i}": 0.004 for i in range(1, 11)}
+        self.assertTrue(all(v["rejected"] for v in A.holm(p).values()))
+        p["T1"] = 0.0051
+        h = A.holm(p)
+        self.assertTrue(h["T2"]["rejected"])
+        self.assertEqual(h["T1"]["rank"], 10)
+        self.assertTrue(h["T1"]["rejected"])   # last rank, threshold 0.05
+
+    def test_a12_and_label(self):
+        self.assertEqual(A.a12([1, 2], [0, 0]), 1.0)
+        self.assertEqual(A.a12([1, 1], [1, 1]), 0.5)
+        lab = A.run_label([0.1] * 10)
+        self.assertEqual(lab["p_more"], 1 / 1024)
+        self.assertEqual(lab["label"], "more")
+        self.assertEqual(A.run_label([-0.1] * 10)["label"], "fewer")
+        self.assertEqual(A.run_label([0.1, -0.1] * 5)["label"], "no clear difference")
+
+
+def mk_game(name, family, lists, found, groups=(1, 2), arms=A.ARMS, kept=()):
+    """found: arm -> group -> {bug: first step} (episode 0); the other episodes find nothing."""
+    eps = {}
+    for arm in arms:
+        for g in groups:
+            for e in range(3):
+                eps[(arm, g, e)] = {"found": dict(found.get(arm, {}).get(g, {})) if e == 0 else {}, "passes": None}
+    full = {"confirmed": lists.get("confirmed", sorted({b for k in A.KINDS for b in lists.get(k, [])})),
+            **{k: lists.get(k, []) for k in A.KINDS}}
+    full["other"] = [b for b in full["confirmed"] if not any(b in full[k] for k in A.KINDS)]
+    return A.Game(name, family, full, kept, full["confirmed"], list(groups), eps, list(arms))
+
+
+class Measures(unittest.TestCase):
+    def test_share_found_once_per_run(self):
+        # bug x found in episodes 0 and 1 of group 1 counts once; share = 1/2 in run 1, 0 in run 2
+        G = mk_game("g", "F", {"P": ["x", "y"]}, {})
+        G.eps[("coach5l_v3", 1, 0)]["found"] = {"x": 10}
+        G.eps[("coach5l_v3", 1, 1)]["found"] = {"x": 900}
+        self.assertEqual(G.run_shares("coach5l_v3", G.kind_list("P")), [0.5, 0.0])
+        self.assertEqual(G.run_shares("coach5l_v3", G.kind_list("P"), by_step=250), [0.5, 0.0])
+        G.eps[("coach5l_v3", 1, 0)]["found"] = {}
+        self.assertEqual(G.run_shares("coach5l_v3", G.kind_list("P"), by_step=250), [0.0, 0.0])
+        self.assertEqual(G.run_shares("coach5l_v3", G.kind_list("P"), by_step=1000), [0.5, 0.0])
+
+    def test_left_out_games_and_difference(self):
+        g1 = mk_game("g1", "F1", {"P": ["a"], "RP": ["r"]}, {"split_v3": {1: {"r": 5}, 2: {"r": 5}}})
+        g2 = mk_game("g2", "F2", {"P": ["b"]}, {})                       # no RP bug: left out of RP
+        c = A.comparison([g1, g2], "split_v3", "coach5l_v3", "RP", False, [1, 4], [2, 4])
+        self.assertEqual(c["n"], 1)
+        self.assertEqual(list(c["per_game"]), ["g1"])
+        self.assertEqual(c["D"], 1.0)
+        self.assertEqual(c["p"], 0.5)
+
+    def test_d_equals_difference_of_scores(self):
+        g = mk_game("g", "F", {"R": ["a", "b", "c"]}, {"reflex_v3": {1: {"a": 1, "b": 1}, 2: {"c": 1}}, "coach5l_v3": {2: {"a": 3}}})
+        c = A.comparison([g], "reflex_v3", "coach5l_v3", "R", False, [1, 3], [2, 3])
+        self.assertAlmostEqual(c["per_game"]["g"]["S_a"], 0.5)
+        self.assertAlmostEqual(c["per_game"]["g"]["S_b"], 1 / 6)
+        self.assertAlmostEqual(c["D"], 0.5 - 1 / 6)
+
+    def test_shifted_test(self):
+        # d = (-0.05, -0.05, -0.05): shifted d + 0.10 all positive, p = 1/8; unshifted D = -0.05
+        gs = []
+        for i in range(3):
+            gs.append(mk_game(f"g{i}", "F", {"P": [f"p{j}" for j in range(20)]},
+                              {"coach5l_v3": {1: {f"p{j}": 1 for j in range(20)}, 2: {f"p{j}": 1 for j in range(20)}},
+                               "split_v3": {1: {f"p{j}": 1 for j in range(19)}, 2: {f"p{j}": 1 for j in range(19)}}}))
+        c = A.comparison(gs, "split_v3", "coach5l_v3", "P", True, [1, 7], [2, 7])
+        self.assertAlmostEqual(c["D"], -0.05)
+        self.assertEqual(c["p"], 1 / 8)
+        u = A.comparison(gs, "split_v3", "coach5l_v3", "P", False, [1, 7], [2, 7])
+        self.assertEqual(u["p"], 1.0)
+
+    def test_family_unit_and_kept_variant(self):
+        g1 = mk_game("g1", "Q", {"RP": ["a", "k"]}, {"split_v3": {1: {"a": 1}, 2: {"a": 1}}}, kept=["k"])
+        g2 = mk_game("g2", "Q", {"RP": ["b"]}, {"split_v3": {1: {"b": 1}, 2: {}}}, kept=["b"])
+        g3 = mk_game("g3", "C", {"RP": ["c"]}, {}, kept=["c"])
+        c = A.comparison([g1, g2, g3], "split_v3", "coach5l_v3", "RP", False, [1, 4], [2, 4], unit="family")
+        self.assertEqual(c["units"], {"C": 0.0, "Q": (0.5 + 0.5) / 2})
+        k = A.comparison([g1, g2, g3], "split_v3", "coach5l_v3", "RP", False, [1, 4], [2, 4], variant="kept")
+        self.assertEqual(k["per_game"]["g1"]["d"], 0.0)          # only k is kept in g1, never found
+        self.assertEqual(k["per_game"]["g2"]["d"], 0.5)
+
+
+class Answers(unittest.TestCase):
+    def fam(self, shown=(), contradicted=(), t10_hi=0.5):
+        r = {}
+        for t in A.TESTS:
+            r[t[0]] = {"shown": t[0] in shown, "contradicted": t[0] in contradicted, "ci95": {"lo": 0, "hi": t10_hi if t[0] == "T10" else 0.5}}
+        return r
+
+    def test_rq1(self):
+        ok = {"status": "pass"}
+        self.assertEqual(A.answers(self.fam(shown=["T1"]), ok)["RQ1"]["answer"], "yes")
+        self.assertEqual(A.answers(self.fam(shown=["T1"]), {"status": "fail", "failing": ["x"]})["RQ1"]["answer"], "no")
+        self.assertEqual(A.answers(self.fam(contradicted=["T1"]), ok)["RQ1"]["answer"], "no")
+        self.assertEqual(A.answers(self.fam(), ok)["RQ1"]["answer"], "inconclusive")
+        self.assertEqual(A.answers(self.fam(shown=["T1"]), {"status": "missing", "missing": ["g"]})["RQ1"]["answer"], "inconclusive")
+
+    def test_rq2(self):
+        ok = {"status": "pass"}
+        self.assertEqual(A.answers(self.fam(shown=["T2", "T3"]), ok)["RQ2"]["answer"], "yes")
+        self.assertEqual(A.answers(self.fam(contradicted=["T2", "T3"]), ok)["RQ2"]["answer"], "no")
+        a = A.answers(self.fam(shown=["T3"]), ok)["RQ2"]
+        self.assertEqual(a["answer"], "inconclusive, in one direction only")
+        self.assertEqual(a["shown"], ["T3"])
+        self.assertEqual(A.answers(self.fam(contradicted=["T2"]), ok)["RQ2"]["answer"], "inconclusive")
+
+    def test_rq3(self):
+        ok = {"status": "pass"}
+        six = ["T4", "T5", "T6", "T7", "T8", "T9"]
+        self.assertEqual(A.answers(self.fam(shown=six), ok)["RQ3"]["answer"], "yes")
+        self.assertEqual(A.answers(self.fam(shown=six[:5], contradicted=["T9"]), ok)["RQ3"]["answer"], "no")
+        a = A.answers(self.fam(shown=six[:4]), ok)["RQ3"]
+        self.assertEqual(a["answer"], "inconclusive")
+        self.assertEqual(a["not_shown"], ["T8", "T9"])
+
+    def test_rq4(self):
+        ok = {"status": "pass"}
+        self.assertEqual(A.answers(self.fam(shown=["T10"]), ok)["RQ4"]["answer"], "yes")
+        self.assertEqual(A.answers(self.fam(t10_hi=0.09), ok)["RQ4"]["answer"], "no")
+        self.assertEqual(A.answers(self.fam(t10_hi=0.10), ok)["RQ4"]["answer"], "inconclusive")
+
+    def test_decide_noninferiority_needs_both(self):
+        def r(p, lo, hi, shift):
+            return {"p": p, "n": 10, "unit": "game", "shifted": shift, "ci95": {"lo": lo, "hi": hi}}
+        res = {"T7": r(0.001, -0.12, 0.0, True), "T9": r(0.001, -0.08, 0.0, True), "T8": r(0.001, 0.01, 0.2, False), "T4": r(0.9, -0.3, -0.01, False)}
+        A.decide(res, A.holm({k: v["p"] for k, v in res.items()}))
+        self.assertTrue(res["T7"]["rejected"])
+        self.assertFalse(res["T7"]["shown"])                    # interval reaches below -0.10
+        self.assertTrue(res["T9"]["shown"])
+        self.assertTrue(res["T8"]["shown"])
+        self.assertTrue(res["T4"]["contradicted"])
+        res2 = {"T7": r(0.9, -0.3, -0.11, True)}
+        A.decide(res2, A.holm({"T7": 0.9}))
+        self.assertTrue(res2["T7"]["contradicted"])
+
+
+class Guards(unittest.TestCase):
+    def test_path_guard(self):
+        B = 475700
+        with self.assertRaises(A.Refused):
+            A.guard_path(rf"D:\x\g{B + 60075}\armed", B, "development")
+        with self.assertRaises(A.Refused):
+            A.guard_path(rf"D:\x\s{10 * (B + 60085) + 2}", B, "final")          # an episode seed of a closed group
+        with self.assertRaises(A.Refused):
+            A.guard_path(r"D:\fps-slr\runner\full\openfire\armed", B, "development")
+        A.guard_path(rf"D:\x\g{B + 90006}\armed", B, "development")
+        A.guard_path(rf"D:\x\full\g{B + 60075}", B, "final")                   # registered group, final mode
+
+    def test_unit_guard(self):
+        B = 475700
+        u = {"game": "openfire", "groups": [B + 60070], "launch": 10 * (B + 60070) + 9, "k": 3, "steps": 1000, "registration": None}
+        with self.assertRaises(A.Refused):
+            A.guard_unit(u, "openfire", B, "development", "armed")
+        u2 = dict(u, groups=list(range(B + 60070, B + 60080)))
+        self.assertEqual(len(A.guard_unit(u2, "openfire", B, "final", "armed")), 10)
+        with self.assertRaises(A.Refused):
+            A.guard_unit(dict(u2, groups=list(range(B + 60071, B + 60081))), "openfire", B, "final", "armed")
+        with self.assertRaises(A.Refused):
+            A.guard_unit(dict(u2, launch=10 * (B + 60071) + 9), "openfire", B, "final", "armed")
+        self.assertEqual(len(A.guard_unit(dict(u, groups=list(range(B + 60070, B + 60073))), "openfire", B, "final", "clean")), 3)
+        A.guard_unit(dict(u, groups=[B + 90006], launch=10 * (B + 90006) + 9), "openfire", B, "development", "armed")
+
+    def test_list_checks(self):
+        armed = ["a", "b", "c", "d"]
+        ok = A.check_list("g", {"game": "g", "confirmed": ["a", "b", "c"], "P": ["a"], "R": ["b"], "RP": []}, armed)
+        self.assertEqual(ok["other"], ["c"])
+        for bad in ({"game": "g", "confirmed": ["a"], "P": ["a"], "R": ["a"], "RP": []},
+                    {"game": "g", "confirmed": ["a"], "P": ["b"], "R": [], "RP": []},
+                    {"game": "g", "confirmed": ["a", "z"], "P": [], "R": [], "RP": []},
+                    {"game": "h", "confirmed": [], "P": [], "R": [], "RP": []}):
+            with self.assertRaises(A.Refused):
+                A.check_list("g", bad, armed)
+
+    def test_coverage(self):
+        armed = ["a", "b"]
+        self.assertTrue(A.covered({"armed": 2, "disc": {}}, armed))
+        self.assertFalse(A.covered({"armed_n": 3, "disc": {}}, armed))
+        self.assertTrue(A.covered({"disc": {"a": [], "b": [3], "z": []}}, armed))
+        self.assertFalse(A.covered({"disc": {"a": []}}, armed))
+
+
+class EndToEnd(unittest.TestCase):
+    """A synthetic final mode experiment written to disk in the runner's format, through make-manifest and analyse."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def build(self, games=("openfire", "inexor", "cube")):
+        rng = np.random.default_rng(11)
+        reg = {"games": {}}
+        plan = {"mode": "final", "label": "synthetic", "registry": str(self.tmp / "REG.json"), "clean_mode": "disarmed", "fairness": False,
+                "decision_time": [{"path": str(self.tmp / "t.csv"), "sweep": "s"}], "games": {}}
+        lines = ["sweep,game,agent,median,p95,p99,max,over_133,over_16_7,n"]
+        for g in games:
+            base = A.GAMES[g][2]
+            armed = [f"{g}-{k}{i}" for k in ("P", "R", "RP") for i in range(3)] + [f"{g}-X0"]
+            row = {"base": base, "armed": armed, "kept": {"P": armed[0:2], "R": armed[3:5], "RP": armed[6:8]}, "eval_output": "eval-rows-refill.json",
+                   "coach7": {"carry": True}}
+            reg["games"][g] = row
+            lst = {"game": g, "confirmed": armed[:9], "P": armed[0:3], "R": armed[3:6], "RP": armed[6:9]}
+            (self.tmp / f"{g}.list.json").write_text(json.dumps(lst))
+            lines.append(f"s,{g},coach5l_v3,0.1,0.4,1.0,50,0,1,1000")
+            ent = {"list": str(self.tmp / f"{g}.list.json")}
+            for leg, n, mode in (("armed", 10, "armed"), ("clean", 3, "disarmed")):
+                root = self.tmp / "full" / g / leg
+                groups = list(range(base + 60070, base + 60070 + n))
+                rows = {}
+                for arm in A.ARMS:
+                    (root / arm).mkdir(parents=True)
+                    eps = []
+                    for gr in groups:
+                        for e in range(3):
+                            disc = {}
+                            if mode == "armed":
+                                for b in armed[:9]:
+                                    pr = 0.6 if (arm.startswith("coach") and "-P" in b and "RP" not in b) or (arm == "reflex_v3" and "-R" in b and "RP" not in b) \
+                                        or (arm.startswith("split") and "RP" in b) else 0.1
+                                    disc[b] = [int(rng.integers(1, 1001))] if rng.random() < pr else []
+                            rows[f"{arm}|{gr}|{e}"] = {"armed": len(armed), "disc": {k: v for k, v in disc.items() if v}, "errors": [], "steps": 1000}
+                            eps.append({"group": gr, "episode": e, "steps": 1000, "wall_s": 7.0})
+                    (root / arm / "episodes.jsonl").write_text("\n".join(json.dumps(x) for x in eps))
+                    (root / arm / "runner_f4.json").write_text(json.dumps({"at": "2026-12-17 20:00:00", "ended": "2026-12-17 20:05:00", "rc": 0}))
+                (root / "eval-rows-refill.json").write_text(json.dumps(rows))
+                unit = {"game": g, "mode": mode, "arms": list(A.ARMS), "groups": groups, "k": 3, "steps": 1000, "launch": 10 * (base + 60070) + 9, "registration": "x"}
+                (root / "unit-f4.json").write_text(json.dumps({"unit": unit, "row_sha256": A.canon(row)}))
+                (root / "DONE").write_text("x")
+                (root / "kept-f4.json").write_text(json.dumps({"complete": True, "episodes_with_evaluator_errors": []}))
+                if leg == "armed":
+                    (root / "standing-f4.json").write_text(json.dumps({"pass": True, "listed": []}))
+                ent[f"{leg}_root"] = str(root)
+            plan["games"][g] = ent
+        (self.tmp / "REG.json").write_text(json.dumps(reg))
+        (self.tmp / "t.csv").write_text("\n".join(lines))
+        (self.tmp / "plan.json").write_text(json.dumps(plan))
+        return plan
+
+    def test_end_to_end_and_hash_refusal(self):
+        self.build()
+        man = self.tmp / "man.json"
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        res = A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+        self.assertEqual(res["analysed_games"], ["openfire", "inexor", "cube"])
+        self.assertEqual(res["main"]["T1"]["n"], 3)
+        self.assertEqual(res["main"]["T1"]["test"]["method"], "exact")
+        self.assertEqual(res["main"]["T1"]["test"]["patterns"], 8)
+        self.assertEqual(res["time_part"]["status"], "pass")
+        self.assertIn("RQ3", res["answers"])
+        self.assertTrue((self.tmp / "out" / "TABLES.md").is_file())
+        self.assertEqual(set(res["repeat_engine_family"]["T1"]["units"]), {"Godot", "Cube"})
+        # change one input after the manifest: refused
+        p = self.tmp / "full" / "inexor" / "armed" / "eval-rows-refill.json"
+        p.write_text(p.read_text().replace('"steps": 1000', '"steps": 1000 ', 1))
+        with self.assertRaises(A.Refused):
+            A.analyse(str(man), str(self.tmp / "out2"), draws=2000)
+
+    def test_incomplete_game_refused_or_left(self):
+        self.build()
+        p = self.tmp / "full" / "cube" / "armed" / "eval-rows-refill.json"
+        rows = json.loads(p.read_text())
+        rows.pop(next(k for k in rows if k.startswith("split_v3|")))
+        p.write_text(json.dumps(rows))
+        man = self.tmp / "man.json"
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        with self.assertRaises(A.Refused):
+            A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+        res = A.analyse(str(man), str(self.tmp / "out"), apply_leave_rule=True, draws=2000)
+        self.assertEqual(res["analysed_games"], ["openfire", "inexor"])
+        self.assertIn("cube", res["games_left"])
+
+    def test_clean_leg_and_second_reading(self):
+        self.build(games=("openfire", "inexor"))
+        c = self.tmp / "full" / "inexor" / "clean" / "eval-rows-refill.json"
+        rows = json.loads(c.read_text())
+        k = next(x for x in rows if x.startswith("random|"))
+        rows[k]["disc"] = {"inexor-P0": [12]}
+        c.write_text(json.dumps(rows))
+        s = self.tmp / "full" / "openfire" / "armed" / "standing-f4.json"
+        base = A.GAMES["openfire"][2]
+        s.write_text(json.dumps({"pass": True, "listed": [{"episode": f"coach5l_v3|{base + 60070}|0", "arm": "coach5l_v3", "bug": "openfire-RP2",
+                                                            "server_acted": True}]}))
+        man = self.tmp / "man.json"
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        res = A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+        d = res["descriptive"]
+        self.assertEqual(d["7_clean_leg"]["bugs_taken_out"], {"inexor": ["inexor-P0"]})
+        self.assertEqual(d["7_clean_leg"]["per_game"]["inexor"]["nonzero"], {"random": {"inexor-P0": 1}})
+        self.assertIn("T2", d["7_clean_leg"]["main_without_those_bugs"])
+        self.assertEqual(d["15_second_reading"]["games_with_listed_adds"], ["openfire"])
+
+    def test_many_games_use_registered_seed(self):
+        gs = [mk_game(f"g{i}", f"F{i % 7}", {"RP": ["a"]}, {"split_v3": {1: {"a": 1}}}) for i in range(21)]
+        c = A.comparison(gs, "split_v3", "coach5l_v3", "RP", False, [A.SEED_PERM, 4], [A.SEED_BOOT, 4], draws=3000)
+        self.assertEqual(c["test"]["method"], "monte carlo")
+        self.assertEqual(c["test"]["seed"], [20261217, 4])
+        self.assertEqual(c["p"], 1 / 3001)
+        f = A.comparison(gs, "split_v3", "coach5l_v3", "RP", False, None, [A.SEED_FAM_BOOT, 4], unit="family", exact_max=10 ** 6)
+        self.assertEqual(f["n"], 7)
+        self.assertEqual(f["p"], 1 / 128)
+
+    def test_reserved_closed_group_refused(self):
+        self.build(games=("openfire",))
+        u = self.tmp / "full" / "openfire" / "armed" / "unit-f4.json"
+        rec = json.loads(u.read_text())
+        base = A.GAMES["openfire"][2]
+        rec["unit"]["groups"] = list(range(base + 60080, base + 60090))
+        u.write_text(json.dumps(rec))
+        with self.assertRaises(A.Refused):
+            A.make_manifest(str(self.tmp / "plan.json"), str(self.tmp / "man.json"))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
