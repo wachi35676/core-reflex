@@ -1,6 +1,6 @@
 # Chapter 3 sentences that must change to match the registration, 2026-12-17
 
-File: `C:\Users\wasif\Downloads\Thesis\chapter3\research_methodology.tex`. Source of each change: `REGISTRATION-FULL-RUNS-2026-12-17.md` and decisions D256o and D259o (after the independent review). Only facts change; the wording is for the writer. Rows 1, 2 and 12 depend on the student's choice of population (second review item P1-1): they hold variant A (kept sets primary) until then, and `REGISTRATION-VARIANT-B-strict.md` gives the variant B rows.
+File: `C:\Users\wasif\Downloads\Thesis\chapter3\research_methodology.tex`. Source of each change: `REGISTRATION-FULL-RUNS-2026-12-17.md` and decisions D256o and D259o (after the independent review). Only facts change; the wording is for the writer. Rows 1, 2 and 12 follow the student's choice of variant A (kept sets primary, D293o).
 
 | no. | section (line) | old sentence | what it must say |
 |---|---|---|---|
