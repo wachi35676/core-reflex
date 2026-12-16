@@ -35,7 +35,7 @@
   "infra_f4.py": "6bb25ef4b753df76979b9c27a860dbc67198ce9503f9e71ca12b5b891b4561e2",
   "arming_nz_f4.py": "7fa93a6cc85a7d4f48f4eff9e9d7eb111a387ccbc418f47eac7b32f2008fa807"
  },
- "registration": "D:\\wt\\core-reflex\\REGISTRATION-FULL-RUNS-2026-12-17.md at commit FILL AT FREEZE, section 5.5; ashworth_station, disarmed leg, groups 531370 to 531372, launch seed 5313709",
- "ledger": "SEED-LEDGER-CORE.md, use record FILL AT FREEZE (the heading of the FULL RUNS use record appended before the first group)",
- "status": "DRAFT"
+ "registration": "D:\\wt\\core-reflex\\REGISTRATION-FULL-RUNS-2026-12-17.md at commit 3a40cc49b5e284d0e4cbee5d8b21dd8ee7007f36, section 5.5; ashworth_station, disarmed leg, groups 531370 to 531372, launch seed 5313709",
+ "ledger": "SEED-LEDGER-CORE.md, ## FULL RUNS 2026-12-17: use record (registration REGISTRATION-FULL-RUNS-2026-12-17.md)",
+ "status": "FROZEN"
 }
