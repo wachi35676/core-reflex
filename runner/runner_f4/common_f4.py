@@ -21,8 +21,8 @@ VENDOR = HERE / "vendor"
 OUT = Path(r"D:\fps-slr\core-mix-2026-12-06\runner-f4-2026-12-16")
 PY = r"C:\Users\wasif\Documents\GitHub\thesis-env-eval\bridges\piqueserver\.venv\Scripts\python.exe"
 NOWIN = 0x08000000 if os.name == "nt" else 0
-VERSION = "runner-f4.0 2026-12-16 UNFROZEN"
-CODE = ("run_f4.py", "inner_f4.py", "common_f4.py", "evaluate_f4.py", "spare_eval_f4.py", "standing_f4.py")
+VERSION = "runner-f4.1 2026-12-16 UNFROZEN"
+CODE = ("run_f4.py", "inner_f4.py", "common_f4.py", "evaluate_f4.py", "spare_eval_f4.py", "standing_f4.py", "infra_f4.py", "arming_nz_f4.py")
 
 # arm -> role. The arm list of the full runs; `coach` and every other registered name are refused.
 ARMS = {"coach5l_v3": "coach alone", "coach7_v3": "coach alone, only on games whose row says it differs from coach5l_v3",
@@ -212,7 +212,8 @@ def stop_file(game: str) -> Path:
 def check_stop(game: str) -> None:
     p = stop_file(game)
     if p.exists():
-        refuse(f"{game} is stopped by the standing check (an act off gate or a silent pass in a scored leg), see {p}; nothing of it is played or scored")
+        why = "more than 3 infrastructure retries of one arm" if '"infra"' in p.read_text(encoding="utf-8") else "the standing check (an act off gate or a silent pass in a scored leg)"
+        refuse(f"{game} is stopped by {why}, see {p}; nothing of it is played or scored")
 
 
 def free_gb() -> float:

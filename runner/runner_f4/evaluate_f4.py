@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common_f4 as C
 import standing_f4 as S
+import infra_f4 as I
 
 
 def run_evaluator(game: str, row: dict, root: Path, mode: str) -> Path:
@@ -74,7 +75,8 @@ def main(argv=None) -> int:
             n[p.name] = len([x for x in f.read_text(encoding="utf-8").splitlines() if x.strip()])
     have = {x: sum(k.split("|")[0] == x for k in out) for x in n}
     rec = {"game": a.game, "row_sha256": pins["rows"][a.game], "build": row["build"]["tag"], "episodes_played": n, "episodes_scored": have,
-           "complete": n == have and bool(n), "episodes_with_evaluator_errors": err, "kept": out}
+           "complete": n == have and bool(n), "episodes_with_evaluator_errors": err,
+           "infra_retries": I.records(root), "kept": out}
     (root / "kept-f4.json").write_text(json.dumps(rec, indent=1), encoding="utf-8")
     print(f"scored {a.game}: complete {rec['complete']}, episodes with evaluator errors {len(err)}")
     return 0 if rec["complete"] and not err else 4

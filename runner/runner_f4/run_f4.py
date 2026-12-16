@@ -9,7 +9,10 @@ inner_f4.py with the runner's own arm folder, the arming proof is the one the ro
 So each game keeps its own lane wait, cut and lost group rules, resume rule and arming proof.
 
 The registry REGISTRY-F4.json is the only place that knows a game. See common_f4.py for the refusals. --check-only runs every check and
-starts nothing. Exit codes: 0 done, 1 refused, 5 disk, 6 memory, else the batch's own."""
+starts nothing.
+
+Before each arm wsl.exe and powershell.exe must answer. An arm ended by their silence is played again whole, at most 3 times (infra_f4.py).
+Exit codes: 0 done, 1 refused, 5 disk, 6 memory, 7 standing check, 8 more than 3 infrastructure retries of one arm, else the batch's own."""
 from __future__ import annotations
 
 import argparse
@@ -21,10 +24,12 @@ import shutil
 import subprocess
 import sys
 import time
+import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common_f4 as C
+import infra_f4 as I
 
 CLEAN_ENV = ("PYTHONPATH", "PYTHONHOME", "CORE_GATE_MODULE", "CORE_GATE_EXCLUSIVE", "CORE_GATE_SMOKE", "CORE_TEST_RUN", "UFA_ADAPTER_FIXES")
 
@@ -61,6 +66,7 @@ def main() -> int:
         print(json.dumps({"check": "PASS", "unit": unit, "seeds": c["seeds"], "build": row["build"]["tag"], "armed": len(row["armed"]),
                           "kept": {k: len(v) for k, v in row["kept"].items()}, "evaluator": C.role(row, "evaluator")}, indent=1))
         return 0
+    I.wait_ready()
     if C.free_gb() < 8:
         print("free commit under 8 GB, not started")
         return 6
@@ -90,14 +96,25 @@ def main() -> int:
             if shutil.disk_usage("C:/").free < 8 * 2 ** 30 or shutil.disk_usage("D:/").free < 20 * 2 ** 30:
                 (root / "FAILED").write_text("disk stop " + time.strftime("%F %T") + "\n")
                 raise SystemExit(5)
+            arm, token = cmd[cmd.index("--arm") + 1], uuid.uuid4().hex
+            w = I.wait_ready()
+            if w["failed_probes"]:
+                with real_open(root / "probe-waits.jsonl", "a", encoding="utf-8") as f:
+                    f.write(json.dumps({"arm": arm, "at": time.strftime("%F %T"), **w}) + "\n")
             if C.free_gb() < 5:
                 (root / "FAILED").write_text("free commit under 5 GB " + time.strftime("%F %T") + "\n")
                 raise SystemExit(6)
             pp = [str(C.VENDOR) if (Path(x) / "mixlab").is_dir() else x for x in env["PYTHONPATH"].split(";")]
             if pp.count(str(C.VENDOR)) != 1:
                 C.refuse(f"the batch's PYTHONPATH names {pp.count(str(C.VENDOR))} arm folders")
-            env.update(PYTHONPATH=";".join(pp), CORE_GATE_TAG=f"runner-f4-{a.game}", PYTHONDONTWRITEBYTECODE="1")
+            env.update(PYTHONPATH=";".join(pp), CORE_GATE_TAG=f"runner-f4-{a.game}", PYTHONDONTWRITEBYTECODE="1", F4_ATTEMPT=token)
             cmd = [C.PY, "-B", str(C.HERE / "inner_f4.py"), *cmd[i + 1:], "--f4-unit", str(inner_unit)]
+            rc = real_call(cmd, env=env, **k)
+            p = root / arm / "runner_f4.json"
+            end = json.loads(p.read_text(encoding="utf-8")).get("ended_by") if rc and p.exists() else None
+            if end and end["attempt"] == token and end["infra"]:
+                raise I.InfraStop(arm, end["infra"])
+            return rc
         elif barm and same(cmd[i], barm):
             cmd = [C.PY, "-B", arming, *cmd[i + 1:]]
         else:
@@ -112,11 +129,29 @@ def main() -> int:
     argv = sys.argv
     sys.argv = [batch, "--root", str(root), "--mode", a.mode, "--arms", a.arms, "--groups", a.groups, "--k", str(a.k), "--steps", str(a.steps),
                 "--launch-seed", str(a.launch_seed), *row["batch_args"]]
-    subprocess.call, builtins.open = call, opener
+    batch_argv = list(sys.argv)
+    sys.path.insert(0, str(Path(batch).parent))
     rc = 0
     try:
-        sys.path.insert(0, str(Path(batch).parent))
-        runpy.run_path(batch, run_name="__main__")
+        while True:                                                    # a finished arm is skipped by the batch's own resume rule
+            sys.argv = list(batch_argv)
+            subprocess.call, builtins.open = call, opener
+            try:
+                runpy.run_path(batch, run_name="__main__")
+                break
+            except I.InfraStop as s:
+                subprocess.call, builtins.open = real_call, real_open
+                r = I.set_aside(root, s.arm, s.cause)
+                print(f"INFRASTRUCTURE: {s.arm} ended by {s.cause['kind']}, failure {r['failure']}, kept in {r['evidence']} {r['at']}", flush=True)
+                if not r["replayed"]:
+                    (root / "FAILED").write_text(f"{s.arm}: more than {I.MAX_RETRIES} infrastructure retries {r['at']}\n")
+                    C.stop_file(a.game).parent.mkdir(parents=True, exist_ok=True)
+                    C.stop_file(a.game).write_text(json.dumps({"infra": I.records(root), "root": str(root)}, indent=1), encoding="utf-8")
+                    rc = 8
+                    break
+                w = I.wait_ready()
+                I.wrote_back(root, r, replay_started=time.strftime("%F %T"), **w)
+                print(f"INFRASTRUCTURE: {s.arm} is played again from its first episode, after {w['waited_s']} s", flush=True)
     except C.Refused:
         raise
     except SystemExit as e:

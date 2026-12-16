@@ -15,12 +15,14 @@ from __future__ import annotations
 import importlib
 import importlib.util
 import json
+import os
 import sys
 import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common_f4 as C
+import infra_f4 as I
 
 
 def walk(x, path):
@@ -99,6 +101,9 @@ def main() -> int:
         rc = mod.main(argv)
         if seen["armed"] is None:
             C.refuse("the driver never ran its armed list check")
+    except BaseException as e:                                         # what ended this arm; run_f4.py reads it, see infra_f4.py
+        rec["ended_by"] = {"type": type(e).__name__, "text": str(e)[:600], "infra": I.cause_of(e, root), "attempt": os.environ.get("F4_ATTEMPT")}
+        raise
     finally:
         rec.update(rc=rc, ended=time.strftime("%F %T"), armed_list_checked=seen["armed"])
         C.verify_arms(reg)
