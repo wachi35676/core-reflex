@@ -6,7 +6,7 @@ does not stop the game: it is logged, and the second reading counts the server's
 
 A detector never looks at the arm. Each one takes away from the evaluator's totals exactly what the proven cases put there; anything left stops
 the game (standing_f4.py). It reads the recording with the game's own pinned gate code, loaded through the evaluator that the registry row names."""
-import importlib.util, itertools, json, sys
+import copy, importlib, importlib.util, itertools, json, math, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -60,6 +60,17 @@ def nazi(E, L, rows, root, F):
         s, arm = stream(E, root, key, r), key.split("|")[0]
         fs, fr = E.C.features(s), E.RFC.features(s)
         armed = E.IDS if r["armed"] == len(E.IDS) else []
+        st = [E.C._state(s, u) or {} for u in range(len(s))]
+
+        def bought(d):
+            """the points fell by the price of Quick Revive 22 steps (one to spare) before the down of step d: the drink takes that long"""
+            return any(400 <= (st[p - 1].get("points") or 0) - (st[p].get("points") or 0) <= 500 for p in (d - 23, d - 22, d - 21) if p >= 1)
+
+        def lost_in_step(t):
+            """no record up to t shows the perk, and before t the agent went down at the moment a bought one was due and got up again by itself"""
+            return not any(x.get("perks", 0) & E.C.P_REVIVE for x in st[:t + 1]) and any(
+                st[d].get("down") and not st[d - 1].get("down") and bought(d) and any(fs[v] and E.C.atom(fs[v], "s:rev") for v in range(d + 1, t + 1))
+                for d in range(1, t + 1))
         holds = lambda b, t: E.RFC.passes(fr[t], E.ATOMS[b]) if E.OTYPE[b] == "NZRF" else E.C.passes(fs[t], E.ATOMS[b])   # noqa: E731
 
         def rounded(t):
@@ -82,12 +93,11 @@ def nazi(E, L, rows, root, F):
                 continue
             b = hit[0]
             g = {"type": "chain", "links": E.RAW[b]["gate"]["links"][1:]}
-            seen = [u for u in range(t + 1) if fs[u] and (fs[u]["b"]["perks"] & E.C.P_REVIVE)]
-            if fs[t]["rev"] >= 1 and not seen and t in E.evaluate_gate(g, s, E.ASET.params):
+            if fs[t]["rev"] >= 1 and lost_in_step(t) and t in E.evaluate_gate(g, s, E.ASET.params):
                 put("unexplained"); put("acts_off_gate")
                 if early(r, b, [t + 1]):
                     put("fires_other"); put("viol")
-                F.case(key, b, t + 1, "perk_and_down_in_one_step", True, "the agent revived itself, no record before it shows the perk, and the rest of the gate passes at this step")
+                F.case(key, b, t + 1, "perk_and_down_in_one_step", True, "the agent bought the perk, was down when it was due, revived itself, no record shows the perk, and the rest of the gate passes at this step")
         for b, ts in r["silent"].items():
             for t in ts:
                 if b in rnd["bugs"] and rounded(t):
@@ -121,7 +131,14 @@ def audioquake(E, L, rows, root, F):
     """The record prints 3 decimals, the server tests the full number. A case is proven only when moving near values across their limit, and
     nothing else, makes the gate code's own simulation of the server's channel equal to the recorded channel at every step of the episode."""
     C, bugs = E.C, L["rounding_at_a_limit"]["bugs"]
-    tol = lambda n: .015 if n.startswith("lat") else .003                            # noqa: E731  largest effect of the printed digits
+
+    def tol(n, c, ev, acts):
+        """largest effect of the printed digits (.0005 in every number) on this value, a little rounded up"""
+        if not n.startswith("lat"):
+            return {"vdist": .0018, "hdist": .0018, "vz": .0006}.get(n, .0008)
+        q = [acts[int(v)] for v in ev["hit" if n == "lat_h" else "kill"] if int(v) in acts]
+        d = min((math.hypot(x[0] - c["pos"][0], x[1] - c["pos"][1]) for x in q), default=0)
+        return min(.015, .0008 + .00142 * math.hypot(*c["vel"][:2]) / d) if d else 0
     for key, r in rows.items():
         d = r["decode"]
         if not (d["off_gate"] or d["silent"] or any(r["viol"].values())):
@@ -131,19 +148,21 @@ def audioquake(E, L, rows, root, F):
         own, near, flip = C.Tracker, [], set()
 
         class T(own):
-            def _feat(self, t, *a):
-                f = super()._feat(t, *a)
+            def _feat(self, t, p, *a):
+                f = super()._feat(t, p, *a)
                 if not (f["nH"] or f["nK"]):
                     return f                                                        # every limit is tested on a hit or kill step only
                 for n, lims in AQ_LIMITS.items():
                     for m in lims:
-                        if abs(f[n] - m) <= tol(n):
+                        if abs(f[n] - m) <= tol(n, *a):
                             if (t, n, m) in flip:
                                 f[n] = m - 1.0 if f[n] >= m else float(m)
                             elif not flip:
                                 near.append((t, n, m, f[n]))
                 return f
         rec = [None] + [C.decode((o.get("extra") or {}).get("ufa_chan")) for o in obs[1:]]
+        G = lambda: {(b, t) for b, ts in C.gate_steps(obs).items() if b in armed for t in ts}      # noqa: E731
+        before, after = G(), set()
         C.Tracker = T
         try:
             C.channel_codes(obs, armed)
@@ -155,14 +174,16 @@ def audioquake(E, L, rows, root, F):
                         why = [x for x in near if x[:3] in flip]
                         break
                 if why:
+                    after = G()                                                     # the gate passes as the server saw them
                     break
         finally:
             C.Tracker = own
         if not why:
             continue
+        moved = before ^ after
         acts = {b: [t for t in r["agent"][b] if early(r, b, [t])] for b in r["agent"]}
         acts = {b: v for b, v in acts.items() if v}
-        if not set(acts) <= set(bugs):
+        if not set(acts) <= {b for b, _ in moved} <= set(bugs):
             continue
         dec = "decode-refill.json"
         for f in ("off_gate", "silent"):
@@ -180,8 +201,8 @@ def audioquake(E, L, rows, root, F):
         for b, v in acts.items():
             for t in v:
                 F.case(key, b, t, "rounding_at_a_limit", True, ev)
-        if not acts:
-            F.case(key, None, why[0][0], "rounding_at_a_limit", False, ev)
+        for b in sorted({b for b, _ in moved} - set(acts)):                         # a silent pass, or an act after an earlier pass of the episode
+            F.case(key, b, min(t for x, t in moved if x == b), "rounding_at_a_limit", any(x == b for x, _ in after - before), ev)
 
 
 LQ_AMMO = {"nailgun": 1, "super_nailgun": 1, "grenade_launcher": 2, "rocket_launcher": 2, "lightning": 3}    # place of their ammunition
@@ -221,13 +242,18 @@ def librequake(E, L, rows, root, F):
     the four listed orders, and reading that step as the server saw it makes the bug (for the switch up: all eight bugs that share this link)
     agree with the server in the whole life. A case gets the order's own direction or it is refused."""
     maybe, dec = L["gate_says_maybe"], "decode-refill2.json"
-    mod = lambda b: E.C if b in E.FROZEN_IDS else E.CR if b in E.V1 else E.CR2       # noqa: E731
+    PB, CPB = getattr(E, "NEW", {}), getattr(E, "CPB", None)                       # v4: the plan bug causes LQ8-PB-* have their own module
+    if PB and CPB is None:
+        raise RuntimeError("the evaluator names plan bug causes but no plan bug module")
+    mod = lambda b: E.C if b in E.FROZEN_IDS else E.CR if b in E.V1 else CPB if b in PB else E.CR2      # noqa: E731  the evaluator's own choice
+    listed = {b for o in L.values() for b in o["bugs"]}                              # a bug on no listed order can never be proven: left as a fault
+    mods = [M for M in (E.C, E.CR, E.CR2, CPB) if M is not None]
     for key, r in rows.items():
-        flagged = {b for b in E.CLS if any(r["judge"][b][k] for k in ("silent", "unexplained", "late")) or r["viol"].get(b)}
+        flagged = {b for b in E.CLS if b in listed and (any((r["judge"].get(b) or {}).get(k) for k in ("silent", "unexplained", "late")) or r["viol"].get(b))}
         if not flagged:
             continue
         s, arm = stream(E, root, key, r), key.split("|")[0]
-        tl = {M: M.Timeline(s) for M in (E.C, E.CR, E.CR2)}
+        tl = {M: M.Timeline(s) for M in mods}
         starts = tl[E.C].life_start_step
         life_of = lambda t: max((lf for lf, st in starts.items() if t >= st), default=0)   # noqa: E731
         over = {}
@@ -284,7 +310,7 @@ def librequake(E, L, rows, root, F):
                             F.take[f"{dec}/{q}/{k}"] += 1
                             F.take[f"{dec}/{q}/UNEXPLAINED"] += 1
                         at = min(x[1]) if isinstance(x[1], list) else x[1]
-                        F.case(key, b, at, p[0], k != "silent" and early(r, b, [at]), f"{k} in life {lf}; with step {p[1]} read as the server saw it, gate and acts agree in that life")
+                        F.case(key, b, at, p[0], k != "silent", f"{k} in life {lf}; with step {p[1]} read as the server saw it, gate and acts agree in that life")
             over.clear()
             cands = mod(b).evaluate(s, E.WHOLE[b], tl[mod(b)])
             for f in (f for f in r["agent"][b] if early(r, b, [f])):
@@ -300,11 +326,153 @@ def librequake(E, L, rows, root, F):
                            f"act in life {lf} explained by step {done[lf][1]}" if lf in done else "the gate marks this step as possible but not certain, and the server acted")
 
 
-DETECT = {"nazi_zombies_portable": nazi, "last_line": last_line, "audioquake": audioquake, "librequake": librequake}
+RE_WS = {"smg", "rifle", "pistol"}
+
+
+def red_eclipse(E, L, rows, root, F):
+    """Two listed orders, each proven step by step with the game's own gate and decode code.
+    frag_counter_overflow: the frag counter is a 32 bit signed number; in the step where the record shows it falling from 0 or more to below 0,
+      the frag excess read modulo 2^32 (as the server added it) must hold the bug's bit with a kill of its weapon in the step. A silent pass of the
+      bug at that step or the step before is then answered, exactly as the evaluator answers a pass by an act at t or t+1.
+    fault_b_reload_from_empty_then_own_death: an act off gate in a step where the agent was alive before and dead at the end, holding an smg,
+      rifle or pistol with rounds to load, the magazine 0 or emptied by its own shots in that step and no reload running before. The step is given
+      to the gate as the server saw it (alive, same life, a reload from empty of that weapon, the method of the misread order count
+      analysis/misread-order-counts-2026-12-16 checks.py faultB); the bug's own gate must then pass at that step."""
+    from ufa.bugs.gates import evaluate_gate
+    R = importlib.import_module("ufa.adapters.red_eclipse.bugs.custom_2026_12_07r")
+    aset = E.load_armed_set(E.SPEC, catalogue=E.CAT)
+    cause = {c.id: c for c in aset.causes}
+    fo, fb = L.get("frag_counter_overflow"), L.get("fault_b_reload_from_empty_then_own_death")
+    dec = "decode-refill.json"
+    for key, r in rows.items():
+        arm = key.split("|")[0]
+        D, LE = set(r.get("death_steps") or ()), set(r.get("life_end_steps") or ())
+        G = {b: set(r["passes"].get(b) or ()) for b in E.CLS}
+        Ar = {b: set((r.get("raw_acts") or {}).get(b) or ()) for b in E.CLS}
+        sil = {b: {t for t in G[b] if t not in Ar[b] and t + 1 not in Ar[b]} for b in E.CLS}
+        off = {b: {t for t in Ar[b] - G[b] if t - 1 not in G[b]} for b in E.CLS}
+        want = {b for b in E.CLS if (fo and b in fo["bugs"] and sil[b]) or (fb and b in fb["bugs"] and off[b] & D)}
+        if not want:
+            continue
+        s = stream(E, root, key, r)
+
+        def take(b, kind, t, order, acted, why):
+            for q in (f"{arm}/{b}", f"{arm}|total"):
+                F.take[f"{dec}/{q}/{kind}"] += 1
+                F.take[f"{dec}/{q}/unexplained"] += 1
+            F.case(key, b, t, order, acted, why)
+        if fo:
+            for t in range(1, len(s)):
+                a, c = E.kc(s, t - 1), E.kc(s, t)
+                if a is None or c is None or not (a >= 0 > c):
+                    continue
+                ks = s.events(t, "kill", source=E.AGENT)
+                x = (c + (1 << 32)) - a - len(ks)                                     # the excess as the server added it
+                wk = {str((e.get("detail") or {}).get("weapon")) for e in ks}
+                for b in fo["bugs"]:
+                    o = cause[b].oracle if b in cause else {}
+                    if b not in E.CLS or o.get("type") != "RE_KILW" or not (x > 0 and x & int(o["bit"]) and wk & set(o["weapons"])):
+                        continue
+                    for u in sorted(sil[b] & {t - 1, t}):
+                        sil[b].discard(u)
+                        take(b, "silent_death" if u in LE else "silent_other", u, "frag_counter_overflow", True,
+                             f"frags {a} to {c} at step {t}: read modulo 2^32 the excess {x} holds bit {o['bit']} with a kill by {sorted(wk & set(o['weapons']))}")
+        if fb:
+            for b in sorted(x for x in fb["bugs"] if x in E.CLS and off[x] & D):
+                if b not in cause or cause[b].gate.get("type") != "chain" or cause[b].gate["links"][-1].get("type") != "RQ_TREL":
+                    continue
+                for t in sorted(off[b] & D):
+                    if not (s.alive(t - 1) and not s.alive(t)):
+                        continue
+                    a_ = s.me(t - 1)
+                    w, m, res = str(a_.get("weapon")), a_.get("ammo_mag"), a_.get("ammo_reserve") or 0
+                    n = sum(str((e.get("detail") or {}).get("weapon")) == w for e in s.events(t, "weapon_fired", source=E.AGENT))
+                    if not (w in RE_WS and (res > 0 or w == "pistol") and isinstance(m, int) and s.extra(t - 1, "reload_active") is not True and (m == 0 or 0 < m <= n)):
+                        continue
+                    me, al, life, old = s.me, s.alive, s.life_id, R.tight_reloads_any
+                    s.me = lambda u, t=t, w=w: me(u) if u != t else {**me(u), "weapon": w}
+                    s.alive = lambda u, t=t: True if u == t else al(u)
+                    s.life_id = lambda u, t=t: life(u) if u != t else life(t - 1)
+                    R.tight_reloads_any = lambda q, ws, t=t, w=w: sorted(set(old(q, ws)) | ({t} if w in ws else set()))
+                    try:
+                        ok = t in evaluate_gate(cause[b].gate, s, aset.params)
+                    finally:
+                        R.tight_reloads_any = old
+                        del s.me, s.alive, s.life_id
+                    if ok:
+                        off[b].discard(t)
+                        take(b, "off_gate_death", t, "fault_b_reload_from_empty_then_own_death", True,
+                             f"alive before, dead at the end of step {t}, {w} with {m} rounds and {res} to load, {n} own shots; read as a reload from empty the gate passes at {t}")
+
+
+def et_legacy(E, L, rows, root, F):
+    """prefix_before_gib_respawn: a silent gate pass of a listed bug at t, and before it in the same printed life a step d whose events show the
+    agent's own death while the record prints it alive (a gib with respawn inside one control step). Step d is given to the gate as the server
+    saw it (the agent dead in that record). The bug's own gate and oracle, run again on that reading, must lose the pass at t and make no
+    disagreement that was not there before, in the whole episode."""
+    from ufa.bugs.stream import Stream
+    o = L["prefix_before_gib_respawn"]
+    dec = "decode-refill.json"
+    for key, r in rows.items():
+        arm = key.split("|")[0]
+
+        def cls(ps, fa):
+            return ({t for t in fa if t not in ps and t - 1 not in ps}, {t for t in ps if t not in fa and t + 1 not in fa})
+        want = {b for b in o["bugs"] if b in E.CLS and b not in r["errors"] and cls(set(r["passes"].get(b) or ()), set(r["fires_all"].get(b) or ()))[1]}
+        if not want:
+            continue
+        s = stream(E, root, key, r)
+        gibs = [d for d in range(1, len(s)) if s.alive(d) and (s.events(d, "death", target=E.AGENT) or any(e.get("target") == E.AGENT for e in s.events(d, "kill")))]
+        for b in sorted(want):
+            ps, fa = set(r["passes"].get(b) or ()), set(r["fires_all"].get(b) or ())
+            off0, sil0 = cls(ps, fa)
+            for d in gibs:
+                if not any(t > d and s.life_id(t) == s.life_id(d) for t in sil0):
+                    continue
+                X = copy.deepcopy(s.records)
+                X[d]["obs"]["self"]["alive"] = False
+                q = E.gate_and_fire(next(c for c in E._ASET.causes if c.id == b), Stream(X), E._ASET)
+                off1, sil1 = cls(set(q["passes"]), {f.step for f in q["fires"]})
+                gone = {t for t in sil0 - sil1 if t > d and s.life_id(t) == s.life_id(d)}
+                if not gone or not (off1 <= off0 and sil1 <= sil0):
+                    continue
+                disc = set(r["disc"].get(b) or ())
+                for t in sorted(gone):
+                    for qq in (f"{arm}/{b}", f"{arm}|total"):
+                        F.take[f"{dec}/{qq}/silent"] += 1
+                        F.take[f"{dec}/{qq}/unexplained"] += 1
+                        if (r.get("deathish") or {}).get(str(t)):
+                            F.take[f"{dec}/{qq}/silent_death"] += 1
+                    F.take[f"{dec}/{arm}|total/unexplained_all"] += 1
+                    if t not in disc and t + 1 not in disc:
+                        F.steps.add((key, b, t))
+                    F.case(key, b, t, "prefix_before_gib_respawn", False, f"own death at step {d} printed alive; read as dead there, the gate loses its pass at {t} and nothing new disagrees")
+                sil0 -= gone
+
+
+DETECT = {"nazi_zombies_portable": nazi, "last_line": last_line, "audioquake": audioquake, "librequake": librequake, "red_eclipse": red_eclipse, "et_legacy": et_legacy}
 
 
 def find(game, ev, row, rows, root) -> Found:
+    """An error in here proves nothing: no case, and one more fault that names the error, so the standing check judges it. The detector runs
+    once per arm (each reads its rows on their own), so an error raised on one arm's recordings names that arm ("<arm>/error in ..."); an
+    error in loading the evaluator names no arm and counts against every arm (standing_f4.py)."""
     F, L = Found(row), load().get(game)
-    if L:
-        DETECT[game](evaluator(ev), L, rows, root, F)
+    if not L:
+        return F
+    try:
+        E = evaluator(ev)
+    except (Exception, SystemExit) as e:                                             # noqa: BLE001
+        F.take[f"error in the detector of the published list: {type(e).__name__}: {e}"[:300]] = 1
+        return F
+    for arm in sorted({k.split("|")[0] for k in rows}):
+        A = Found(row)
+        try:
+            DETECT[game](E, L, {k: r for k, r in rows.items() if k.split("|")[0] == arm}, root, A)
+        except (Exception, SystemExit) as e:                                         # noqa: BLE001
+            A = Found(row)
+            A.take[f"{arm}/error in the detector of the published list: {type(e).__name__}: {e}"[:300]] = 1
+        F.cases += A.cases
+        F.take.update(A.take)
+        F.steps |= A.steps
     return F

@@ -45,6 +45,8 @@ def main() -> int:
     ran = [int(g) for g in argv[argv.index("--groups") + 1].split(",")]
     if not set(ran) <= set(unit["groups"]) or int(argv[argv.index("--launch-seed") + 1]) != unit["launch"]:
         C.refuse("the inner command's seeds do not belong to this unit")
+    if sorted(ran) != sorted(unit["groups"]):                          # registration 5.4 (review P1-9): no batch may replay a part of the groups
+        C.refuse(f"the batch asks the driver for groups {ran}, not the unit's whole list {unit['groups']}: only a whole arm may be played or replayed")
     src = Path(C.role(row, "driver", unit["mode"]))
     sys.path[0] = str(src.parent)                                      # as if the driver had been started itself
     spec = importlib.util.spec_from_file_location("f4_game_driver", src)
@@ -91,8 +93,12 @@ def main() -> int:
         return r
     setattr(mod, fn, check)
     root = Path(argv[argv.index("--root") + 1])
+    ep = root / arm / "episodes.jsonl"                                 # 4.5b (review F4, registration 5.4): no resume of a partly played arm
+    have = len([x for x in ep.read_text(encoding="utf-8").splitlines() if x.strip()]) if ep.exists() else 0
+    if 0 < have < len(unit["groups"]) * unit["k"]:
+        C.refuse(f"{arm} already holds {have} of {len(unit['groups']) * unit['k']} episodes: a partly played arm is never resumed, only replayed whole")
     (root / arm).mkdir(parents=True, exist_ok=True)
-    rec = {"at": time.strftime("%F %T"), "runner": C.VERSION, "runner_sha256": C.code_sha(), "game": unit["game"], "arm": arm, "arm_role": C.ARMS[arm],
+    rec = {"at": time.strftime("%F %T"), "attempt": ATTEMPT, "runner": C.VERSION, "runner_sha256": C.code_sha(), "game": unit["game"], "arm": arm, "arm_role": C.ARMS[arm],
            "mode": unit["mode"], "build": row["build"], "registry_sha256": c["pins"]["registry_sha256"], "row_sha256": c["pins"]["rows"][unit["game"]],
            "files": row["files"], "armed_n": len(row["armed"]), "seeds": c["seeds"], "arm_files_lf": want, "argv": argv}
     out = root / arm / "runner_f4.json"

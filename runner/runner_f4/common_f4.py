@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -22,7 +23,7 @@ VENDOR = HERE / "vendor"
 OUT = Path(r"D:\fps-slr\core-mix-2026-12-06\runner-f4-2026-12-16")
 PY = r"C:\Users\wasif\Documents\GitHub\thesis-env-eval\bridges\piqueserver\.venv\Scripts\python.exe"
 NOWIN = 0x08000000 if os.name == "nt" else 0
-VERSION = "runner-f4.4 2026-12-16 UNFROZEN"
+VERSION = "runner-f4.5b 2026-12-16"
 CODE = ("run_f4.py", "inner_f4.py", "common_f4.py", "evaluate_f4.py", "spare_eval_f4.py", "standing_f4.py", "listed_f4.py", "infra_f4.py", "arming_nz_f4.py")
 
 # arm -> role. The arm list of the full runs; `coach` and every other registered name are refused.
@@ -234,3 +235,40 @@ def free_gb() -> float:
     if not r.stdout.strip().isdigit():
         refuse("free commit could not be measured; a check that cannot measure does not pass")
     return int(r.stdout.strip()) / 2 ** 20
+
+
+CRASH_LINE = re.compile(r"\bg(\d+) e(\d+) attempt (\d+) crashed: (.*)$")
+GAVE_UP_LINE = re.compile(r"\bg(\d+) e(\d+): gave up after 3 attempts\s*$")
+
+
+def episode_retries(arm_dir: Path) -> dict:
+    """Registration 5.4, fifth cause (review F5): the drivers' own crash retries of one episode on the same seed, read from <arm>/run.log, where the
+    driver writes "g<G> e<K> attempt <n> crashed: <cause>" for each crash (n counts from 0) and "g<G> e<K>: gave up after 3 attempts".
+    retries: one row per crash line plus one row per give up (attempt None, cause "gave up after 3 attempts"); count: the crash lines.
+    The count must equal arm.json "relaunches" (the driver adds 1 per crash). check: "agrees", "no arm.json" (nothing to compare, recorded as such),
+    "no relaunches field in arm.json" (no crash line either), or "disagrees: ..." (the caller marks the arm incomplete). A cause is the rest of its line only (a cause that spans lines keeps its first)."""
+    arm_dir = Path(arm_dir)
+    rows, crashes, log = [], 0, arm_dir / "run.log"
+    if log.is_file():
+        for ln in log.read_text(encoding="utf-8", errors="replace").splitlines():
+            if m := CRASH_LINE.search(ln):
+                rows.append({"group": int(m[1]), "episode": int(m[2]), "attempt": int(m[3]), "cause": m[4][:300]})
+                crashes += 1
+            elif m := GAVE_UP_LINE.search(ln):
+                rows.append({"group": int(m[1]), "episode": int(m[2]), "attempt": None, "cause": "gave up after 3 attempts"})
+    aj = arm_dir / "arm.json"
+    rel = None
+    if aj.is_file():
+        try:
+            rel = json.loads(aj.read_text(encoding="utf-8")).get("relaunches")
+        except ValueError:
+            rel = "unreadable"
+    if not aj.is_file():
+        check = "no arm.json" if not crashes else f"disagrees: {crashes} crash lines in run.log, no arm.json"
+    elif rel is None and not crashes:
+        check = "no relaunches field in arm.json"
+    elif not isinstance(rel, int) or isinstance(rel, bool):
+        check = f"disagrees: arm.json relaunches is {rel!r}, run.log has {crashes} crash lines"
+    else:
+        check = "agrees" if rel == crashes else f"disagrees: arm.json relaunches {rel}, run.log has {crashes} crash lines"
+    return {"retries": rows, "count": crashes, "relaunches": rel, "check": check}

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-16; 4.5 2026-12-16: red_eclipse (2 orders) and et_legacy (1 order) added by H5, each with a detector in listed_f4.py",
  "source": "analysis/whole-evaluator-2026-12-16 (two independent readers of each game's gate and server code). librequake: its four orders word for word from analysis/plan-bugs-round-2026-12-16/librequake/listed-orders.json (plan amendment 8), and the answer \"maybe\" that the frozen gate itself gives",
  "rule": "frozen counting rule unchanged; a case on this list, proven in the recording by its detector, does not stop the game; any other disagreement does",
  "games": {
@@ -183,6 +183,90 @@
      "AQ8-RF-R01",
      "AQ8-RF-R02"
     ]
+   }
+  },
+  "red_eclipse": {
+   "frag_counter_overflow": {
+    "bugs": [
+     "RE-KIL-102",
+     "RE-KIL-182",
+     "RE-KIL-184",
+     "RE-KIL-211",
+     "RE-KIL-243",
+     "RE-KIL-349",
+     "RE-KIL-401",
+     "RE-KIL-403",
+     "RE-KIL-422",
+     "RE-KIL-425",
+     "RE-KIL-426",
+     "RE-KIL-448",
+     "RE-KIL-501",
+     "RE-KIL-503",
+     "RE-KIL-504",
+     "RE-KIL-505",
+     "RE-KIL-509",
+     "RE-KIL-513",
+     "RE-KIL-522",
+     "RE-KIL-523",
+     "RE-KIL-529",
+     "RE-KIL-545",
+     "RE-RF-RP01",
+     "RE-RF-RP02",
+     "RE-RF-RP03",
+     "RE-RF-RP04",
+     "RE-RF-RP05",
+     "RE-RF-RP06"
+    ],
+    "direction": "gate yes",
+    "plain": "Symptom side, not gate side. Each frag bug adds its bit to the 32 bit signed frag counter. The largest bits (RE-RF-RP04, 05, 06 add 2^27, 2^28, 2^29) push the counter past 2^31 at about the third such kill of a match, and it turns negative. The game DID act and the gate passes, but the frag check reads 'more than expected', not modulo 2^32, so in the step of the overflow every frag bug that acted is read as silent. To a per step check this looks like a gate pass with no act (gate yes); for the count it is a lost act, so the discovery can be missed if the bug acts in no other step.",
+    "kept": [
+     "RE-KIL-211",
+     "RE-KIL-504",
+     "RE-KIL-513",
+     "RE-RF-RP01",
+     "RE-RF-RP03",
+     "RE-RF-RP04",
+     "RE-RF-RP05"
+    ]
+   },
+   "fault_b_reload_from_empty_then_own_death": {
+    "bugs": [
+     "RE-AMM-161",
+     "RE-AMM-162",
+     "RE-AMM-165",
+     "RE-AMM-167",
+     "RE-AMM-444"
+    ],
+    "direction": "missed",
+    "plain": "The agent starts a reload from an empty magazine and dies inside the same control step. The game acts at the reload, the gate asks for a life at the step end and sees none. The normal symptom check also skips own death steps, so the act is hidden there too.",
+    "kept": [
+     "RE-AMM-161",
+     "RE-AMM-162",
+     "RE-AMM-165",
+     "RE-AMM-167"
+    ]
+   }
+  },
+  "et_legacy": {
+   "prefix_before_gib_respawn": {
+    "bugs": [
+     "ETM-RP-01",
+     "ETM-RP-02",
+     "ETM-RP-05",
+     "ETM-RP-06",
+     "ETM-RP-15",
+     "ETM-RP-19",
+     "ETM-RP-21",
+     "ETM-RP-23",
+     "ETM-RP-24",
+     "ETM-RP-25",
+     "ETL-RP-01",
+     "ETL-RP-02",
+     "ETL-RP-03"
+    ],
+    "direction": "gate yes",
+    "plain": "the agent reaches the RP prefix (more than 30 or 60 MP40 rounds in a life that spawned with an empty reserve, or more than 8 Luger rounds), dies by a gib and respawns inside one control step so it is never printed dead, then makes the RP final event in the new body. The gate's chain keeps the prefix pass from before the death, the server cleared its prefix at the death",
+    "kept": []
    }
   }
  }
