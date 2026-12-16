@@ -1,0 +1,48 @@
+{
+ "game": "openarena",
+ "mode": "armed",
+ "arms": [
+  "coach5l_v3",
+  "coach7_v3",
+  "reflex_v3",
+  "random",
+  "split_v3",
+  "noisesplit_v3",
+  "handover_v3",
+  "noisehandover_v3",
+  "handover8_v3",
+  "noisehandover8_v3"
+ ],
+ "groups": [
+  535670,
+  535671,
+  535672,
+  535673,
+  535674,
+  535675,
+  535676,
+  535677,
+  535678,
+  535679
+ ],
+ "k": 3,
+ "steps": 1000,
+ "launch_seed": 5356709,
+ "row_sha256": "2038e45c5d2d22258ad464ec1190f26775f301d442b8aa355d06cf32af7c28a9",
+ "arm_files_sha256": "33497584bf8d135bd31a6ed258bf97793bb31d80f4b9403d84328d64c9a54659",
+ "listed_sha256": "91883092bfa9549c29488cf7d360fa117c72ec2d683bacf55909ec43197b7dc8",
+ "runner_sha256": {
+  "run_f4.py": "3a996a581de409608dbf583890427d873f7c03a0321625bd4586509d693739c2",
+  "inner_f4.py": "769578879e13a1eeb9e0e32732f4443d8d9d60670ab7508b3be8442015964c0c",
+  "common_f4.py": "5bbe7d003911086861dcbecc658c55c11d7ec4a69a93e2319039bd10bca67811",
+  "evaluate_f4.py": "d7adb92fc81beacd0fdb46c6313e15a30ad65f9ba6738c21b9b1e6be1162b83d",
+  "spare_eval_f4.py": "7447b9b347b0ad826022508c828e63c16feac4b3ef4639f01b2a73bcdd116c43",
+  "standing_f4.py": "15e9915c726d770b9d9e466500e82f70e1b5ea039c4e3e5009222a8077916f07",
+  "listed_f4.py": "0f8585784bb207ca75883cff4a4993623d561d81625ffac97b8f0934d8963c86",
+  "infra_f4.py": "6bb25ef4b753df76979b9c27a860dbc67198ce9503f9e71ca12b5b891b4561e2",
+  "arming_nz_f4.py": "7fa93a6cc85a7d4f48f4eff9e9d7eb111a387ccbc418f47eac7b32f2008fa807"
+ },
+ "registration": "D:\\wt\\core-reflex\\REGISTRATION-FULL-RUNS-2026-12-17.md at commit FILL AT FREEZE, section 5.5; openarena, armed leg, groups 535670 to 535679, launch seed 5356709",
+ "ledger": "SEED-LEDGER-CORE.md, use record FILL AT FREEZE (the heading of the FULL RUNS use record appended before the first group)",
+ "status": "DRAFT"
+}

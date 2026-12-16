@@ -1,0 +1,977 @@
+{
+ "what": "lane plan of the full runs (helper H11); an estimate, nothing is played by it",
+ "at": "2026-12-16 21:59:35",
+ "lanes": 8,
+ "rule": "one job per game, armed leg then disarmed leg in the same lane, order of play of registration 2.1",
+ "source": "D:\\wt\\core-reflex\\pool-status\\arm-final.txt",
+ "machine_hours_total": 113.8,
+ "wall_clock_h": 17.38,
+ "wall_clock_h_first_chain_times": 19.61,
+ "wall_clock_h_pessimistic": 20.63,
+ "time_sources": "latest = the r45b replay chain of runner 4.5b (2026-12-16 21:16 on, up to 8 games) where it ended, else the first live check chain (16:00 to 20:15); the two chains differ 2 to 3 times for some games (cube 27.1 then 14.6 min)",
+ "wall_clock_h_armed_legs_only": 13.37,
+ "disk_gb_estimate": 12.0,
+ "games": [
+  {
+   "game": "nazi_zombies_portable",
+   "block": "A",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 11.2,
+   "unit_latest": "r45b (r45b chain) group 562630 ended 2026-12-16 21:54:51",
+   "unit_minutes_first_chain": 14.1,
+   "unit_minutes_max": 14.1,
+   "units_recorded": 4,
+   "armed_leg_h": 1.87,
+   "clean_leg_h": 0.56,
+   "game_h": 2.43,
+   "game_h_pessimistic": 3.05,
+   "dev_unit_gb": 0.018,
+   "full_gb_estimate": 0.24
+  },
+  {
+   "game": "world_of_padman",
+   "block": "A",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 36.4,
+   "unit_latest": "armed (first chain) group 560606 ended 2026-12-16 17:46:58",
+   "unit_minutes_first_chain": 36.4,
+   "unit_minutes_max": 36.4,
+   "units_recorded": 1,
+   "armed_leg_h": 6.07,
+   "clean_leg_h": 1.82,
+   "game_h": 7.89,
+   "game_h_pessimistic": 7.89,
+   "dev_unit_gb": 0.018,
+   "full_gb_estimate": 0.24
+  },
+  {
+   "game": "last_line",
+   "block": "A",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 22.9,
+   "unit_latest": "armed (first chain) group 562930 ended 2026-12-16 11:57:52",
+   "unit_minutes_first_chain": 22.9,
+   "unit_minutes_max": 22.9,
+   "units_recorded": 3,
+   "armed_leg_h": 3.82,
+   "clean_leg_h": 1.14,
+   "game_h": 4.96,
+   "game_h_pessimistic": 4.96,
+   "dev_unit_gb": 0.054,
+   "full_gb_estimate": 0.7
+  },
+  {
+   "game": "survive_the_night",
+   "block": "A",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 21.5,
+   "unit_latest": "armed (first chain) group 563006 ended 2026-12-16 17:10:31",
+   "unit_minutes_first_chain": 21.5,
+   "unit_minutes_max": 29.5,
+   "units_recorded": 2,
+   "armed_leg_h": 3.58,
+   "clean_leg_h": 1.07,
+   "game_h": 4.66,
+   "game_h_pessimistic": 6.39,
+   "dev_unit_gb": 0.25,
+   "full_gb_estimate": 3.26
+  },
+  {
+   "game": "dungeon_of_quake",
+   "block": "A",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 12.7,
+   "unit_latest": "r45b (r45b chain) group 563718 ended 2026-12-16 21:47:42",
+   "unit_minutes_first_chain": 40.6,
+   "unit_minutes_max": 51.1,
+   "units_recorded": 3,
+   "armed_leg_h": 2.12,
+   "clean_leg_h": 0.63,
+   "game_h": 2.75,
+   "game_h_pessimistic": 11.07,
+   "dev_unit_gb": 0.023,
+   "full_gb_estimate": 0.3
+  },
+  {
+   "game": "openfire",
+   "block": "A",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 11.5,
+   "unit_latest": "armed-replay1 (first chain) group 565706 ended 2026-12-16 19:24:32",
+   "unit_minutes_first_chain": 11.5,
+   "unit_minutes_max": 18.1,
+   "units_recorded": 4,
+   "armed_leg_h": 1.92,
+   "clean_leg_h": 0.57,
+   "game_h": 2.49,
+   "game_h_pessimistic": 3.92,
+   "dev_unit_gb": 0.009,
+   "full_gb_estimate": 0.12
+  },
+  {
+   "game": "xo_beta",
+   "block": "A",
+   "engine": null,
+   "arms": 9,
+   "unit_minutes_latest": 22.3,
+   "unit_latest": "armed (first chain) group 566430 ended 2026-12-16 11:53:14",
+   "unit_minutes_first_chain": 22.3,
+   "unit_minutes_max": 22.3,
+   "units_recorded": 3,
+   "armed_leg_h": 3.72,
+   "clean_leg_h": 1.11,
+   "game_h": 4.83,
+   "game_h_pessimistic": 4.83,
+   "dev_unit_gb": 0.018,
+   "full_gb_estimate": 0.24
+  },
+  {
+   "game": "librequake",
+   "block": "A",
+   "engine": "ironwail",
+   "arms": 10,
+   "unit_minutes_latest": 10.0,
+   "unit_latest": "r45b (r45b chain) group 562844 ended 2026-12-16 21:49:27",
+   "unit_minutes_first_chain": 26.1,
+   "unit_minutes_max": 26.1,
+   "units_recorded": 2,
+   "armed_leg_h": 1.67,
+   "clean_leg_h": 0.5,
+   "game_h": 2.17,
+   "game_h_pessimistic": 5.66,
+   "dev_unit_gb": 0.025,
+   "full_gb_estimate": 0.32
+  },
+  {
+   "game": "chaosesque_anthology",
+   "block": "A",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 11.1,
+   "unit_latest": "r45b (r45b chain) group 565006 ended 2026-12-16 21:34:58",
+   "unit_minutes_first_chain": 11.7,
+   "unit_minutes_max": 11.7,
+   "units_recorded": 2,
+   "armed_leg_h": 1.85,
+   "clean_leg_h": 0.55,
+   "game_h": 2.4,
+   "game_h_pessimistic": 2.53,
+   "dev_unit_gb": 0.022,
+   "full_gb_estimate": 0.28
+  },
+  {
+   "game": "cube_2_sauerbraten",
+   "block": "A",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 9.8,
+   "unit_latest": "r45b (r45b chain) group 560306 ended 2026-12-16 21:35:09",
+   "unit_minutes_first_chain": 13.0,
+   "unit_minutes_max": 13.0,
+   "units_recorded": 2,
+   "armed_leg_h": 1.63,
+   "clean_leg_h": 0.49,
+   "game_h": 2.12,
+   "game_h_pessimistic": 2.82,
+   "dev_unit_gb": 0.023,
+   "full_gb_estimate": 0.3
+  },
+  {
+   "game": "nquake",
+   "block": "A",
+   "engine": "mvdsv",
+   "arms": 10,
+   "unit_minutes_latest": 11.4,
+   "unit_latest": "r45b (r45b chain) group 564444 ended 2026-12-16 21:59:05",
+   "unit_minutes_first_chain": 9.7,
+   "unit_minutes_max": 11.4,
+   "units_recorded": 2,
+   "armed_leg_h": 1.9,
+   "clean_leg_h": 0.57,
+   "game_h": 2.47,
+   "game_h_pessimistic": 2.47,
+   "dev_unit_gb": 0.018,
+   "full_gb_estimate": 0.24
+  },
+  {
+   "game": "audioquake",
+   "block": "A",
+   "engine": "zquake",
+   "arms": 10,
+   "unit_minutes_latest": 7.4,
+   "unit_latest": "r45b (r45b chain) group 561606 ended 2026-12-16 21:23:23",
+   "unit_minutes_first_chain": 7.5,
+   "unit_minutes_max": 7.5,
+   "units_recorded": 2,
+   "armed_leg_h": 1.23,
+   "clean_leg_h": 0.37,
+   "game_h": 1.6,
+   "game_h_pessimistic": 1.62,
+   "dev_unit_gb": 0.018,
+   "full_gb_estimate": 0.23
+  },
+  {
+   "game": "ashworth_station",
+   "block": "A",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 7.9,
+   "unit_latest": "r45b (r45b chain) group 561306 ended 2026-12-16 21:23:54",
+   "unit_minutes_first_chain": 10.7,
+   "unit_minutes_max": 10.7,
+   "units_recorded": 2,
+   "armed_leg_h": 1.32,
+   "clean_leg_h": 0.4,
+   "game_h": 1.71,
+   "game_h_pessimistic": 2.32,
+   "dev_unit_gb": 0.025,
+   "full_gb_estimate": 0.32
+  },
+  {
+   "game": "warsow",
+   "block": "A",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 11.7,
+   "unit_latest": "armed (first chain) group 566306 ended 2026-12-16 18:23:42",
+   "unit_minutes_first_chain": 11.7,
+   "unit_minutes_max": 11.7,
+   "units_recorded": 1,
+   "armed_leg_h": 1.95,
+   "clean_leg_h": 0.58,
+   "game_h": 2.53,
+   "game_h_pessimistic": 2.53,
+   "dev_unit_gb": 0.017,
+   "full_gb_estimate": 0.22
+  },
+  {
+   "game": "astra_floor",
+   "block": "A",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 9.3,
+   "unit_latest": "r45b (r45b chain) group 561506 ended 2026-12-16 21:25:21",
+   "unit_minutes_first_chain": 13.4,
+   "unit_minutes_max": 13.4,
+   "units_recorded": 2,
+   "armed_leg_h": 1.55,
+   "clean_leg_h": 0.47,
+   "game_h": 2.02,
+   "game_h_pessimistic": 2.9,
+   "dev_unit_gb": 0.03,
+   "full_gb_estimate": 0.38
+  },
+  {
+   "game": "dead_signal_exclusion_zone",
+   "block": "A",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 8.8,
+   "unit_latest": "r45b (r45b chain) group 562544 ended 2026-12-16 21:39:11",
+   "unit_minutes_first_chain": 24.9,
+   "unit_minutes_max": 24.9,
+   "units_recorded": 2,
+   "armed_leg_h": 1.47,
+   "clean_leg_h": 0.44,
+   "game_h": 1.91,
+   "game_h_pessimistic": 5.39,
+   "dev_unit_gb": 0.037,
+   "full_gb_estimate": 0.48
+  },
+  {
+   "game": "inexor",
+   "block": "A",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 9.2,
+   "unit_latest": "r45b (r45b chain) group 565306 ended 2026-12-16 21:46:17",
+   "unit_minutes_first_chain": 8.6,
+   "unit_minutes_max": 9.2,
+   "units_recorded": 2,
+   "armed_leg_h": 1.53,
+   "clean_leg_h": 0.46,
+   "game_h": 1.99,
+   "game_h_pessimistic": 1.99,
+   "dev_unit_gb": 0.023,
+   "full_gb_estimate": 0.29
+  },
+  {
+   "game": "ballpoint_breach",
+   "block": "A",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 8.7,
+   "unit_latest": "r45b (r45b chain) group 561706 ended 2026-12-16 21:24:45",
+   "unit_minutes_first_chain": 8.1,
+   "unit_minutes_max": 8.7,
+   "units_recorded": 2,
+   "armed_leg_h": 1.45,
+   "clean_leg_h": 0.43,
+   "game_h": 1.89,
+   "game_h_pessimistic": 1.89,
+   "dev_unit_gb": 0.023,
+   "full_gb_estimate": 0.3
+  },
+  {
+   "game": "sandstorm_cla_go",
+   "block": "A",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 18.1,
+   "unit_latest": "armed (first chain) group 562706 ended 2026-12-16 17:00:07",
+   "unit_minutes_first_chain": 18.1,
+   "unit_minutes_max": 22.5,
+   "units_recorded": 2,
+   "armed_leg_h": 3.02,
+   "clean_leg_h": 0.91,
+   "game_h": 3.92,
+   "game_h_pessimistic": 4.88,
+   "dev_unit_gb": 0.0,
+   "full_gb_estimate": 0.0
+  },
+  {
+   "game": "nexuiz",
+   "block": "A",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 10.1,
+   "unit_latest": "r45b (r45b chain) group 565506 ended 2026-12-16 21:56:27",
+   "unit_minutes_first_chain": 9.6,
+   "unit_minutes_max": 10.1,
+   "units_recorded": 2,
+   "armed_leg_h": 1.68,
+   "clean_leg_h": 0.51,
+   "game_h": 2.19,
+   "game_h_pessimistic": 2.19,
+   "dev_unit_gb": 0.022,
+   "full_gb_estimate": 0.28
+  },
+  {
+   "game": "cube",
+   "block": "B",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 14.6,
+   "unit_latest": "r45b (r45b chain) group 560906 ended 2026-12-16 21:39:24",
+   "unit_minutes_first_chain": 27.1,
+   "unit_minutes_max": 27.1,
+   "units_recorded": 2,
+   "armed_leg_h": 2.43,
+   "clean_leg_h": 0.73,
+   "game_h": 3.16,
+   "game_h_pessimistic": 5.87,
+   "dev_unit_gb": 0.022,
+   "full_gb_estimate": 0.29
+  },
+  {
+   "game": "alien_arena",
+   "block": "B",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 14.4,
+   "unit_latest": "r45b (r45b chain) group None ended 2026-12-16 21:30:24",
+   "unit_minutes_first_chain": 24.2,
+   "unit_minutes_max": 24.2,
+   "units_recorded": 2,
+   "armed_leg_h": 2.4,
+   "clean_leg_h": 0.72,
+   "game_h": 3.12,
+   "game_h_pessimistic": 5.24,
+   "dev_unit_gb": 0.018,
+   "full_gb_estimate": 0.23
+  },
+  {
+   "game": "xonotic",
+   "block": "B",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 32.6,
+   "unit_latest": "armed (first chain) group 560806 ended 2026-12-16 18:54:33",
+   "unit_minutes_first_chain": 32.6,
+   "unit_minutes_max": 32.6,
+   "units_recorded": 1,
+   "armed_leg_h": 5.43,
+   "clean_leg_h": 1.63,
+   "game_h": 7.06,
+   "game_h_pessimistic": 7.06,
+   "dev_unit_gb": 0.019,
+   "full_gb_estimate": 0.24
+  },
+  {
+   "game": "openarena",
+   "block": "B",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 24.1,
+   "unit_latest": "armed (first chain) group 565606 ended 2026-12-16 18:47:01",
+   "unit_minutes_first_chain": 24.1,
+   "unit_minutes_max": 24.1,
+   "units_recorded": 1,
+   "armed_leg_h": 4.02,
+   "clean_leg_h": 1.21,
+   "game_h": 5.22,
+   "game_h_pessimistic": 5.22,
+   "dev_unit_gb": 0.015,
+   "full_gb_estimate": 0.2
+  },
+  {
+   "game": "rexuiz_nexuiz_classic",
+   "block": "B",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 23.7,
+   "unit_latest": "armed (first chain) group 565906 ended 2026-12-16 19:18:14",
+   "unit_minutes_first_chain": 23.7,
+   "unit_minutes_max": 23.7,
+   "units_recorded": 1,
+   "armed_leg_h": 3.95,
+   "clean_leg_h": 1.18,
+   "game_h": 5.13,
+   "game_h_pessimistic": 5.13,
+   "dev_unit_gb": 0.005,
+   "full_gb_estimate": 0.07
+  },
+  {
+   "game": "assaultcube",
+   "block": "B",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 9.4,
+   "unit_latest": "r45b (r45b chain) group 561430 ended 2026-12-16 21:28:07",
+   "unit_minutes_first_chain": 10.0,
+   "unit_minutes_max": 12.9,
+   "units_recorded": 4,
+   "armed_leg_h": 1.57,
+   "clean_leg_h": 0.47,
+   "game_h": 2.04,
+   "game_h_pessimistic": 2.8,
+   "dev_unit_gb": 0.016,
+   "full_gb_estimate": 0.21
+  },
+  {
+   "game": "red_eclipse",
+   "block": "B",
+   "engine": null,
+   "arms": 9,
+   "unit_minutes_latest": 18.6,
+   "unit_latest": "armed (first chain) group 560730 ended 2026-12-16 11:48:34",
+   "unit_minutes_first_chain": 18.6,
+   "unit_minutes_max": 20.3,
+   "units_recorded": 3,
+   "armed_leg_h": 3.1,
+   "clean_leg_h": 0.93,
+   "game_h": 4.03,
+   "game_h_pessimistic": 4.4,
+   "dev_unit_gb": 0.004,
+   "full_gb_estimate": 0.05
+  },
+  {
+   "game": "blue_nebula",
+   "block": "B",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 13.6,
+   "unit_latest": "r45b (r45b chain) group 562270 ended 2026-12-16 21:37:04",
+   "unit_minutes_first_chain": 13.6,
+   "unit_minutes_max": 13.6,
+   "units_recorded": 2,
+   "armed_leg_h": 2.27,
+   "clean_leg_h": 0.68,
+   "game_h": 2.95,
+   "game_h_pessimistic": 2.95,
+   "dev_unit_gb": 0.02,
+   "full_gb_estimate": 0.26
+  },
+  {
+   "game": "vortex_arena",
+   "block": "C",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 25.4,
+   "unit_latest": "armed (first chain) group 566206 ended 2026-12-16 19:39:37",
+   "unit_minutes_first_chain": 25.4,
+   "unit_minutes_max": 25.4,
+   "units_recorded": 1,
+   "armed_leg_h": 4.23,
+   "clean_leg_h": 1.27,
+   "game_h": 5.5,
+   "game_h_pessimistic": 5.5,
+   "dev_unit_gb": 0.021,
+   "full_gb_estimate": 0.27
+  },
+  {
+   "game": "et_legacy",
+   "block": "C",
+   "engine": "etlded",
+   "arms": 10,
+   "unit_minutes_latest": 8.4,
+   "unit_latest": "r45b (r45b chain) group 565106 ended 2026-12-16 21:43:36",
+   "unit_minutes_first_chain": 21.5,
+   "unit_minutes_max": 21.5,
+   "units_recorded": 2,
+   "armed_leg_h": 1.4,
+   "clean_leg_h": 0.42,
+   "game_h": 1.82,
+   "game_h_pessimistic": 4.66,
+   "dev_unit_gb": 0.017,
+   "full_gb_estimate": 0.22
+  },
+  {
+   "game": "unvanquished",
+   "block": "C",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 26.6,
+   "unit_latest": "armed (first chain) group 563606 ended 2026-12-16 19:13:40",
+   "unit_minutes_first_chain": 26.6,
+   "unit_minutes_max": 26.6,
+   "units_recorded": 1,
+   "armed_leg_h": 4.43,
+   "clean_leg_h": 1.33,
+   "game_h": 5.76,
+   "game_h_pessimistic": 5.76,
+   "dev_unit_gb": 0.022,
+   "full_gb_estimate": 0.28
+  },
+  {
+   "game": "theasis",
+   "block": "C",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 26.9,
+   "unit_latest": "armed (first chain) group 564506 ended 2026-12-16 19:13:03",
+   "unit_minutes_first_chain": 26.9,
+   "unit_minutes_max": 26.9,
+   "units_recorded": 1,
+   "armed_leg_h": 4.48,
+   "clean_leg_h": 1.34,
+   "game_h": 5.83,
+   "game_h_pessimistic": 5.83,
+   "dev_unit_gb": 0.046,
+   "full_gb_estimate": 0.6
+  },
+  {
+   "game": "irr_chung",
+   "block": "C",
+   "engine": null,
+   "arms": 10,
+   "unit_minutes_latest": 14.7,
+   "unit_latest": "r45b (r45b chain) group 565406 ended 2026-12-16 21:53:56",
+   "unit_minutes_first_chain": 24.9,
+   "unit_minutes_max": 24.9,
+   "units_recorded": 2,
+   "armed_leg_h": 2.45,
+   "clean_leg_h": 0.73,
+   "game_h": 3.19,
+   "game_h_pessimistic": 5.39,
+   "dev_unit_gb": 0.028,
+   "full_gb_estimate": 0.36
+  }
+ ],
+ "schedule": [
+  {
+   "game": "nazi_zombies_portable",
+   "lane": 1,
+   "start_h": 0.0,
+   "end_h": 2.43
+  },
+  {
+   "game": "world_of_padman",
+   "lane": 2,
+   "start_h": 0.0,
+   "end_h": 7.89
+  },
+  {
+   "game": "last_line",
+   "lane": 3,
+   "start_h": 0.0,
+   "end_h": 4.96
+  },
+  {
+   "game": "survive_the_night",
+   "lane": 4,
+   "start_h": 0.0,
+   "end_h": 4.66
+  },
+  {
+   "game": "dungeon_of_quake",
+   "lane": 5,
+   "start_h": 0.0,
+   "end_h": 2.75
+  },
+  {
+   "game": "openfire",
+   "lane": 6,
+   "start_h": 0.0,
+   "end_h": 2.49
+  },
+  {
+   "game": "xo_beta",
+   "lane": 7,
+   "start_h": 0.0,
+   "end_h": 4.83
+  },
+  {
+   "game": "librequake",
+   "lane": 8,
+   "start_h": 0.0,
+   "end_h": 2.17
+  },
+  {
+   "game": "chaosesque_anthology",
+   "lane": 8,
+   "start_h": 2.17,
+   "end_h": 4.57
+  },
+  {
+   "game": "cube_2_sauerbraten",
+   "lane": 1,
+   "start_h": 2.43,
+   "end_h": 4.55
+  },
+  {
+   "game": "nquake",
+   "lane": 6,
+   "start_h": 2.49,
+   "end_h": 4.96
+  },
+  {
+   "game": "audioquake",
+   "lane": 5,
+   "start_h": 2.75,
+   "end_h": 4.36
+  },
+  {
+   "game": "ashworth_station",
+   "lane": 5,
+   "start_h": 4.36,
+   "end_h": 6.07
+  },
+  {
+   "game": "warsow",
+   "lane": 1,
+   "start_h": 4.55,
+   "end_h": 7.08
+  },
+  {
+   "game": "astra_floor",
+   "lane": 8,
+   "start_h": 4.57,
+   "end_h": 6.59
+  },
+  {
+   "game": "dead_signal_exclusion_zone",
+   "lane": 4,
+   "start_h": 4.66,
+   "end_h": 6.56
+  },
+  {
+   "game": "inexor",
+   "lane": 7,
+   "start_h": 4.83,
+   "end_h": 6.83
+  },
+  {
+   "game": "ballpoint_breach",
+   "lane": 3,
+   "start_h": 4.96,
+   "end_h": 6.85
+  },
+  {
+   "game": "sandstorm_cla_go",
+   "lane": 6,
+   "start_h": 4.96,
+   "end_h": 8.88
+  },
+  {
+   "game": "nexuiz",
+   "lane": 5,
+   "start_h": 6.07,
+   "end_h": 8.25
+  },
+  {
+   "game": "cube",
+   "lane": 4,
+   "start_h": 6.56,
+   "end_h": 9.73
+  },
+  {
+   "game": "alien_arena",
+   "lane": 8,
+   "start_h": 6.59,
+   "end_h": 9.71
+  },
+  {
+   "game": "xonotic",
+   "lane": 7,
+   "start_h": 6.83,
+   "end_h": 13.89
+  },
+  {
+   "game": "openarena",
+   "lane": 3,
+   "start_h": 6.85,
+   "end_h": 12.07
+  },
+  {
+   "game": "rexuiz_nexuiz_classic",
+   "lane": 1,
+   "start_h": 7.08,
+   "end_h": 12.22
+  },
+  {
+   "game": "assaultcube",
+   "lane": 2,
+   "start_h": 7.89,
+   "end_h": 9.92
+  },
+  {
+   "game": "red_eclipse",
+   "lane": 5,
+   "start_h": 8.25,
+   "end_h": 12.28
+  },
+  {
+   "game": "blue_nebula",
+   "lane": 6,
+   "start_h": 8.88,
+   "end_h": 11.83
+  },
+  {
+   "game": "vortex_arena",
+   "lane": 8,
+   "start_h": 9.71,
+   "end_h": 15.21
+  },
+  {
+   "game": "et_legacy",
+   "lane": 4,
+   "start_h": 9.73,
+   "end_h": 11.55
+  },
+  {
+   "game": "unvanquished",
+   "lane": 2,
+   "start_h": 9.92,
+   "end_h": 15.69
+  },
+  {
+   "game": "theasis",
+   "lane": 4,
+   "start_h": 11.55,
+   "end_h": 17.38
+  },
+  {
+   "game": "irr_chung",
+   "lane": 6,
+   "start_h": 11.83,
+   "end_h": 15.01
+  }
+ ],
+ "schedule_pessimistic": [
+  {
+   "game": "nazi_zombies_portable",
+   "lane": 1,
+   "start_h": 0.0,
+   "end_h": 3.05
+  },
+  {
+   "game": "world_of_padman",
+   "lane": 2,
+   "start_h": 0.0,
+   "end_h": 7.89
+  },
+  {
+   "game": "last_line",
+   "lane": 3,
+   "start_h": 0.0,
+   "end_h": 4.96
+  },
+  {
+   "game": "survive_the_night",
+   "lane": 4,
+   "start_h": 0.0,
+   "end_h": 6.39
+  },
+  {
+   "game": "dungeon_of_quake",
+   "lane": 5,
+   "start_h": 0.0,
+   "end_h": 11.07
+  },
+  {
+   "game": "openfire",
+   "lane": 6,
+   "start_h": 0.0,
+   "end_h": 3.92
+  },
+  {
+   "game": "xo_beta",
+   "lane": 7,
+   "start_h": 0.0,
+   "end_h": 4.83
+  },
+  {
+   "game": "librequake",
+   "lane": 8,
+   "start_h": 0.0,
+   "end_h": 5.66
+  },
+  {
+   "game": "chaosesque_anthology",
+   "lane": 1,
+   "start_h": 3.05,
+   "end_h": 5.59
+  },
+  {
+   "game": "cube_2_sauerbraten",
+   "lane": 6,
+   "start_h": 3.92,
+   "end_h": 6.74
+  },
+  {
+   "game": "nquake",
+   "lane": 7,
+   "start_h": 4.83,
+   "end_h": 7.3
+  },
+  {
+   "game": "audioquake",
+   "lane": 3,
+   "start_h": 4.96,
+   "end_h": 6.59
+  },
+  {
+   "game": "ashworth_station",
+   "lane": 1,
+   "start_h": 5.59,
+   "end_h": 7.91
+  },
+  {
+   "game": "warsow",
+   "lane": 8,
+   "start_h": 5.66,
+   "end_h": 8.19
+  },
+  {
+   "game": "astra_floor",
+   "lane": 4,
+   "start_h": 6.39,
+   "end_h": 9.29
+  },
+  {
+   "game": "dead_signal_exclusion_zone",
+   "lane": 3,
+   "start_h": 6.59,
+   "end_h": 11.98
+  },
+  {
+   "game": "inexor",
+   "lane": 6,
+   "start_h": 6.74,
+   "end_h": 8.73
+  },
+  {
+   "game": "ballpoint_breach",
+   "lane": 7,
+   "start_h": 7.3,
+   "end_h": 9.19
+  },
+  {
+   "game": "sandstorm_cla_go",
+   "lane": 2,
+   "start_h": 7.89,
+   "end_h": 12.76
+  },
+  {
+   "game": "nexuiz",
+   "lane": 1,
+   "start_h": 7.91,
+   "end_h": 10.1
+  },
+  {
+   "game": "cube",
+   "lane": 8,
+   "start_h": 8.19,
+   "end_h": 14.06
+  },
+  {
+   "game": "alien_arena",
+   "lane": 6,
+   "start_h": 8.73,
+   "end_h": 13.97
+  },
+  {
+   "game": "xonotic",
+   "lane": 7,
+   "start_h": 9.19,
+   "end_h": 16.25
+  },
+  {
+   "game": "openarena",
+   "lane": 4,
+   "start_h": 9.29,
+   "end_h": 14.52
+  },
+  {
+   "game": "rexuiz_nexuiz_classic",
+   "lane": 1,
+   "start_h": 10.1,
+   "end_h": 15.23
+  },
+  {
+   "game": "assaultcube",
+   "lane": 5,
+   "start_h": 11.07,
+   "end_h": 13.87
+  },
+  {
+   "game": "red_eclipse",
+   "lane": 3,
+   "start_h": 11.98,
+   "end_h": 16.38
+  },
+  {
+   "game": "blue_nebula",
+   "lane": 2,
+   "start_h": 12.76,
+   "end_h": 15.71
+  },
+  {
+   "game": "vortex_arena",
+   "lane": 5,
+   "start_h": 13.87,
+   "end_h": 19.37
+  },
+  {
+   "game": "et_legacy",
+   "lane": 6,
+   "start_h": 13.97,
+   "end_h": 18.63
+  },
+  {
+   "game": "unvanquished",
+   "lane": 8,
+   "start_h": 14.06,
+   "end_h": 19.82
+  },
+  {
+   "game": "theasis",
+   "lane": 4,
+   "start_h": 14.52,
+   "end_h": 20.35
+  },
+  {
+   "game": "irr_chung",
+   "lane": 1,
+   "start_h": 15.23,
+   "end_h": 20.63
+  }
+ ]
+}
