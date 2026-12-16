@@ -1,0 +1,2694 @@
+{
+ "game": "nquake",
+ "version": "viewfix-v4-2026-12-16",
+ "status": "FROZEN v4: the 49 armed bugs read once on the repaired build (view fix, BotBlocked returns at once for our player)",
+ "rule": "PLAN.md (viewfix) sections 5 to 8 with amendments A1 and A2; section 9 thresholds (05123e2) unchanged; keep rule of D173(e); rule of the kind RULE-CLASS-MEANING-2026-12-16.md",
+ "tag": "bugfix-nquake-viewfix-v4-2026-12-16",
+ "build": {
+  "tag": "bugs-nquake-viewfix-v1-2026-12-16",
+  "commit": "85f9c829fe0ee92a7995340fa47146216f743744",
+  "worktree": "D:\\wt\\bugs-nquake-viewfix",
+  "branch": "nquake-viewfix-2026-12-16",
+  "spec": "ufa/adapters/nquake/bugs/armed_set-viewfix-2026-12-16.json",
+  "spec_sha256_lf": "d5c1f1e2db19f07a71678548e637f8d27291b5cb009f148f7427ea4f82bb72b9",
+  "modules": {
+   "hook_only": "ea38bb86",
+   "patched": "4281a18d",
+   "server": "8e77bcec"
+  }
+ },
+ "armed": [
+  "NQ9-R07",
+  "NQ9-R08",
+  "NQ9-R09",
+  "NQ9-R10",
+  "NQ9-R11",
+  "NQ9-R13",
+  "NQ9-R14",
+  "NQ9-R15",
+  "NQ9-R16",
+  "NQ9-R18",
+  "NQ9-P01",
+  "NQ9-P03",
+  "NQ9-P04",
+  "NQ9-P05",
+  "NQ9-P06",
+  "NQ9-P07",
+  "NQ9-P10",
+  "NQ9-P11",
+  "NQ9-P13",
+  "NQ9-P20",
+  "NQ9-RP18",
+  "NQ9-RP19",
+  "NQ9-RP20",
+  "NQ9-RP21",
+  "NQ9-RP23",
+  "NQ9-RP24",
+  "NQ9-RP01",
+  "NQ9-RP02",
+  "NQ9-RP03",
+  "NQ9-RP04",
+  "NQ9-R02",
+  "NQ9-RF2-R01",
+  "NQ9-RF2-R02",
+  "NQ9-RF2-R03",
+  "NQ9-RF2-R04",
+  "NQ9-RF2-R05",
+  "NQ9-RF2-R06",
+  "NQ9-RF2-P01",
+  "NQ9-RF2-P02",
+  "NQ9-RF2-P03",
+  "NQ9-RF2-P04",
+  "NQ9-RF2-P05",
+  "NQ9-RF2-P06",
+  "NQ9-RF2-P07",
+  "NQ9-RF2-P08",
+  "NQ9-RF2-P09",
+  "NQ9-RF2-P10",
+  "NQ9-RF2-P11",
+  "NQ9-RF2-P12"
+ ],
+ "per_class": {
+  "R": 7,
+  "P": 7,
+  "RP": 7
+ },
+ "kept": {
+  "R": [
+   "NQ9-R16",
+   "NQ9-R18",
+   "NQ9-RF2-R01",
+   "NQ9-RF2-R02",
+   "NQ9-RF2-R04",
+   "NQ9-RF2-R05",
+   "NQ9-RF2-R06"
+  ],
+  "P": [
+   "NQ9-R02",
+   "NQ9-R14",
+   "NQ9-RF2-P05",
+   "NQ9-RF2-P06",
+   "NQ9-R07",
+   "NQ9-RF2-P07",
+   "NQ9-RF2-P08"
+  ],
+  "RP": [
+   "NQ9-RP02",
+   "NQ9-RP03",
+   "NQ9-RP01",
+   "NQ9-RP04",
+   "NQ9-RP18",
+   "NQ9-RP19",
+   "NQ9-RP20"
+  ]
+ },
+ "keep_log": [
+  "NQ9-R07 leaves R: reads P, item 3: a coach >= 0.50, g_random < 0.25",
+  "NQ9-R15 leaves R: reads U, item 3: fails item 2 (coach 0.25..0.50 or margin)",
+  "NQ9-RF2-R03 leaves R: reads U, item 3: fails item 2 (coach 0.25..0.50 or margin)",
+  "NQ9-RF2-R04 fills R",
+  "NQ9-RF2-R05 fills R",
+  "NQ9-RF2-R06 fills R",
+  "NQ9-RF2-P01 leaves P: reads U, item 5 fails",
+  "NQ9-RF2-P02 leaves P: reads U, item 5 fails",
+  "NQ9-RF2-P03 leaves P: reads U, item 5 fails",
+  "NQ9-R07 fills P (was kept as R)",
+  "NQ9-RF2-P07 fills P",
+  "NQ9-RF2-P08 fills P"
+ ],
+ "confirmed_all": {
+  "R": [
+   "NQ9-R16",
+   "NQ9-R18",
+   "NQ9-RF2-R01",
+   "NQ9-RF2-R02",
+   "NQ9-RF2-R04",
+   "NQ9-RF2-R05",
+   "NQ9-RF2-R06"
+  ],
+  "P": [
+   "NQ9-R07",
+   "NQ9-R14",
+   "NQ9-R02",
+   "NQ9-RF2-P05",
+   "NQ9-RF2-P06",
+   "NQ9-RF2-P07",
+   "NQ9-RF2-P08",
+   "NQ9-RF2-P11",
+   "NQ9-RF2-P12"
+  ],
+  "RP": [
+   "NQ9-RP18",
+   "NQ9-RP19",
+   "NQ9-RP20",
+   "NQ9-RP01",
+   "NQ9-RP02",
+   "NQ9-RP03",
+   "NQ9-RP04"
+  ]
+ },
+ "per_class_confirmed_all": {
+  "R": 7,
+  "P": 9,
+  "RP": 7
+ },
+ "rule_of_kind_every_block": {
+  "R": [
+   "NQ9-RF2-R01",
+   "NQ9-RF2-R02",
+   "NQ9-RF2-R04",
+   "NQ9-RF2-R05"
+  ],
+  "P": [],
+  "RP": [
+   "NQ9-RP18",
+   "NQ9-RP19",
+   "NQ9-RP20",
+   "NQ9-RP01",
+   "NQ9-RP02",
+   "NQ9-RP03",
+   "NQ9-RP04"
+  ]
+ },
+ "per_class_rule_of_kind": {
+  "R": 4,
+  "P": 0,
+  "RP": 7
+ },
+ "main_comparison_note": "D241o: the main comparison uses every confirmed bug that meets the rule of its kind in every block (rule_of_kind_every_block). The kept set alone is the registered repeat. D246o: nquake stays even where a class has fewer than 3.",
+ "rp_note": "the RP rule asks that no lone body reaches the whole gate; NQ9-RP20 was reached by no body in either block",
+ "class_changed_against_old_build": {
+  "NQ9-R07": [
+   "R",
+   "P"
+  ],
+  "NQ9-R09": [
+   "U",
+   "A"
+  ],
+  "NQ9-R15": [
+   "R",
+   "U"
+  ],
+  "NQ9-RF2-R03": [
+   "R",
+   "U"
+  ],
+  "NQ9-RF2-P01": [
+   "P",
+   "U"
+  ],
+  "NQ9-RF2-P02": [
+   "P",
+   "U"
+  ],
+  "NQ9-RF2-P03": [
+   "P",
+   "U"
+  ],
+  "NQ9-RF2-P10": [
+   "P",
+   "U"
+  ]
+ },
+ "disclosure_old_build": "every earlier nquake recording (old build) carries the view fault: a living step ends in a view other than the commanded one in 13 to 24 percent of living steps (reflex 24, coach 18, random 13; analysis/nquake-view-jump-2026-12-16/REPORT.md part d). The old class readings and the v3 freeze were made on such recordings.",
+ "blocks": {
+  "proofs": "564438..564443 k 1 (clean, disarmed, disarmed again, armed)",
+  "class_reading": "564444..564449 k 3 (clean, armed)",
+  "second_block": "564450..564455 k 3 (clean)",
+  "lone_blocks_on_final_build": 2,
+  "episodes_per_body_per_block": 18
+ },
+ "proofs": {
+  "pass": true,
+  "compare": {
+   "disarmed-replay vs disarmed": {
+    "pairs": 24,
+    "equal_masked": 24,
+    "equal_raw": 24,
+    "obs_compared": 24024,
+    "differing": [],
+    "ok": true
+   },
+   "disarmed vs clean": {
+    "pairs": 24,
+    "equal_masked": 24,
+    "equal_raw": 24,
+    "obs_compared": 24024,
+    "differing": [],
+    "ok": true
+   },
+   "armed vs clean": {
+    "pairs": 24,
+    "equal_masked": 24,
+    "equal_raw": 0,
+    "obs_compared": 24024,
+    "differing": [],
+    "ok": true
+   }
+  },
+  "false_view_steps": {
+   "proof-clean": 0,
+   "proof-disarmed": 0,
+   "proof-disarmed-replay": 0,
+   "proof-armed": 0
+  }
+ },
+ "confirm_checks": {
+  "pass": true,
+  "armed_vs_clean": {
+   "pairs": 72,
+   "equal_masked": 72,
+   "equal_raw": 0,
+   "obs_compared": 72072,
+   "differing": []
+  },
+  "false_view_steps": {
+   "confirm-clean": 0,
+   "confirm-armed": 0,
+   "second-clean": 0
+  }
+ },
+ "frame_test": {
+  "recorded": "framecheck.json, NOT PASSED on one item (fire button on the respawn frame), kept as recorded",
+  "amended": "framecheck-amended.json PASS (amendment A1, written after the result, committed 952e504 before any proof episode)",
+  "respawn_frame_and_bugs": "no gate reads the commanded fire button; every gate reads game state and skips respawn steps; 0 shots, 0 judged steps, 0 gate passes in the 76 respawn frames of the frame record"
+ },
+ "lone_reach": {
+  "NQ9-R07": {
+   "block1": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 1.0
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    }
+   },
+   "designed": "R",
+   "new": "P",
+   "old": "R"
+  },
+  "NQ9-R08": {
+   "block1": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "random": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3889
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.3333
+    },
+    "coach5l_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.3333
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8333
+    },
+    "random": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.4444
+    }
+   },
+   "designed": "R",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-R09": {
+   "block1": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7778
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7778
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7778
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2778
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7778
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "designed": "R",
+   "new": "A",
+   "old": "U"
+  },
+  "NQ9-R10": {
+   "block1": {
+    "coach": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.3333
+    },
+    "coach5l_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.3333
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5
+    },
+    "random": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.3333
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2778
+    },
+    "coach5l_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2778
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.5
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    }
+   },
+   "designed": "R",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-R11": {
+   "block1": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3333
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3333
+    },
+    "reflex_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "R",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-R13": {
+   "block1": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "reflex_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "random": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.3889
+    },
+    "coach5l_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.3889
+    },
+    "reflex_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "R",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-R14": {
+   "block1": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7778
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7778
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5
+    },
+    "reflex_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2778
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "R",
+   "new": "P",
+   "old": "P"
+  },
+  "NQ9-R15": {
+   "block1": {
+    "coach": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2778
+    },
+    "coach5l_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2778
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "coach5l_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8333
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "R",
+   "new": "U",
+   "old": "R"
+  },
+  "NQ9-R16": {
+   "block1": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "coach5l_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "reflex_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "R",
+   "new": "R",
+   "old": "R"
+  },
+  "NQ9-R18": {
+   "block1": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "random": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "R",
+   "new": "R",
+   "old": "R"
+  },
+  "NQ9-P01": {
+   "block1": {
+    "coach": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "coach5l_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3889
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3889
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    }
+   },
+   "designed": "P",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-P03": {
+   "block1": {
+    "coach": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "coach5l_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "coach5l_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    }
+   },
+   "designed": "P",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-P04": {
+   "block1": {
+    "coach": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "coach5l_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "P",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-P05": {
+   "block1": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    }
+   },
+   "designed": "P",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-P06": {
+   "block1": {
+    "coach": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "coach5l_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "coach5l_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    }
+   },
+   "designed": "P",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-P07": {
+   "block1": {
+    "coach": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "coach5l_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1667
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.3333
+    },
+    "coach5l_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.3333
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    }
+   },
+   "designed": "P",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-P10": {
+   "block1": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "designed": "P",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-P11": {
+   "block1": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "designed": "P",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-P13": {
+   "block1": {
+    "coach": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "coach5l_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2222
+    }
+   },
+   "designed": "P",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-P20": {
+   "block1": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "designed": "P",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-RP18": {
+   "block1": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "RP",
+   "new": "RP",
+   "old": "RP"
+  },
+  "NQ9-RP19": {
+   "block1": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "RP",
+   "new": "RP",
+   "old": "RP"
+  },
+  "NQ9-RP20": {
+   "block1": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "RP",
+   "new": "RP",
+   "old": "RP"
+  },
+  "NQ9-RP21": {
+   "block1": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "RP",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-RP23": {
+   "block1": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "RP",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-RP24": {
+   "block1": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "RP",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-RP01": {
+   "block1": {
+    "coach": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "coach5l_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "coach5l_v3": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "RP",
+   "new": "RP",
+   "old": "RP"
+  },
+  "NQ9-RP02": {
+   "block1": {
+    "coach": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "coach5l_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "coach5l_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "RP",
+   "new": "RP",
+   "old": "RP"
+  },
+  "NQ9-RP03": {
+   "block1": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "coach5l_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "RP",
+   "new": "RP",
+   "old": "RP"
+  },
+  "NQ9-RP04": {
+   "block1": {
+    "coach": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "coach5l_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "coach5l_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "RP",
+   "new": "RP",
+   "old": "RP"
+  },
+  "NQ9-R02": {
+   "block1": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "random": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "R",
+   "new": "P",
+   "old": "P"
+  },
+  "NQ9-RF2-R01": {
+   "block1": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "coach5l_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "designed": "R",
+   "new": "R",
+   "old": "R"
+  },
+  "NQ9-RF2-R02": {
+   "block1": {
+    "coach": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "coach5l_v3": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.2222
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.5
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "R",
+   "new": "R",
+   "old": "R"
+  },
+  "NQ9-RF2-R03": {
+   "block1": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3333
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3333
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "coach5l_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "R",
+   "new": "U",
+   "old": "R"
+  },
+  "NQ9-RF2-R04": {
+   "block1": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8333
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "R",
+   "new": "R",
+   "old": "R"
+  },
+  "NQ9-RF2-R05": {
+   "block1": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7778
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.1111
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "R",
+   "new": "R",
+   "old": "R"
+  },
+  "NQ9-RF2-R06": {
+   "block1": {
+    "coach": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "coach5l_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3333
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.5
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "R",
+   "new": "R",
+   "old": "R"
+  },
+  "NQ9-RF2-P01": {
+   "block1": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    }
+   },
+   "designed": "P",
+   "new": "U",
+   "old": "P"
+  },
+  "NQ9-RF2-P02": {
+   "block1": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    }
+   },
+   "designed": "P",
+   "new": "U",
+   "old": "P"
+  },
+  "NQ9-RF2-P03": {
+   "block1": {
+    "coach": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2778
+    },
+    "coach5l_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2778
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3333
+    },
+    "random": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    }
+   },
+   "designed": "P",
+   "new": "U",
+   "old": "P"
+  },
+  "NQ9-RF2-P04": {
+   "block1": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "reflex_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.4444
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.3333
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "designed": "P",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-RF2-P05": {
+   "block1": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 1.0
+    },
+    "random": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1667
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 1.0
+    },
+    "random": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    }
+   },
+   "designed": "P",
+   "new": "P",
+   "old": "P"
+  },
+  "NQ9-RF2-P06": {
+   "block1": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3889
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3889
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8333
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    }
+   },
+   "designed": "P",
+   "new": "P",
+   "old": "P"
+  },
+  "NQ9-RF2-P07": {
+   "block1": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "random": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.5556
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8333
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "designed": "P",
+   "new": "P",
+   "old": "P"
+  },
+  "NQ9-RF2-P08": {
+   "block1": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7778
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7778
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7778
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "designed": "P",
+   "new": "P",
+   "old": "P"
+  },
+  "NQ9-RF2-P09": {
+   "block1": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3889
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.3889
+    },
+    "reflex_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2778
+    },
+    "random": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.2222
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "reflex_v3": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    },
+    "random": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    }
+   },
+   "designed": "P",
+   "new": "U",
+   "old": "U"
+  },
+  "NQ9-RF2-P10": {
+   "block1": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "random": {
+     "G": 4,
+     "ng": 6,
+     "g": 0.3333
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "coach5l_v3": {
+     "G": 5,
+     "ng": 6,
+     "g": 0.6111
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7222
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    }
+   },
+   "designed": "P",
+   "new": "U",
+   "old": "P"
+  },
+  "NQ9-RF2-P11": {
+   "block1": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "random": {
+     "G": 2,
+     "ng": 6,
+     "g": 0.1111
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8333
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "designed": "P",
+   "new": "P",
+   "old": "P"
+  },
+  "NQ9-RF2-P12": {
+   "block1": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.2222
+    }
+   },
+   "block2": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.9444
+    },
+    "reflex_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8889
+    },
+    "random": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    }
+   },
+   "designed": "P",
+   "new": "P",
+   "old": "P"
+  }
+ },
+ "sources": {
+  "reading": "D:\\wt\\core-reflex\\analysis\\nquake-view-jump-2026-12-16\\viewfix\\reading.json",
+  "reading_sha256": "c9db1e6fb2fba7fc654c3f19e79ce08ea7533710d09beae2d714d94bdcb2f594",
+  "proofs_sha256": "b14915f26661758c80a87a3a4f0b0401f9984dcc410b6a8a969f25a3c37ae6cc",
+  "confirm_checks_sha256": "648b2fd1db6e18e5b8455d5e6f23ba6a54542568bf692429ffc1d503b7ea382b",
+  "legs": "D:\\fps-slr\\core-mix-2026-12-06\\nquake\\viewfix-2026-12-16",
+  "drivers": {
+   "defs_vf.py": "0dbb102044020aa94ec5703f1250afb5088cdcfce88b4f56bf4ab41b42e5acc7",
+   "vf_batch.py": "9907f97f7156dc33edab777dd25ce27734a6557e4f6ba60c1b1bed2fe54a8f2f",
+   "vf_eval.py": "85e5deca7a2f554d8599b10d56b3bc3dce59b3f194452957086b50f51a405dc9",
+   "vf_run.py": "d03a7c7081dc76fcd6e30a21726cbe7ed91dc132864c63b491ecf607178446b2"
+  },
+  "v3_freeze_sha256": "451e028882ee66d45f53c68690076b1c2e949b4229f1c81cd7b9c548510e2bce"
+ }
+}
