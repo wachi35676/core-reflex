@@ -604,5 +604,22 @@
    5654069
   ],
   "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF THE 13 NEW GAMES AND dead_signal v4 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "blue_nebula": {
+  "groups": [
+   [
+    562270,
+    562270
+   ]
+  ],
+  "armed": [
+   562270,
+   5622709
+  ],
+  "proof": [
+   562270,
+   5622709
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, blue_nebula v5 2026-12-16 (replay of the first group of the spent v5 confirmation leg)"
  }
 }

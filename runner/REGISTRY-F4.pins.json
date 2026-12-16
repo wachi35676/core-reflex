@@ -1,5 +1,5 @@
 {
- "registry_sha256": "7338628df6f86bd540c7daabab27c8ad75bdd0b08714b43a4c79d8af8f842b5e",
+ "registry_sha256": "1a4eda9c3580989906bfaa66b9a4df7cd0e443c566ddfeced3436a9f6be79118",
  "rows": {
   "alien_arena": "c0e62686aa4968c158b8d89e5d45358c906ad8136f208f9a5a926fe021b98302",
   "arena": "2638f0e0fb3c5b7b3475a0799bcd4997a52546e35cec70d6791c12b33c1ce279",
@@ -9,7 +9,7 @@
   "audioquake": "94adaf420b8280e8e344cb7e53cb6cd3024869612eef88d472e49ce19fb04ad2",
   "ballpoint_breach": "0f4807e400686d732cdc8775790d43263dc56e31a3b101cfaa0eaf6d080bd56e",
   "battle_of_bottles": "797c8ec1a75c22f35036026b2a5e8f5d29786d864acf49de83aaa9d83ac1d8f7",
-  "blue_nebula": "2c969ed62e038b50e7be0150ad67626c1edadc4b948df69985e943d1c8a36508",
+  "blue_nebula": "38923c07e22fbc895f307635bd63340b1d18c5a967acde509722e23c6e9b07ab",
   "bserene_alifegames": "c8f72a8db8b9e2569229108557744b3a6cc0323b868de7bc95cbb1a16981f750",
   "chaosesque_anthology": "4ced61f6fec361daa2ecf88c3e0ff7d34bec9493b6cc535de50a006859277d7c",
   "claude_of_duty": "0ecc8d67e7355ed62a1d40bb270c7dc704ec18fa40dd0b1b855743252b4175f9",
@@ -52,9 +52,9 @@
   "zombie_survival_fps": "29d1b30fdd8cd4dce571bd6359d593c6955ecb81ad75f26845da207184539ec9"
  },
  "arm_files": "33497584bf8d135bd31a6ed258bf97793bb31d80f4b9403d84328d64c9a54659",
- "listed_sha256": "b57b8297100aa43a7955faddb51559850840e6bc1d1ad102b14c3e44506a28e6",
+ "listed_sha256": "91883092bfa9549c29488cf7d360fa117c72ec2d683bacf55909ec43197b7dc8",
  "never_arm": "d62db59c9331e2b734797fb23d56604958212aa62ad3149140fd4833a30e93ec",
- "dev_seeds_sha256": "2e613c58c1c4fee3ac29d38c5e485d39e32e15bcc8c66617f3391eeec0bb3411",
- "at": "2026-12-16 19:08:08",
- "reason": "nquake v4 row (view fix freeze d2a21e0, drivers unchanged), development group 564444 (spent class reading)"
+ "dev_seeds_sha256": "4539db39279f623bd5d4bd0379da9cddd9d7b2fd4216d40257e98b0c38d39320",
+ "at": "2026-12-16 19:58:24",
+ "reason": "blue_nebula v5 row: evaluator gate v5 (bn_v5_gate 769af884, eval_v5.py), development group 562270"
 }

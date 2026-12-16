@@ -1387,7 +1387,9 @@
     "carry": true,
     "evidence": "24 of 24 episode pairs identical to coach5l_v3, carried all the same: dropping needs 48 identical pairs (last_line differs in 1 of 48); the three game reading (2026-12-16), coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
    },
-   "notes": [],
+   "notes": [
+    "v5 row 2026-12-16 (runner lead): only the evaluator gate changes (bn_v5_gate.py 769af884, spec armed_set-v5-2026-12-16.json, evaluator eval_v5.py by exact text replacement of mix_bn8_rf_eval.py, which loads the v4 bug worktree at 9a6effb6, a child of the refill tag that adds only spec and gate files). Build, patches, armed list (56, same order), oracles, drivers and kept set (3/3/3, equal to the v3 freeze) unchanged. Confirmation leg groups 562270..562275 and diagnostics 562276..562289 passed 2026-12-16 19:53 (standing PASS on all four legs, no gate and server disagreement). The candidate file waits for the coordinator's review; the freeze role still names the v3 freeze, whose kept set is equal."
+   ],
    "files": [
     {
      "role": "batch",
@@ -1406,13 +1408,28 @@
     },
     {
      "role": "evaluator",
-     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\blue_nebula\\drivers\\mix_bn8_rf_eval.py",
-     "sha256": "eec0a6907b750137f88eecfdbac207c9b98e090d90ad97de3d9e969740fe5bcd"
+     "path": "D:\\wt\\core-reflex-runner-f4\\new13\\blue_nebula\\eval_v5.py",
+     "sha256": "2da5ef6b71e0078c0857ec95d778f6c891ea60886e399ed2503e3cc8776a5c3c"
     },
     {
      "role": "freeze",
      "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\blue_nebula-refill-v3-2026-12-14.json",
      "sha256": "e5b5042e9a590025ad7d7b477860c6428e74fb0a6f26e9b2ac7a41d08029469c"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-runner-f4\\new13\\blue_nebula\\bn_v5_gate.py",
+     "sha256": "769af884413d23cef6062c16e80a8a2721e6960ba8937100c3e21251007a5cda"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-runner-f4\\new13\\blue_nebula\\armed_set-v5-2026-12-16.json",
+     "sha256": "29c14ab834441b29fb62b840a4a75220c13609555ff554fe141c3e16ec6afb4a"
+    },
+    {
+     "role": "support",
+     "path": "D:\\fps-slr\\core-mix-2026-12-06\\bn-v5-2026-12-16\\blue_nebula\\blue_nebula-v5-candidate.json",
+     "sha256": "8b0b041b5ea3f1d612b0b80a399fb48e4d39818630b06df5b7bd3d83c3329ecc"
     }
    ]
   },
