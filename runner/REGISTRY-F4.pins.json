@@ -1,5 +1,5 @@
 {
- "registry_sha256": "16c02f1360d745123c7e3d34dc7b3ca8a8ea25d73acdd457cbfbe1cbb3384ade",
+ "registry_sha256": "78b1478ebeb6527d9586a1963af066e951c709cf2febf1e2f2ed162ea5960d07",
  "rows": {
   "alien_arena": "c0e62686aa4968c158b8d89e5d45358c906ad8136f208f9a5a926fe021b98302",
   "arena": "2638f0e0fb3c5b7b3475a0799bcd4997a52546e35cec70d6791c12b33c1ce279",
@@ -27,7 +27,7 @@
   "ironsight": "e8f88c28e7e71c51acd929f11b437ef2d51c21618ffd3247dd48904fdb72ea1d",
   "irr_chung": "a2b195ae4a795c0ffb8d64b878579871918c83f7d257a824619e3cd1df0566bb",
   "last_line": "53af009e6d206b55f0edf8e8249c8574dacb4c91d7c7329de9d9d246d78db7dc",
-  "librequake": "747ceff548a1b2077409640aec4281bca2113af6bf61824cd95a0794ae737891",
+  "librequake": "66dcb2aa90aef8cb6e9d7e365fec96adc4ef6b2ad53a59acd6b280120c7c9b0c",
   "linkinland": "bbb7f0c1385e5004566dd826d396ccdeecdbe2e530509025d6406e8e4f9bd43b",
   "nazi_zombies_portable": "26af16905ddec79c0a05edeadb2228817556172ee779da8ae3192439f45cf804",
   "nexuiz": "4da57be4b6687737833b015763838301cb77df8b9905faa0b0e5c922e8bb06d2",
@@ -55,6 +55,6 @@
  "listed_sha256": "b57b8297100aa43a7955faddb51559850840e6bc1d1ad102b14c3e44506a28e6",
  "never_arm": "d62db59c9331e2b734797fb23d56604958212aa62ad3149140fd4833a30e93ec",
  "dev_seeds_sha256": "e13a808de2c84ef99ecb8af28568c7a4070518c62daf143d2d3c8c5add31a42b",
- "at": "2026-12-16 18:31:54",
- "reason": "librequake v4 row (freeze 666d47e, D256o, evaluator copy equal on PB1C); development group 562844 (ledger 19:05); seed file without trailing newline as before"
+ "at": "2026-12-16 18:47:41",
+ "reason": "librequake v4: runner driver copy lqpb_run_f4.py (all arms, no in place group narrowing), batch_driver = PB lqpb_run.py"
 }

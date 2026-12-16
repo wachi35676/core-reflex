@@ -3871,7 +3871,8 @@
     "evidence": "not compared on this game; carried"
    },
    "notes": [
-    "v4 row 2026-12-16 evening (runner lead, D256o): plan bug round v4 (freeze 666d47e). Evaluator = runner copy of mix_lq8a_pb_eval.py (every player folder; round 2 output names read by standing and the published list detector); equal rows and decode on PB1C (rows/librequake-v4/check-PB1C/EQUAL.json). Published list unchanged (the freeze names the same four orders)."
+    "v4 row 2026-12-16 evening (runner lead, D256o): plan bug round v4 (freeze 666d47e). Evaluator = runner copy of mix_lq8a_pb_eval.py (every player folder; round 2 output names read by standing and the published list detector); equal rows and decode on PB1C (rows/librequake-v4/check-PB1C/EQUAL.json). Published list unchanged (the freeze names the same four orders).",
+    "2026-12-16 18:58: driver = runner copy lqpb_run_f4.py (arm whitelist = round 2 list plus coach7_v3; the PB copy's in place narrowing of ALLOWED removed); the batch still names its own lqpb_run.py, recorded as batch_driver, as for nazi_zombies_portable. The first live attempt of the v4 row stopped at split_v3 with 'refused: arm split_v3 is not one of the eight arms of this check' (kept as armed.pb-whitelist-1844)."
    ],
    "files": [
     {
@@ -3881,6 +3882,11 @@
     },
     {
      "role": "driver",
+     "path": "D:\\wt\\core-reflex-runner-f4\\rows\\librequake-v4\\lqpb_run_f4.py",
+     "sha256": "52ce620214b9d3b0d55c9e0708f786a864d7f7b016b169279bd5483b512887ce"
+    },
+    {
+     "role": "batch_driver",
      "path": "D:\\wt\\core-reflex\\analysis\\plan-bugs-round-2026-12-16\\librequake\\drivers\\lqpb_run.py",
      "sha256": "be5e72c6e87619c3e380fe376270ad44fe14a8d9c9d2b72cb98e9d8e288de9d8"
     },
