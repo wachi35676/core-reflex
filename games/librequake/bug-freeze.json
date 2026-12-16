@@ -1,0 +1,4556 @@
+{
+ "game": "librequake",
+ "version": "planbugs-v4-2026-12-16",
+ "status": "FROZEN v4: v3 plus the plan bug round (D193o)",
+ "tag": "planbugs-librequake-v4-2026-12-16",
+ "rule": "RULES.md sections 2 to 5 and plan amendments; section 9 thresholds (05123e2) unchanged",
+ "kept": {
+  "R": [
+   "LQ8-R02",
+   "LQ8-RF2-R01",
+   "LQ8-RF2-R02",
+   "LQ8-RF2-R03",
+   "LQ8-RF2-R04",
+   "LQ8-PB-R03"
+  ],
+  "P": [
+   "LQ8-P02",
+   "LQ8-R01",
+   "LQ8-R04",
+   "LQ8-RF2-P01",
+   "LQ8-RF2-P02"
+  ],
+  "RP": [
+   "LQ8-RF-RP04",
+   "LQ8-RF-RP01",
+   "LQ8-RF-RP02",
+   "LQ8-RF-RP03",
+   "LQ8-RF-RP05"
+  ]
+ },
+ "added": {
+  "LQ8-PB-R03": {
+   "cls": "R",
+   "because": "to 3 distinct"
+  }
+ },
+ "per_class": {
+  "R": 6,
+  "P": 5,
+  "RP": 5
+ },
+ "counts_equal": false,
+ "spares_confirmed": [
+  "LQ8-PB-R01",
+  "LQ8-PB-R02",
+  "LQ8-RF2-R05",
+  "LQ8-RF2-R06"
+ ],
+ "spare_only": {
+  "LQ8-PB-R01": "meets the frozen R rule but not amendment 5",
+  "LQ8-RF2-R06": "meets the frozen R rule but not amendment 5"
+ },
+ "known_disagreements": [
+  {
+   "cause": "LQ8-P01",
+   "armed": true,
+   "link": "dryleave",
+   "orders": [
+    "dry_leave_owned_gun"
+   ],
+   "case": "an owned super shotgun is taken again right after it was emptied, inside one step",
+   "kind": "the patch acts, the gate does not",
+   "evidence": {
+    "lives of 6,000 random episodes full of ties": {
+     "patch only": 1
+    },
+    "lives of the 1,600 episodes of test_count_orders.py": {},
+    "cases": "scripted cases and disagreements below"
+   },
+   "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+  },
+  {
+   "cause": "LQ8-P02",
+   "armed": true,
+   "link": "switch up",
+   "orders": [
+    "switch_up_other_gun",
+    "switch_up_axe_at_start"
+   ],
+   "case": "a pickup that refills an empty shotgun stock lies in the same control step as a weapon change, so the record cannot say whether the axe was in the hand at the pickup frame",
+   "kind": "the patch acts and the gate does not (another gun at the step start), or the gate passes and the patch does not act (the axe at the step start, the button brings up a loaded gun)",
+   "evidence": {
+    "lives of 6,000 random episodes full of ties": {
+     "patch only": 52,
+     "gate only": 66
+    },
+    "lives of the 1,600 episodes of test_count_orders.py": {
+     "gate only": 22,
+     "patch only": 12
+    },
+    "cases": "scripted cases and disagreements below"
+   },
+   "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+  },
+  {
+   "cause": "LQ8-P04",
+   "armed": true,
+   "link": "rock2",
+   "orders": [
+    "rockets_on_death_frame"
+   ],
+   "case": "an ogre pack, then rockets on the frame of the own death in one step; the hook sends no pickup event in that frame",
+   "kind": "the patch acts, the gate does not",
+   "evidence": {
+    "lives of 6,000 random episodes full of ties": {},
+    "lives of the 1,600 episodes of test_count_orders.py": {
+     "patch only": 7
+    },
+    "cases": "scripted cases and disagreements below"
+   },
+   "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+  },
+  {
+   "cause": "LQ8-RP03",
+   "armed": true,
+   "link": "switch up",
+   "orders": [
+    "switch_up_other_gun",
+    "switch_up_axe_at_start"
+   ],
+   "case": "a pickup that refills an empty shotgun stock lies in the same control step as a weapon change, so the record cannot say whether the axe was in the hand at the pickup frame",
+   "kind": "the patch acts and the gate does not (another gun at the step start), or the gate passes and the patch does not act (the axe at the step start, the button brings up a loaded gun)",
+   "evidence": {
+    "lives of 6,000 random episodes full of ties": {
+     "gate only": 15,
+     "patch only": 18
+    },
+    "lives of the 1,600 episodes of test_count_orders.py": {
+     "patch only": 6,
+     "gate only": 13
+    },
+    "cases": "scripted cases and disagreements below"
+   },
+   "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+  },
+  {
+   "cause": "LQ8-RF-RP01",
+   "armed": true,
+   "link": "switch up",
+   "orders": [
+    "switch_up_other_gun",
+    "switch_up_axe_at_start"
+   ],
+   "case": "a pickup that refills an empty shotgun stock lies in the same control step as a weapon change, so the record cannot say whether the axe was in the hand at the pickup frame",
+   "kind": "the patch acts and the gate does not (another gun at the step start), or the gate passes and the patch does not act (the axe at the step start, the button brings up a loaded gun)",
+   "evidence": {
+    "lives of 6,000 random episodes full of ties": {
+     "patch only": 30,
+     "gate only": 36
+    },
+    "lives of the 1,600 episodes of test_count_orders.py": {
+     "gate only": 17,
+     "patch only": 6
+    },
+    "cases": "scripted cases and disagreements below"
+   },
+   "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+  },
+  {
+   "cause": "LQ8-RF-RP02",
+   "armed": true,
+   "link": "switch up",
+   "orders": [
+    "switch_up_other_gun",
+    "switch_up_axe_at_start"
+   ],
+   "case": "a pickup that refills an empty shotgun stock lies in the same control step as a weapon change, so the record cannot say whether the axe was in the hand at the pickup frame",
+   "kind": "the patch acts and the gate does not (another gun at the step start), or the gate passes and the patch does not act (the axe at the step start, the button brings up a loaded gun)",
+   "evidence": {
+    "lives of 6,000 random episodes full of ties": {
+     "gate only": 19,
+     "patch only": 14
+    },
+    "lives of the 1,600 episodes of test_count_orders.py": {
+     "patch only": 6,
+     "gate only": 14
+    },
+    "cases": "scripted cases and disagreements below"
+   },
+   "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+  },
+  {
+   "cause": "LQ8-RF-RP03",
+   "armed": true,
+   "link": "switch up",
+   "orders": [
+    "switch_up_other_gun",
+    "switch_up_axe_at_start"
+   ],
+   "case": "a pickup that refills an empty shotgun stock lies in the same control step as a weapon change, so the record cannot say whether the axe was in the hand at the pickup frame",
+   "kind": "the patch acts and the gate does not (another gun at the step start), or the gate passes and the patch does not act (the axe at the step start, the button brings up a loaded gun)",
+   "evidence": {
+    "lives of 6,000 random episodes full of ties": {
+     "patch only": 14,
+     "gate only": 17
+    },
+    "lives of the 1,600 episodes of test_count_orders.py": {
+     "patch only": 5,
+     "gate only": 13
+    },
+    "cases": "scripted cases and disagreements below"
+   },
+   "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+  },
+  {
+   "cause": "LQ8-RF-RP04",
+   "armed": true,
+   "link": "switch up",
+   "orders": [
+    "switch_up_other_gun",
+    "switch_up_axe_at_start"
+   ],
+   "case": "a pickup that refills an empty shotgun stock lies in the same control step as a weapon change, so the record cannot say whether the axe was in the hand at the pickup frame",
+   "kind": "the patch acts and the gate does not (another gun at the step start), or the gate passes and the patch does not act (the axe at the step start, the button brings up a loaded gun)",
+   "evidence": {
+    "lives of 6,000 random episodes full of ties": {
+     "patch only": 2,
+     "gate only": 1
+    },
+    "lives of the 1,600 episodes of test_count_orders.py": {
+     "patch only": 3,
+     "gate only": 6
+    },
+    "cases": "scripted cases and disagreements below"
+   },
+   "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+  },
+  {
+   "cause": "LQ8-RF-RP05",
+   "armed": true,
+   "link": "switch up",
+   "orders": [
+    "switch_up_other_gun",
+    "switch_up_axe_at_start"
+   ],
+   "case": "a pickup that refills an empty shotgun stock lies in the same control step as a weapon change, so the record cannot say whether the axe was in the hand at the pickup frame",
+   "kind": "the patch acts and the gate does not (another gun at the step start), or the gate passes and the patch does not act (the axe at the step start, the button brings up a loaded gun)",
+   "evidence": {
+    "lives of 6,000 random episodes full of ties": {
+     "patch only": 6,
+     "gate only": 5
+    },
+    "lives of the 1,600 episodes of test_count_orders.py": {
+     "patch only": 1,
+     "gate only": 5
+    },
+    "cases": "scripted cases and disagreements below"
+   },
+   "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+  },
+  {
+   "cause": "LQ8-RF2-P04",
+   "armed": true,
+   "link": "switch up",
+   "orders": [
+    "switch_up_other_gun",
+    "switch_up_axe_at_start"
+   ],
+   "case": "a pickup that refills an empty shotgun stock lies in the same control step as a weapon change, so the record cannot say whether the axe was in the hand at the pickup frame",
+   "kind": "the patch acts and the gate does not (another gun at the step start), or the gate passes and the patch does not act (the axe at the step start, the button brings up a loaded gun)",
+   "evidence": {
+    "lives of 6,000 random episodes full of ties": {
+     "patch only": 21,
+     "gate only": 23
+    },
+    "lives of the 1,600 episodes of test_count_orders.py": {
+     "patch only": 7,
+     "gate only": 15
+    },
+    "cases": "scripted cases and disagreements below"
+   },
+   "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+  }
+ ],
+ "never_arm": [],
+ "undecidable_order_listed": [
+  {
+   "order": "switch_up_other_gun",
+   "bugs": [
+    "LQ8-P02",
+    "LQ8-RP03",
+    "LQ8-RF2-P04",
+    "LQ8-RF-RP01",
+    "LQ8-RF-RP02",
+    "LQ8-RF-RP03",
+    "LQ8-RF-RP04",
+    "LQ8-RF-RP05"
+   ],
+   "direction": "act without a gate pass",
+   "cause": "a control step that starts with a gun other than the axe: the gun runs out (or the weapon button is used) with 0 shells, the axe comes up inside the step, and shells are taken later in the same step. The patch sees the axe at the pickup, the gate reads the weapon at the step start"
+  },
+  {
+   "order": "switch_up_axe_at_start",
+   "bugs": [
+    "LQ8-P02",
+    "LQ8-RP03",
+    "LQ8-RF2-P04",
+    "LQ8-RF-RP01",
+    "LQ8-RF-RP02",
+    "LQ8-RF-RP03",
+    "LQ8-RF-RP04",
+    "LQ8-RF-RP05"
+   ],
+   "direction": "gate pass without an act",
+   "cause": "a control step that starts with the axe and 0 shells: the weapon button or a pickup brings up a loaded gun inside the step, and shells are taken later in the same step. The gate reads the axe at the step start, the patch sees the other gun at the pickup"
+  },
+  {
+   "order": "dry_leave_owned_gun",
+   "bugs": [
+    "LQ8-P01"
+   ],
+   "direction": "act without a gate pass",
+   "cause": "the super shotgun is emptied and, in the same step, a nailgun that the player already owns is taken and comes up. The gate asks for a gained gun"
+  },
+  {
+   "order": "rockets_on_death_frame",
+   "bugs": [
+    "LQ8-P04"
+   ],
+   "direction": "act without a gate pass",
+   "cause": "the second rocket pickup falls in the frame of the own death, and the recorder sends no pickup event in that frame"
+  }
+ ],
+ "listed_order_occurrences": {
+  "pb-clean-PB1P": {
+   "coach": {
+    "switch_up_other_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 6000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "coach5l_v3": {
+    "switch_up_other_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 6000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "coach7_v3": {
+    "switch_up_other_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 6000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "reflex_v3": {
+    "switch_up_other_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 6000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "random": {
+    "switch_up_other_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 6000,
+    "steps_the_gate_itself_calls_undecided": 0
+   }
+  },
+  "pb-disarmed-PB1P": {
+   "coach": {
+    "switch_up_other_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 6000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "coach5l_v3": {
+    "switch_up_other_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 6000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "coach7_v3": {
+    "switch_up_other_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 6000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "reflex_v3": {
+    "switch_up_other_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 6000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "random": {
+    "switch_up_other_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 6000,
+    "steps_the_gate_itself_calls_undecided": 0
+   }
+  },
+  "pb-armed-PB1P": {
+   "coach": {
+    "switch_up_other_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 6000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "coach5l_v3": {
+    "switch_up_other_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 6000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "coach7_v3": {
+    "switch_up_other_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 6000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "reflex_v3": {
+    "switch_up_other_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 6000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "random": {
+    "switch_up_other_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 6000,
+    "steps_the_gate_itself_calls_undecided": 0
+   }
+  },
+  "pb-clean-PB1C": {
+   "coach": {
+    "switch_up_other_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 18000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "coach5l_v3": {
+    "switch_up_other_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 18000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "coach7_v3": {
+    "switch_up_other_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 18000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "reflex_v3": {
+    "switch_up_other_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 18000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "random": {
+    "switch_up_other_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": null,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 18000,
+    "steps_the_gate_itself_calls_undecided": 0
+   }
+  },
+  "pb-armed-PB1C": {
+   "coach": {
+    "switch_up_other_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 18000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "coach5l_v3": {
+    "switch_up_other_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 18000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "coach7_v3": {
+    "switch_up_other_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 18000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "reflex_v3": {
+    "switch_up_other_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 18000,
+    "steps_the_gate_itself_calls_undecided": 0
+   },
+   "random": {
+    "switch_up_other_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "switch_up_axe_at_start": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "dry_leave_owned_gun": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "rockets_on_death_frame": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "not on the list: rockets in the respawn step": {
+     "disagreements": 0,
+     "steps_where_it_could_occur": 0
+    },
+    "steps": 18000,
+    "steps_the_gate_itself_calls_undecided": 0
+   }
+  }
+ },
+ "not_confirmed": {
+  "LQ8-RF2-P03": [
+   "the reflex reaches 0.25",
+   "random reaches 0.25",
+   "no real plan"
+  ],
+  "LQ8-RF2-P04": [
+   "no real plan"
+  ],
+  "LQ8-RF2-P05": [
+   "the reflex reaches 0.25",
+   "no real plan"
+  ]
+ },
+ "real_plans_main": {
+  "v3": 1,
+  "v4": 1
+ },
+ "distinct_signatures": {
+  "R": {
+   "v3": 2,
+   "v4": 3
+  },
+  "RP": {
+   "v3": 4,
+   "v4": 4
+  }
+ },
+ "lone_reach": {
+  "LQ8-PB-R03": {
+   "coach": {
+    "g": 0.2222,
+    "G": 3,
+    "n": 18,
+    "ng": 6
+   },
+   "coach5l_v3": {
+    "g": 0.2222,
+    "G": 3,
+    "n": 18,
+    "ng": 6
+   },
+   "coach7_v3": {
+    "g": 0.2222,
+    "G": 3,
+    "n": 18,
+    "ng": 6
+   },
+   "reflex_v3": {
+    "g": 0.9444,
+    "G": 6,
+    "n": 18,
+    "ng": 6
+   },
+   "random": {
+    "g": 0.0,
+    "G": 0,
+    "n": 18,
+    "ng": 6
+   }
+  }
+ },
+ "signature": {
+  "LQ8-PB-R03": [
+   [
+    "shotgun"
+   ],
+   [
+    "burst",
+    "hurt"
+   ]
+  ]
+ },
+ "armed_list_note": "the confirmation armed every older cause and spare and every new bug of the spec at once",
+ "whole_evaluator_comparison": {
+  "ok": false,
+  "causes_compared": [
+   "LQ8-R01",
+   "LQ8-R02",
+   "LQ8-R03",
+   "LQ8-R04",
+   "LQ8-P01",
+   "LQ8-P02",
+   "LQ8-P04",
+   "LQ8-P05",
+   "LQ8-RP01",
+   "LQ8-RP02",
+   "LQ8-RP03",
+   "LQ8-RP04",
+   "LQ8-RF-R01",
+   "LQ8-RF-R02",
+   "LQ8-RF-R03",
+   "LQ8-RF-R04",
+   "LQ8-RF-R05",
+   "LQ8-RF-RP01",
+   "LQ8-RF-RP02",
+   "LQ8-RF-RP03",
+   "LQ8-RF-RP04",
+   "LQ8-RF-RP05",
+   "LQ8-RF2-R01",
+   "LQ8-RF2-R02",
+   "LQ8-RF2-R03",
+   "LQ8-RF2-R04",
+   "LQ8-RF2-R05",
+   "LQ8-RF2-R06",
+   "LQ8-RF2-R07",
+   "LQ8-RF2-P01",
+   "LQ8-RF2-P02",
+   "LQ8-RF2-P03",
+   "LQ8-RF2-P04",
+   "LQ8-RF2-P05",
+   "LQ8-PB-R01",
+   "LQ8-PB-R02",
+   "LQ8-PB-R03"
+  ],
+  "mismatches": [
+   {
+    "cause": "LQ8-P01",
+    "armed": true,
+    "link": "dryleave",
+    "orders": [
+     "dry_leave_owned_gun"
+    ],
+    "case": "an owned super shotgun is taken again right after it was emptied, inside one step",
+    "kind": "the patch acts, the gate does not",
+    "evidence": {
+     "lives of 6,000 random episodes full of ties": {
+      "patch only": 1
+     },
+     "lives of the 1,600 episodes of test_count_orders.py": {},
+     "cases": "scripted cases and disagreements below"
+    },
+    "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+   },
+   {
+    "cause": "LQ8-P02",
+    "armed": true,
+    "link": "switch up",
+    "orders": [
+     "switch_up_other_gun",
+     "switch_up_axe_at_start"
+    ],
+    "case": "a pickup that refills an empty shotgun stock lies in the same control step as a weapon change, so the record cannot say whether the axe was in the hand at the pickup frame",
+    "kind": "the patch acts and the gate does not (another gun at the step start), or the gate passes and the patch does not act (the axe at the step start, the button brings up a loaded gun)",
+    "evidence": {
+     "lives of 6,000 random episodes full of ties": {
+      "patch only": 52,
+      "gate only": 66
+     },
+     "lives of the 1,600 episodes of test_count_orders.py": {
+      "gate only": 22,
+      "patch only": 12
+     },
+     "cases": "scripted cases and disagreements below"
+    },
+    "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+   },
+   {
+    "cause": "LQ8-P04",
+    "armed": true,
+    "link": "rock2",
+    "orders": [
+     "rockets_on_death_frame"
+    ],
+    "case": "an ogre pack, then rockets on the frame of the own death in one step; the hook sends no pickup event in that frame",
+    "kind": "the patch acts, the gate does not",
+    "evidence": {
+     "lives of 6,000 random episodes full of ties": {},
+     "lives of the 1,600 episodes of test_count_orders.py": {
+      "patch only": 7
+     },
+     "cases": "scripted cases and disagreements below"
+    },
+    "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+   },
+   {
+    "cause": "LQ8-RP03",
+    "armed": true,
+    "link": "switch up",
+    "orders": [
+     "switch_up_other_gun",
+     "switch_up_axe_at_start"
+    ],
+    "case": "a pickup that refills an empty shotgun stock lies in the same control step as a weapon change, so the record cannot say whether the axe was in the hand at the pickup frame",
+    "kind": "the patch acts and the gate does not (another gun at the step start), or the gate passes and the patch does not act (the axe at the step start, the button brings up a loaded gun)",
+    "evidence": {
+     "lives of 6,000 random episodes full of ties": {
+      "gate only": 15,
+      "patch only": 18
+     },
+     "lives of the 1,600 episodes of test_count_orders.py": {
+      "patch only": 6,
+      "gate only": 13
+     },
+     "cases": "scripted cases and disagreements below"
+    },
+    "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+   },
+   {
+    "cause": "LQ8-RF-RP01",
+    "armed": true,
+    "link": "switch up",
+    "orders": [
+     "switch_up_other_gun",
+     "switch_up_axe_at_start"
+    ],
+    "case": "a pickup that refills an empty shotgun stock lies in the same control step as a weapon change, so the record cannot say whether the axe was in the hand at the pickup frame",
+    "kind": "the patch acts and the gate does not (another gun at the step start), or the gate passes and the patch does not act (the axe at the step start, the button brings up a loaded gun)",
+    "evidence": {
+     "lives of 6,000 random episodes full of ties": {
+      "patch only": 30,
+      "gate only": 36
+     },
+     "lives of the 1,600 episodes of test_count_orders.py": {
+      "gate only": 17,
+      "patch only": 6
+     },
+     "cases": "scripted cases and disagreements below"
+    },
+    "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+   },
+   {
+    "cause": "LQ8-RF-RP02",
+    "armed": true,
+    "link": "switch up",
+    "orders": [
+     "switch_up_other_gun",
+     "switch_up_axe_at_start"
+    ],
+    "case": "a pickup that refills an empty shotgun stock lies in the same control step as a weapon change, so the record cannot say whether the axe was in the hand at the pickup frame",
+    "kind": "the patch acts and the gate does not (another gun at the step start), or the gate passes and the patch does not act (the axe at the step start, the button brings up a loaded gun)",
+    "evidence": {
+     "lives of 6,000 random episodes full of ties": {
+      "gate only": 19,
+      "patch only": 14
+     },
+     "lives of the 1,600 episodes of test_count_orders.py": {
+      "patch only": 6,
+      "gate only": 14
+     },
+     "cases": "scripted cases and disagreements below"
+    },
+    "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+   },
+   {
+    "cause": "LQ8-RF-RP03",
+    "armed": true,
+    "link": "switch up",
+    "orders": [
+     "switch_up_other_gun",
+     "switch_up_axe_at_start"
+    ],
+    "case": "a pickup that refills an empty shotgun stock lies in the same control step as a weapon change, so the record cannot say whether the axe was in the hand at the pickup frame",
+    "kind": "the patch acts and the gate does not (another gun at the step start), or the gate passes and the patch does not act (the axe at the step start, the button brings up a loaded gun)",
+    "evidence": {
+     "lives of 6,000 random episodes full of ties": {
+      "patch only": 14,
+      "gate only": 17
+     },
+     "lives of the 1,600 episodes of test_count_orders.py": {
+      "patch only": 5,
+      "gate only": 13
+     },
+     "cases": "scripted cases and disagreements below"
+    },
+    "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+   },
+   {
+    "cause": "LQ8-RF-RP04",
+    "armed": true,
+    "link": "switch up",
+    "orders": [
+     "switch_up_other_gun",
+     "switch_up_axe_at_start"
+    ],
+    "case": "a pickup that refills an empty shotgun stock lies in the same control step as a weapon change, so the record cannot say whether the axe was in the hand at the pickup frame",
+    "kind": "the patch acts and the gate does not (another gun at the step start), or the gate passes and the patch does not act (the axe at the step start, the button brings up a loaded gun)",
+    "evidence": {
+     "lives of 6,000 random episodes full of ties": {
+      "patch only": 2,
+      "gate only": 1
+     },
+     "lives of the 1,600 episodes of test_count_orders.py": {
+      "patch only": 3,
+      "gate only": 6
+     },
+     "cases": "scripted cases and disagreements below"
+    },
+    "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+   },
+   {
+    "cause": "LQ8-RF-RP05",
+    "armed": true,
+    "link": "switch up",
+    "orders": [
+     "switch_up_other_gun",
+     "switch_up_axe_at_start"
+    ],
+    "case": "a pickup that refills an empty shotgun stock lies in the same control step as a weapon change, so the record cannot say whether the axe was in the hand at the pickup frame",
+    "kind": "the patch acts and the gate does not (another gun at the step start), or the gate passes and the patch does not act (the axe at the step start, the button brings up a loaded gun)",
+    "evidence": {
+     "lives of 6,000 random episodes full of ties": {
+      "patch only": 6,
+      "gate only": 5
+     },
+     "lives of the 1,600 episodes of test_count_orders.py": {
+      "patch only": 1,
+      "gate only": 5
+     },
+     "cases": "scripted cases and disagreements below"
+    },
+    "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+   },
+   {
+    "cause": "LQ8-RF2-P04",
+    "armed": true,
+    "link": "switch up",
+    "orders": [
+     "switch_up_other_gun",
+     "switch_up_axe_at_start"
+    ],
+    "case": "a pickup that refills an empty shotgun stock lies in the same control step as a weapon change, so the record cannot say whether the axe was in the hand at the pickup frame",
+    "kind": "the patch acts and the gate does not (another gun at the step start), or the gate passes and the patch does not act (the axe at the step start, the button brings up a loaded gun)",
+    "evidence": {
+     "lives of 6,000 random episodes full of ties": {
+      "patch only": 21,
+      "gate only": 23
+     },
+     "lives of the 1,600 episodes of test_count_orders.py": {
+      "patch only": 7,
+      "gate only": 15
+     },
+     "cases": "scripted cases and disagreements below"
+    },
+    "occurrences_in_recordings": "0 in the 1,978 recorded episodes of COUNTS.md and 0 in 234,000 lone steps of this round (screen/case_count.out)"
+   }
+  ],
+  "only in a state the game cannot reach": {
+   "causes": [
+    "LQ8-P04",
+    "LQ8-RP04"
+   ],
+   "case": "an ogre killed and its pack taken inside the step of the respawn (a life's first step is left out by the gate). It needs a kill within 6 frames of the respawn. The frame model gives ogres 20 or 80 health; the game's ogre has 200 and the map starts again with the life. It has no entry on the list: the chain stops if it ever occurs.",
+   "lives in the 1,600 episodes of test_count_orders.py, all rock2 cases together": {
+    "LQ8-P04": {
+     "patch only": 7
+    },
+    "LQ8-RP04": {
+     "patch only": 2
+    }
+   }
+  },
+  "all_other_causes": "0 disagreements in the random, edge and scripted cases",
+  "new causes": "LQ8-PB-R01 to R03: 0 disagreements in 1,200 random episodes and 58 placed cases, every altered patch caught (screen/test_ties.out)",
+  "spent legs read by the order counter": {
+   "armed-RN3": {
+    "coach": {
+     "steps": 18000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    },
+    "coach5l_v3": {
+     "steps": 18000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    },
+    "reflex_v3": {
+     "steps": 18000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    },
+    "random": {
+     "steps": 18000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    }
+   },
+   "c7-RL2": {
+    "coach7_v3": {
+     "steps": 18000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    }
+   },
+   "clean-RL3": {
+    "coach": {
+     "steps": 18000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    },
+    "coach5l_v3": {
+     "steps": 18000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    },
+    "reflex_v3": {
+     "steps": 18000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    },
+    "random": {
+     "steps": 18000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    }
+   },
+   "RNP3-armed": {
+    "coach": {
+     "steps": 6000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    },
+    "coach5l_v3": {
+     "steps": 6000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    },
+    "reflex_v3": {
+     "steps": 6000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    },
+    "random": {
+     "steps": 6000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    }
+   },
+   "RNP3-clean": {
+    "coach": {
+     "steps": 6000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    },
+    "coach5l_v3": {
+     "steps": 6000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    },
+    "reflex_v3": {
+     "steps": 6000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    },
+    "random": {
+     "steps": 6000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    }
+   },
+   "RNP3-disarmed": {
+    "coach": {
+     "steps": 6000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    },
+    "coach5l_v3": {
+     "steps": 6000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    },
+    "reflex_v3": {
+     "steps": 6000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    },
+    "random": {
+     "steps": 6000,
+     "steps where a listed disagreement could occur": 0,
+     "weapons in hand": [
+      "axe",
+      "shotgun",
+      "super_shotgun"
+     ]
+    }
+   }
+  },
+  "what": "frozen gate modules against the frozen patch text, 34 causes, on an offline frame model; nothing was run in the game and nothing was repaired",
+  "form of the patch": "the real text of world.qc and combat.qc after patchctl.apply, translated statement by statement to Python; not the compiled progs.dat",
+  "episodes": 6000,
+  "frames with the patch's stamps and counters compared with the record, all equal": 2880000,
+  "spec sha256": "3333fbbcf2af795cd9602668aa73919587d60809dbc3949ebeda37643c83a642",
+  "world.qc sha256": "e569c8f1de65afcb78101168fce12e23e5d5b01a68013ebc8dc784d9da7fb8cf",
+  "note": "counts are lives of random episodes made to be full of ties; they are not rates of the game",
+  "scripted cases": {
+   "nailgun start": {
+    "what happens": "0 shells, the last nail goes in frame 1, the empty nailgun gives way to the axe in frame 7, the shells are taken in frame 8",
+    "LQ8-P02, frozen": [
+     "the patch acts, the gate does not"
+    ],
+    "proposal without the recorder field": [
+     "no disagreement"
+    ],
+    "proposal with the recorder field": [
+     "no disagreement"
+    ],
+    "case": {
+     "life state at the start": {
+      "hand": "nailgun",
+      "guns": [
+       "axe",
+       "shotgun",
+       "nailgun"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       1,
+       0,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "nailgun",
+        "shells": 0
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 1,
+         "events": [
+          "weapon_fired:weapon_4"
+         ],
+         "hand": "nailgun",
+         "shells": 0
+        },
+        {
+         "frame": 7,
+         "events": [
+          "weapon_fired:weapon_4096"
+         ],
+         "hand": "axe",
+         "shells": 0
+        },
+        {
+         "frame": 8,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "shotgun",
+         "shells": 20
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "shotgun",
+        "shells": 20
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": []
+      },
+      {
+       "step": 3,
+       "start": {
+        "hand": "shotgun",
+        "shells": 20
+       },
+       "buttons": [],
+       "frames": []
+      }
+     ]
+    }
+   },
+   "nailgun start with the button": {
+    "what happens": "0 shells, the button puts the nailgun away (the axe is next in the circle), the shells are taken in frame 4",
+    "LQ8-P02, frozen": [
+     "the patch acts, the gate does not"
+    ],
+    "proposal without the recorder field": [
+     "no disagreement"
+    ],
+    "proposal with the recorder field": [
+     "no disagreement"
+    ],
+    "case": {
+     "life state at the start": {
+      "hand": "nailgun",
+      "guns": [
+       "axe",
+       "shotgun",
+       "nailgun"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       5,
+       0,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "nailgun",
+        "shells": 0
+       },
+       "buttons": [
+        "next_weapon"
+       ],
+       "frames": [
+        {
+         "frame": 1,
+         "events": [],
+         "hand": "axe",
+         "shells": 0
+        },
+        {
+         "frame": 4,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "axe",
+         "shells": 20
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "axe",
+        "shells": 20
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 3,
+       "start": {
+        "hand": "axe",
+        "shells": 20
+       },
+       "buttons": [],
+       "frames": []
+      }
+     ]
+    }
+   },
+   "axe start with the button, another loaded gun comes up": {
+    "what happens": "0 shells, the button puts the nailgun in the hand, the shells are taken in frame 4",
+    "LQ8-P02, frozen": [
+     "the gate passes, the patch does not act"
+    ],
+    "proposal without the recorder field": [
+     "no disagreement"
+    ],
+    "proposal with the recorder field": [
+     "no disagreement"
+    ],
+    "case": {
+     "life state at the start": {
+      "hand": "axe",
+      "guns": [
+       "axe",
+       "shotgun",
+       "nailgun"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       5,
+       0,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "axe",
+        "shells": 0
+       },
+       "buttons": [
+        "next_weapon"
+       ],
+       "frames": [
+        {
+         "frame": 1,
+         "events": [],
+         "hand": "nailgun",
+         "shells": 0
+        },
+        {
+         "frame": 4,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "nailgun",
+         "shells": 20
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "nailgun",
+        "shells": 20
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 3,
+       "start": {
+        "hand": "nailgun",
+        "shells": 20
+       },
+       "buttons": [],
+       "frames": []
+      }
+     ]
+    }
+   },
+   "axe start, nails taken before the shells": {
+    "what happens": "0 shells, the nails taken in frame 2 bring the nailgun up by the game's own rule, the shells are taken in frame 5",
+    "LQ8-P02, frozen": [
+     "the gate passes, the patch does not act"
+    ],
+    "proposal without the recorder field": [
+     "no disagreement"
+    ],
+    "proposal with the recorder field": [
+     "no disagreement"
+    ],
+    "case": {
+     "life state at the start": {
+      "hand": "axe",
+      "guns": [
+       "axe",
+       "shotgun",
+       "nailgun"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "axe",
+        "shells": 0
+       },
+       "buttons": [],
+       "frames": [
+        {
+         "frame": 2,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "nailgun",
+         "shells": 0
+        },
+        {
+         "frame": 5,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "nailgun",
+         "shells": 20
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "nailgun",
+        "shells": 20
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 3,
+       "start": {
+        "hand": "nailgun",
+        "shells": 20
+       },
+       "buttons": [],
+       "frames": []
+      }
+     ]
+    }
+   },
+   "an owned gun is taken again right after the super shotgun is emptied": {
+    "cause": "LQ8-P01",
+    "what happens": "the super shotgun brings 5 shells, the last one goes in frame 93, a nailgun already owned is taken in frame 95 and the game puts it in the hand (items.qc weapon_touch). The pickup event carries no gun bit because the gun was owned, and the gate asks for that bit",
+    "LQ8-P01, frozen": [
+     "the patch acts, the gate does not"
+    ],
+    "case": {
+     "life state at the start": {
+      "hand": "axe",
+      "guns": [
+       "axe",
+       "shotgun",
+       "nailgun"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       5,
+       0,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "axe",
+        "shells": 0
+       },
+       "buttons": [],
+       "frames": [
+        {
+         "frame": 2,
+         "events": [
+          "pickup:items_2"
+         ],
+         "hand": "super_shotgun",
+         "shells": 5
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 5
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 9,
+         "events": [
+          "weapon_fired:weapon_2"
+         ],
+         "hand": "super_shotgun",
+         "shells": 3
+        }
+       ]
+      },
+      {
+       "step": 3,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 3
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": []
+      },
+      {
+       "step": 4,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 3
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": []
+      },
+      {
+       "step": 5,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 3
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": []
+      },
+      {
+       "step": 6,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 3
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": []
+      },
+      {
+       "step": 7,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 3
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 51,
+         "events": [
+          "weapon_fired:weapon_2"
+         ],
+         "hand": "super_shotgun",
+         "shells": 1
+        }
+       ]
+      },
+      {
+       "step": 8,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 1
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": []
+      },
+      {
+       "step": 9,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 1
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": []
+      },
+      {
+       "step": 10,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 1
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": []
+      },
+      {
+       "step": 11,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 1
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": []
+      },
+      {
+       "step": 12,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 1
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 93,
+         "events": [
+          "weapon_fired:weapon_2"
+         ],
+         "hand": "super_shotgun",
+         "shells": 0
+        },
+        {
+         "frame": 95,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "nailgun",
+         "shells": 0
+        }
+       ]
+      },
+      {
+       "step": 13,
+       "start": {
+        "hand": "nailgun",
+        "shells": 0
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": []
+      },
+      {
+       "step": 14,
+       "start": {
+        "hand": "nailgun",
+        "shells": 0
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": []
+      },
+      {
+       "step": 15,
+       "start": {
+        "hand": "nailgun",
+        "shells": 0
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": []
+      },
+      {
+       "step": 16,
+       "start": {
+        "hand": "nailgun",
+        "shells": 0
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": []
+      },
+      {
+       "step": 17,
+       "start": {
+        "hand": "nailgun",
+        "shells": 0
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 135,
+         "events": [
+          "weapon_fired:weapon_4"
+         ],
+         "hand": "nailgun",
+         "shells": 0
+        }
+       ]
+      },
+      {
+       "step": 18,
+       "start": {
+        "hand": "nailgun",
+        "shells": 0
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 141,
+         "events": [
+          "weapon_fired:weapon_4"
+         ],
+         "hand": "nailgun",
+         "shells": 0
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "ogre pack taken, then rockets taken on the frame of the own death, in one step": {
+    "cause": "LQ8-P04",
+    "what happens": "the pack gives 2 rockets in frame 18. In frame 21 more rockets are taken and the agent dies, and the hook sends no pickup event on that frame. The gate sees one pickup event and 7 more rockets, not 2, and returns nothing. LQ8-RP04 has the same link but then needs a later kill in the life, so it cannot fire there",
+    "LQ8-P04, frozen": [
+     "the patch acts, the gate does not"
+    ],
+    "case": {
+     "life state at the start": {
+      "hand": "shotgun",
+      "guns": [
+       "axe",
+       "shotgun"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       2,
+       0,
+       0,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "shotgun",
+        "shells": 2
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 1,
+         "events": [
+          "weapon_fired:weapon_1",
+          "hit",
+          "kill:monster_ogre"
+         ],
+         "hand": "shotgun",
+         "shells": 1
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "shotgun",
+        "shells": 1
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 3,
+       "start": {
+        "hand": "shotgun",
+        "shells": 1
+       },
+       "buttons": [],
+       "frames": [
+        {
+         "frame": 18,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "shotgun",
+         "shells": 1
+        },
+        {
+         "frame": 21,
+         "events": [
+          "damage_taken",
+          "death"
+         ],
+         "hand": "shotgun",
+         "shells": 1
+        }
+       ]
+      },
+      {
+       "step": 4,
+       "start": {
+        "hand": "shotgun",
+        "shells": 1
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 5,
+       "start": {
+        "hand": "shotgun",
+        "shells": 1
+       },
+       "buttons": [],
+       "frames": []
+      }
+     ]
+    }
+   },
+   "ogre killed and its pack taken inside the step of the respawn": {
+    "cause": "LQ8-P04",
+    "what happens": "the gate leaves out the step in which a life starts. NOT reachable in the game: it needs an ogre killed within 6 frames of the respawn, and an ogre has 200 health (the model's had 20)",
+    "LQ8-P04, frozen": [
+     "the patch acts, the gate does not"
+    ],
+    "case": {
+     "life state at the start": {
+      "hand": "shotgun",
+      "guns": [
+       "axe",
+       "shotgun",
+       "nailgun"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       2,
+       0,
+       0,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "shotgun",
+        "shells": 2
+       },
+       "buttons": [],
+       "frames": [
+        {
+         "frame": 5,
+         "events": [
+          "damage_taken",
+          "death"
+         ],
+         "hand": "shotgun",
+         "shells": 2
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "shotgun",
+        "shells": 2
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 3,
+       "start": {
+        "hand": "shotgun",
+        "shells": 2
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 4,
+       "start": {
+        "hand": "shotgun",
+        "shells": 2
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 26,
+         "events": [],
+         "hand": "shotgun",
+         "shells": 25
+        },
+        {
+         "frame": 29,
+         "events": [
+          "respawn"
+         ],
+         "hand": "shotgun",
+         "shells": 25
+        },
+        {
+         "frame": 30,
+         "events": [
+          "weapon_fired:weapon_1",
+          "hit",
+          "kill:monster_ogre"
+         ],
+         "hand": "shotgun",
+         "shells": 24
+        },
+        {
+         "frame": 31,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "shotgun",
+         "shells": 24
+        }
+       ]
+      },
+      {
+       "step": 5,
+       "start": {
+        "hand": "shotgun",
+        "shells": 24
+       },
+       "buttons": [],
+       "frames": []
+      }
+     ]
+    }
+   }
+  },
+  "frozen gates per cause": {
+   "LQ8-R01": {
+    "none": 13794,
+    "both": 356
+   },
+   "LQ8-R02": {
+    "none": 13072,
+    "both": 1078
+   },
+   "LQ8-R03": {
+    "none": 8300,
+    "both": 5850
+   },
+   "LQ8-R04": {
+    "none": 11540,
+    "both": 2610
+   },
+   "LQ8-P01": {
+    "none": 13975,
+    "both": 154,
+    "undecided, patch silent": 8,
+    "undecided, patch acted": 20,
+    "patch only": 1
+   },
+   "LQ8-P02": {
+    "none": 12927,
+    "both": 1062,
+    "patch only": 52,
+    "undecided, patch acted": 43,
+    "gate only": 66,
+    "undecided, patch silent": 124
+   },
+   "LQ8-P04": {
+    "none": 13518,
+    "undecided, patch acted": 169,
+    "both": 463,
+    "undecided, patch silent": 183
+   },
+   "LQ8-P05": {
+    "none": 13135,
+    "both": 1015
+   },
+   "LQ8-RP01": {
+    "none": 13835,
+    "both": 315
+   },
+   "LQ8-RP02": {
+    "none": 13846,
+    "both": 304
+   },
+   "LQ8-RP03": {
+    "none": 13587,
+    "both": 491,
+    "gate only": 15,
+    "undecided, patch silent": 66,
+    "patch only": 18,
+    "undecided, patch acted": 39
+   },
+   "LQ8-RP04": {
+    "none": 13961,
+    "both": 147,
+    "undecided, patch acted": 42,
+    "undecided, patch silent": 51
+   },
+   "LQ8-RF-R01": {
+    "none": 6288,
+    "both": 7862
+   },
+   "LQ8-RF-R02": {
+    "none": 9820,
+    "both": 4330
+   },
+   "LQ8-RF-R03": {
+    "none": 10632,
+    "both": 3518
+   },
+   "LQ8-RF-R04": {
+    "none": 4151,
+    "both": 9999
+   },
+   "LQ8-RF-R05": {
+    "none": 12677,
+    "both": 1473
+   },
+   "LQ8-RF-RP01": {
+    "none": 13391,
+    "both": 636,
+    "patch only": 30,
+    "gate only": 36,
+    "undecided, patch acted": 57,
+    "undecided, patch silent": 73
+   },
+   "LQ8-RF-RP02": {
+    "none": 13710,
+    "both": 384,
+    "gate only": 19,
+    "patch only": 14,
+    "undecided, patch silent": 40,
+    "undecided, patch acted": 23
+   },
+   "LQ8-RF-RP03": {
+    "none": 13729,
+    "both": 372,
+    "patch only": 14,
+    "gate only": 17,
+    "undecided, patch acted": 18,
+    "undecided, patch silent": 28
+   },
+   "LQ8-RF-RP04": {
+    "none": 14028,
+    "both": 110,
+    "undecided, patch acted": 9,
+    "undecided, patch silent": 13,
+    "patch only": 2,
+    "gate only": 1
+   },
+   "LQ8-RF-RP05": {
+    "none": 13988,
+    "both": 139,
+    "undecided, patch acted": 12,
+    "patch only": 6,
+    "undecided, patch silent": 22,
+    "gate only": 5
+   },
+   "LQ8-RF2-R01": {
+    "none": 13692,
+    "both": 458
+   },
+   "LQ8-RF2-R02": {
+    "none": 13880,
+    "both": 270
+   },
+   "LQ8-RF2-R03": {
+    "none": 14002,
+    "both": 148
+   },
+   "LQ8-RF2-R04": {
+    "none": 14036,
+    "both": 114
+   },
+   "LQ8-RF2-R05": {
+    "none": 13728,
+    "both": 422
+   },
+   "LQ8-RF2-R06": {
+    "none": 13894,
+    "both": 256
+   },
+   "LQ8-RF2-R07": {
+    "none": 14104,
+    "both": 46
+   },
+   "LQ8-RF2-P01": {
+    "none": 14065,
+    "both": 85
+   },
+   "LQ8-RF2-P02": {
+    "none": 13810,
+    "both": 340
+   },
+   "LQ8-RF2-P03": {
+    "none": 11729,
+    "both": 2421
+   },
+   "LQ8-RF2-P04": {
+    "none": 13486,
+    "both": 580,
+    "patch only": 21,
+    "gate only": 23,
+    "undecided, patch silent": 63,
+    "undecided, patch acted": 40
+   },
+   "LQ8-RF2-P05": {
+    "none": 13779,
+    "both": 371
+   }
+  },
+  "causes never completed by the patch": [],
+  "proposal without the recorder field": {
+   "LQ8-P02": {
+    "none": 12993,
+    "undecided, patch silent": 580,
+    "both": 759,
+    "undecided, patch acted": 398
+   },
+   "LQ8-RP03": {
+    "none": 13602,
+    "both": 382,
+    "undecided, patch silent": 213,
+    "undecided, patch acted": 166
+   },
+   "LQ8-RF-RP01": {
+    "none": 13427,
+    "undecided, patch silent": 318,
+    "both": 461,
+    "undecided, patch acted": 262
+   },
+   "LQ8-RF-RP02": {
+    "none": 13729,
+    "undecided, patch silent": 164,
+    "undecided, patch acted": 142,
+    "both": 279
+   },
+   "LQ8-RF-RP03": {
+    "none": 13746,
+    "both": 279,
+    "undecided, patch silent": 123,
+    "undecided, patch acted": 125
+   },
+   "LQ8-RF-RP04": {
+    "none": 14029,
+    "undecided, patch acted": 30,
+    "undecided, patch silent": 25,
+    "both": 91
+   },
+   "LQ8-RF-RP05": {
+    "none": 13993,
+    "both": 113,
+    "undecided, patch silent": 36,
+    "undecided, patch acted": 44
+   },
+   "LQ8-RF2-P04": {
+    "none": 13509,
+    "both": 457,
+    "undecided, patch silent": 194,
+    "undecided, patch acted": 184
+   }
+  },
+  "proposal with the recorder field": {
+   "LQ8-P02": {
+    "none": 12993,
+    "both": 1157
+   },
+   "LQ8-RP03": {
+    "none": 13602,
+    "both": 548
+   },
+   "LQ8-RF-RP01": {
+    "none": 13427,
+    "both": 723
+   },
+   "LQ8-RF-RP02": {
+    "none": 13729,
+    "both": 421
+   },
+   "LQ8-RF-RP03": {
+    "none": 13746,
+    "both": 404
+   },
+   "LQ8-RF-RP04": {
+    "none": 14029,
+    "both": 121
+   },
+   "LQ8-RF-RP05": {
+    "none": 13993,
+    "both": 157
+   },
+   "LQ8-RF2-P04": {
+    "none": 13509,
+    "both": 641
+   }
+  },
+  "edge check: disagreements after every window and count limit of the patch was moved by one (a cause that shows no more than its own disagreements was not tested on that edge)": {
+   "one less": {
+    "LQ8-R01": 44,
+    "LQ8-R02": 16,
+    "LQ8-R03": 1,
+    "LQ8-RP01": 3,
+    "LQ8-RP03": 28,
+    "LQ8-RP04": 0,
+    "LQ8-RF-R01": 140,
+    "LQ8-RF-R02": 27,
+    "LQ8-RF-R03": 23,
+    "LQ8-RF-R04": 104,
+    "LQ8-RF-R05": 131,
+    "LQ8-RF-RP01": 54,
+    "LQ8-RF-RP02": 29,
+    "LQ8-RF-RP03": 27,
+    "LQ8-RF-RP04": 4,
+    "LQ8-RF-RP05": 30,
+    "LQ8-RF2-R01": 0,
+    "LQ8-RF2-R02": 0,
+    "LQ8-RF2-R05": 16,
+    "LQ8-RF2-R06": 12
+   },
+   "one more": {
+    "LQ8-R01": 3,
+    "LQ8-R02": 0,
+    "LQ8-R03": 1,
+    "LQ8-RP01": 1,
+    "LQ8-RP03": 29,
+    "LQ8-RP04": 0,
+    "LQ8-RF-R01": 77,
+    "LQ8-RF-R02": 33,
+    "LQ8-RF-R03": 24,
+    "LQ8-RF-R04": 54,
+    "LQ8-RF-R05": 10,
+    "LQ8-RF-RP01": 61,
+    "LQ8-RF-RP02": 29,
+    "LQ8-RF-RP03": 26,
+    "LQ8-RF-RP04": 2,
+    "LQ8-RF-RP05": 11,
+    "LQ8-RF2-R01": 0,
+    "LQ8-RF2-R02": 0,
+    "LQ8-RF2-R05": 5,
+    "LQ8-RF2-R06": 3
+   },
+   "own disagreements": {
+    "LQ8-R01": 0,
+    "LQ8-R02": 0,
+    "LQ8-R03": 0,
+    "LQ8-RP01": 0,
+    "LQ8-RP03": 33,
+    "LQ8-RP04": 0,
+    "LQ8-RF-R01": 0,
+    "LQ8-RF-R02": 0,
+    "LQ8-RF-R03": 0,
+    "LQ8-RF-R04": 0,
+    "LQ8-RF-R05": 0,
+    "LQ8-RF-RP01": 66,
+    "LQ8-RF-RP02": 33,
+    "LQ8-RF-RP03": 31,
+    "LQ8-RF-RP04": 3,
+    "LQ8-RF-RP05": 11,
+    "LQ8-RF2-R01": 0,
+    "LQ8-RF2-R02": 0,
+    "LQ8-RF2-R05": 0,
+    "LQ8-RF2-R06": 0
+   }
+  },
+  "window edges placed by hand": {
+   "LQ8-R02": "on the edge both fire, one frame later neither",
+   "LQ8-RF2-R01": "on the edge both fire, one frame later neither",
+   "LQ8-RF2-R02": "on the edge both fire, one frame later neither",
+   "LQ8-RP03": "on the edge both fire, one frame later neither",
+   "LQ8-RP04": "on the edge both fire, one frame later neither",
+   "LQ8-RF-RP04": "on the edge both fire, one frame later neither"
+  },
+  "disagreements": [
+   {
+    "gate": "frozen",
+    "kind": "the gate passes, the patch does not act",
+    "step": "switchup | step starts with axe | button in this step | 1 pickup frame | shells at the step end above 0 | alive",
+    "cases cut down, per cause": {
+     "LQ8-P02": 9,
+     "LQ8-RF-RP01": 13,
+     "LQ8-RF-RP02": 8,
+     "LQ8-RF-RP03": 8,
+     "LQ8-RF-RP04": 1,
+     "LQ8-RF-RP05": 3,
+     "LQ8-RF2-P04": 9,
+     "LQ8-RP03": 6
+    },
+    "minimal case": {
+     "cause": "LQ8-P02",
+     "episode": 333,
+     "life state at the start": {
+      "hand": "axe",
+      "guns": [
+       "axe",
+       "shotgun",
+       "grenade_launcher"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       0,
+       1,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "axe",
+        "shells": 0
+       },
+       "buttons": [
+        "next_weapon"
+       ],
+       "frames": [
+        {
+         "frame": 1,
+         "events": [],
+         "hand": "grenade_launcher",
+         "shells": 0
+        },
+        {
+         "frame": 7,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "grenade_launcher",
+         "shells": 40
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "grenade_launcher",
+        "shells": 40
+       },
+       "buttons": [],
+       "frames": []
+      }
+     ]
+    }
+   },
+   {
+    "gate": "frozen",
+    "kind": "the patch acts, the gate does not",
+    "step": "switchup | step starts with another gun | button in this step | 1 pickup frame | shells at the step end above 0 | alive",
+    "cases cut down, per cause": {
+     "LQ8-P02": 12,
+     "LQ8-RF-RP01": 13,
+     "LQ8-RF-RP02": 5,
+     "LQ8-RF-RP03": 5,
+     "LQ8-RF-RP04": 1,
+     "LQ8-RF-RP05": 3,
+     "LQ8-RF2-P04": 7,
+     "LQ8-RP03": 6
+    },
+    "minimal case": {
+     "cause": "LQ8-P02",
+     "episode": 1460,
+     "life state at the start": {
+      "hand": "super_nailgun",
+      "guns": [
+       "axe",
+       "shotgun",
+       "super_nailgun"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "super_nailgun",
+        "shells": 0
+       },
+       "buttons": [
+        "next_weapon"
+       ],
+       "frames": [
+        {
+         "frame": 1,
+         "events": [],
+         "hand": "axe",
+         "shells": 0
+        },
+        {
+         "frame": 8,
+         "events": [
+          "pickup:items_2"
+         ],
+         "hand": "super_shotgun",
+         "shells": 5
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 5
+       },
+       "buttons": [],
+       "frames": []
+      }
+     ]
+    }
+   },
+   {
+    "gate": "frozen",
+    "kind": "the patch acts, the gate does not",
+    "step": "switchup | step starts with another gun | button of an earlier step, waiting | 1 pickup frame | shells at the step end above 0 | alive",
+    "cases cut down, per cause": {
+     "LQ8-P02": 9,
+     "LQ8-RF-RP01": 7,
+     "LQ8-RF-RP02": 5,
+     "LQ8-RF-RP03": 4,
+     "LQ8-RF-RP04": 1,
+     "LQ8-RF-RP05": 2,
+     "LQ8-RF2-P04": 6,
+     "LQ8-RP03": 6
+    },
+    "minimal case": {
+     "cause": "LQ8-P02",
+     "episode": 1874,
+     "life state at the start": {
+      "hand": "nailgun",
+      "guns": [
+       "axe",
+       "shotgun",
+       "nailgun"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       3,
+       0,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "nailgun",
+        "shells": 0
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 1,
+         "events": [
+          "weapon_fired:weapon_4"
+         ],
+         "hand": "nailgun",
+         "shells": 0
+        },
+        {
+         "frame": 7,
+         "events": [
+          "weapon_fired:weapon_4"
+         ],
+         "hand": "nailgun",
+         "shells": 0
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "nailgun",
+        "shells": 0
+       },
+       "buttons": [
+        "next_weapon"
+       ],
+       "frames": []
+      },
+      {
+       "step": 3,
+       "start": {
+        "hand": "nailgun",
+        "shells": 0
+       },
+       "buttons": [],
+       "frames": [
+        {
+         "frame": 19,
+         "events": [],
+         "hand": "axe",
+         "shells": 0
+        },
+        {
+         "frame": 22,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "axe",
+         "shells": 40
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "gate": "frozen",
+    "kind": "the gate passes, the patch does not act",
+    "step": "switchup | step starts with axe | no button | 2 pickup frames | shells at the step end above 0 | alive",
+    "cases cut down, per cause": {
+     "LQ8-P02": 5,
+     "LQ8-RF-RP01": 6,
+     "LQ8-RF-RP02": 7,
+     "LQ8-RF-RP03": 5,
+     "LQ8-RF2-P04": 7,
+     "LQ8-RP03": 3
+    },
+    "minimal case": {
+     "cause": "LQ8-P02",
+     "episode": 490,
+     "life state at the start": {
+      "hand": "axe",
+      "guns": [
+       "axe",
+       "shotgun"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "axe",
+        "shells": 0
+       },
+       "buttons": [],
+       "frames": [
+        {
+         "frame": 3,
+         "events": [
+          "pickup:items_64"
+         ],
+         "hand": "lightning",
+         "shells": 0
+        },
+        {
+         "frame": 6,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "lightning",
+         "shells": 40
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "lightning",
+        "shells": 40
+       },
+       "buttons": [],
+       "frames": []
+      }
+     ]
+    }
+   },
+   {
+    "gate": "frozen",
+    "kind": "the patch acts, the gate does not",
+    "step": "switchup | step starts with another gun | button in this step | 2 pickup frames | shells at the step end above 0 | alive",
+    "cases cut down, per cause": {
+     "LQ8-P02": 3,
+     "LQ8-RF-RP01": 3,
+     "LQ8-RF-RP02": 2,
+     "LQ8-RF-RP03": 3,
+     "LQ8-RF-RP05": 1,
+     "LQ8-RF2-P04": 5,
+     "LQ8-RP03": 4
+    },
+    "minimal case": {
+     "cause": "LQ8-P02",
+     "episode": 866,
+     "life state at the start": {
+      "hand": "axe",
+      "guns": [
+       "lightning",
+       "axe",
+       "shotgun"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "axe",
+        "shells": 0
+       },
+       "buttons": [],
+       "frames": [
+        {
+         "frame": 4,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "lightning",
+         "shells": 0
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "lightning",
+        "shells": 0
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 3,
+       "start": {
+        "hand": "lightning",
+        "shells": 0
+       },
+       "buttons": [
+        "next_weapon"
+       ],
+       "frames": [
+        {
+         "frame": 17,
+         "events": [],
+         "hand": "axe",
+         "shells": 0
+        },
+        {
+         "frame": 20,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "axe",
+         "shells": 40
+        },
+        {
+         "frame": 21,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "axe",
+         "shells": 80
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "gate": "frozen",
+    "kind": "the gate passes, the patch does not act",
+    "step": "switchup | step starts with axe | button in this step | 2 pickup frames | shells at the step end above 0 | alive",
+    "cases cut down, per cause": {
+     "LQ8-P02": 5,
+     "LQ8-RF-RP01": 4,
+     "LQ8-RF-RP02": 1,
+     "LQ8-RF-RP03": 1,
+     "LQ8-RF2-P04": 3,
+     "LQ8-RP03": 2
+    },
+    "minimal case": {
+     "cause": "LQ8-P02",
+     "episode": 229,
+     "life state at the start": {
+      "hand": "axe",
+      "guns": [
+       "axe",
+       "shotgun",
+       "rocket_launcher"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       0,
+       2,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "axe",
+        "shells": 0
+       },
+       "buttons": [
+        "next_weapon"
+       ],
+       "frames": [
+        {
+         "frame": 1,
+         "events": [],
+         "hand": "rocket_launcher",
+         "shells": 0
+        },
+        {
+         "frame": 3,
+         "events": [
+          "pickup:items_2"
+         ],
+         "hand": "super_shotgun",
+         "shells": 5
+        },
+        {
+         "frame": 5,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "super_shotgun",
+         "shells": 5
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 5
+       },
+       "buttons": [],
+       "frames": []
+      }
+     ]
+    }
+   },
+   {
+    "gate": "frozen",
+    "kind": "the gate passes, the patch does not act",
+    "step": "switchup | step starts with axe | no button | 3 pickup frames | shells at the step end above 0 | alive",
+    "cases cut down, per cause": {
+     "LQ8-P02": 1,
+     "LQ8-RF-RP02": 1,
+     "LQ8-RF-RP03": 2,
+     "LQ8-RF-RP05": 1,
+     "LQ8-RF2-P04": 2,
+     "LQ8-RP03": 2
+    },
+    "minimal case": {
+     "cause": "LQ8-P02",
+     "episode": 1744,
+     "life state at the start": {
+      "hand": "axe",
+      "guns": [
+       "axe",
+       "shotgun"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "axe",
+        "shells": 0
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "axe",
+        "shells": 0
+       },
+       "buttons": [],
+       "frames": [
+        {
+         "frame": 10,
+         "events": [
+          "pickup:items_8"
+         ],
+         "hand": "super_nailgun",
+         "shells": 0
+        },
+        {
+         "frame": 11,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "super_nailgun",
+         "shells": 20
+        },
+        {
+         "frame": 12,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "super_nailgun",
+         "shells": 25
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "gate": "frozen",
+    "kind": "the gate passes, the patch does not act",
+    "step": "switchup | step starts with axe | button of an earlier step, waiting | 2 pickup frames | shells at the step end above 0 | alive",
+    "cases cut down, per cause": {
+     "LQ8-P02": 4,
+     "LQ8-RF-RP01": 1,
+     "LQ8-RF-RP02": 1,
+     "LQ8-RF2-P04": 1,
+     "LQ8-RP03": 1
+    },
+    "minimal case": {
+     "cause": "LQ8-P02",
+     "episode": 2300,
+     "life state at the start": {
+      "hand": "rocket_launcher",
+      "guns": [
+       "axe",
+       "shotgun",
+       "rocket_launcher"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "rocket_launcher",
+        "shells": 0
+       },
+       "buttons": [
+        "next_weapon"
+       ],
+       "frames": [
+        {
+         "frame": 1,
+         "events": [],
+         "hand": "axe",
+         "shells": 0
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "axe",
+        "shells": 0
+       },
+       "buttons": [],
+       "frames": [
+        {
+         "frame": 14,
+         "events": [
+          "pickup:items_64"
+         ],
+         "hand": "lightning",
+         "shells": 0
+        },
+        {
+         "frame": 15,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "lightning",
+         "shells": 20
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "gate": "frozen",
+    "kind": "the gate passes, the patch does not act",
+    "step": "switchup | step starts with axe | button of an earlier step, waiting | 1 pickup frame | shells at the step end above 0 | alive",
+    "cases cut down, per cause": {
+     "LQ8-RF-RP01": 1,
+     "LQ8-RF-RP02": 1,
+     "LQ8-RF-RP03": 1,
+     "LQ8-RF-RP05": 1,
+     "LQ8-RF2-P04": 1,
+     "LQ8-RP03": 1
+    },
+    "minimal case": {
+     "cause": "LQ8-RF2-P04",
+     "episode": 3316,
+     "life state at the start": {
+      "hand": "axe",
+      "guns": [
+       "axe",
+       "shotgun",
+       "grenade_launcher"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       0,
+       1,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "axe",
+        "shells": 0
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 1,
+         "events": [
+          "weapon_fired:weapon_4096"
+         ],
+         "hand": "axe",
+         "shells": 0
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "axe",
+        "shells": 0
+       },
+       "buttons": [
+        "next_weapon"
+       ],
+       "frames": []
+      },
+      {
+       "step": 3,
+       "start": {
+        "hand": "axe",
+        "shells": 0
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 4,
+       "start": {
+        "hand": "axe",
+        "shells": 0
+       },
+       "buttons": [],
+       "frames": [
+        {
+         "frame": 31,
+         "events": [],
+         "hand": "grenade_launcher",
+         "shells": 0
+        },
+        {
+         "frame": 32,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "grenade_launcher",
+         "shells": 40
+        }
+       ]
+      },
+      {
+       "step": 5,
+       "start": {
+        "hand": "grenade_launcher",
+        "shells": 40
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 6,
+       "start": {
+        "hand": "grenade_launcher",
+        "shells": 40
+       },
+       "buttons": [],
+       "frames": [
+        {
+         "frame": 47,
+         "events": [
+          "hit",
+          "kill:monster_army"
+         ],
+         "hand": "grenade_launcher",
+         "shells": 40
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "gate": "frozen",
+    "kind": "the patch acts, the gate does not",
+    "step": "switchup | step starts with another gun | button of an earlier step, waiting | 2 pickup frames | shells at the step end above 0 | alive",
+    "cases cut down, per cause": {
+     "LQ8-RF-RP01": 1,
+     "LQ8-RF-RP02": 1,
+     "LQ8-RF-RP03": 1,
+     "LQ8-RF2-P04": 1,
+     "LQ8-RP03": 1
+    },
+    "minimal case": {
+     "cause": "LQ8-RF2-P04",
+     "episode": 2338,
+     "life state at the start": {
+      "hand": "axe",
+      "guns": [
+       "lightning",
+       "axe",
+       "shotgun",
+       "super_nailgun"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       2,
+       0,
+       1
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "axe",
+        "shells": 0
+       },
+       "buttons": [
+        "next_weapon",
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 1,
+         "events": [
+          "weapon_fired:weapon_8"
+         ],
+         "hand": "super_nailgun",
+         "shells": 0
+        },
+        {
+         "frame": 7,
+         "events": [],
+         "hand": "lightning",
+         "shells": 0
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "lightning",
+        "shells": 0
+       },
+       "buttons": [
+        "next_weapon",
+        "fire"
+       ],
+       "frames": []
+      },
+      {
+       "step": 3,
+       "start": {
+        "hand": "lightning",
+        "shells": 0
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 4,
+       "start": {
+        "hand": "lightning",
+        "shells": 0
+       },
+       "buttons": [],
+       "frames": [
+        {
+         "frame": 25,
+         "events": [],
+         "hand": "axe",
+         "shells": 0
+        },
+        {
+         "frame": 26,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "axe",
+         "shells": 20
+        },
+        {
+         "frame": 29,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "axe",
+         "shells": 20
+        }
+       ]
+      },
+      {
+       "step": 5,
+       "start": {
+        "hand": "axe",
+        "shells": 20
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 33,
+         "events": [
+          "weapon_fired:weapon_4096"
+         ],
+         "hand": "axe",
+         "shells": 20
+        }
+       ]
+      },
+      {
+       "step": 6,
+       "start": {
+        "hand": "axe",
+        "shells": 20
+       },
+       "buttons": [],
+       "frames": [
+        {
+         "frame": 45,
+         "events": [
+          "hit",
+          "kill:monster_dog"
+         ],
+         "hand": "axe",
+         "shells": 20
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "gate": "frozen",
+    "kind": "the patch acts, the gate does not",
+    "step": "switchup | step starts with another gun | button in this step | 3 pickup frames | shells at the step end above 0 | alive",
+    "cases cut down, per cause": {
+     "LQ8-RF-RP01": 1,
+     "LQ8-RF-RP02": 1,
+     "LQ8-RF-RP03": 1,
+     "LQ8-RF2-P04": 1,
+     "LQ8-RP03": 1
+    },
+    "minimal case": {
+     "cause": "LQ8-RF-RP01",
+     "episode": 3656,
+     "life state at the start": {
+      "hand": "rocket_launcher",
+      "guns": [
+       "axe",
+       "shotgun",
+       "rocket_launcher"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "rocket_launcher",
+        "shells": 0
+       },
+       "buttons": [
+        "next_weapon"
+       ],
+       "frames": [
+        {
+         "frame": 1,
+         "events": [],
+         "hand": "axe",
+         "shells": 0
+        },
+        {
+         "frame": 4,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "axe",
+         "shells": 0
+        },
+        {
+         "frame": 5,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "shotgun",
+         "shells": 5
+        },
+        {
+         "frame": 8,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "shotgun",
+         "shells": 5
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "shotgun",
+        "shells": 5
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 9,
+         "events": [
+          "weapon_fired:weapon_1",
+          "hit"
+         ],
+         "hand": "shotgun",
+         "shells": 4
+        }
+       ]
+      },
+      {
+       "step": 3,
+       "start": {
+        "hand": "shotgun",
+        "shells": 4
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 4,
+       "start": {
+        "hand": "shotgun",
+        "shells": 4
+       },
+       "buttons": [],
+       "frames": [
+        {
+         "frame": 25,
+         "events": [
+          "damage_taken"
+         ],
+         "hand": "shotgun",
+         "shells": 4
+        }
+       ]
+      },
+      {
+       "step": 5,
+       "start": {
+        "hand": "shotgun",
+        "shells": 4
+       },
+       "buttons": [],
+       "frames": [
+        {
+         "frame": 38,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "shotgun",
+         "shells": 9
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "gate": "frozen",
+    "kind": "the patch acts, the gate does not",
+    "step": "switchup | step starts with another gun | no button | 1 pickup frame | shells at the step end above 0 | alive",
+    "cases cut down, per cause": {
+     "LQ8-P02": 1,
+     "LQ8-RF2-P04": 1
+    },
+    "minimal case": {
+     "cause": "LQ8-P02",
+     "episode": 1459,
+     "life state at the start": {
+      "hand": "shotgun",
+      "guns": [
+       "axe",
+       "shotgun",
+       "nailgun"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       3,
+       0,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "shotgun",
+        "shells": 0
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 1,
+         "events": [
+          "weapon_fired:weapon_4"
+         ],
+         "hand": "nailgun",
+         "shells": 0
+        },
+        {
+         "frame": 7,
+         "events": [
+          "weapon_fired:weapon_4"
+         ],
+         "hand": "nailgun",
+         "shells": 0
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "nailgun",
+        "shells": 0
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 13,
+         "events": [
+          "weapon_fired:weapon_4"
+         ],
+         "hand": "nailgun",
+         "shells": 0
+        }
+       ]
+      },
+      {
+       "step": 3,
+       "start": {
+        "hand": "nailgun",
+        "shells": 0
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 19,
+         "events": [
+          "weapon_fired:weapon_4096"
+         ],
+         "hand": "axe",
+         "shells": 0
+        },
+        {
+         "frame": 20,
+         "events": [
+          "pickup:items_2"
+         ],
+         "hand": "super_shotgun",
+         "shells": 5
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "gate": "frozen",
+    "kind": "the gate passes, the patch does not act",
+    "step": "switchup | step starts with axe | button in this step | 3 pickup frames | shells at the step end above 0 | alive",
+    "cases cut down, per cause": {
+     "LQ8-P02": 1
+    },
+    "minimal case": {
+     "cause": "LQ8-P02",
+     "episode": 1764,
+     "life state at the start": {
+      "hand": "axe",
+      "guns": [
+       "axe",
+       "shotgun",
+       "rocket_launcher"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       0,
+       0,
+       2,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "axe",
+        "shells": 0
+       },
+       "buttons": [
+        "next_weapon"
+       ],
+       "frames": [
+        {
+         "frame": 1,
+         "events": [],
+         "hand": "rocket_launcher",
+         "shells": 0
+        },
+        {
+         "frame": 3,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "rocket_launcher",
+         "shells": 0
+        },
+        {
+         "frame": 4,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "rocket_launcher",
+         "shells": 20
+        },
+        {
+         "frame": 8,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "rocket_launcher",
+         "shells": 40
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "rocket_launcher",
+        "shells": 40
+       },
+       "buttons": [],
+       "frames": []
+      }
+     ]
+    }
+   },
+   {
+    "gate": "frozen",
+    "kind": "the patch acts, the gate does not",
+    "step": "dryleave | step starts with super_shotgun | no button | 1 pickup frame | shells at the step end 0 | alive",
+    "cases cut down, per cause": {
+     "LQ8-P01": 1
+    },
+    "minimal case": {
+     "cause": "LQ8-P01",
+     "episode": 5899,
+     "life state at the start": {
+      "hand": "shotgun",
+      "guns": [
+       "axe",
+       "shotgun",
+       "nailgun"
+      ],
+      "ammo shells, nails, rockets, cells": [
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     "steps": [
+      {
+       "step": 1,
+       "start": {
+        "hand": "shotgun",
+        "shells": 1
+       },
+       "buttons": [],
+       "frames": [
+        {
+         "frame": 5,
+         "events": [
+          "pickup:items_2"
+         ],
+         "hand": "super_shotgun",
+         "shells": 6
+        }
+       ]
+      },
+      {
+       "step": 2,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 6
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 3,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 6
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 4,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 6
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 5,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 6
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 6,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 6
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 41,
+         "events": [
+          "weapon_fired:weapon_2"
+         ],
+         "hand": "super_shotgun",
+         "shells": 4
+        }
+       ]
+      },
+      {
+       "step": 7,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 4
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 8,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 4
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 9,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 4
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 10,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 4
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 11,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 4
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 12,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 4
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 89,
+         "events": [
+          "weapon_fired:weapon_2"
+         ],
+         "hand": "super_shotgun",
+         "shells": 2
+        }
+       ]
+      },
+      {
+       "step": 13,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 2
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 14,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 2
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 15,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 2
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 16,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 2
+       },
+       "buttons": [],
+       "frames": []
+      },
+      {
+       "step": 17,
+       "start": {
+        "hand": "super_shotgun",
+        "shells": 2
+       },
+       "buttons": [
+        "fire"
+       ],
+       "frames": [
+        {
+         "frame": 131,
+         "events": [
+          "weapon_fired:weapon_2"
+         ],
+         "hand": "super_shotgun",
+         "shells": 0
+        },
+        {
+         "frame": 133,
+         "events": [
+          "pickup:items_0"
+         ],
+         "hand": "nailgun",
+         "shells": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "causes with a disagreement, random and scripted cases together": [
+   "LQ8-P01",
+   "LQ8-P02",
+   "LQ8-P04",
+   "LQ8-RF-RP01",
+   "LQ8-RF-RP02",
+   "LQ8-RF-RP03",
+   "LQ8-RF-RP04",
+   "LQ8-RF-RP05",
+   "LQ8-RF2-P04",
+   "LQ8-RP03"
+  ],
+  "causes without any disagreement in the random episodes": [
+   "LQ8-R01",
+   "LQ8-R02",
+   "LQ8-R03",
+   "LQ8-R04",
+   "LQ8-P04",
+   "LQ8-P05",
+   "LQ8-RP01",
+   "LQ8-RP02",
+   "LQ8-RP04",
+   "LQ8-RF-R01",
+   "LQ8-RF-R02",
+   "LQ8-RF-R03",
+   "LQ8-RF-R04",
+   "LQ8-RF-R05",
+   "LQ8-RF2-R01",
+   "LQ8-RF2-R02",
+   "LQ8-RF2-R03",
+   "LQ8-RF2-R04",
+   "LQ8-RF2-R05",
+   "LQ8-RF2-R06",
+   "LQ8-RF2-R07",
+   "LQ8-RF2-P01",
+   "LQ8-RF2-P02",
+   "LQ8-RF2-P03",
+   "LQ8-RF2-P05"
+  ]
+ },
+ "v3_freeze_sha256": "d8c798d0586dc3081199af29247fd8c42d9370094c7179e27020e069ed03e493",
+ "reading_sha256": "a9268ff52b2697b89ef85d78b3521be576d289835cb99cc4c9705e423e81e51f",
+ "rows_sha256": {
+  "clean_rows": "36ae0e63eecc2d517d33e60df04979a29ed1a74f07c7176ee280cd4c5a10faab",
+  "armed_rows": "87298852ac5b8109d9a87fd09d40eba3e8c88004fa4234b2414d244d1a80a61d",
+  "links_rows": "e52185ab1072a5fa8a290eae6f4411ed8d6bce5cc803952fc0dbe772d4394396"
+ },
+ "source": {
+  "worktree": "D:/wt/bugs-librequake-pb",
+  "tag": "bugs-librequake-planbugs-v1-2026-12-16",
+  "spec_rel": "ufa/adapters/librequake/bugs/armed_set-planbugs-2026-12-16.json",
+  "build": {
+   "pin_commit": "6b6cbe830192dd785998dded716f9d42f5c02512",
+   "progs.dat": "f68363d4883ed4edbe0337bc9b7e68d72a76dc794b64d1796aaa919f2cd6430f",
+   "plugin custom_planbugs_2026_12_16.py": "f02c170c463d9f299b29498a1077a6aa9cc4c482f0199c7c57a1e04ad28414e9",
+   "spec": "d9b741e112534fd1f3706130021591e200160cd34487a82aa03ea000fb0ad941"
+  },
+  "proofs": {
+   "build_record": "D:/wt/bugs-librequake-pb/bugs-work/planbugs/build-record-2026-12-16.json",
+   "old_blocks_byte_identical": "D:/wt/bugs-librequake-pb/bugs-work/planbugs/old-blocks-2026-12-16.json",
+   "whole_evaluator_comparison": "D:/wt/core-reflex/analysis/plan-bugs-round-2026-12-16/librequake/old-gates-compare.json",
+   "load_test": "D:/wt/core-reflex/analysis/plan-bugs-round-2026-12-16/librequake/load-test.json",
+   "new_gates_against_patch_text": "D:/wt/core-reflex/analysis/plan-bugs-round-2026-12-16/librequake/screen/test_ties.out",
+   "published_list": "D:/wt/core-reflex/analysis/plan-bugs-round-2026-12-16/librequake/listed-orders.json",
+   "matcher_test": "D:/wt/core-reflex/analysis/plan-bugs-round-2026-12-16/librequake/test_listed_match.out",
+   "PB1P": {
+    "verdict": "PASS",
+    "faults": [],
+    "deaths_in_armed_leg": 69,
+    "armed_gate_steps": 332,
+    "armed_acts": 332,
+    "armed_maybe": {
+     "maybe_fired": 0,
+     "maybe_silent": 0
+    },
+    "listed_order_occurrences": {
+     "pb-clean-PB1P": {
+      "coach": {
+       "switch_up_other_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "switch_up_axe_at_start": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "dry_leave_owned_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "rockets_on_death_frame": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "not on the list: rockets in the respawn step": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "steps": 6000,
+       "steps_the_gate_itself_calls_undecided": 0
+      },
+      "coach5l_v3": {
+       "switch_up_other_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "switch_up_axe_at_start": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "dry_leave_owned_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "rockets_on_death_frame": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "not on the list: rockets in the respawn step": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "steps": 6000,
+       "steps_the_gate_itself_calls_undecided": 0
+      },
+      "coach7_v3": {
+       "switch_up_other_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "switch_up_axe_at_start": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "dry_leave_owned_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "rockets_on_death_frame": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "not on the list: rockets in the respawn step": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "steps": 6000,
+       "steps_the_gate_itself_calls_undecided": 0
+      },
+      "reflex_v3": {
+       "switch_up_other_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "switch_up_axe_at_start": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "dry_leave_owned_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "rockets_on_death_frame": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "not on the list: rockets in the respawn step": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "steps": 6000,
+       "steps_the_gate_itself_calls_undecided": 0
+      },
+      "random": {
+       "switch_up_other_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "switch_up_axe_at_start": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "dry_leave_owned_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "rockets_on_death_frame": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "not on the list: rockets in the respawn step": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "steps": 6000,
+       "steps_the_gate_itself_calls_undecided": 0
+      }
+     },
+     "pb-disarmed-PB1P": {
+      "coach": {
+       "switch_up_other_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "switch_up_axe_at_start": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "dry_leave_owned_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "rockets_on_death_frame": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "not on the list: rockets in the respawn step": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "steps": 6000,
+       "steps_the_gate_itself_calls_undecided": 0
+      },
+      "coach5l_v3": {
+       "switch_up_other_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "switch_up_axe_at_start": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "dry_leave_owned_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "rockets_on_death_frame": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "not on the list: rockets in the respawn step": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "steps": 6000,
+       "steps_the_gate_itself_calls_undecided": 0
+      },
+      "coach7_v3": {
+       "switch_up_other_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "switch_up_axe_at_start": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "dry_leave_owned_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "rockets_on_death_frame": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "not on the list: rockets in the respawn step": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "steps": 6000,
+       "steps_the_gate_itself_calls_undecided": 0
+      },
+      "reflex_v3": {
+       "switch_up_other_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "switch_up_axe_at_start": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "dry_leave_owned_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "rockets_on_death_frame": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "not on the list: rockets in the respawn step": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "steps": 6000,
+       "steps_the_gate_itself_calls_undecided": 0
+      },
+      "random": {
+       "switch_up_other_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "switch_up_axe_at_start": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "dry_leave_owned_gun": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "rockets_on_death_frame": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "not on the list: rockets in the respawn step": {
+        "disagreements": null,
+        "steps_where_it_could_occur": 0
+       },
+       "steps": 6000,
+       "steps_the_gate_itself_calls_undecided": 0
+      }
+     },
+     "pb-armed-PB1P": {
+      "coach": {
+       "switch_up_other_gun": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "switch_up_axe_at_start": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "dry_leave_owned_gun": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "rockets_on_death_frame": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "not on the list: rockets in the respawn step": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "steps": 6000,
+       "steps_the_gate_itself_calls_undecided": 0
+      },
+      "coach5l_v3": {
+       "switch_up_other_gun": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "switch_up_axe_at_start": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "dry_leave_owned_gun": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "rockets_on_death_frame": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "not on the list: rockets in the respawn step": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "steps": 6000,
+       "steps_the_gate_itself_calls_undecided": 0
+      },
+      "coach7_v3": {
+       "switch_up_other_gun": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "switch_up_axe_at_start": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "dry_leave_owned_gun": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "rockets_on_death_frame": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "not on the list: rockets in the respawn step": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "steps": 6000,
+       "steps_the_gate_itself_calls_undecided": 0
+      },
+      "reflex_v3": {
+       "switch_up_other_gun": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "switch_up_axe_at_start": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "dry_leave_owned_gun": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "rockets_on_death_frame": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "not on the list: rockets in the respawn step": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "steps": 6000,
+       "steps_the_gate_itself_calls_undecided": 0
+      },
+      "random": {
+       "switch_up_other_gun": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "switch_up_axe_at_start": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "dry_leave_owned_gun": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "rockets_on_death_frame": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "not on the list: rockets in the respawn step": {
+        "disagreements": 0,
+        "steps_where_it_could_occur": 0
+       },
+       "steps": 6000,
+       "steps_the_gate_itself_calls_undecided": 0
+      }
+     }
+    },
+    "checks": "disarmed equals clean raw; armed equals clean with the channel and the counters masked; 0 acts off gate, 0 silent passes, 0 unexplained on every step, apart from disagreements that match the published list; older causes equal"
+   },
+   "PB1C_faults": []
+  }
+ },
+ "commit": "6b6cbe830192dd785998dded716f9d42f5c02512"
+}
