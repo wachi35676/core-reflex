@@ -1,7 +1,8 @@
 r"""PLAN BUG ROUND COPY (D193o, 2026-12-16) of mix_lq8a_rf2_run.py, made by make_pb_drivers.py. Changes: the arm files are the pinned copies
 in vendor_pb\mixlab beside this file (the same eight plus variants_improve9, coach_v6, variants_improve10, coach_v7), both new variants modules
-imported (so coach7_v3 exists), the groups and the output root of this round, only the lone bodies may be asked. Armed and disarmed refuse until
-phase B pins a build.
+imported (so coach7_v3 exists), the groups and the output root of this round, only the lone bodies may be asked. Phase B1: spec, commit, private run
+copy, progs.dat hash, masks and class list of the plan bug build (37 causes, LQ8-PB-R01 to R03 new); armed and disarmed only on PB1P, PB1C, PB2P, PB2C.
+The phase A copy, used by the coach7_v3 design leg, is kept in phase-a\.
 Original docstring follows.
 
 REFILL ROUND 2 COPY (librequake, 2026-12-15/16, ROUND2-NOTES-2026-12-15) of the round 1 copy mix_lq8a_rf_run.py (sha256 dc83633f9f2d234e7dd7b69cfca4c578cf3e3f5080aeac2c27aa736ff66f7054).
@@ -86,25 +87,25 @@ from pathlib import Path
 
 GAME = "librequake"
 ARCH = Path(r"D:\wt\core-verify-arch\librequake")
-BUGS_WT = Path(r"D:\wt\bugs-librequake-refill")   # REFILL (1)
-SPEC_REL = "ufa/adapters/librequake/bugs/armed_set-refill2-2026-12-15.json"   # REFILL (1)
-TAG = "eb9bfaeb3899bfe80383d27ec43b75f008a5cb5e"   # REFILL (1): the refill commit
+BUGS_WT = Path(r"D:\wt\bugs-librequake-pb")   # REFILL (1)
+SPEC_REL = "ufa/adapters/librequake/bugs/armed_set-planbugs-2026-12-16.json"   # REFILL (1)
+TAG = "6b6cbe830192dd785998dded716f9d42f5c02512"   # REFILL (1): the refill commit
 FROZEN_WT = Path(r"D:\wt\bugs-librequake")
 FROZEN_TAG = "bugs-librequake-freeze3"
 FROZEN_SPEC_REL = "ufa/adapters/librequake/bugs/armed_set-2026-12-08.json"
 OUT_BASE = Path(r"D:\fps-slr\core-mix-2026-12-06\librequake\planbugs-2026-12-16")   # PB COPY
-PRIV_DATA = "/root/core-mix-librequake-rf1215r2/patched/data"   # REFILL (2)
-PATCHED_SHA = "e96816e46653bd14d42c0937d4c3dac50b0cd6c69706d26ee54e53d042a7b08f"   # REFILL (2)
+PRIV_DATA = "/root/core-mix-librequake-pb1216/patched/data"   # REFILL (2)
+PATCHED_SHA = "f68363d4883ed4edbe0337bc9b7e68d72a76dc794b64d1796aaa919f2cd6430f"   # REFILL (2)
 CLEAN_DATA = "/mnt/d/fps-slr/adapters/work/R00045/data"
-WANT_MASKS = [4194303, 4095, 0, 0]   # REFILL (3)
+WANT_MASKS = [4194303, 118783, 0, 0]   # REFILL (3)
 ARM_KEYS = ("data_dir", "game")
-TAG_COMMIT = "eb9bfaeb3899bfe80383d27ec43b75f008a5cb5e"   # REFILL (1)
+TAG_COMMIT = "6b6cbe830192dd785998dded716f9d42f5c02512"   # REFILL (1)
 FROZEN_TAG_COMMIT = "260d248c08acf7195248afd99d489e384ccf3db6"
 # named in SEED-LEDGER-CORE.md before any run: NEW DEV block L8 = 532856..532861 (launch 5328569) in the free development tier
 # B+60000..B+60069 = 532800..532869 (B = 472800); proofs replay the SPENT unit 532850 e0..e2 (launch 5328509, the first launch of block M of
 # the seven arm check, recorded armed and clean for coach, reflex_v3, random, handover_v3, noisehandover_v3), no new seed
 ALLOWED = [range(562806, 562812), range(562838, 562862)]   # PB COPY: RL2 (the coach7_v3 design leg), PB1P, PB1C, PB2P, PB2C; source line: [range(562818, 562830)]   # ROUND 2: RL3 562818..562823 and RLP3 562824..562829 only;   # BUGFIX COPY (D153): relabel tier RL1, RL2, RLP only; original line: [range(532856, 532862), range(532850, 532851)]
-DRIVER_VERSION = "PLAN BUG ROUND COPY (2026-12-16) of mix_lq8a_rf2_run, pristine leg only until phase B"
+DRIVER_VERSION = "PLAN BUG ROUND COPY (2026-12-16) of mix_lq8a_rf2_run, build f68363d4"
 MIX_WT = Path(__file__).resolve().parent / "vendor_pb"   # PB COPY
 # ARM-IMPROVE-RESULTS-2026-12-08.md section 7.2, column "sha256 LF normalized"
 ARM_PINS = {
@@ -155,8 +156,8 @@ def check_spec() -> dict:
     fz = json.loads(subprocess.run(["git", "-C", str(FROZEN_WT), "show", f"{FROZEN_TAG}:{FROZEN_SPEC_REL}"], capture_output=True, check=True).stdout)
     by_id = {c["id"]: c for c in spec["causes"]}
     assert kept == spec["armed"] and kept[:12] == list(fz["armed"]) and all(by_id[c["id"]] == c for c in fz["causes"]), kept
-    assert {c["id"]: c["class"] for c in spec["causes"][12:]} == {'LQ8-RF-R01': 'R', 'LQ8-RF-R02': 'R', 'LQ8-RF-R03': 'R', 'LQ8-RF-R04': 'R', 'LQ8-RF-R05': 'R', 'LQ8-RF-RP01': 'RP', 'LQ8-RF-RP02': 'RP', 'LQ8-RF-RP03': 'RP', 'LQ8-RF-RP04': 'RP', 'LQ8-RF-RP05': 'RP', 'LQ8-RF2-R01': 'R', 'LQ8-RF2-R02': 'R', 'LQ8-RF2-R03': 'R', 'LQ8-RF2-R04': 'R', 'LQ8-RF2-R05': 'R', 'LQ8-RF2-R06': 'R', 'LQ8-RF2-R07': 'R', 'LQ8-RF2-P01': 'P', 'LQ8-RF2-P02': 'P', 'LQ8-RF2-P03': 'P', 'LQ8-RF2-P04': 'P', 'LQ8-RF2-P05': 'P'} and len(set(kept)) == 34, kept
-    assert Counter(c["class"] for c in spec["causes"]) == Counter({"R": 16, "P": 9, "RP": 9}), kept
+    assert {c["id"]: c["class"] for c in spec["causes"][12:]} == {'LQ8-RF-R01': 'R', 'LQ8-RF-R02': 'R', 'LQ8-RF-R03': 'R', 'LQ8-RF-R04': 'R', 'LQ8-RF-R05': 'R', 'LQ8-RF-RP01': 'RP', 'LQ8-RF-RP02': 'RP', 'LQ8-RF-RP03': 'RP', 'LQ8-RF-RP04': 'RP', 'LQ8-RF-RP05': 'RP', 'LQ8-RF2-R01': 'R', 'LQ8-RF2-R02': 'R', 'LQ8-RF2-R03': 'R', 'LQ8-RF2-R04': 'R', 'LQ8-RF2-R05': 'R', 'LQ8-RF2-R06': 'R', 'LQ8-RF2-R07': 'R', 'LQ8-RF2-P01': 'P', 'LQ8-RF2-P02': 'P', 'LQ8-RF2-P03': 'P', 'LQ8-RF2-P04': 'P', 'LQ8-RF2-P05': 'P', 'LQ8-PB-R01': 'R', 'LQ8-PB-R02': 'R', 'LQ8-PB-R03': 'R'} and len(set(kept)) == 37, kept
+    assert Counter(c["class"] for c in spec["causes"]) == Counter({"R": 19, "P": 9, "RP": 9}), kept
     assert spec["builds"]["patched"]["sha256"] == PATCHED_SHA
     bits = spec["launch"]["config"]["bugs_bits"]
     m = [0, 0, 0, 0]
@@ -173,7 +174,7 @@ def main(argv=None) -> int:
     del argv[argv.index("--mode"):argv.index("--mode") + 2]
     assert mode in ("armed", "disarmed", "clean"), mode
     if mode != "clean":                                          # PB COPY
-        raise SystemExit("refused: no plan bug build is pinned yet (phase B)")
+        ALLOWED[:] = [range(562838, 562862)]                     # the design leg groups were clean only
     gs = [int(x) for x in argv[argv.index("--groups") + 1].split(",")] if "--groups" in argv else []
     if not gs or not all(any(g in r for r in ALLOWED) for g in gs):
         raise SystemExit("refused: give --groups, only groups named for this work in the seed ledger")
