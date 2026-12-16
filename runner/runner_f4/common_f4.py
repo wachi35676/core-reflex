@@ -1,0 +1,209 @@
+r"""Runner F4 shared parts: refusals, hashes, the pinned registry, the seed rule and the arm list.
+
+Nothing about a game is written here. Every game fact (build tag, build worktree, armed list, kept causes, evaluator, drivers, base group)
+is one row of REGISTRY-F4.json. The file and each row are pinned in REGISTRY-F4.pins.json. Changing a game means changing its row and its
+pins with tools/pin_registry.py, never this code."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+REGISTRY = ROOT / "REGISTRY-F4.json"
+PINS = ROOT / "REGISTRY-F4.pins.json"
+DEV_SEEDS = ROOT / "DEV-SEEDS-F4.json"
+VENDOR = HERE / "vendor"
+OUT = Path(r"D:\fps-slr\core-mix-2026-12-06\runner-f4-2026-12-16")
+PY = r"C:\Users\wasif\Documents\GitHub\thesis-env-eval\bridges\piqueserver\.venv\Scripts\python.exe"
+NOWIN = 0x08000000 if os.name == "nt" else 0
+VERSION = "runner-f4.0 2026-12-16 UNFROZEN"
+CODE = ("run_f4.py", "inner_f4.py", "common_f4.py", "evaluate_f4.py", "spare_eval_f4.py")
+
+# arm -> role. The arm list of the full runs; `coach` and every other registered name are refused.
+ARMS = {"coach5l_v3": "coach alone", "coach7_v3": "coach alone, only on games whose row says it differs from coach5l_v3",
+        "reflex_v3": "reflex alone", "random": "random body", "split_v3": "THE CHOSEN MIX (D184o)", "noisesplit_v3": "noise control of split_v3",
+        "handover_v3": "mix, NOT CHOSEN", "noisehandover_v3": "noise control of handover_v3 (arms_ext, eight arm checks)",
+        "handover8_v3": "mix, NOT CHOSEN", "noisehandover8_v3": "noise control of handover8_v3 (variants_improve8, eight arm checks)"}
+EXTRA_IMPORTS = ("variants_improve9", "variants_improve10", "variants_split")     # after the drivers' own arms_ext, 5, 6, 7, 8
+
+
+class Refused(SystemExit):
+    pass
+
+
+def refuse(why: str):
+    raise Refused(f"refused, runner F4: {why}")
+
+
+def sha(p) -> str:
+    p = Path(p)
+    if not p.is_file():
+        refuse(f"pinned file missing: {p}")
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def lf_sha(p) -> str:
+    p = Path(p)
+    if not p.is_file():
+        refuse(f"pinned file missing: {p}")
+    return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def canon(x) -> str:
+    return hashlib.sha256(json.dumps(x, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()).hexdigest()
+
+
+def code_sha() -> dict:
+    return {f: sha(HERE / f) for f in CODE}
+
+
+def load_registry() -> tuple[dict, dict]:
+    """The registry and its pins; refuses on any difference between them."""
+    pins = json.loads(PINS.read_text(encoding="utf-8")) if PINS.is_file() else refuse(f"no pin file {PINS}")
+    got = sha(REGISTRY)
+    if got != pins["registry_sha256"]:
+        refuse(f"REGISTRY-F4.json hashes {got[:16]}, its pin is {pins['registry_sha256'][:16]}")
+    reg = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    rows = {g: canon(r) for g, r in reg["games"].items()}
+    if rows != pins["rows"]:
+        bad = sorted(g for g in set(rows) | set(pins["rows"]) if rows.get(g) != pins["rows"].get(g))
+        refuse(f"registry rows differ from their pins: {bad}")
+    if canon(reg["arm_files_lf"]) != pins["arm_files"]:
+        refuse("the arm file table differs from its pin")
+    return reg, pins
+
+
+def verify_arms(reg: dict) -> dict:
+    want = reg["arm_files_lf"]
+    have = sorted(p.name for p in (VENDOR / "mixlab").glob("*.py"))
+    if have != sorted(want):
+        refuse(f"arm folder holds {have}, pinned are {sorted(want)}")
+    for f, h in want.items():
+        if lf_sha(VENDOR / "mixlab" / f) != h:
+            refuse(f"arm file {f} differs from its pin")
+    return dict(want)
+
+
+def git(wt, *a) -> str:
+    r = subprocess.run(["git", "-C", str(wt), *a], capture_output=True, text=True, creationflags=NOWIN)
+    if r.returncode:
+        refuse(f"git {' '.join(a)} in {wt}: {r.stderr.strip()[:200]}")
+    return r.stdout.strip()
+
+
+def verify_row(game: str, row: dict) -> None:
+    """Every file the row names hashes to its pin, the build tag points at the pinned commit, and the lists are consistent."""
+    for f in row["files"]:
+        if sha(f["path"]) != f["sha256"]:
+            refuse(f"{game}: {f['role']} {f['path']} differs from its pin")
+    b = row["build"]
+    if git(b["worktree"], "rev-parse", f"{b['tag']}^{{commit}}") != b["commit"]:
+        refuse(f"{game}: tag {b['tag']} does not point at {b['commit'][:12]}")
+    got = hashlib.sha256(subprocess.run(["git", "-C", b["worktree"], "show", f"{b['commit']}:{b['spec']}"], capture_output=True, creationflags=NOWIN).stdout.replace(b"\r\n", b"\n")).hexdigest()
+    if got != b["spec_sha256_lf"]:
+        refuse(f"{game}: armed set file {b['spec']} at {b['tag']} differs from its pin")
+    frz = json.loads(Path(role(row, "freeze")).read_text(encoding="utf-8"))
+    if frz["game"] != game or frz["kept"] != row["kept"]:
+        refuse(f"{game}: the kept causes of the row are not those of its freeze file")
+    kept = [x for k in ("R", "P", "RP") for x in row["kept"][k]]
+    if len(set(kept)) != len(kept) or len(set(row["armed"])) != len(row["armed"]) or not set(kept) <= set(row["armed"]):
+        refuse(f"{game}: kept causes are not a duplicate free part of the armed list")
+
+
+def role(row: dict, name: str):
+    for f in row["files"]:
+        if f["role"] == name:
+            return f["path"]
+    return None
+
+
+def reserved(base: int) -> list[range]:
+    return [range(base + 70, base + 100), range(base + 30070, base + 30100), range(base + 60070, base + 60094)]
+
+
+def is_reserved(g: int, reg: dict, game: str) -> bool:
+    return any(g in r for r in reserved(reg["games"][game]["base"]))
+
+
+def check_arms(game: str, row: dict, arms: list[str]) -> None:
+    if not arms or len(set(arms)) != len(arms):
+        refuse("the arm list is empty or repeats a name")
+    for a in arms:
+        if a not in ARMS:
+            refuse(f"{a!r} is not a listed arm ({', '.join(ARMS)})")
+        if a == "coach7_v3" and not row["coach7"]["carry"]:
+            refuse(f"coach7_v3 is not carried on {game}: {row['coach7']['evidence']}")
+
+
+REG_KEYS = {"registration", "status", "game", "mode", "arms", "groups", "k", "steps", "launch_seed", "registry_sha256", "row_sha256", "runner_sha256", "ledger"}
+
+
+def check_seeds(reg, pins, game, mode, arms, groups, k, steps, launch, regfile) -> dict:
+    """Development groups must be named in DEV-SEEDS-F4.json (pinned). A reserved group, or a launch seed built from one, needs a
+    registration file that names exactly this run, this registry and this runner code."""
+    if not groups or len(set(groups)) != len(groups):
+        refuse("the group list is empty or repeats a group")
+    res = sorted({g for g in [*groups, launch // 10] if is_reserved(g, reg, game)})
+    if regfile is None:
+        if res:
+            refuse(f"groups {res} are RESERVED for the full runs of {game}; they need a registration file (--registration)")
+        if sha(DEV_SEEDS) != pins["dev_seeds_sha256"]:
+            refuse("DEV-SEEDS-F4.json differs from its pin")
+        dev = json.loads(DEV_SEEDS.read_text(encoding="utf-8")).get(game)
+        if not dev:
+            refuse(f"no development seeds are registered for {game}")
+        ok = [range(a, b + 1) for a, b in dev["groups"]]
+        bad = [g for g in groups if not any(g in r for r in ok)]
+        if bad:
+            refuse(f"groups {bad} are not registered for runner F4 on {game} ({dev['groups']})")
+        if launch // 10 not in groups and not any(launch // 10 in r for r in ok):
+            refuse(f"launch seed {launch} does not come from a registered group")
+        return {"kind": "development", "ledger": dev["ledger"]}
+    p = Path(regfile)
+    if not p.is_file():
+        refuse(f"registration file {p} does not exist")
+    r = json.loads(p.read_text(encoding="utf-8"))
+    if set(r) != REG_KEYS:
+        refuse(f"registration file keys {sorted(set(r) ^ REG_KEYS)} are missing or unknown")
+    if r["status"] != "FROZEN":
+        refuse(f"registration status is {r['status']!r}, not FROZEN")
+    now = {"game": game, "mode": mode, "k": k, "steps": steps, "launch_seed": launch, "registry_sha256": pins["registry_sha256"],
+           "row_sha256": pins["rows"][game], "runner_sha256": code_sha()}
+    for key, v in now.items():
+        if r[key] != v:
+            refuse(f"registration {key} is {str(r[key])[:80]}, this run has {str(v)[:80]}")
+    if not set(groups) <= set(r["groups"]) or not set(arms) <= set(r["arms"]):
+        refuse("this run names a group or an arm the registration does not name")
+    if not all(is_reserved(g, reg, game) for g in groups):
+        refuse("a registered run plays reserved groups only")
+    return {"kind": "registered", "file": str(p.resolve()), "sha256": sha(p), "registration": r["registration"], "ledger": r["ledger"]}
+
+
+def full_check(a) -> dict:
+    """Everything that can be decided without a game. Used by the outer runner and again, independently, by every inner process."""
+    reg, pins = load_registry()
+    if a["game"] not in reg["games"]:
+        refuse(f"{a['game']!r} is not a registered game")
+    row = reg["games"][a["game"]]
+    check_arms(a["game"], row, a["arms"])
+    seeds = check_seeds(reg, pins, a["game"], a["mode"], a["arms"], a["groups"], a["k"], a["steps"], a["launch"], a["registration"])
+    verify_arms(reg)
+    verify_row(a["game"], row)
+    top = OUT / ("full" if seeds["kind"] == "registered" else "dev") / a["game"]
+    root = Path(a["root"]).resolve()
+    if not root.is_relative_to(top.resolve()) or root == top.resolve():
+        refuse(f"output root {root} is not a folder below {top}")
+    return {"reg": reg, "pins": pins, "row": row, "seeds": seeds, "top": top, "root": root}
+
+
+def free_gb() -> float:
+    r = subprocess.run(["powershell", "-NoProfile", "-Command", "(Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory"],
+                       capture_output=True, text=True, creationflags=NOWIN, stdin=subprocess.DEVNULL)
+    if not r.stdout.strip().isdigit():
+        refuse("free commit could not be measured; a check that cannot measure does not pass")
+    return int(r.stdout.strip()) / 2 ** 20

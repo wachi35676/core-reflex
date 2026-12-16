@@ -1,0 +1,30 @@
+{
+ "xo_beta": {
+  "carry": false,
+  "evidence": "48 of 48 episode pairs identical to coach5l_v3; arm v4 (2026-12-13) and final mix choice (2026-12-16) legs, coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+ },
+ "claude_of_duty": {
+  "carry": false,
+  "evidence": "51 of 51 episode pairs identical to coach5l_v3; arm v4 (2026-12-13) and final mix choice (2026-12-16) legs, coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+ },
+ "red_eclipse": {
+  "carry": false,
+  "evidence": "48 of 48 episode pairs identical to coach5l_v3; arm v4 (2026-12-13) and final mix choice (2026-12-16) legs, coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+ },
+ "rind": {
+  "carry": false,
+  "evidence": "48 of 48 episode pairs identical to coach5l_v3; arm v4 (2026-12-13) and final mix choice (2026-12-16) legs, coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+ },
+ "assaultcube": {
+  "carry": true,
+  "evidence": "8 of 48 episode pairs differ from coach5l_v3; arm v4 (2026-12-13) and final mix choice (2026-12-16) legs, coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+ },
+ "last_line": {
+  "carry": true,
+  "evidence": "1 of 48 episode pairs differ from coach5l_v3; arm v4 (2026-12-13) and final mix choice (2026-12-16) legs, coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+ },
+ "nazi_zombies_portable": {
+  "carry": true,
+  "evidence": "35 of 48 episode pairs differ from coach5l_v3; arm v4 (2026-12-13) and final mix choice (2026-12-16) legs, coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+ }
+}

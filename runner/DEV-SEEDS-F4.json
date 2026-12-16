@@ -1,0 +1,149 @@
+{
+ "assaultcube": {
+  "groups": [
+   [
+    561430,
+    561430
+   ],
+   [
+    561436,
+    561436
+   ]
+  ],
+  "armed": [
+   561430,
+   5614309
+  ],
+  "proof": [
+   561436,
+   5614369
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE UNITS 2026-12-16 (replays of spent final mix choice units)"
+ },
+ "xo_beta": {
+  "groups": [
+   [
+    566430,
+    566430
+   ],
+   [
+    566436,
+    566436
+   ]
+  ],
+  "armed": [
+   566430,
+   5664309
+  ],
+  "proof": [
+   566436,
+   5664369
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE UNITS 2026-12-16 (replays of spent final mix choice units)"
+ },
+ "last_line": {
+  "groups": [
+   [
+    562930,
+    562930
+   ],
+   [
+    562936,
+    562936
+   ]
+  ],
+  "armed": [
+   562930,
+   5629309
+  ],
+  "proof": [
+   562936,
+   5629369
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE UNITS 2026-12-16 (replays of spent final mix choice units)"
+ },
+ "rind": {
+  "groups": [
+   [
+    563830,
+    563830
+   ],
+   [
+    563836,
+    563836
+   ]
+  ],
+  "armed": [
+   563830,
+   5638309
+  ],
+  "proof": [
+   563836,
+   5638369
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE UNITS 2026-12-16 (replays of spent final mix choice units)"
+ },
+ "nazi_zombies_portable": {
+  "groups": [
+   [
+    562630,
+    562630
+   ],
+   [
+    562636,
+    562636
+   ]
+  ],
+  "armed": [
+   562630,
+   5626309
+  ],
+  "proof": [
+   562636,
+   5626369
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE UNITS 2026-12-16 (replays of spent final mix choice units)"
+ },
+ "claude_of_duty": {
+  "groups": [
+   [
+    562430,
+    562430
+   ],
+   [
+    562436,
+    562436
+   ]
+  ],
+  "armed": [
+   562430,
+   5624309
+  ],
+  "proof": [
+   562436,
+   5624369
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE UNITS 2026-12-16 (replays of spent final mix choice units)"
+ },
+ "red_eclipse": {
+  "groups": [
+   [
+    560730,
+    560730
+   ],
+   [
+    560736,
+    560736
+   ]
+  ],
+  "armed": [
+   560730,
+   5607309
+  ],
+  "proof": [
+   560736,
+   5607369
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE UNITS 2026-12-16 (replays of spent final mix choice units)"
+ }
+}
