@@ -1,4 +1,4 @@
-# sweep1: mean busy share of the PC 78% (headline)
+# sweep1: mean busy share of the PC 78%
 
 ## all decisions of each agent over its games, ms
 
@@ -112,99 +112,213 @@
 | handover8_v3 | openfire | raw maximum | 63.33 / 0.14 / 0.74 | 0.46 / 0.14 / 0.30 | 0.00 / 0.00 / 0.00 | R3T_TRACK_LAST_SEEN | track | 0 | 3560 |
 | handover8_v3 | nexuiz | highest median of three | 14.79 / 24.21 / 26.11 | 9.46 / 8.51 / 9.15 | 14.47 / 23.50 / 25.72 | R9_EXPLORE | explore | 3 | 4305 |
 
-# per game, sweep1, ms
+# sweep2: mean busy share of the PC 55% (headline)
+
+## all decisions of each agent over its games, ms
+
+| agent | games | decisions | median | p95 | p99 | max | over 133.3 ms | over 16.7 ms | mean share of the step | game medians, lowest to highest |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| coach5l_v3 | 20 | 354183 | 0.09 | 0.34 | 0.96 | 56.59 | 0 | 25 | 0.11% | 0.06 to 0.17 |
+| coach7_v3 | 8 | 144000 | 0.10 | 0.49 | 1.20 | 55.77 | 0 | 17 | 0.13% | 0.08 to 0.15 |
+| reflex_v3 | 20 | 357858 | 0.01 | 0.03 | 0.05 | 26.17 | 0 | 1 | 0.01% | 0.01 to 0.02 |
+| split_v3 | 4 | 72000 | 0.13 | 0.83 | 1.60 | 17.67 | 0 | 2 | 0.16% | 0.11 to 0.15 |
+| handover_v3 | 20 | 357285 | 0.11 | 0.32 | 0.83 | 48.50 | 0 | 8 | 0.11% | 0.07 to 0.17 |
+| handover8_v3 | 20 | 357933 | 0.12 | 0.39 | 1.15 | 77.42 | 0 | 31 | 0.13% | 0.07 to 0.19 |
+
+## thread cycles turned into ms (time another program held the core left out)
+
+| agent | games | decisions | median | p95 | p99 | max | over 133.3 ms | over 16.7 ms | mean share of the step | game medians, lowest to highest |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| coach5l_v3 | 20 | 354183 | 0.09 | 0.32 | 0.82 | 9.72 | 0 | 0 | 0.10% | 0.06 to 0.17 |
+| coach7_v3 | 8 | 144000 | 0.10 | 0.45 | 1.12 | 8.09 | 0 | 0 | 0.12% | 0.08 to 0.15 |
+| reflex_v3 | 20 | 357858 | 0.02 | 0.03 | 0.05 | 0.20 | 0 | 0 | 0.01% | 0.01 to 0.02 |
+| split_v3 | 4 | 72000 | 0.13 | 0.80 | 1.53 | 14.90 | 0 | 0 | 0.15% | 0.11 to 0.15 |
+| handover_v3 | 20 | 357285 | 0.11 | 0.31 | 0.76 | 14.04 | 0 | 0 | 0.10% | 0.07 to 0.17 |
+| handover8_v3 | 20 | 357933 | 0.12 | 0.36 | 1.03 | 10.16 | 0 | 0 | 0.12% | 0.07 to 0.19 |
+
+## median of the three passes of each decision, ms
+
+| agent | games | decisions | median | p95 | p99 | max | over 133.3 ms | over 16.7 ms | mean share of the step | game medians, lowest to highest |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| coach5l_v3 | 20 | 118061 | 0.09 | 0.30 | 0.81 | 8.30 | 0 | 0 | 0.09% | 0.06 to 0.16 |
+| coach7_v3 | 8 | 48000 | 0.10 | 0.43 | 1.09 | 6.21 | 0 | 0 | 0.11% | 0.08 to 0.15 |
+| reflex_v3 | 20 | 119286 | 0.01 | 0.03 | 0.04 | 0.11 | 0 | 0 | 0.01% | 0.01 to 0.02 |
+| split_v3 | 4 | 24000 | 0.12 | 0.78 | 1.47 | 9.34 | 0 | 0 | 0.15% | 0.10 to 0.14 |
+| handover_v3 | 20 | 119095 | 0.10 | 0.29 | 0.75 | 31.18 | 0 | 1 | 0.10% | 0.07 to 0.17 |
+| handover8_v3 | 20 | 119311 | 0.12 | 0.35 | 1.05 | 10.23 | 0 | 0 | 0.12% | 0.07 to 0.19 |
+
+## agent plus human like limits, ms
+
+| agent | games | decisions | median | p95 | p99 | max | over 133.3 ms | over 16.7 ms | mean share of the step | game medians, lowest to highest |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| coach5l_v3 | 20 | 354183 | 0.11 | 0.35 | 0.99 | 56.63 | 0 | 26 | 0.12% | 0.06 to 0.18 |
+| coach7_v3 | 8 | 144000 | 0.12 | 0.50 | 1.22 | 55.77 | 0 | 19 | 0.14% | 0.10 to 0.17 |
+| reflex_v3 | 20 | 357858 | 0.02 | 0.04 | 0.06 | 26.19 | 0 | 1 | 0.02% | 0.01 to 0.04 |
+| split_v3 | 4 | 72000 | 0.13 | 0.83 | 1.61 | 17.68 | 0 | 2 | 0.16% | 0.11 to 0.17 |
+| handover_v3 | 20 | 357285 | 0.11 | 0.33 | 0.85 | 48.51 | 0 | 8 | 0.11% | 0.07 to 0.17 |
+| handover8_v3 | 20 | 357933 | 0.13 | 0.40 | 1.16 | 77.43 | 0 | 31 | 0.13% | 0.07 to 0.21 |
+
+## human like limits alone, ms
+
+| agent | games | decisions | median | p95 | p99 | max | over 133.3 ms | over 16.7 ms | mean share of the step | game medians, lowest to highest |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| coach5l_v3 | 20 | 354183 | 0.00 | 0.03 | 0.06 | 25.84 | 0 | 1 | 0.01% | 0.00 to 0.03 |
+| coach7_v3 | 8 | 144000 | 0.01 | 0.04 | 0.05 | 39.03 | 0 | 2 | 0.01% | 0.00 to 0.02 |
+| reflex_v3 | 20 | 357858 | 0.00 | 0.01 | 0.02 | 5.12 | 0 | 0 | 0.00% | 0.00 to 0.01 |
+| split_v3 | 4 | 72000 | 0.00 | 0.02 | 0.04 | 12.92 | 0 | 0 | 0.00% | 0.00 to 0.01 |
+| handover_v3 | 20 | 357285 | 0.00 | 0.02 | 0.04 | 9.18 | 0 | 0 | 0.00% | 0.00 to 0.02 |
+| handover8_v3 | 20 | 357933 | 0.00 | 0.03 | 0.04 | 10.29 | 0 | 0 | 0.01% | 0.00 to 0.02 |
+
+## alive steps only, ms
+
+| agent | games | decisions | median | p95 | p99 | max | over 133.3 ms | over 16.7 ms | mean share of the step | game medians, lowest to highest |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| coach5l_v3 | 20 | 342354 | 0.10 | 0.35 | 0.98 | 56.59 | 0 | 25 | 0.11% | 0.06 to 0.17 |
+| coach7_v3 | 8 | 140838 | 0.10 | 0.50 | 1.21 | 55.77 | 0 | 17 | 0.13% | 0.09 to 0.15 |
+| reflex_v3 | 20 | 346668 | 0.01 | 0.03 | 0.05 | 26.17 | 0 | 1 | 0.01% | 0.01 to 0.02 |
+| split_v3 | 4 | 69084 | 0.13 | 0.85 | 1.62 | 17.67 | 0 | 2 | 0.16% | 0.11 to 0.15 |
+| handover_v3 | 20 | 344004 | 0.11 | 0.33 | 0.85 | 48.50 | 0 | 8 | 0.11% | 0.07 to 0.17 |
+| handover8_v3 | 20 | 345018 | 0.12 | 0.40 | 1.16 | 77.42 | 0 | 31 | 0.13% | 0.07 to 0.19 |
+
+## all six agents on the same games only (nazi_zombies_portable, last_line, xo_beta, warsow), ms
+
+| agent | decisions | median | p95 | p99 | max | over 133.3 ms | over 16.7 ms | mean share of the step |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| coach5l_v3 | 72000 | 0.10 | 0.70 | 1.43 | 10.24 | 0 | 0 | 0.13% |
+| coach7_v3 | 72000 | 0.10 | 0.73 | 1.42 | 33.17 | 0 | 1 | 0.13% |
+| reflex_v3 | 72000 | 0.01 | 0.03 | 0.05 | 15.49 | 0 | 0 | 0.01% |
+| split_v3 | 72000 | 0.13 | 0.83 | 1.60 | 17.67 | 0 | 2 | 0.16% |
+| handover_v3 | 72000 | 0.11 | 0.62 | 1.24 | 18.94 | 0 | 1 | 0.13% |
+| handover8_v3 | 72000 | 0.13 | 0.94 | 1.67 | 42.95 | 0 | 3 | 0.17% |
+
+## warm up pass (pass 0), ms
+
+| agent | first decision of a process, median | highest | maximum of the pass |
+| --- | --- | --- | --- |
+| coach5l_v3 | 0.25 | 0.78 | 25.76 |
+| coach7_v3 | 0.25 | 0.32 | 35.74 |
+| reflex_v3 | 0.08 | 0.11 | 5.63 |
+| split_v3 | 188.51 | 254.24 | 254.24 |
+| handover_v3 | 0.28 | 0.83 | 27.73 |
+| handover8_v3 | 0.31 | 0.81 | 43.14 |
+
+## proxy: split_v3 on the coach's observations, NOT its own, not exact, ms
+
+| games | decisions | median | p95 | p99 | max | over 133.3 ms | over 16.7 ms | mean share of the step |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| all 20 | 354183 | 0.12 | 0.39 | 1.03 | 45.19 | 0 | 19 | 0.13% |
+| the 4 with own recordings | 72000 | 0.12 | 0.75 | 1.39 | 14.06 | 0 | 0 | 0.15% |
+
+## slowest decisions
+
+| agent | game | kind | pass times ms | cycles ms | collector ms | rule | intention | actors | decision |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| coach5l_v3 | ballpoint_breach | raw maximum | 0.17 / 0.23 / 56.59 | 0.18 / 0.23 / 0.41 | 0.00 / 0.00 / 0.00 | R3_ENGAGE | engage | 7 | 4449 |
+| coach5l_v3 | ballpoint_breach | highest median of three | 10.91 / 0.99 / 8.30 | 1.14 / 0.98 / 1.35 | 0.00 / 0.00 / 0.00 | R9_EXPLORE | explore | 1 | 4781 |
+| coach7_v3 | ballpoint_breach | raw maximum | 0.11 / 55.77 / 0.11 | 0.11 / 0.19 / 0.11 | 0.00 / 0.00 / 0.00 | R9_EXPLORE | explore | 1 | 5239 |
+| coach7_v3 | warsow | highest median of three | 6.21 / 8.78 / 5.60 | 6.13 / 8.09 / 5.56 | 5.89 / 8.26 / 5.13 | R3T_TRACK_LAST_SEEN | track | 3 | 4530 |
+| reflex_v3 | ballpoint_breach | raw maximum | 26.17 / 0.03 / 0.03 | 0.14 / 0.03 / 0.03 | 0.00 / 0.00 / 0.00 | None | None | 10 | 4584 |
+| reflex_v3 | openfire | highest median of three | 0.11 / 0.11 / 0.03 | 0.08 / 0.06 / 0.03 | 0.00 / 0.00 / 0.00 | None | None | 2 | 964 |
+| split_v3 | xo_beta | raw maximum | 17.67 / 7.94 / 8.69 | 14.90 / 7.92 / 8.68 | 16.48 / 7.20 / 7.97 | R3T_TRACK_LAST_SEEN | track | 9 | 4299 |
+| split_v3 | warsow | highest median of three | 9.34 / 9.35 / 9.19 | 9.22 / 8.44 / 9.08 | 9.06 / 9.14 / 8.97 | R3_ENGAGE | engage | 3 | 4543 |
+| handover_v3 | nexuiz | raw maximum | 48.50 / 31.18 / 9.71 | 14.04 / 12.39 / 9.29 | 48.23 / 30.93 / 9.47 | F3B_LIFE_SWEEP | look_round | 3 | 4825 |
+| handover_v3 | nexuiz | highest median of three | 48.50 / 31.18 / 9.71 | 14.04 / 12.39 / 9.29 | 48.23 / 30.93 / 9.47 | F3B_LIFE_SWEEP | look_round | 3 | 4825 |
+| handover8_v3 | nexuiz | raw maximum | 0.22 / 0.22 / 77.42 | 0.22 / 0.22 / 0.43 | 0.00 / 0.00 / 0.00 | R9_EXPLORE | explore | 3 | 5973 |
+| handover8_v3 | ballpoint_breach | highest median of three | 10.23 / 9.76 / 10.86 | 10.16 / 9.31 / 10.05 | 9.91 / 9.45 / 10.53 | R3_ENGAGE | engage | 2 | 4458 |
+
+# per game, sweep2, ms
 
 | game | agent | median | p95 | p99 | max | over 133.3 | over 16.7 | share of step | recorded wall per step |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| nazi_zombies_portable | coach5l_v3 | 0.16 | 0.44 | 2.33 | 51.84 | 0 | 8 | 0.19% | 7.3 |
-| nazi_zombies_portable | coach7_v3 | 0.17 | 0.44 | 1.38 | 19.81 | 0 | 1 | 0.17% | 6.7 |
-| nazi_zombies_portable | reflex_v3 | 0.02 | 0.05 | 0.07 | 2.93 | 0 | 0 | 0.02% | 9.4 |
-| nazi_zombies_portable | split_v3 | 0.18 | 0.38 | 0.92 | 16.18 | 0 | 0 | 0.16% | 6.3 |
-| nazi_zombies_portable | handover_v3 | 0.17 | 0.34 | 0.86 | 24.27 | 0 | 2 | 0.16% | 6.6 |
-| nazi_zombies_portable | handover8_v3 | 0.20 | 0.43 | 1.82 | 22.32 | 0 | 5 | 0.20% | 5.9 |
-| world_of_padman | coach5l_v3 | 0.15 | 0.50 | 1.07 | 10.92 | 0 | 0 | 0.15% | 5.0 |
-| world_of_padman | reflex_v3 | 0.01 | 0.03 | 0.05 | 2.98 | 0 | 0 | 0.01% | 4.4 |
-| world_of_padman | handover_v3 | 0.15 | 0.60 | 1.13 | 14.71 | 0 | 0 | 0.16% | 4.3 |
-| world_of_padman | handover8_v3 | 0.19 | 0.58 | 1.10 | 7.89 | 0 | 0 | 0.18% | 4.7 |
-| last_line | coach5l_v3 | 0.15 | 1.42 | 3.32 | 34.81 | 0 | 4 | 0.27% | 19.9 |
-| last_line | coach7_v3 | 0.17 | 1.56 | 2.94 | 21.92 | 0 | 2 | 0.29% | 22.5 |
-| last_line | reflex_v3 | 0.03 | 0.06 | 0.16 | 8.21 | 0 | 0 | 0.03% | 27.4 |
-| last_line | split_v3 | 0.21 | 1.66 | 3.72 | 25.21 | 0 | 3 | 0.34% | 15.5 |
-| last_line | handover_v3 | 0.21 | 2.05 | 5.28 | 44.79 | 0 | 9 | 0.40% | 21.2 |
-| last_line | handover8_v3 | 0.18 | 1.40 | 2.77 | 15.73 | 0 | 0 | 0.28% | 20.1 |
-| survive_the_night | coach5l_v3 | 0.12 | 0.67 | 1.06 | 9.82 | 0 | 0 | 0.15% | 8.6 |
-| survive_the_night | reflex_v3 | 0.02 | 0.05 | 0.06 | 6.15 | 0 | 0 | 0.02% | 9.7 |
-| survive_the_night | handover_v3 | 0.19 | 0.71 | 1.36 | 20.46 | 0 | 1 | 0.20% | 9.1 |
-| survive_the_night | handover8_v3 | 0.15 | 0.68 | 0.97 | 6.11 | 0 | 0 | 0.16% | 9.8 |
-| dungeon_of_quake | coach5l_v3 | 0.09 | 0.30 | 1.04 | 18.04 | 0 | 1 | 0.11% | 25.1 |
-| dungeon_of_quake | reflex_v3 | 0.02 | 0.04 | 0.08 | 18.12 | 0 | 1 | 0.02% | 24.7 |
-| dungeon_of_quake | handover_v3 | 0.12 | 0.39 | 1.63 | 29.23 | 0 | 4 | 0.16% | 25.6 |
-| dungeon_of_quake | handover8_v3 | 0.10 | 0.27 | 0.69 | 8.73 | 0 | 0 | 0.11% | 25.0 |
-| openfire | coach5l_v3 | 0.09 | 0.25 | 0.48 | 11.17 | 0 | 0 | 0.09% | 8.0 |
-| openfire | reflex_v3 | 0.03 | 0.07 | 0.17 | 12.16 | 0 | 0 | 0.03% | 7.3 |
-| openfire | handover_v3 | 0.15 | 0.42 | 1.00 | 15.75 | 0 | 0 | 0.15% | 7.6 |
-| openfire | handover8_v3 | 0.14 | 0.34 | 0.76 | 63.33 | 0 | 2 | 0.14% | 7.8 |
-| xo_beta | coach5l_v3 | 0.16 | 1.61 | 2.57 | 40.52 | 0 | 2 | 0.29% | 33.4 |
-| xo_beta | coach7_v3 | 0.16 | 1.75 | 2.54 | 28.01 | 0 | 3 | 0.30% | 28.5 |
-| xo_beta | reflex_v3 | 0.02 | 0.06 | 0.17 | 9.98 | 0 | 0 | 0.03% | 17.4 |
-| xo_beta | split_v3 | 0.22 | 2.22 | 5.14 | 35.32 | 0 | 12 | 0.45% | 24.8 |
-| xo_beta | handover_v3 | 0.17 | 1.40 | 2.57 | 18.93 | 0 | 1 | 0.26% | 38.6 |
-| xo_beta | handover8_v3 | 0.21 | 2.06 | 3.63 | 19.28 | 0 | 2 | 0.39% | 28.3 |
-| librequake | coach5l_v3 | 0.09 | 0.26 | 0.46 | 9.23 | 0 | 0 | 0.09% | 3.7 |
-| librequake | coach7_v3 | 0.13 | 0.41 | 1.15 | 14.60 | 0 | 0 | 0.14% | 4.2 |
-| librequake | reflex_v3 | 0.02 | 0.04 | 0.07 | 27.78 | 0 | 2 | 0.02% | 3.4 |
-| librequake | handover_v3 | 0.13 | 0.48 | 0.70 | 15.78 | 0 | 0 | 0.13% | 3.5 |
-| librequake | handover8_v3 | 0.11 | 0.33 | 0.52 | 7.56 | 0 | 0 | 0.11% | 3.4 |
-| chaosesque_anthology | coach5l_v3 | 0.08 | 0.28 | 0.64 | 9.05 | 0 | 0 | 0.08% | 4.8 |
-| chaosesque_anthology | reflex_v3 | 0.01 | 0.03 | 0.05 | 5.15 | 0 | 0 | 0.01% | 5.0 |
-| chaosesque_anthology | handover_v3 | 0.11 | 0.38 | 0.84 | 18.47 | 0 | 1 | 0.12% | 5.3 |
-| chaosesque_anthology | handover8_v3 | 0.10 | 0.30 | 0.74 | 17.70 | 0 | 1 | 0.10% | 5.0 |
-| cube_2_sauerbraten | coach5l_v3 | 0.25 | 0.48 | 0.85 | 31.18 | 0 | 2 | 0.21% | 2.6 |
-| cube_2_sauerbraten | reflex_v3 | 0.02 | 0.03 | 0.05 | 3.60 | 0 | 0 | 0.01% | 2.5 |
-| cube_2_sauerbraten | handover_v3 | 0.26 | 0.56 | 1.21 | 17.37 | 0 | 1 | 0.23% | 3.0 |
-| cube_2_sauerbraten | handover8_v3 | 0.27 | 0.54 | 0.89 | 24.07 | 0 | 2 | 0.23% | 3.0 |
-| nquake | coach5l_v3 | 0.09 | 0.32 | 0.61 | 14.64 | 0 | 0 | 0.10% | 3.5 |
-| nquake | reflex_v3 | 0.01 | 0.03 | 0.04 | 0.91 | 0 | 0 | 0.01% | 3.5 |
-| nquake | handover_v3 | 0.11 | 0.46 | 1.56 | 20.71 | 0 | 6 | 0.15% | 3.5 |
-| nquake | handover8_v3 | 0.12 | 0.47 | 1.67 | 30.32 | 0 | 8 | 0.16% | 3.2 |
-| audioquake | coach5l_v3 | 0.08 | 0.39 | 0.73 | 21.10 | 0 | 1 | 0.09% | 1.3 |
-| audioquake | reflex_v3 | 0.01 | 0.03 | 0.03 | 0.39 | 0 | 0 | 0.01% | 1.2 |
-| audioquake | handover_v3 | 0.10 | 0.35 | 0.90 | 12.72 | 0 | 0 | 0.11% | 1.4 |
-| audioquake | handover8_v3 | 0.11 | 0.42 | 0.80 | 20.83 | 0 | 1 | 0.12% | 1.4 |
-| ashworth_station | coach5l_v3 | 0.12 | 0.29 | 0.50 | 11.41 | 0 | 0 | 0.11% | 3.2 |
-| ashworth_station | reflex_v3 | 0.02 | 0.04 | 0.10 | 8.20 | 0 | 0 | 0.02% | 3.0 |
-| ashworth_station | handover_v3 | 0.11 | 0.22 | 0.35 | 5.29 | 0 | 0 | 0.09% | 3.9 |
-| ashworth_station | handover8_v3 | 0.12 | 0.25 | 0.39 | 16.35 | 0 | 0 | 0.10% | 2.9 |
-| warsow | coach5l_v3 | 0.08 | 0.28 | 0.53 | 14.47 | 0 | 0 | 0.09% | 5.3 |
-| warsow | coach7_v3 | 0.08 | 0.25 | 0.45 | 18.30 | 0 | 1 | 0.08% | 5.5 |
-| warsow | reflex_v3 | 0.01 | 0.02 | 0.04 | 12.12 | 0 | 0 | 0.01% | 4.9 |
-| warsow | split_v3 | 0.10 | 0.28 | 0.47 | 19.59 | 0 | 1 | 0.10% | 5.4 |
-| warsow | handover_v3 | 0.09 | 0.25 | 0.53 | 9.70 | 0 | 0 | 0.08% | 5.4 |
-| warsow | handover8_v3 | 0.09 | 0.24 | 0.44 | 14.80 | 0 | 0 | 0.09% | 5.4 |
-| astra_floor | coach5l_v3 | 0.13 | 0.29 | 0.66 | 16.43 | 0 | 0 | 0.12% | 3.9 |
-| astra_floor | reflex_v3 | 0.02 | 0.03 | 0.05 | 4.27 | 0 | 0 | 0.01% | 5.5 |
-| astra_floor | handover_v3 | 0.15 | 0.33 | 0.75 | 16.46 | 0 | 0 | 0.14% | 4.2 |
-| astra_floor | handover8_v3 | 0.18 | 0.37 | 0.75 | 12.99 | 0 | 0 | 0.15% | 6.4 |
-| dead_signal_exclusion_zone | coach5l_v3 | 0.11 | 0.26 | 0.49 | 10.63 | 0 | 0 | 0.10% | 4.8 |
-| dead_signal_exclusion_zone | coach7_v3 | 0.11 | 0.29 | 0.58 | 13.46 | 0 | 0 | 0.11% | 4.9 |
-| dead_signal_exclusion_zone | reflex_v3 | 0.02 | 0.04 | 0.06 | 13.38 | 0 | 0 | 0.02% | 5.0 |
-| dead_signal_exclusion_zone | handover_v3 | 0.17 | 0.34 | 0.72 | 12.39 | 0 | 0 | 0.15% | 5.2 |
-| dead_signal_exclusion_zone | handover8_v3 | 0.17 | 0.35 | 0.77 | 9.81 | 0 | 0 | 0.15% | 5.0 |
-| inexor | coach5l_v3 | 0.12 | 0.38 | 1.08 | 18.99 | 0 | 2 | 0.14% | 2.9 |
-| inexor | coach7_v3 | 0.11 | 0.29 | 0.59 | 29.99 | 0 | 1 | 0.11% | 3.0 |
-| inexor | reflex_v3 | 0.01 | 0.03 | 0.04 | 1.23 | 0 | 0 | 0.01% | 2.7 |
-| inexor | handover_v3 | 0.14 | 0.38 | 0.62 | 6.93 | 0 | 0 | 0.13% | 2.8 |
-| inexor | handover8_v3 | 0.13 | 0.38 | 0.72 | 15.07 | 0 | 0 | 0.13% | 2.9 |
-| ballpoint_breach | coach5l_v3 | 0.10 | 0.37 | 0.67 | 20.76 | 0 | 1 | 0.10% | 4.8 |
-| ballpoint_breach | coach7_v3 | 0.12 | 0.58 | 1.78 | 138.28 | 1 | 8 | 0.18% | 6.3 |
-| ballpoint_breach | reflex_v3 | 0.02 | 0.05 | 0.56 | 15.55 | 0 | 0 | 0.04% | 3.8 |
-| ballpoint_breach | handover_v3 | 0.17 | 3.42 | 8.10 | 41.40 | 0 | 19 | 0.49% | 4.8 |
-| ballpoint_breach | handover8_v3 | 0.12 | 0.53 | 0.91 | 22.06 | 0 | 1 | 0.14% | 4.8 |
-| sandstorm_cla_go | coach5l_v3 | 0.09 | 0.33 | 0.55 | 6.26 | 0 | 0 | 0.09% | 9.5 |
-| sandstorm_cla_go | reflex_v3 | 0.02 | 0.04 | 0.08 | 8.13 | 0 | 0 | 0.02% | 9.9 |
-| sandstorm_cla_go | handover_v3 | 0.09 | 0.28 | 0.46 | 9.19 | 0 | 0 | 0.09% | 15.0 |
-| sandstorm_cla_go | handover8_v3 | 0.10 | 0.25 | 0.47 | 14.91 | 0 | 0 | 0.09% | 8.4 |
-| nexuiz | coach5l_v3 | 0.10 | 1.36 | 6.29 | 35.61 | 0 | 10 | 0.29% | 3.1 |
-| nexuiz | reflex_v3 | 0.01 | 0.02 | 0.03 | 5.14 | 0 | 0 | 0.01% | 3.0 |
-| nexuiz | handover_v3 | 0.08 | 0.36 | 0.57 | 7.02 | 0 | 0 | 0.09% | 3.1 |
-| nexuiz | handover8_v3 | 0.15 | 3.60 | 9.41 | 40.15 | 0 | 36 | 0.51% | 3.2 |
+| nazi_zombies_portable | coach5l_v3 | 0.10 | 0.17 | 0.24 | 5.36 | 0 | 0 | 0.08% | 7.3 |
+| nazi_zombies_portable | coach7_v3 | 0.10 | 0.17 | 0.24 | 5.26 | 0 | 0 | 0.08% | 6.7 |
+| nazi_zombies_portable | reflex_v3 | 0.01 | 0.02 | 0.03 | 15.49 | 0 | 0 | 0.01% | 9.4 |
+| nazi_zombies_portable | split_v3 | 0.13 | 0.20 | 0.29 | 16.92 | 0 | 1 | 0.10% | 6.3 |
+| nazi_zombies_portable | handover_v3 | 0.12 | 0.21 | 0.33 | 8.23 | 0 | 0 | 0.10% | 6.6 |
+| nazi_zombies_portable | handover8_v3 | 0.13 | 0.20 | 0.29 | 5.53 | 0 | 0 | 0.10% | 5.9 |
+| world_of_padman | coach5l_v3 | 0.11 | 0.32 | 0.60 | 5.47 | 0 | 0 | 0.10% | 5.0 |
+| world_of_padman | reflex_v3 | 0.01 | 0.03 | 0.05 | 1.76 | 0 | 0 | 0.01% | 4.4 |
+| world_of_padman | handover_v3 | 0.11 | 0.41 | 0.73 | 6.51 | 0 | 0 | 0.11% | 4.3 |
+| world_of_padman | handover8_v3 | 0.13 | 0.35 | 0.61 | 5.34 | 0 | 0 | 0.11% | 4.7 |
+| last_line | coach5l_v3 | 0.10 | 0.86 | 1.43 | 7.63 | 0 | 0 | 0.15% | 19.9 |
+| last_line | coach7_v3 | 0.11 | 0.91 | 1.54 | 5.66 | 0 | 0 | 0.16% | 22.5 |
+| last_line | reflex_v3 | 0.02 | 0.03 | 0.05 | 5.16 | 0 | 0 | 0.01% | 27.4 |
+| last_line | split_v3 | 0.12 | 0.86 | 1.28 | 6.09 | 0 | 0 | 0.16% | 15.5 |
+| last_line | handover_v3 | 0.11 | 0.92 | 1.40 | 7.95 | 0 | 0 | 0.16% | 21.2 |
+| last_line | handover8_v3 | 0.12 | 0.96 | 1.55 | 6.32 | 0 | 0 | 0.18% | 20.1 |
+| survive_the_night | coach5l_v3 | 0.11 | 0.58 | 0.79 | 5.42 | 0 | 0 | 0.13% | 8.6 |
+| survive_the_night | reflex_v3 | 0.02 | 0.05 | 0.07 | 1.55 | 0 | 0 | 0.02% | 9.7 |
+| survive_the_night | handover_v3 | 0.13 | 0.41 | 0.74 | 5.77 | 0 | 0 | 0.12% | 9.1 |
+| survive_the_night | handover8_v3 | 0.13 | 0.60 | 0.79 | 5.85 | 0 | 0 | 0.14% | 9.8 |
+| dungeon_of_quake | coach5l_v3 | 0.06 | 0.15 | 0.22 | 5.22 | 0 | 0 | 0.06% | 25.1 |
+| dungeon_of_quake | reflex_v3 | 0.01 | 0.03 | 0.04 | 2.56 | 0 | 0 | 0.01% | 24.7 |
+| dungeon_of_quake | handover_v3 | 0.08 | 0.21 | 0.32 | 7.58 | 0 | 0 | 0.08% | 25.6 |
+| dungeon_of_quake | handover8_v3 | 0.08 | 0.18 | 0.29 | 15.17 | 0 | 0 | 0.07% | 25.0 |
+| openfire | coach5l_v3 | 0.08 | 0.20 | 0.35 | 5.31 | 0 | 0 | 0.07% | 8.0 |
+| openfire | reflex_v3 | 0.02 | 0.05 | 0.09 | 5.32 | 0 | 0 | 0.02% | 7.3 |
+| openfire | handover_v3 | 0.11 | 0.25 | 0.48 | 5.32 | 0 | 0 | 0.10% | 7.6 |
+| openfire | handover8_v3 | 0.11 | 0.26 | 0.48 | 6.86 | 0 | 0 | 0.10% | 7.8 |
+| xo_beta | coach5l_v3 | 0.11 | 1.19 | 1.86 | 8.95 | 0 | 0 | 0.21% | 33.4 |
+| xo_beta | coach7_v3 | 0.11 | 1.15 | 1.76 | 33.17 | 0 | 1 | 0.21% | 28.5 |
+| xo_beta | reflex_v3 | 0.02 | 0.03 | 0.05 | 5.16 | 0 | 0 | 0.01% | 17.4 |
+| xo_beta | split_v3 | 0.15 | 1.44 | 2.21 | 17.67 | 0 | 1 | 0.27% | 24.8 |
+| xo_beta | handover_v3 | 0.13 | 0.98 | 1.49 | 18.94 | 0 | 1 | 0.17% | 38.6 |
+| xo_beta | handover8_v3 | 0.18 | 1.51 | 2.12 | 42.95 | 0 | 3 | 0.30% | 28.3 |
+| librequake | coach5l_v3 | 0.09 | 0.24 | 0.39 | 5.34 | 0 | 0 | 0.08% | 3.7 |
+| librequake | coach7_v3 | 0.10 | 0.25 | 0.46 | 33.38 | 0 | 1 | 0.10% | 4.2 |
+| librequake | reflex_v3 | 0.01 | 0.03 | 0.05 | 0.57 | 0 | 0 | 0.01% | 3.4 |
+| librequake | handover_v3 | 0.08 | 0.31 | 0.46 | 5.65 | 0 | 0 | 0.09% | 3.5 |
+| librequake | handover8_v3 | 0.09 | 0.27 | 0.35 | 5.29 | 0 | 0 | 0.09% | 3.4 |
+| chaosesque_anthology | coach5l_v3 | 0.06 | 0.22 | 0.45 | 2.50 | 0 | 0 | 0.06% | 4.8 |
+| chaosesque_anthology | reflex_v3 | 0.01 | 0.03 | 0.04 | 6.33 | 0 | 0 | 0.01% | 5.0 |
+| chaosesque_anthology | handover_v3 | 0.09 | 0.28 | 0.54 | 8.19 | 0 | 0 | 0.08% | 5.3 |
+| chaosesque_anthology | handover8_v3 | 0.10 | 0.30 | 0.71 | 13.10 | 0 | 0 | 0.10% | 5.0 |
+| cube_2_sauerbraten | coach5l_v3 | 0.17 | 0.33 | 0.53 | 20.30 | 0 | 1 | 0.15% | 2.6 |
+| cube_2_sauerbraten | reflex_v3 | 0.01 | 0.02 | 0.03 | 0.18 | 0 | 0 | 0.01% | 2.5 |
+| cube_2_sauerbraten | handover_v3 | 0.17 | 0.34 | 0.51 | 5.47 | 0 | 0 | 0.15% | 3.0 |
+| cube_2_sauerbraten | handover8_v3 | 0.18 | 0.36 | 0.51 | 6.38 | 0 | 0 | 0.15% | 3.0 |
+| nquake | coach5l_v3 | 0.08 | 0.27 | 0.56 | 5.29 | 0 | 0 | 0.08% | 3.5 |
+| nquake | reflex_v3 | 0.01 | 0.03 | 0.04 | 9.82 | 0 | 0 | 0.01% | 3.5 |
+| nquake | handover_v3 | 0.07 | 0.21 | 0.35 | 5.45 | 0 | 0 | 0.07% | 3.5 |
+| nquake | handover8_v3 | 0.10 | 0.29 | 0.55 | 7.51 | 0 | 0 | 0.09% | 3.2 |
+| audioquake | coach5l_v3 | 0.06 | 0.30 | 0.52 | 5.57 | 0 | 0 | 0.07% | 1.3 |
+| audioquake | reflex_v3 | 0.01 | 0.02 | 0.03 | 0.11 | 0 | 0 | 0.01% | 1.2 |
+| audioquake | handover_v3 | 0.07 | 0.22 | 0.52 | 5.26 | 0 | 0 | 0.07% | 1.4 |
+| audioquake | handover8_v3 | 0.07 | 0.28 | 0.49 | 7.82 | 0 | 0 | 0.08% | 1.4 |
+| ashworth_station | coach5l_v3 | 0.08 | 0.18 | 0.28 | 5.84 | 0 | 0 | 0.07% | 3.2 |
+| ashworth_station | reflex_v3 | 0.02 | 0.03 | 0.04 | 5.15 | 0 | 0 | 0.01% | 3.0 |
+| ashworth_station | handover_v3 | 0.10 | 0.21 | 0.29 | 5.44 | 0 | 0 | 0.09% | 3.9 |
+| ashworth_station | handover8_v3 | 0.12 | 0.24 | 0.35 | 5.95 | 0 | 0 | 0.10% | 2.9 |
+| warsow | coach5l_v3 | 0.08 | 0.22 | 0.38 | 10.24 | 0 | 0 | 0.07% | 5.3 |
+| warsow | coach7_v3 | 0.08 | 0.26 | 0.48 | 9.42 | 0 | 0 | 0.08% | 5.5 |
+| warsow | reflex_v3 | 0.01 | 0.03 | 0.06 | 9.40 | 0 | 0 | 0.01% | 4.9 |
+| warsow | split_v3 | 0.11 | 0.28 | 0.56 | 10.86 | 0 | 0 | 0.10% | 5.4 |
+| warsow | handover_v3 | 0.09 | 0.25 | 0.55 | 5.44 | 0 | 0 | 0.09% | 5.4 |
+| warsow | handover8_v3 | 0.09 | 0.23 | 0.45 | 7.62 | 0 | 0 | 0.09% | 5.4 |
+| astra_floor | coach5l_v3 | 0.09 | 0.17 | 0.35 | 6.65 | 0 | 0 | 0.08% | 3.9 |
+| astra_floor | reflex_v3 | 0.02 | 0.02 | 0.03 | 5.16 | 0 | 0 | 0.01% | 5.5 |
+| astra_floor | handover_v3 | 0.11 | 0.21 | 0.41 | 6.62 | 0 | 0 | 0.09% | 4.2 |
+| astra_floor | handover8_v3 | 0.12 | 0.21 | 0.42 | 6.65 | 0 | 0 | 0.10% | 6.4 |
+| dead_signal_exclusion_zone | coach5l_v3 | 0.10 | 0.22 | 0.37 | 5.30 | 0 | 0 | 0.09% | 4.8 |
+| dead_signal_exclusion_zone | coach7_v3 | 0.10 | 0.24 | 0.43 | 5.36 | 0 | 0 | 0.09% | 4.9 |
+| dead_signal_exclusion_zone | reflex_v3 | 0.02 | 0.02 | 0.04 | 0.20 | 0 | 0 | 0.01% | 5.0 |
+| dead_signal_exclusion_zone | handover_v3 | 0.14 | 0.27 | 0.51 | 7.50 | 0 | 0 | 0.12% | 5.2 |
+| dead_signal_exclusion_zone | handover8_v3 | 0.14 | 0.29 | 0.55 | 7.63 | 0 | 0 | 0.12% | 5.0 |
+| inexor | coach5l_v3 | 0.09 | 0.23 | 0.38 | 6.45 | 0 | 0 | 0.08% | 2.9 |
+| inexor | coach7_v3 | 0.10 | 0.19 | 0.31 | 5.35 | 0 | 0 | 0.08% | 3.0 |
+| inexor | reflex_v3 | 0.01 | 0.02 | 0.04 | 3.07 | 0 | 0 | 0.01% | 2.7 |
+| inexor | handover_v3 | 0.12 | 0.35 | 0.66 | 7.39 | 0 | 0 | 0.12% | 2.8 |
+| inexor | handover8_v3 | 0.12 | 0.36 | 0.56 | 7.76 | 0 | 0 | 0.11% | 2.9 |
+| ballpoint_breach | coach5l_v3 | 0.15 | 0.62 | 1.61 | 56.59 | 0 | 16 | 0.20% | 4.8 |
+| ballpoint_breach | coach7_v3 | 0.15 | 0.69 | 1.09 | 55.77 | 0 | 15 | 0.20% | 6.3 |
+| ballpoint_breach | reflex_v3 | 0.02 | 0.03 | 0.07 | 26.17 | 0 | 1 | 0.02% | 3.8 |
+| ballpoint_breach | handover_v3 | 0.11 | 0.50 | 0.83 | 8.66 | 0 | 0 | 0.13% | 4.8 |
+| ballpoint_breach | handover8_v3 | 0.19 | 0.91 | 1.62 | 73.55 | 0 | 20 | 0.25% | 4.8 |
+| sandstorm_cla_go | coach5l_v3 | 0.06 | 0.22 | 0.40 | 5.84 | 0 | 0 | 0.07% | 9.5 |
+| sandstorm_cla_go | reflex_v3 | 0.01 | 0.03 | 0.04 | 0.95 | 0 | 0 | 0.01% | 9.9 |
+| sandstorm_cla_go | handover_v3 | 0.07 | 0.19 | 0.30 | 11.03 | 0 | 0 | 0.07% | 15.0 |
+| sandstorm_cla_go | handover8_v3 | 0.07 | 0.18 | 0.30 | 5.27 | 0 | 0 | 0.07% | 8.4 |
+| nexuiz | coach5l_v3 | 0.11 | 0.78 | 3.36 | 49.87 | 0 | 8 | 0.21% | 3.1 |
+| nexuiz | reflex_v3 | 0.01 | 0.03 | 0.06 | 2.18 | 0 | 0 | 0.01% | 3.0 |
+| nexuiz | handover_v3 | 0.11 | 0.56 | 1.39 | 48.50 | 0 | 7 | 0.15% | 3.1 |
+| nexuiz | handover8_v3 | 0.14 | 0.77 | 2.44 | 77.42 | 0 | 8 | 0.21% | 3.2 |
