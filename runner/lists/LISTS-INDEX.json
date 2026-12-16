@@ -2,6 +2,7 @@
  "written_by": "tools/make_lists.py",
  "subset": "D:\\wt\\core-reflex-runner-f4\\new13\\h3\\SUBSET-33-2026-12-16.json",
  "subset_sha256": "90de53397a4a32d802e09a359647360237936d77b8c0b633c8f9fc6009771cbc",
+ "ruling": "D279o (log D280o)",
  "registry_sha256": "1a4eda9c3580989906bfaa66b9a4df7cd0e443c566ddfeced3436a9f6be79118",
  "games": {
   "nazi_zombies_portable": {
@@ -12,7 +13,8 @@
    "R": 8,
    "RP": 10,
    "other": 9,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "world_of_padman": {
    "file": "world_of_padman.json",
@@ -22,7 +24,8 @@
    "R": 6,
    "RP": 0,
    "other": 17,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "last_line": {
    "file": "last_line.json",
@@ -32,7 +35,8 @@
    "R": 0,
    "RP": 5,
    "other": 6,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "survive_the_night": {
    "file": "survive_the_night.json",
@@ -42,7 +46,8 @@
    "R": 3,
    "RP": 0,
    "other": 44,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "dungeon_of_quake": {
    "file": "dungeon_of_quake.json",
@@ -52,7 +57,8 @@
    "R": 3,
    "RP": 2,
    "other": 16,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "openfire": {
    "file": "openfire.json",
@@ -62,7 +68,8 @@
    "R": 2,
    "RP": 3,
    "other": 5,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "xo_beta": {
    "file": "xo_beta.json",
@@ -72,7 +79,8 @@
    "R": 3,
    "RP": 0,
    "other": 25,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "librequake": {
    "file": "librequake.json",
@@ -82,7 +90,8 @@
    "R": 3,
    "RP": 0,
    "other": 17,
-   "provisional": "provisional (named so in the brief)"
+   "provisional": "provisional (named so in the brief)",
+   "override": "kinds read on fewer than two lone blocks removed"
   },
   "chaosesque_anthology": {
    "file": "chaosesque_anthology.json",
@@ -92,7 +101,8 @@
    "R": 1,
    "RP": 0,
    "other": 23,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "cube_2_sauerbraten": {
    "file": "cube_2_sauerbraten.json",
@@ -102,17 +112,19 @@
    "R": 4,
    "RP": 0,
    "other": 18,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "nquake": {
    "file": "nquake.json",
-   "sha256": "5786c7d1c85dbd856c93fd678026c2517f07413d14b4fb0c6eb73b92df71e307",
+   "sha256": "7a8d79083af51a3e9bae419da976added2142563409f14c30eb162fe4afcf0e9",
    "confirmed": 29,
-   "P": 2,
+   "P": 0,
    "R": 4,
-   "RP": 0,
-   "other": 23,
-   "provisional": "provisional (named so in the brief)"
+   "RP": 7,
+   "other": 18,
+   "provisional": "provisional (named so in the brief)",
+   "override": "freeze field rule_of_kind_every_block of nquake-viewfix-v4-2026-12-16.json"
   },
   "audioquake": {
    "file": "audioquake.json",
@@ -122,7 +134,8 @@
    "R": 3,
    "RP": 0,
    "other": 13,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "ashworth_station": {
    "file": "ashworth_station.json",
@@ -132,7 +145,8 @@
    "R": 15,
    "RP": 0,
    "other": 43,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "warsow": {
    "file": "warsow.json",
@@ -142,7 +156,8 @@
    "R": 1,
    "RP": 0,
    "other": 10,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "astra_floor": {
    "file": "astra_floor.json",
@@ -152,7 +167,8 @@
    "R": 3,
    "RP": 5,
    "other": 8,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "dead_signal_exclusion_zone": {
    "file": "dead_signal_exclusion_zone.json",
@@ -162,7 +178,8 @@
    "R": 4,
    "RP": 20,
    "other": 20,
-   "provisional": null
+   "provisional": null,
+   "override": "kinds read on fewer than two lone blocks removed"
   },
   "inexor": {
    "file": "inexor.json",
@@ -172,7 +189,8 @@
    "R": 5,
    "RP": 5,
    "other": 2,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "ballpoint_breach": {
    "file": "ballpoint_breach.json",
@@ -182,7 +200,8 @@
    "R": 5,
    "RP": 0,
    "other": 43,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "sandstorm_cla_go": {
    "file": "sandstorm_cla_go.json",
@@ -192,7 +211,8 @@
    "R": 0,
    "RP": 0,
    "other": 17,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "nexuiz": {
    "file": "nexuiz.json",
@@ -202,7 +222,8 @@
    "R": 2,
    "RP": 0,
    "other": 25,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "cube": {
    "file": "cube.json",
@@ -212,7 +233,8 @@
    "R": 3,
    "RP": 0,
    "other": 23,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "alien_arena": {
    "file": "alien_arena.json",
@@ -222,7 +244,8 @@
    "R": 1,
    "RP": 25,
    "other": 13,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "xonotic": {
    "file": "xonotic.json",
@@ -232,7 +255,8 @@
    "R": 0,
    "RP": 0,
    "other": 14,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "openarena": {
    "file": "openarena.json",
@@ -242,7 +266,8 @@
    "R": 0,
    "RP": 6,
    "other": 6,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "rexuiz_nexuiz_classic": {
    "file": "rexuiz_nexuiz_classic.json",
@@ -252,7 +277,8 @@
    "R": 1,
    "RP": 0,
    "other": 16,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "assaultcube": {
    "file": "assaultcube.json",
@@ -262,7 +288,8 @@
    "R": 0,
    "RP": 0,
    "other": 31,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "red_eclipse": {
    "file": "red_eclipse.json",
@@ -272,7 +299,8 @@
    "R": 0,
    "RP": 0,
    "other": 17,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "blue_nebula": {
    "file": "blue_nebula.json",
@@ -282,7 +310,8 @@
    "R": 0,
    "RP": 0,
    "other": 8,
-   "provisional": null
+   "provisional": null,
+   "override": "v5 gate reading kinds-v5.json"
   },
   "vortex_arena": {
    "file": "vortex_arena.json",
@@ -292,7 +321,8 @@
    "R": 7,
    "RP": 0,
    "other": 32,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "et_legacy": {
    "file": "et_legacy.json",
@@ -302,7 +332,8 @@
    "R": 1,
    "RP": 0,
    "other": 15,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "unvanquished": {
    "file": "unvanquished.json",
@@ -312,7 +343,8 @@
    "R": 0,
    "RP": 0,
    "other": 12,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "theasis": {
    "file": "theasis.json",
@@ -322,7 +354,8 @@
    "R": 4,
    "RP": 7,
    "other": 10,
-   "provisional": null
+   "provisional": null,
+   "override": null
   },
   "irr_chung": {
    "file": "irr_chung.json",
@@ -332,7 +365,8 @@
    "R": 2,
    "RP": 5,
    "other": 4,
-   "provisional": null
+   "provisional": null,
+   "override": null
   }
  }
 }
