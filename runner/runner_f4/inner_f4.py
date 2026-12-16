@@ -41,7 +41,7 @@ def main() -> int:
     ran = [int(g) for g in argv[argv.index("--groups") + 1].split(",")]
     if not set(ran) <= set(unit["groups"]) or int(argv[argv.index("--launch-seed") + 1]) != unit["launch"]:
         C.refuse("the inner command's seeds do not belong to this unit")
-    src = Path(C.role(row, "driver"))
+    src = Path(C.role(row, "driver", unit["mode"]))
     sys.path[0] = str(src.parent)                                      # as if the driver had been started itself
     spec = importlib.util.spec_from_file_location("f4_game_driver", src)
     mod = importlib.util.module_from_spec(spec)
@@ -78,6 +78,9 @@ def main() -> int:
         got = list(walk(r, row["armed_check"]["path"]))
         if row["armed_check"]["adds_to_its_argument"]:
             got = list(a[0]) + got
+        if unit["mode"] == "clean" and C.role(row, "driver_clean"):
+            seen["armed"] = "clean driver, nothing armed"
+            return r                                                   # another driver with its own older list; a clean leg arms nothing
         if got != row["armed"]:
             C.refuse(f"the driver would arm {len(got)} bugs that are not the row's armed list ({len(row['armed'])})")
         seen["armed"] = len(got)

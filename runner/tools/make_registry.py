@@ -19,6 +19,9 @@ WT = {g: W / f"core-reflex-mix-{g}-8arms/drivers" / f for g, f in {"openarena": 
 A4 = W / "core-reflex-mix-improve/armv4"
 OVER = {"nazi_zombies_portable": {"driver": A4 / "final-2026-12-16/drivers/fin_nz8_run.py",                   # the refill driver admits four lone arms only; this copy was proven in the final mix choice (A2)
                                   "arming": A4 / "tools/v4_arming_nz8.py"}}                                   # D156: knows the coach class of the later arms
+NZ = W / "core-reflex-mix-nazi_zombies_portable-f4-8arms/drivers"
+CLEAN = {"nazi_zombies_portable": {"batch_clean": NZ / "mix_nz8_batch.py", "driver_clean": NZ / "mix_nz8_run.py", "arming_clean": A4 / "tools/v4_arming_nz8.py",
+                                   "batch_arming_clean": NZ / "arming_nz8.py"}}                               # the armed driver refuses clean legs
 BATCH_ARGS = {"claude_of_duty": ["--lane", "A"], "xo_beta": ["--lane", "B"]}                                  # as the refill chains
 EVAL = {"openarena": W / "core-reflex-mix-openarena-8arms/drivers/mix_om8_eval_rn.py"}
 EVAL_ENV = {"xo_beta": {"PYTHONPATH": r"D:\wt\core-reflex\_deps"}}
@@ -81,14 +84,15 @@ def row(p):
             e = [x for x in e if re.search(r"(rn|rf2)", x.name)]
         assert len(e) == 1, (g, e); ev = e[0]
     files = {"batch": batch, "driver": use, "arming": o.get("arming", arm), "evaluator": ev, "freeze": p}
-    if o: files.update(batch_driver=drv, batch_arming=arm)
+    if o.get("driver"): files.update(batch_driver=drv, batch_arming=arm)
+    files.update(CLEAN.get(g, {}))
     L = [{"role": a, "path": str(Path(b).resolve() if not str(b).startswith("D:") else Path(b)), "sha256": C.sha(b)} for a, b in files.items() if b]
     sup = {x for x in d["support"]} | {str(x.resolve()) for x in Path(ev).parent.glob("defs_*.py")}
     L += [{"role": "support", "path": x, "sha256": C.sha(x)} for x in sorted(sup) if Path(x).name != "probe_driver.py" and x.lower() not in {str(Path(y["path"])).lower() for y in L}]
     return g, {"base": base, "build": {"tag": tag, "commit": commit, "worktree": wt, "spec": spec, "spec_sha256_lf": hashlib.sha256(blob(wt, commit, spec)).hexdigest(),
                                        "played_commit": pc, "ufa_files_changed_between_played_and_tag": diff},
                "armed": armed, "armed_check": {"function": d["fn"], "path": [] if d["fn"] == "_refill_add" else path, "adds_to_its_argument": d["fn"] == "_refill_add"}, "kept": f["kept"], "batch_args": BATCH_ARGS.get(g, []), "eval_kind": "spare" if spare else "refill",
-               "eval_args": EVAL_ARGS.get(g, []), "eval_output": EVAL_OUT.get(g, "eval-rows-refill.json"), "eval_env": EVAL_ENV.get(g, {}), "eval_cwd": EVAL_CWD.get(g), "coach7": COACH7.get(g, {"carry": True, "evidence": "not compared on this game; carried"}), "notes": notes, "files": L}
+               "eval_args": EVAL_ARGS.get(g, []), "eval_output": EVAL_OUT.get(g, "eval-rows-refill.json"), "standing": STANDING.get(g, {"compare_steps": True, "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"}), "eval_env": EVAL_ENV.get(g, {}), "eval_cwd": EVAL_CWD.get(g), "coach7": COACH7.get(g, {"carry": True, "evidence": "not compared on this game; carried"}), "notes": notes, "files": L}
 
 
 def safe(p):
@@ -98,6 +102,13 @@ def safe(p):
         return p.name.split("-refill")[0], f"{type(e).__name__}: {e}"
 
 
+NOSTEP = "steps not compared, the evaluator's own zero totals are: "
+STANDING = {g: {"compare_steps": False, "why": NOSTEP + w} for g, w in {
+    "audioquake": "the act is recorded one or more steps after its gate pass (queue in the game)",
+    "librequake": "the act can show one step after its gate pass",
+    "nazi_zombies_portable": "the act shows one step after its gate pass",
+    "red_eclipse": "the act can show one step after its gate pass or stay unseen on a death step",
+    "rind": "a pass whose target has left the view cannot show its mark"}.items()}
 COACH7 = json.loads((C.ROOT / "COACH7-EVIDENCE.json").read_text()) if (C.ROOT / "COACH7-EVIDENCE.json").exists() else {}
 if __name__ == "__main__":
     ps = [p for p in sorted((H / "freeze").glob("*-refill-v3-2026-12-14.json")) if not p.name.startswith("INDEX")]

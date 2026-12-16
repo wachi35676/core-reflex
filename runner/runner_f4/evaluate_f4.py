@@ -3,11 +3,12 @@ writes <root>/kept-f4.json: per episode, the discoveries of the row's KEPT cause
 counted. Nothing is summed or printed as a result here.
 
   evaluate_f4.py --game G --root DIR      the mode is read from the unit record (unit-f4.json) run_f4.py wrote"""
-import argparse, json, os, subprocess, sys
+import argparse, json, os, subprocess, sys, time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common_f4 as C
+import standing_f4 as S
 
 
 def run_evaluator(game: str, row: dict, root: Path, mode: str) -> Path:
@@ -36,10 +37,23 @@ def main(argv=None) -> int:
         C.refuse(f"{a.game!r} is not a registered game")
     row, root = reg["games"][a.game], Path(a.root)
     C.verify_row(a.game, row)
+    C.check_stop(a.game)
     unit = json.loads((root / "unit-f4.json").read_text(encoding="utf-8"))["unit"]
     if unit["game"] != a.game:
         C.refuse(f"{root} holds a unit of {unit['game']}")
+    kept = root / "kept-f4.json"
+    if kept.exists():
+        kept.rename(root / f"kept-f4.json.old-{time.strftime('%m%d%H%M%S')}")
     rows = json.loads(run_evaluator(a.game, row, root, unit["mode"]).read_text(encoding="utf-8"))
+    if unit["mode"] == "armed":                                       # the standing check, before any discovery is read
+        bad = S.check(row, root)
+        rec = {"game": a.game, "root": str(root), "row_sha256": pins["rows"][a.game], "at": time.strftime("%F %T"), "pass": not bad, "faults": len(bad), "first": bad[:40]}
+        (root / "standing-f4.json").write_text(json.dumps(rec, indent=1), encoding="utf-8")
+        if bad:
+            C.stop_file(a.game).parent.mkdir(parents=True, exist_ok=True)
+            C.stop_file(a.game).write_text(json.dumps(rec, indent=1), encoding="utf-8")
+            print(f"STANDING CHECK: {a.game} stopped, {len(bad)} faults, nothing of this leg is scored. First: {bad[0]}")
+            return 7
     cls = {b: k for k, ids in row["kept"].items() for b in ids}
     out, err = {}, []
     for key, r in rows.items():

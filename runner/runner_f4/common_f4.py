@@ -22,7 +22,7 @@ OUT = Path(r"D:\fps-slr\core-mix-2026-12-06\runner-f4-2026-12-16")
 PY = r"C:\Users\wasif\Documents\GitHub\thesis-env-eval\bridges\piqueserver\.venv\Scripts\python.exe"
 NOWIN = 0x08000000 if os.name == "nt" else 0
 VERSION = "runner-f4.0 2026-12-16 UNFROZEN"
-CODE = ("run_f4.py", "inner_f4.py", "common_f4.py", "evaluate_f4.py", "spare_eval_f4.py")
+CODE = ("run_f4.py", "inner_f4.py", "common_f4.py", "evaluate_f4.py", "spare_eval_f4.py", "standing_f4.py")
 
 # arm -> role. The arm list of the full runs; `coach` and every other registered name are refused.
 ARMS = {"coach5l_v3": "coach alone", "coach7_v3": "coach alone, only on games whose row says it differs from coach5l_v3",
@@ -115,7 +115,10 @@ def verify_row(game: str, row: dict) -> None:
         refuse(f"{game}: kept causes are not a duplicate free part of the armed list")
 
 
-def role(row: dict, name: str):
+def role(row: dict, name: str, mode: str | None = None):
+    """The path the row gives for a role. A row whose armed driver refuses clean legs names the files of its clean legs as <role>_clean."""
+    if mode == "clean" and any(f["role"] == "driver_clean" for f in row["files"]) and name in ("batch", "driver", "batch_driver", "arming", "batch_arming"):
+        name += "_clean"
     for f in row["files"]:
         if f["role"] == name:
             return f["path"]
@@ -194,11 +197,22 @@ def full_check(a) -> dict:
     seeds = check_seeds(reg, pins, a["game"], a["mode"], a["arms"], a["groups"], a["k"], a["steps"], a["launch"], a["registration"])
     verify_arms(reg)
     verify_row(a["game"], row)
+    check_stop(a["game"])
     top = OUT / ("full" if seeds["kind"] == "registered" else "dev") / a["game"]
     root = Path(a["root"]).resolve()
     if not root.is_relative_to(top.resolve()) or root == top.resolve():
         refuse(f"output root {root} is not a folder below {top}")
     return {"reg": reg, "pins": pins, "row": row, "seeds": seeds, "top": top, "root": root}
+
+
+def stop_file(game: str) -> Path:
+    return OUT / "standing-stop" / f"{game}.json"
+
+
+def check_stop(game: str) -> None:
+    p = stop_file(game)
+    if p.exists():
+        refuse(f"{game} is stopped by the standing check (an act off gate or a silent pass in a scored leg), see {p}; nothing of it is played or scored")
 
 
 def free_gb() -> float:

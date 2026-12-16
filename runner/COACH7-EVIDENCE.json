@@ -26,5 +26,17 @@
  "nazi_zombies_portable": {
   "carry": true,
   "evidence": "35 of 48 episode pairs differ from coach5l_v3; arm v4 (2026-12-13) and final mix choice (2026-12-16) legs, coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+ },
+ "et_legacy": {
+  "carry": true,
+  "evidence": "24 of 24 episode pairs identical to coach5l_v3, carried all the same: dropping needs 48 identical pairs (last_line differs in 1 of 48); the three game reading (2026-12-16), coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+ },
+ "blue_nebula": {
+  "carry": true,
+  "evidence": "24 of 24 episode pairs identical to coach5l_v3, carried all the same: dropping needs 48 identical pairs (last_line differs in 1 of 48); the three game reading (2026-12-16), coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+ },
+ "warsow": {
+  "carry": true,
+  "evidence": "6 of 24 episode pairs differ from coach5l_v3; the three game reading (2026-12-16), coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
  }
 }

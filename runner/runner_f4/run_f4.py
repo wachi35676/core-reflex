@@ -75,7 +75,9 @@ def main() -> int:
     for k in list(os.environ):
         if k in CLEAN_ENV or k.startswith("UFA_BUG"):
             del os.environ[k]
-    batch, bdrv, barm = C.role(row, "batch"), C.role(row, "batch_driver") or C.role(row, "driver"), C.role(row, "batch_arming") or C.role(row, "arming")
+    m = a.mode
+    batch, drv, arming = (C.role(row, x, m) for x in ("batch", "driver", "arming"))
+    bdrv, barm = C.role(row, "batch_driver", m) or drv, C.role(row, "batch_arming", m) or arming
     real_call, real_open = subprocess.call, builtins.open
 
     def call(cmd, **k):
@@ -97,7 +99,7 @@ def main() -> int:
             env.update(PYTHONPATH=";".join(pp), CORE_GATE_TAG=f"runner-f4-{a.game}", PYTHONDONTWRITEBYTECODE="1")
             cmd = [C.PY, "-B", str(C.HERE / "inner_f4.py"), *cmd[i + 1:], "--f4-unit", str(inner_unit)]
         elif barm and same(cmd[i], barm):
-            cmd = [C.PY, "-B", C.role(row, "arming"), *cmd[i + 1:]]
+            cmd = [C.PY, "-B", arming, *cmd[i + 1:]]
         else:
             C.refuse(f"the batch tried to start {cmd[i]}")
         return real_call(cmd, env=env, **k)
