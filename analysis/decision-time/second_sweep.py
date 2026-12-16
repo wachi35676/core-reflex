@@ -13,8 +13,9 @@ def st():
     return v[0], v[1] + v[2]
 
 
-t0, calm = time.time(), 0
+t0, calm = time.mktime(time.strptime("2026-12-16 16:23:24", "%Y-%m-%d %H:%M:%S")), 0      # the first watch began here; a restart keeps its 3 hour limit
 log = open("second_sweep.log", "a")
+print(time.strftime("%F %T"), "watch restarted, the first one was lost at 16:31", file=log, flush=True)
 while calm < 5 and time.time() - t0 < 3 * 3600:
     a = st()
     time.sleep(60)
