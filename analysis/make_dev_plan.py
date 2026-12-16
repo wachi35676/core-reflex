@@ -24,6 +24,7 @@ DEV = Path(r"D:\fps-slr\core-mix-2026-12-06\runner-f4-2026-12-16\dev")
 SUBSET = Path(r"D:\wt\core-reflex\analysis\class-meaning-2026-12-16\subset.json")
 GATES = Path(r"D:\wt\core-reflex\analysis\plan-bugs-2026-12-16\gates.json")
 TIMING = Path(r"D:\wt\core-reflex\analysis\decision-time-2026-12-16\per-game.csv")
+TIMING13 = Path(r"D:\wt\core-reflex\analysis\decision-time-2026-12-16\per-game-addendum-13.csv")
 
 
 def main():
@@ -54,7 +55,7 @@ def main():
         games[g] = {"list": str(p), "armed_root": str(root),
                     "clean_root": str(clean) if (clean / row["eval_output"]).is_file() and (clean / "unit-f4.json").is_file() else None}
     plan = {"mode": "development", "label": "DRY RUN ON SPENT DEVELOPMENT UNITS (one group per game), NOT A RESULT", "registry": str(REGISTRY),
-            "clean_mode": "disarmed", "fairness": a.fairness, "decision_time": [{"path": str(TIMING), "sweep": "sweep2"}], "games": games}
+            "clean_mode": "disarmed", "fairness": a.fairness, "decision_time": [{"path": str(TIMING), "sweep": "sweep2"}, {"path": str(TIMING13), "sweep": "sweep13"}], "games": games}
     (out / "plan.json").write_text(json.dumps(plan, indent=1), encoding="utf-8")
     print(f"plan with {len(games)} games: {', '.join(games)}")
 

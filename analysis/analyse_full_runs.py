@@ -32,7 +32,7 @@ from pathlib import Path
 
 import numpy as np
 
-VERSION = "analyse_full_runs 1.2 2026-12-16"
+VERSION = "analyse_full_runs 1.3 2026-12-16"
 REGISTRATION = r"D:\wt\core-reflex\REGISTRATION-FULL-RUNS-2026-12-17.md (revision of commit e54d7c2)"
 
 # ---------------------------------------------------------------------------------------------------------------------------------
@@ -437,6 +437,21 @@ class Inputs:
 # ---------------------------------------------------------------------------------------------------------------------------------
 # Reading one game
 # ---------------------------------------------------------------------------------------------------------------------------------
+GAME_END = ("victory", "defeat")      # the game's own end of match (coordinator ruling 2026-12-16 on 2.2 item 2)
+
+
+def episode_complete(steps_row, steps_episode, done_reason) -> bool:
+    """An episode is complete if it reaches 1,000 steps, or if it ends earlier on the game's own end of match (done_reason victory or
+    defeat in episodes.jsonl). Any other early end is a technical fault and makes the episode incomplete. Step counts from the evaluator
+    row and from episodes.jsonl must agree where both exist."""
+    have = [int(x) for x in (steps_row, steps_episode) if x is not None]
+    if not have or len(set(have)) > 1:
+        return False
+    if have[0] == STEPS:
+        return True
+    return 0 < have[0] < STEPS and done_reason in GAME_END
+
+
 def check_list(game: str, lst: dict, armed: list[str], kept=()) -> dict:
     """Main comparison list file of 6.3, schema fixed here (README): game, confirmed, P, R, RP. Every kept cause is confirmed (6.1)."""
     if lst.get("game") != game:
@@ -544,8 +559,8 @@ def read_leg(inp: Inputs, game: str, row: dict, root: str, leg: str, mode: str, 
                 st2 = ep.get("steps") if ep else None
                 if st is None and st2 is None:
                     why.append(f"no step count for {arm}|{g}|{e}")
-                elif (st is not None and int(st) != STEPS) or (st2 is not None and int(st2) != STEPS):
-                    why.append(f"{arm}|{g}|{e} has {st or st2} steps")
+                elif not episode_complete(st, st2, ep.get("done_reason") if ep else None):
+                    why.append(f"{arm}|{g}|{e} has {st if st is not None else st2} steps, done_reason {(ep or {}).get('done_reason')!r}")
         extra = [k for k in eps if k[0] == arm and k[2] >= K_EPISODES]
         if extra:
             why.append(f"{len(extra)} rows beyond episode {K_EPISODES - 1}")

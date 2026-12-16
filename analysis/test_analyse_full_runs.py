@@ -541,6 +541,40 @@ class EndToEnd(unittest.TestCase):
         with self.assertRaises(A.Refused):
             A.analyse(str(man), str(self.tmp / "out"), draws=2000)
 
+    def test_game_end_episode_is_complete(self):
+        self.assertTrue(A.episode_complete(None, 1000, None))
+        self.assertTrue(A.episode_complete(None, 637, "defeat"))
+        self.assertTrue(A.episode_complete(649, 649, "victory"))
+        self.assertFalse(A.episode_complete(None, 637, None))           # early end without a game end: technical fault
+        self.assertFalse(A.episode_complete(None, 637, "crash"))
+        self.assertFalse(A.episode_complete(637, 640, "victory"))       # step counts disagree
+        self.assertFalse(A.episode_complete(None, None, "victory"))
+        # in a full synthetic run: a confirmatory arm episode ending on victory at 637 steps keeps the game (sandstorm_cla_go case)
+        self.build(games=("sandstorm_cla_go", "inexor"))
+        root = self.tmp / "full" / "sandstorm_cla_go" / "armed"
+        ev = json.loads((root / "eval-rows-refill.json").read_text())
+        base = A.GAMES["sandstorm_cla_go"][2]
+        for arm, why in (("split_v3", "victory"), ("coach5l_v3", "defeat")):
+            ev[f"{arm}|{base + 60071}|1"].pop("steps")
+            ep = [json.loads(x) for x in (root / arm / "episodes.jsonl").read_text().splitlines()]
+            for x in ep:
+                if x["group"] == base + 60071 and x["episode"] == 1:
+                    x.update(steps=637, done_reason=why)
+            (root / arm / "episodes.jsonl").write_text("\n".join(json.dumps(x) for x in ep))
+        (root / "eval-rows-refill.json").write_text(json.dumps(ev))
+        man = self.tmp / "man.json"
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        res = A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+        self.assertEqual(res["analysed_games"], ["sandstorm_cla_go", "inexor"])
+        # the same early end with no game end reason is a fault: the game leaves
+        ep = [json.loads(x) for x in (root / "split_v3" / "episodes.jsonl").read_text().splitlines()]
+        for x in ep:
+            x.pop("done_reason", None)
+        (root / "split_v3" / "episodes.jsonl").write_text("\n".join(json.dumps(x) for x in ep))
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        with self.assertRaises(A.Refused):
+            A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+
     def test_missing_armed_output_needs_leave_rule(self):
         self.build(games=("openfire", "inexor"))
         (self.tmp / "full" / "inexor" / "armed" / "eval-rows-refill.json").unlink()

@@ -6,7 +6,7 @@ Written and tested on synthetic data and on spent development units only, before
 | file | what |
 |---|---|
 | `analyse_full_runs.py` | the analysis (`make-manifest`, `analyse`) |
-| `test_analyse_full_runs.py` | 37 unit tests on synthetic data with known answers (`python test_analyse_full_runs.py`) |
+| `test_analyse_full_runs.py` | 38 unit tests on synthetic data with known answers (`python test_analyse_full_runs.py`) |
 | `make_dev_plan.py` | writes the development dry run plan and stand in lists under `dev-dryrun/` (not committed) |
 
 Interpreter: `C:\Users\wasif\Documents\GitHub\thesis-env-eval\bridges\piqueserver\.venv\Scripts\python.exe` (numpy 1.26.4).
@@ -81,3 +81,8 @@ the registry's `kept` keys follow the older class rule and are used only as the 
 17. Standing faults per arm (2.2 item 3): a `faults_per_arm` table in `standing-f4.json` is used if the adapted runner copy writes one
     (C13); otherwise a fault keyed `arm|group|episode bug` counts against its arm and any other fault, or a fault beyond the listed first
     40, against every arm. The format of the adapted copy must be checked against this before the first reserved seed.
+18. Complete episode (coordinator ruling, 2026-12-16): 1,000 steps, or an earlier end on the game's own end of match (`done_reason`
+    `victory` or `defeat` in `episodes.jsonl`). Any other early end, or step counts of the evaluator row and `episodes.jsonl` that
+    disagree, is a technical fault and makes the episode incomplete. This keeps sandstorm_cla_go, whose matches end on victory or defeat.
+19. Timing inputs for RQ1: `per-game.csv` sweep `sweep2` (decision time results, c0fb635) and `per-game-addendum-13.csv` sweep `sweep13`
+    (d82fdf3), both named in the plan. A game with two timing rows is refused.
