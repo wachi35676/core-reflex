@@ -208,6 +208,52 @@ class Measures(unittest.TestCase):
         self.assertEqual(k["per_game"]["g2"]["d"], 0.5)
 
 
+class Descriptive(unittest.TestCase):
+    def test_pooled_lone_pair_by_hand(self):
+        # groups 1..4 -> pairs (1, 2) and (3, 4); RP bugs a, b
+        found = {"split_v3": {1: {"a": 1}, 2: {"b": 1}, 3: {}, 4: {}},
+                 "coach5l_v3": {1: {"a": 1}, 3: {"a": 1}},
+                 "reflex_v3": {2: {"b": 1}}}
+        G = mk_game("g", "F", {"RP": ["a", "b"]}, found, groups=(1, 2, 3, 4))
+        r = A.pooled_lone_pair([G])["per_game"]["g"]["RP"]
+        # pair 1: mix {a, b} = 1.0; coach(1) + reflex(2) = {a, b} = 1.0; coach(2) + reflex(1) = {} = 0; pooled 0.5
+        # pair 2: mix {} = 0; coach(3) + reflex(4) = {a} = 0.5; coach(4) + reflex(3) = {} = 0; pooled 0.25
+        self.assertAlmostEqual(r["mix"], 0.5)
+        self.assertAlmostEqual(r["pooled"], 0.375)
+        self.assertAlmostEqual(r["d"], 0.125)
+        self.assertEqual(r["pairs"], 2)
+        odd = mk_game("h", "F", {"RP": ["a"]}, {}, groups=(1, 2, 3))
+        self.assertIn("note", A.pooled_lone_pair([odd])["per_game"]["h"])
+
+    def test_kind_rule_on_full_by_hand(self):
+        # two groups x 3 episodes = 6 episodes per body; gate passes set by hand
+        G = mk_game("g", "F", {"P": ["p"], "R": ["r"], "RP": ["c"]}, {}, groups=(1, 2))
+        def setpass(arm, bug, n):
+            k = 0
+            for g in (1, 2):
+                for e in range(3):
+                    x = G.eps[(arm, g, e)]
+                    x["passes"] = set(x["passes"] or ())
+                    if k < n:
+                        x["passes"].add(bug)
+                    k += 1
+        for arm in A.ARMS:
+            for g in (1, 2):
+                for e in range(3):
+                    G.eps[(arm, g, e)]["passes"] = set()
+        setpass("coach5l_v3", "p", 3)        # 0.50: P met
+        setpass("reflex_v3", "p", 1)         # 0.167 < 0.25
+        setpass("reflex_v3", "r", 3)         # 0.50
+        setpass("coach7_v3", "r", 2)         # 0.333: R not met (coach7 must be below 0.25)
+        setpass("random", "c", 1)            # 0.167: RP met
+        out = A.kind_rule_on_full([G])
+        self.assertTrue(out["per_bug"]["g"]["p"]["still_meets"])
+        self.assertFalse(out["per_bug"]["g"]["r"]["still_meets"])
+        self.assertTrue(out["per_bug"]["g"]["c"]["still_meets"])
+        self.assertEqual(out["per_bug"]["g"]["p"]["shares"]["coach5l_v3"], 0.5)
+        self.assertEqual(out["still_meet"]["R"], {"bugs": 1, "still_meet": 0})
+
+
 class Answers(unittest.TestCase):
     def fam(self, shown=(), contradicted=(), t10_hi=0.5):
         r = {}
@@ -427,6 +473,37 @@ class EndToEnd(unittest.TestCase):
         f = A.comparison(gs, "split_v3", "coach5l_v3", "RP", False, None, [A.SEED_FAM_BOOT, 4], unit="family", exact_max=10 ** 6)
         self.assertEqual(f["n"], 7)
         self.assertEqual(f["p"], 1 / 128)
+
+    def test_descriptive_arm_error_keeps_game(self):
+        self.build(games=("openfire", "inexor"))
+        p = self.tmp / "full" / "inexor" / "armed" / "eval-rows-refill.json"
+        rows = json.loads(p.read_text())
+        rows[next(k for k in rows if k.startswith("handover8_v3|"))]["errors"] = ["boom"]
+        p.write_text(json.dumps(rows))
+        man = self.tmp / "man.json"
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        res = A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+        self.assertEqual(res["analysed_games"], ["openfire", "inexor"])
+        self.assertNotIn("handover8_v3", res["descriptive"]["2_union_over_runs"]["inexor"])
+        rows[next(k for k in rows if k.startswith("reflex_v3|"))]["errors"] = ["boom"]
+        p.write_text(json.dumps(rows))
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        with self.assertRaises(A.Refused):
+            A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+
+    def test_missing_armed_output_needs_leave_rule(self):
+        self.build(games=("openfire", "inexor"))
+        (self.tmp / "full" / "inexor" / "armed" / "eval-rows-refill.json").unlink()
+        man = self.tmp / "man.json"
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        with self.assertRaises(A.Refused):
+            A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+        res = A.analyse(str(man), str(self.tmp / "out"), apply_leave_rule=True, draws=2000)
+        self.assertIn("inexor", res["games_left"])
+
+    def test_kept_must_be_confirmed(self):
+        with self.assertRaises(A.Refused):
+            A.check_list("g", {"game": "g", "confirmed": ["a"], "P": ["a"], "R": [], "RP": []}, ["a", "b"], kept=["b"])
 
     def test_reserved_closed_group_refused(self):
         self.build(games=("openfire",))

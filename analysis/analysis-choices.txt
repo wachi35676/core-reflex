@@ -6,7 +6,7 @@ Written and tested on synthetic data and on spent development units only, before
 | file | what |
 |---|---|
 | `analyse_full_runs.py` | the analysis (`make-manifest`, `analyse`) |
-| `test_analyse_full_runs.py` | 29 unit tests on synthetic data with known answers (`python test_analyse_full_runs.py`) |
+| `test_analyse_full_runs.py` | 34 unit tests on synthetic data with known answers (`python test_analyse_full_runs.py`) |
 | `make_dev_plan.py` | writes the development dry run plan and stand in lists under `dev-dryrun/` (not committed) |
 
 Interpreter: `C:\Users\wasif\Documents\GitHub\thesis-env-eval\bridges\piqueserver\.venv\Scripts\python.exe` (numpy 1.26.4).
@@ -63,4 +63,12 @@ the registry's `kept` keys follow the older class rule and are used only as the 
     accepted control (item 12) reuse the main seeds.
 12. Item 15: the second reading adds, per episode, every armed bug of a published listed case the server acted on (`standing-f4.json`
     `listed`, `server_acted` true), not only kept causes.
+14. Failures are judged per arm. A row with evaluator errors, a missing row, a runner rc other than 0 or an episode not of 1,000 steps marks
+    that arm incomplete. An incomplete confirmatory arm (2.2 item 5) makes the game leave (final mode: refusal unless
+    `--apply-leave-rule`); any other incomplete arm is left out of that game's descriptive results and reported. The runner's evaluator
+    exit code is unit wide; the script reads it per arm from `kept-f4.json` (`episodes_played`, `episodes_scored`, error keys) and notes a
+    unit wide fault. A clean leg problem never removes a game. A leg without evaluator output is recorded by `make-manifest` and treated
+    as a missing unit.
+15. The script stamps its own sha256 and the sha256 with line ends normalised to LF; `.gitattributes` in this folder keeps the files LF on
+    checkout, so the two agree with the committed blob.
 13. Machine time: `runner_f4.json` `ended` minus `at` per arm, and the sum of `episodes.jsonl` `wall_s`; replay folders are not read.

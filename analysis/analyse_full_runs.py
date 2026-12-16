@@ -32,7 +32,7 @@ from pathlib import Path
 
 import numpy as np
 
-VERSION = "analyse_full_runs 1.0 2026-12-16"
+VERSION = "analyse_full_runs 1.1 2026-12-16"
 REGISTRATION = r"D:\wt\core-reflex\REGISTRATION-FULL-RUNS-2026-12-17.md"
 
 # ---------------------------------------------------------------------------------------------------------------------------------
@@ -291,7 +291,7 @@ def unit_file_list(root: Path, row: dict, unit: dict, fairness: bool, leg: str, 
         refuse(f"{root}: armed unit without standing-f4.json")
     ev = root / row["eval_output"]
     if not ev.is_file():
-        refuse(f"{root}: no evaluator output {row['eval_output']}")
+        return []
     out.append(ev)
     for arm in unit["arms"]:
         d = root / arm
@@ -343,7 +343,12 @@ def make_manifest(plan_path: str, out_path: str) -> dict:
             root = Path(root).resolve()
             unit = json.loads((root / "unit-f4.json").read_text(encoding="utf-8"))["unit"]
             guard_unit(unit, g, base, mode, leg)
-            for p in unit_file_list(root, row, unit, bool(plan.get("fairness")), leg, mode):
+            fl = unit_file_list(root, row, unit, bool(plan.get("fairness")), leg, mode)
+            if not fl:
+                ent[f"{leg}_root"] = None
+                ent[f"{leg}_missing"] = f"no evaluator output {row['eval_output']} in {root}"
+                continue
+            for p in fl:
                 guard_path(str(p), base, mode)
                 add(p)
             ent[f"{leg}_root"] = str(root)
@@ -393,8 +398,8 @@ class Inputs:
 # ---------------------------------------------------------------------------------------------------------------------------------
 # Reading one game
 # ---------------------------------------------------------------------------------------------------------------------------------
-def check_list(game: str, lst: dict, armed: list[str]) -> dict:
-    """Main comparison list file of 6.3, schema fixed here (README): game, confirmed, P, R, RP."""
+def check_list(game: str, lst: dict, armed: list[str], kept=()) -> dict:
+    """Main comparison list file of 6.3, schema fixed here (README): game, confirmed, P, R, RP. Every kept cause is confirmed (6.1)."""
     if lst.get("game") != game:
         refuse(f"{game}: list file is of {lst.get('game')}")
     conf = list(lst["confirmed"])
@@ -408,6 +413,8 @@ def check_list(game: str, lst: dict, armed: list[str]) -> dict:
         refuse(f"{game}: a bug of a kind is not confirmed")
     if not set(conf) <= set(armed):
         refuse(f"{game}: confirmed bugs {sorted(set(conf) - set(armed))[:5]} are not on the armed list")
+    if not set(kept) <= set(conf):
+        refuse(f"{game}: kept causes {sorted(set(kept) - set(conf))[:5]} are missing from the confirmed list")
     return {"confirmed": conf, **ks, "other": [b for b in conf if not any(b in v for v in ks.values())]}
 
 
@@ -438,7 +445,7 @@ def read_leg(inp: Inputs, game: str, row: dict, root: str, leg: str, mode: str, 
         refuse(f"{game} {leg}: unit mode {unit.get('mode')!r}, the plan names {want_mode!r}")
     row_ok = unit_rec.get("row_sha256") == canon(row)
     rows = inp.json(rootp / row["eval_output"])
-    eps, outside, cut = {}, set(), 0
+    eps, outside, cut, row_errors = {}, set(), 0, {}
     for key, r in rows.items():
         arm, g, e = ep_of(key, r)
         if "." in arm:
@@ -451,7 +458,7 @@ def read_leg(inp: Inputs, game: str, row: dict, root: str, leg: str, mode: str, 
         if arm not in ARMS:
             refuse(f"{game} {leg}: unknown arm {arm}")
         if r.get("errors"):
-            refuse(f"{game} {leg}: evaluator errors in {key}: {str(r['errors'])[:120]}")
+            row_errors.setdefault(arm, []).append(f"evaluator errors in {key}: {str(r['errors'])[:120]}")
         if leg == "armed" and not covered(r, armed):
             refuse(f"{game}: row {key} does not show that the whole armed list of {len(armed)} was evaluated (10.2)")
         disc = r.get("disc") or {}
@@ -505,18 +512,28 @@ def read_leg(inp: Inputs, game: str, row: dict, root: str, leg: str, mode: str, 
             why.append(f"{len(extra)} rows beyond episode {K_EPISODES - 1}")
         if arm_info[arm]["rc"] != 0:
             why.append(f"runner rc {arm_info[arm]['rc']}")
+        why += row_errors.get(arm, [])
         complete[arm] = why
+    kept_rec = inp.json(rootp / "kept-f4.json") if inp.has(rootp / "kept-f4.json") else None
+    if kept_rec is not None:
+        played, scored = kept_rec.get("episodes_played") or {}, kept_rec.get("episodes_scored") or {}
+        bad_keys = kept_rec.get("episodes_with_evaluator_errors") or []
+        for arm in unit["arms"]:
+            if played.get(arm) != scored.get(arm):
+                complete[arm].append(f"evaluator record: {scored.get(arm)} of {played.get(arm)} episodes scored")
+            k = [x for x in bad_keys if str(x).split("|")[0] == arm]
+            if k:
+                complete[arm].append(f"evaluator record lists errors in {k[:3]}")
     standing = None
     if inp.has(rootp / "standing-f4.json"):
         standing = inp.json(rootp / "standing-f4.json")
-    kept_rec = inp.json(rootp / "kept-f4.json") if inp.has(rootp / "kept-f4.json") else None
     unit_why = []
     if not inp.has(rootp / "DONE"):
         unit_why.append("no DONE file (runner rc not 0)")
     if kept_rec is None:
         unit_why.append("no kept-f4.json (evaluator not completed)")
     elif not kept_rec.get("complete") or kept_rec.get("episodes_with_evaluator_errors"):
-        unit_why.append("evaluator record not complete or with errors (evaluator rc not 0)")
+        notes.append(f"{game} {leg}: the evaluator record is not complete or lists errors (unit wide, evaluator rc not 0); judged per arm")
     if leg == "armed" and (standing is None or not standing.get("pass")):
         unit_why.append("standing check not passed")
     second = {}
@@ -929,10 +946,13 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
         if row["base"] != base:
             refuse(f"{gname}: registry base differs from the registered table")
         armed = list(row["armed"])
-        lists = check_list(gname, inp.json(ent["list"]), armed)
         kept = [b for k in ("R", "P", "RP") for b in row["kept"][k]]
+        lists = check_list(gname, inp.json(ent["list"]), armed, kept)
         if not ent.get("armed_root"):
-            left[gname] = "no armed unit"
+            why = ent.get("armed_missing", "no armed unit named in the plan")
+            if mode == "final" and not apply_leave_rule:
+                refuse(f"{gname}: {why}. Rerun with --apply-leave-rule to apply 2.2 item 5")
+            (left if mode == "final" else skipped)[gname] = f"2.2 item 5: {why}" if mode == "final" else why
             continue
         guard_path(ent["armed_root"], base, mode)
         A = read_leg(inp, gname, row, ent["armed_root"], "armed", mode, armed, notes, clean_mode)
@@ -978,7 +998,7 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
                             "unit_problems": C["unit_why"]}
             machine[gname]["clean"] = {a: {"wall_s": i["wall_s"], "episode_wall_s": i["episode_wall_s"]} for a, i in C["arm_info"].items()}
         else:
-            clean[gname] = {"missing": True}
+            clean[gname] = {"missing": True, "why": ent.get("clean_missing", "no clean unit named in the plan")}
     if not games:
         refuse("no game can be analysed")
     analysed = [G.name for G in games]
@@ -1044,6 +1064,7 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
     res = {
         "DATA": "DEVELOPMENT DATA, NOT A RESULT OF THE FULL RUNS" if mode == "development" else "FULL RUNS (reserved groups B+60070..79)",
         "mode": mode, "label": plan.get("label"), "script": VERSION, "script_sha256": sha256_file(__file__),
+        "script_sha256_lf": hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
         "registration": REGISTRATION, "manifest": str(Path(man_path).resolve()), "manifest_sha256": sha256_file(man_path),
         "inputs_sha256": man["files"], "made": _dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "settings": {"exact_max": exact_max, "mc_draws": draws, "n_boot": N_BOOT, "margin": MARGIN},
@@ -1061,7 +1082,7 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
 
 def tables(res: dict) -> str:
     L = [f"# Full runs analysis tables", "", f"**{res['DATA']}**", "",
-         f"Script {res['script']}, sha256 {res['script_sha256']}. Manifest sha256 {res['manifest_sha256']}. Made {res['made']}.", "",
+         f"Script {res['script']}, sha256 {res['script_sha256']} (line ends normalised to LF: {res['script_sha256_lf']}). Manifest sha256 {res['manifest_sha256']}. Made {res['made']}.", "",
          f"Analysed games ({len(res['analysed_games'])}): {', '.join(res['analysed_games'])}.", ""]
     if res["games_left"]:
         L += ["Games that left: " + "; ".join(f"{g}: {w}" for g, w in res["games_left"].items()), ""]
