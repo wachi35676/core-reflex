@@ -1,6 +1,6 @@
 # Registration of the full runs, 2026-12-17
 
-Status: REVISED AFTER INDEPENDENT REVIEW (`REGISTRATION-REVIEW-2026-12-17.md`, commits 9768460 and dd629fa; rulings in D259o). Written Wednesday 2026-12-16 from 18:11, revised the same evening, before any reserved seed was opened. No game may play a group named in section 5 until this document has been reviewed, its addendum (section 14) is complete, and both are committed.
+Status: REVISED AFTER INDEPENDENT REVIEW (`REGISTRATION-REVIEW-2026-12-17.md`, commits 9768460 and dd629fa; rulings in D259o). Written Wednesday 2026-12-16 from 18:11, revised the same evening, before any reserved seed was opened. Amended on 2026-12-16 by D281o, before any full run data existed: the main comparison is now each game's kept set (section 6). No game may play a group named in section 5 until this document has been reviewed, its addendum (section 14) is complete, and both are committed.
 
 This document fixes the design of the final experiment of the thesis: the games, the agents, the runs, the bugs that count, the measures, the hypotheses, the tests, and what counts as each answer. Where a fact is not yet known, the rule that will decide it is written here and the value is an OPEN cell that only the addendum may fill, before the first reserved seed of any game.
 
@@ -12,7 +12,8 @@ Sources this document follows, and where it checks each fact:
 | design to be made exact | `C:\Users\wasif\Downloads\Thesis\chapter3\research_methodology.tex` sections 3.3.4 (Table 3.3, `tab:kind_rule`) to 3.4.4 |
 | decisions | `D:\wt\core-reflex\gemini-night\DECISIONS-LOG-2026-12-08.md`, D182m, D184o, D204o, D210o, D211o, D214o, D218o, D220o, D227o, D230o, D232o, D240o, D241o, D244o, D245o, D246o |
 | binding state | `C:\Users\wasif\Documents\GitHub\thesis open source research\START-HERE-RESUME-2026-12-16-EVENING.md` section 2 |
-| which bugs meet their kind | `D:\wt\core-reflex\analysis\class-meaning-2026-12-16\RULE-CLASS-MEANING-2026-12-16.md` (sha256 678e2f08..., commit 090dee8 or earlier) and `analysis-class-meaning-2026-12-16.md` sections 1 and 4 |
+| kinds of the main comparison | the freeze file each registry row names (field `kept`, by kind), and runner `checks/kept-vs-strict-33.md` (runner commit 6a7a1ea) |
+| which bugs meet their kind in the strict check | `D:\wt\core-reflex\analysis\class-meaning-2026-12-16\RULE-CLASS-MEANING-2026-12-16.md` (sha256 678e2f08..., commit 090dee8 or earlier) and `analysis-class-meaning-2026-12-16.md` sections 1 and 4 |
 | runs per game | `C:\Users\wasif\Documents\GitHub\thesis open source research\HOW-OTHERS-RUN-EXPERIMENTS-2026-12-16.md`, `D:\wt\core-reflex\analysis\full-run-design-literature-2026-12-16\REPORT.md` |
 | seed rule and reserve | `D:\wt\core-reflex\SEED-LEDGER-CORE.md` section "FINAL RUN RESERVE, 2026-12-07" (line 635 onward) |
 | agents, base groups, modes, refusals | runner F4: `D:\wt\core-reflex-runner-f4` (development tree, branch runner-f4-2026-12-16, HEAD 5ba8b16 on 2026-12-16 evening, not frozen) and `D:\wt\core-reflex-runner-f41` (play tree, HEAD 58b62b0); `runner_f4/common_f4.py` lines 29 to 32 (arms), 138 (reserved ranges), 152 (coach7 refusal), 156 (registration keys `REG_KEYS`); `REGISTRY-F4.json` (base group, build, armed list, kept causes, coach7 carry per game) |
@@ -149,7 +150,7 @@ The table holds what the registry said when the draft was written (development t
 | 32 | theasis | `bugs-theasis-refill-v1-2026-12-14` | `armed_set-refill-2026-12-14.json` | 46 | 7 / 7 / 7 | OPEN | OPEN | OPEN |
 | 33 | irr_chung | `bugs-irr_chung-refill-v1-2026-12-14` | `armed_set-refill-2026-12-14.json` | 29 | 5 / 5 / 5 | OPEN | OPEN | OPEN |
 
-"kept now" is the frozen equal number set of each game (the bugs kept to give equal numbers per kind, by the older v3 class rule). It is not the main comparison set; section 6 defines that.
+"kept now" is the frozen set of each game kept with equal numbers per kind, each bug with the kind it was given at its freeze. Under D281o this is the main comparison set (section 6).
 
 ## 3. The agents
 
@@ -196,7 +197,21 @@ No agent, adapter, limit or rule of an agent changes after this registration. Th
 
 ### 6.2 The three kinds
 
-The kind of a confirmed bug is given by the committed rule `RULE-CLASS-MEANING-2026-12-16.md` (sha256 678e2f08..., committed at d1bd84c before any figure of that check), unchanged, reading "every block" (item 3 of that rule), on the recorded episodes of the lone players on the pristine build. The rule was fixed before these data were read and is not changed after the counts were seen (D259o). Table 3.3 of chapter 3 is aligned to it. In short:
+Two readings of kind are used. The main reading gives each kept bug the kind it was kept under at its freeze; it decides the main comparison (T2 to T10). The strict reading applies the every block rule to every confirmed bug; it decides the registered second check (9.2).
+
+#### 6.2.1 Main reading: the kind at the freeze
+
+The kept bugs of a game are listed by kind in the field `kept` of the freeze file its registry row names, and the runner refuses a row whose kept set differs from that field (`verify_row`). That field gives the kind used in the main comparison, and it is never recomputed:
+
+- 30 games (refill v3 freezes, `analysis/bugfix-2026-12-13/freeze/<game>-refill-v3-2026-12-14.json`): keep rule D173(e) with the thresholds recorded in the freeze (commit 05123e2). Each label was read from the lone players' play (`coach`, `coach5l_v3`, `reflex_v3`, `random`) on one class block of 6 groups per bug (`kept_detail[<bug>].cls`, with its `origin`, `lone_reach` and `why`).
+- dead_signal_exclusion_zone and librequake (plan bug round v4 freezes, `analysis/plan-bugs-round-2026-12-16/freeze/`): the rules of that round, sections 2 to 5, with the thresholds recorded in the freeze.
+- nquake (view fix v4 freeze): keep rule D173(e), field `kept`.
+
+The kept sets hold equal numbers of each kind by design, because the student's rule is that each game's bug set has equal numbers of each kind. Totals over the 33 games at runner commit 6a7a1ea: P 199, R 202, RP 199. The numbers are equal within 31 games; dead_signal_exclusion_zone holds P 11 / R 13 / RP 11 and librequake P 5 / R 6 / RP 5. The final counts per game go in C7.
+
+#### 6.2.2 Strict reading: every block, for the second check
+
+The strict kind of a confirmed bug is given by the committed rule `RULE-CLASS-MEANING-2026-12-16.md` (sha256 678e2f08..., committed at d1bd84c before any figure of that check), unchanged, reading "every block" (item 3 of that rule), on the recorded episodes of the lone players on the pristine build, with the overrides of D279o. In short:
 
 | kind | coach | reflex policy (`reflex_v3`) | random player |
 |---|---|---|---|
@@ -206,23 +221,32 @@ The kind of a confirmed bug is given by the committed rule `RULE-CLASS-MEANING-2
 
 "Coach" means every measured coach version exactly as the rule writes it: a plan bug needs both `coach` and `coach5l_v3` at 0.50 or more of episodes (`coach7_v3` is shown and not required); a reflex bug and a combined bug need every coach body below 0.25, `coach7_v3` included where it has a block (its one design leg is counted with block RL2).
 
-**Reader, pinned.** `analysis/class-meaning-2026-12-16/full.py` (sha256 ce076b42..., commit d1bd84c) recomputes every share per bug, block and body with the game's own gate code into `full-<game>.json` and `classes.json`; `count.py` (sha256 2c537774..., commit d38754e) writes `subset.json`, whose keys `every_block` (kept bugs) and `spares_every_block` (confirmed spares) are the lists used here, combined bugs by the whole gate. The exact command that writes each new dated list, and the hashes of the scripts at that time, go in OPEN cell C12 before the first reserved seed of any game. The bounds must hold in every block that exists for the game. A combined bug is read on its whole gate (the reading "RP, whole gate" of the analysis, section 1). Blocks are never averaged.
+**Reader, pinned.** `analysis/class-meaning-2026-12-16/full.py` (sha256 ce076b42..., commit d1bd84c) recomputes every share per bug, block and body with the game's own gate code into `full-<game>.json` and `classes.json`; `count.py` (sha256 2c537774..., commit d38754e) writes `subset.json`, whose keys `every_block` (kept bugs) and `spares_every_block` (confirmed spares) are the lists used here, combined bugs by the whole gate. The bounds must hold in every block that exists for the game. A combined bug is read on its whole gate (the reading "RP, whole gate" of the analysis, section 1). Blocks are never averaged. Totals at runner commit bd64640: P 55, R 94, RP 100, with many games holding no bug of one or more kinds.
+
+#### 6.2.3 Bugs outside the comparisons by kind
 
 An armed bug that is not confirmed stays armed as on its confirmation leg, enters no comparison and not RQ1, and its discoveries are reported separately.
 
-A confirmed bug that meets none of the three rows stays armed, is counted by the same evaluator, enters RQ1 (section 8, T1) and is reported separately by agent and game. It never enters a comparison by kind.
+A confirmed bug that is not kept (a confirmed spare) stays armed, is counted by the same evaluator, and enters RQ1 (section 8, T1) and the second check where it meets a strict kind. It never enters the main comparison by kind.
 
-### 6.3 The main comparison list of each game
+### 6.3 The list files of each game
 
-For each game, the list of plan, reflex and combined bugs of the main comparison is written by the reader of 6.2 on the game's final frozen build and final confirmed set, into a new dated file (D218o: "extended by the same rule, new dated file"), committed, with all 33 games, before the first reserved seed of any game. Its path, sha256 and counts go into the FINAL columns of section 2.4. For a game whose lone player blocks are unchanged, bugs already in `analysis/class-meaning-2026-12-16/subset.json` (sha256 979511a4...) must get the same kind in the new file; any difference is a defect of the new file, which is fixed before the game plays. For a game whose final build changes how the game plays (nquake, whose view repair of D246o changes what the player does), the blocks are only those recorded on the final build, on fresh development seeds, and there must be at least two blocks of 18 lone episodes per body (as chapter 3 requires for every game); otherwise the game leaves under 2.2 item 1. The check against `subset.json` does not apply to such a game.
+For each game two list files are written on the game's final frozen build and final confirmed set, and committed in the runner tree with all 33 games before the first reserved seed of any game:
 
-**File format.** The list file is the one the analysis script reads: one record per game, `{game, confirmed, P, R, RP}`, where `confirmed` is the confirmed set and `P`, `R` and `RP` are the plan, reflex and combined bugs of the main comparison. The script checks, and refuses a game that fails any check: the three kinds are disjoint; every bug of a kind is inside `confirmed`; `confirmed` is inside the armed list of the registry row; and every kept cause of the row (6.4) is in `confirmed`.
+- `lists/<game>.json`, the main list: `P`, `R` and `RP` are the kept bugs by their kind at the freeze (6.2.1).
+- `lists-strict/<game>.json`, the strict list: `P`, `R` and `RP` are the confirmed bugs, kept or spare, that meet a kind by the strict reading (6.2.2).
 
-The list is never changed after the first reserved seed of any game, by any result of the full runs (section 10).
+Both carry the same `confirmed` set. Their hashes are in `lists/LISTS-INDEX.json`. The runner commit that holds both folders, the command that wrote them and the hashes of the scripts used go in OPEN cell C12; the main list's path, sha256 and counts go into the FINAL columns of section 2.4 (C7).
+
+For the strict list: for a game whose lone player blocks are unchanged, bugs already in `analysis/class-meaning-2026-12-16/subset.json` (sha256 979511a4...) must get the same kind; any difference is a defect of the file, which is fixed before the game plays. For a game whose final build changes how the game plays (nquake, whose view repair of D246o changes what the player does), the blocks are only those recorded on the final build, on fresh development seeds, and there must be at least two blocks of 18 lone episodes per body (as chapter 3 requires for every game); otherwise the game leaves under 2.2 item 1. The check against `subset.json` does not apply to such a game.
+
+**File format.** Each list file is the one the analysis script reads: one record per game, `{game, confirmed, P, R, RP}`, where `confirmed` is the confirmed set. The script checks, and refuses a game that fails any check: the three kinds are disjoint; every bug of a kind is inside `confirmed`; `confirmed` is inside the armed list of the registry row; and every kept cause of the row (6.4) is in `confirmed`. For the main list the three kinds together equal the kept set of the row.
+
+The lists are never changed after the first reserved seed of any game, by any result of the full runs (section 10).
 
 ### 6.4 The kept bugs
 
-The kept bugs of a game are the kept causes of its final freeze, the field `kept` of its registry row. They are the set kept for equal numbers per kind. They are used only in the registered repeat of section 9.2.
+The kept bugs of a game are the kept causes of its final freeze, the field `kept` of its registry row. They are the set kept for equal numbers per kind, and, with their kinds at the freeze, they form the main comparison (D281o).
 
 ## 7. Measures
 
@@ -230,7 +254,8 @@ The kept bugs of a game are the kept causes of its final freeze, the field `kept
 2. **Score of an agent in a game.** S(a, g, K) = mean of s(a, g, K, r) over the 10 runs.
 3. **Paired difference in a game.** d(a, b, g, K) = mean over the 10 runs of [s(a, g, K, r) minus s(b, g, K, r)], which equals S(a, g, K) minus S(b, g, K).
 4. **Overall difference.** D(a, b, K) = mean of d(a, b, g, K) over the games that have at least one bug of kind K, each game with the same weight. A game without a bug of kind K is left out of that kind's average and of every test on that kind. The number of games entering each kind is reported.
-5. Shares are fractions from 0 to 1. "Percentage points" below means 100 times a difference of shares; the margin of 10 percentage points is 0.10.
+5. **Second check.** Items 1 to 4 are computed in the same way on the strict list for the second check (9.2).
+6. Shares are fractions from 0 to 1. "Percentage points" below means 100 times a difference of shares; the margin of 10 percentage points is 0.10.
 
 ## 8. Hypotheses and tests
 
@@ -276,7 +301,7 @@ These follow chapter 3 section 3.4.3: RQ1 the coach against the random player; R
 
 ### 8.4 Power
 
-Computed by the reviewer (`REGISTRATION-REVIEW-2026-12-17.md`, Q2), as a rough guide, not a test. Assumptions: the unit is the game, so the 10 runs mainly reduce noise inside a game and add little power; the sign flip test behaves like a one sample t test on the per game differences; the standardised effect is the mean of d divided by its standard deviation across games; noncentral t, one sided, 80 percent power. Games per kind by the current lists (to be updated in C7): combined 33, reflex 25, plan 18.
+Computed by the reviewer (`REGISTRATION-REVIEW-2026-12-17.md`, Q2), as a rough guide, not a test. Assumptions: the unit is the game, so the 10 runs mainly reduce noise inside a game and add little power; the sign flip test behaves like a one sample t test on the per game differences; the standardised effect is the mean of d divided by its standard deviation across games; noncentral t, one sided, 80 percent power. Games per kind in the main comparison: every game whose kept set holds that kind, 33 for every kind at runner commit 6a7a1ea (to be updated in C7), so the first row of the table applies to every test of the main reading. The rows for 25 and 18 games were computed for the earlier strict lists and show the lower power of the second check, whose kinds are entered by fewer games.
 
 | games | tests | smallest standardised effect at alpha 0.005 | at 0.0071 (fourth Holm rank) | at 0.05 |
 |---|---|---|---|---|
@@ -292,9 +317,9 @@ With a standard deviation of d across games of 0.10 to 0.20 shares, the combined
 
 The ten tests of 8.1 are repeated with the engine family as the unit: the value of a family is the mean of d(a, b, g, K) over its games that enter kind K, and the test runs over families exactly as in 8.2 (exact enumeration, since there are at most seven families; interval by resampling families, 10,000 resamples, `numpy.random.default_rng([20261219, i])`). With seven families the smallest one sided p value is 1/128 = 0.0078, so this repeat is kept outside the Holm family. Each of its tests is read at an unadjusted 0.05, and for T7 and T9 by the shifted test alone. A kind present in 4 families or fewer cannot reach 0.05 and is flagged. It "agrees" with the main reading for a test when its decision (rejected or not) is the same.
 
-### 9.2 Repeat two: the kept bugs alone
+### 9.2 Repeat two: the strict lists
 
-The ten tests of 8.1 are repeated, with the same unit, statistic, permutation, Holm family of its own and intervals as in 8.2 (seeds `[20261220, i]` for the permutation draws, `[20261221, i]` for the bootstrap), on the main comparison list of each game restricted to the kept bugs of 6.4. T1 is repeated on all kept bugs. It "agrees" with the main reading for a test when its Holm decision is the same.
+Tests T2 to T10 of 8.1 are repeated, with the same unit, statistic, permutation and intervals as in 8.2 and a Holm family of their own over these nine tests (seeds `[20261220, i]` for the permutation draws, `[20261221, i]` for the bootstrap), on the strict list of each game (6.3). T1 uses all confirmed bugs in both readings, so it is not repeated. A kind entered by few games is flagged as in 8.2 item 7. The repeat "agrees" with the main reading for a test when its Holm decision is the same. The script also reports, per game and kind, how many kept bugs meet the same kind by the strict reading.
 
 ### 9.3 How the repeats enter the answers
 
@@ -321,7 +346,7 @@ The answers of section 11 rest on the main reading. Where a repeat disagrees wit
 ## 10. The analysis script
 
 1. **Name.** `D:\wt\core-reflex\analysis\full-runs-2026-12-17\analyse_full_runs.py`, with its tests in `test_analyse_full_runs.py` in the same folder.
-2. **Inputs.** The run plan sets `fairness: true`, so the stream files of the clean leg are listed and hashed for the watcher check (9.4 item 12 reads its measures from them). For each analysed game: the evaluator's per episode rows of every unit (the registry row's `eval_output`). The evaluator runs over every armed bug and lists in `disc` only the bugs with a discovery, so a missing key means not found. Seen on the development rows: the field `armed` (or `armed_n`) of each row equals the length of the row's armed list, for example 64 for nazi_zombies_portable and 58 for xo_beta. Precondition, checked by the script for every game and episode: the row states that it evaluated the whole armed list (count field equal to the armed list, or a dense per bug field covering it); otherwise the script refuses the game. OPEN cell C11 (first reading passes on 21 games): the runner lead confirms this for both evaluator kinds (`refill`, and `spare`, used by ballpoint_breach, sandstorm_cla_go, cube and alien_arena) on development rows before the first reserved seed of any game. the final registry row, the main comparison list of 6.3, and the unit records of the runner. The script does not read `kept-f4.json` for the main reading, because that file holds the kept causes only (runner `evaluate_f4.py`), while the main comparison also holds confirmed spares (D241o).
+2. **Inputs.** The run plan sets `fairness: true`, so the stream files of the clean leg are listed and hashed for the watcher check (9.4 item 12 reads its measures from them). For each analysed game: the evaluator's per episode rows of every unit (the registry row's `eval_output`). The evaluator runs over every armed bug and lists in `disc` only the bugs with a discovery, so a missing key means not found. Seen on the development rows: the field `armed` (or `armed_n`) of each row equals the length of the row's armed list, for example 64 for nazi_zombies_portable and 58 for xo_beta. Precondition, checked by the script for every game and episode: the row states that it evaluated the whole armed list (count field equal to the armed list, or a dense per bug field covering it); otherwise the script refuses the game. OPEN cell C11 (first reading passes on 21 games): the runner lead confirms this for both evaluator kinds (`refill`, and `spare`, used by ballpoint_breach, sandstorm_cla_go, cube and alien_arena) on development rows before the first reserved seed of any game. Also: the final registry row, the two list files of 6.3 (`lists/` for the main reading, `lists-strict/` for the second check), and the unit records of the runner. The script does not read `kept-f4.json`; the main list carries the kept bugs with their kinds and the confirmed set for RQ1.
 3. **What it does.** Everything in sections 7 to 9 and the answer rules of section 11, mechanically, and writes one results file with the sha256 of every input, plus the tables.
 4. **Written and tested before the reserved seeds are opened.** It is written and tested on development data only: the runner's recorded development units under `D:\fps-slr\core-mix-2026-12-06\runner-f4-2026-12-16\dev\` and recorded spent development legs, never a reserved group. The tests check at least: the share and found once per run rules; the left out games of a kind; the exact and Monte Carlo permutation p values against a brute force count on small cases; Holm on a known example; the shifted test; the bootstrap with a fixed seed reproducing its interval; the answer rules on made up inputs that give each answer.
 5. **Evaluator repair after the first reserved seed.** Allowed only if a committed test shows the change to be neutral on recorded development streams, it is applied to all arms of the game at once, it is a dated amendment (section 15), and the results before and after are both reported. Otherwise the game leaves.
@@ -350,7 +375,7 @@ The rules below are applied by the script. "Shown" means rejected by Holm in 8.2
 
 1. Independent review of this document (Thursday 2026-12-17 morning), corrections applied.
 2. Runner frozen: commit, tag and `code_sha` of runner F4 recorded (OPEN cell C5); the rows of all 33 games final, with the registry sha256 (OPEN cell C6). A game not final now leaves (2.2 item 1).
-3. Main comparison lists of all games written by 6.3 with the pinned reader and committed (FINAL columns of 2.4, C12).
+3. Both list files of all games written by 6.3 and committed (FINAL columns of 2.4, C7, C12).
 4. Analysis script written and tested on development data, hash recorded (C4).
 5. Decision time of the 13 games of blocks B and C measured (C3).
 6. Use record appended to `SEED-LEDGER-CORE.md`, runner registration files written (5.5).
@@ -363,7 +388,7 @@ The rules below are applied by the script. "Shown" means rejected by Holm in 8.2
 | C1 | analysis cut-off (date and time after which no further run counts and every game whose confirmatory arms are incomplete leaves under 2.2 items 2 and 5) | OPEN |
 | C2 | runner mode of the clean leg | `disarmed` on every game: the same patched build as the armed leg, every bug switched off (runner lead, 2026-12-16) |
 | C3 | commit and report of the decision time sweep of the 13 games of blocks B and C | FILLED: commit d82fdf3, `analysis/decision-time-2026-12-16/per-game-addendum-13.csv`, report `REPORT-ADDENDUM-13-GAMES.md`; block A from commit c0fb635 |
-| C4 | sha256 and commit of `analyse_full_runs.py` and `test_analyse_full_runs.py`, and their test result on development data | FILLED: `analyse_full_runs.py` version 1.3, commit 8eda6df, sha256 f54355a18198172b49b096adf8124b9bdf21ac6c1e74d465f8bbb73f76ee19b1; `test_analyse_full_runs.py` sha256 3b2d0ade34757b197d2a37a70d8ebf7f22e1577b1348d6585bf0c734182a8d87; 38 of 38 tests pass. This version counts an episode ended by the game's own end of match as complete (2.2) and replaces the candidate 1.2 (commit 3f610b8) |
+| C4 | sha256 and commit of `analyse_full_runs.py` and `test_analyse_full_runs.py`, and their test result on development data | FILLED: `analyse_full_runs.py` version 1.3, commit 8eda6df, sha256 f54355a18198172b49b096adf8124b9bdf21ac6c1e74d465f8bbb73f76ee19b1; `test_analyse_full_runs.py` sha256 3b2d0ade34757b197d2a37a70d8ebf7f22e1577b1348d6585bf0c734182a8d87; 38 of 38 tests pass. This version counts an episode ended by the game's own end of match as complete (2.2) and replaces the candidate 1.2 (commit 3f610b8). Under D281o the script moves to version 1.4 (kept set as the main reading, strict lists as the second check); its hash, tests' hash and test result replace these before the freeze, and the cell is OPEN until then |
 | C5 | runner F4 frozen commit, tag and `code_sha` (`common_f4.code_sha`) | OPEN |
 | C6 | sha256 of the final `REGISTRY-F4.json` and of `REGISTRY-F4.pins.json` | OPEN |
 | C7 | FINAL columns of section 2.4 for each game | OPEN |
@@ -371,7 +396,7 @@ The rules below are applied by the script. "Shown" means rejected by Holm in 8.2
 | C9 | ledger use record line and the paths of the runner registration files of 5.5 | OPEN |
 | C10 | name and date of the independent review and its verdict | OPEN |
 | C11 | confirmation, for both evaluator kinds (`refill`, `spare`), on development rows of all 33 games, that every row covers the whole armed list (section 10.2) | first reading passes on 21 games (sparse `disc` dicts carry the full armed count), runner lead 2026-12-16; to be repeated on all 33. OPEN until then |
-| C12 | the kind reader at the time the lists are written: script paths, sha256, commit, output keys, and the exact command per game (section 6.2) | OPEN |
+| C12 | the runner commit holding `lists/` and `lists-strict/`, with the hash of `LISTS-INDEX.json`; the strict reader at the time the lists are written: script paths, sha256, commit, output keys, and the exact command per game (sections 6.2.2 and 6.3) | OPEN. Candidate: runner commit 25dfebf (D282o), `lists/LISTS-INDEX.json` sha256 acd25265...; the commit at the freeze replaces it |
 | C13 | runner lead's confirmation, per batch file of the 33 rows, that no batch rule can skip, drop, substitute or repeat a group by its outcome (section 5 item 4), and that per arm records are reported by the adapted copy of the evaluator and standing code (section 2.2) | satisfied by runner 4.5 once its commit exists: OPEN until the runner lead gives that commit hash, which is entered here |
 
 ## 15. Amendments after the first reserved seed
@@ -382,7 +407,7 @@ None.
 
 These points are stated in the thesis with the results.
 
-1. **Answers close to guaranteed by construction.** The plan and reflex kinds were selected on development seeds from the same lone players that T1, T2, T3, T6 and T8 compare. T2 and T3 are therefore a replication of a selection on new seeds, not an independent finding, and the "more than the weak lone player" halves of RQ3 are easy by the same construction. Regression to the mean was measured before the runs (of the bugs meeting their kind on their class block, plan bugs meet it again in 80 percent of other block readings and reflex bugs in 73 percent, `analysis-class-meaning-2026-12-16.md` section 5.4).
+1. **Answers close to guaranteed by construction.** The plan and reflex kinds of the kept bugs were read on development seeds from the same lone players that T1, T2, T3, T6 and T8 compare. T2 and T3 are therefore a replication of a selection on new seeds, not an independent finding, and the "more than the weak lone player" halves of RQ3 are easy by the same construction. Regression to the mean was measured before the runs (of the bugs meeting their kind on their class block, plan bugs meet it again in 80 percent of other block readings and reflex bugs in 73 percent, `analysis-class-meaning-2026-12-16.md` section 5.4).
 2. **Choices made while development mix results were known.** The not worse design and its margin of 0.10 (D204o, D214o), the kind rule, and the choice of combined bugs as the only kind for RQ4 were fixed while development results of the mixed agents on the same bugs were known to the project. On development seeds the chosen mix did not pass its own noise control bar (D184o). T7, T9 and the RQ4 rule are also printed at margins 0.05 and 0.15, as description.
 3. **The game list rule was worded after lone player based lists had been seen** (D235o, D242o, D243o). The rule finally applied uses facts of the games only, and it admitted five games nobody had proposed (D245o).
 4. **Unadjusted intervals in "contradicted" and in the RQ4 "no".** A kind where every per game difference is 0 gives the interval [0, 0] and reads as "contradicted". The RQ4 "no" also covers a mix that finds clearly fewer bugs than its control.
@@ -393,10 +418,10 @@ These points are stated in the thesis with the results.
 9. **Monte Carlo and bootstrap details** (the draw call and the order of games) are fixed by the hash of the analysis script (C4), not written here.
 10. **Percentile bootstrap intervals** under cover with 18 to 25 games and coarse differences; a BCa interval is printed beside them.
 11. **Combined bugs never reached by any lone player.** 45 kept combined bugs were never passed by any lone body in any episode; they lower every agent's share equally. Their number per game is reported.
-12. **Equal game weights with unequal bug counts.** Six of the 18 games with plan bugs hold one plan bug. Results weighted by bugs are printed as description.
+12. **Equal game weights with unequal bug counts.** Games hold 3 to 13 kept bugs per kind, and in the strict check several games hold a single bug of a kind. Results weighted by bugs are printed as description.
 13. **Cut legs.** The cause of every cut is logged, and no output of a cut leg is opened before the analysis of its game.
-14. **The kept set is not equal per kind** in every game (dead_signal_exclusion_zone kept P 11 / R 13 / RP 11), so repeat two does not check equal numbers per kind.
-15. **Runner wording.** `evaluate_f4.py` calls `kept-f4.json` "the main reading"; for this registration it is a runner record and not the thesis reading (section 10.2).
+14. **The kept set is not equal per kind in two games.** dead_signal_exclusion_zone holds P 11 / R 13 / RP 11 and librequake P 5 / R 6 / RP 5; the other 31 games are equal.
+15. **Runner wording.** `evaluate_f4.py` calls `kept-f4.json` "the main reading". Its bugs are the kept bugs of the main comparison, but the thesis results are computed by the analysis script from the list files (section 10.2), not from that file.
 16. **Steps not compared.** Four of the 33 games (nazi_zombies_portable, librequake, audioquake, red_eclipse) are not compared step by step by the standing check; for them the evaluator's own totals decide (registry field `standing`).
 
 17. **vortex_arena is not repeatable step for step.** After a reset its world differs at step 0, so the same seed does not give the same episode (3 of 315 recorded pairs identical, D261o). Pairing by seed is therefore nominal for this game: its runs carry extra run to run noise, the same for every arm. This costs power and does not favour any arm.
@@ -406,5 +431,9 @@ These points are stated in the thesis with the results.
 19. **Episodes retried after a crash.** An episode whose process crashed, stalled under the watchdog or left no record is tried again inside its unit on the same seed, at most 3 tries, never because of its outcome (section 5 item 4). The number of retries per arm and game is reported with the results.
 
 20. **Fault totals with no arm stop the game.** Any fault total that does not name an arm counts against every arm, so a fault that cannot be placed in one arm is never hidden from a confirmatory arm. As a consequence, on audioquake and librequake, whose evaluators also write per bug fault tables with no arm, a fault in a descriptive arm that appears in such a table stops the game.
+
+21. **Kept kinds rest on one lone block.** The kind of each kept bug was read from the lone players' play on one class block of 6 groups, under the keep rule of its freeze, not on every block. The strict check (9.2) uses the every block rule: its lists hold P 55, R 94 and RP 100 bugs, kept or spare, against P 199, R 202 and RP 199 kept bugs, and the script reports per kind how many kept bugs keep their kind across all blocks. Many kept bugs meet no strict kind.
+
+22. **The main population was changed before the runs.** On 2026-12-16 (D281o) the main comparison moved from the strict lists to the kept sets, after the strict counts were known and before any full run data existed. The reason is the student's rule that each game's bug set holds equal numbers of each kind; the strict lists are very unequal and leave many kinds empty. The strict lists stay as the registered second check.
 
 **What an examiner is most likely to press.** (a) Whether the bug lists of later games could have been shaped by early results. This is closed by freezing all 33 rows before the first reserved seed of any game (2.2 item 1). (b) That RQ2 and parts of RQ1 and RQ3 are close to guaranteed by how the kinds were selected (item 1). (c) That the not worse design, its margin, the kind rule and the choice of combined bugs for RQ4 were fixed while development mix results were known, and that the chosen mix failed its own noise control bar on development seeds (item 2).
