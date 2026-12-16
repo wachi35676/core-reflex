@@ -1,5 +1,5 @@
 {
- "registry_sha256": "78b1478ebeb6527d9586a1963af066e951c709cf2febf1e2f2ed162ea5960d07",
+ "registry_sha256": "7338628df6f86bd540c7daabab27c8ad75bdd0b08714b43a4c79d8af8f842b5e",
  "rows": {
   "alien_arena": "c0e62686aa4968c158b8d89e5d45358c906ad8136f208f9a5a926fe021b98302",
   "arena": "2638f0e0fb3c5b7b3475a0799bcd4997a52546e35cec70d6791c12b33c1ce279",
@@ -31,7 +31,7 @@
   "linkinland": "bbb7f0c1385e5004566dd826d396ccdeecdbe2e530509025d6406e8e4f9bd43b",
   "nazi_zombies_portable": "26af16905ddec79c0a05edeadb2228817556172ee779da8ae3192439f45cf804",
   "nexuiz": "4da57be4b6687737833b015763838301cb77df8b9905faa0b0e5c922e8bb06d2",
-  "nquake": "699d71cd2e4c13850c7a4d2f730b1976e2c3f2098207ad39d5eaac01f2629200",
+  "nquake": "4cec58c6bf60d0c182471a1de01b9033d289cb50827cf52bc488d2eb0f876045",
   "openarena": "2038e45c5d2d22258ad464ec1190f26775f301d442b8aa355d06cf32af7c28a9",
   "openfire": "078332f89618492052c1e2c455571b55bf1fed61f5d6bba349a18cc0fbe29870",
   "operation_ironhold": "b6fd8a8de48a84c032171eae6452300ce5613b23e81a85ef9ac98528d6e4aba0",
@@ -54,7 +54,7 @@
  "arm_files": "33497584bf8d135bd31a6ed258bf97793bb31d80f4b9403d84328d64c9a54659",
  "listed_sha256": "b57b8297100aa43a7955faddb51559850840e6bc1d1ad102b14c3e44506a28e6",
  "never_arm": "d62db59c9331e2b734797fb23d56604958212aa62ad3149140fd4833a30e93ec",
- "dev_seeds_sha256": "e13a808de2c84ef99ecb8af28568c7a4070518c62daf143d2d3c8c5add31a42b",
- "at": "2026-12-16 18:47:41",
- "reason": "librequake v4: runner driver copy lqpb_run_f4.py (all arms, no in place group narrowing), batch_driver = PB lqpb_run.py"
+ "dev_seeds_sha256": "2e613c58c1c4fee3ac29d38c5e485d39e32e15bcc8c66617f3391eeec0bb3411",
+ "at": "2026-12-16 19:08:08",
+ "reason": "nquake v4 row (view fix freeze d2a21e0, drivers unchanged), development group 564444 (spent class reading)"
 }

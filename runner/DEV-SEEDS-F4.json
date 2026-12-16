@@ -268,19 +268,19 @@
  "nquake": {
   "groups": [
    [
-    564418,
-    564418
+    564444,
+    564444
    ]
   ],
   "armed": [
-   564418,
-   5644189
+   564444,
+   5644449
   ],
   "proof": [
-   564418,
-   5644189
+   564444,
+   5644449
   ],
-  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF 17 GAMES 2026-12-16 (replays of a spent v3 confirmation group)"
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 nquake v4 2026-12-16 (replay of the first group of the spent view fix class reading)"
  },
  "audioquake": {
   "groups": [

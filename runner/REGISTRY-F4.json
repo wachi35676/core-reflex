@@ -4369,12 +4369,12 @@
   "nquake": {
    "base": 474400,
    "build": {
-    "tag": "bugs-nquake-refill-v2-2026-12-15",
-    "commit": "1038514f2f0f73adf107c936b4ce22043fefc3f2",
-    "worktree": "D:\\wt\\bugs-nquake-refill",
-    "spec": "ufa/adapters/nquake/bugs/armed_set-refill2-2026-12-15.json",
-    "spec_sha256_lf": "ea28f835166954cd50e58c5f08a654c9997a7e2a58d43c64be64d3971827e339",
-    "played_commit": "1038514f2f0f73adf107c936b4ce22043fefc3f2",
+    "tag": "bugs-nquake-viewfix-v1-2026-12-16",
+    "commit": "85f9c829fe0ee92a7995340fa47146216f743744",
+    "worktree": "D:\\wt\\bugs-nquake-viewfix",
+    "spec": "ufa/adapters/nquake/bugs/armed_set-viewfix-2026-12-16.json",
+    "spec_sha256_lf": "d5c1f1e2db19f07a71678548e637f8d27291b5cb009f148f7427ea4f82bb72b9",
+    "played_commit": "85f9c829fe0ee92a7995340fa47146216f743744",
     "ufa_files_changed_between_played_and_tag": []
    },
    "armed": [
@@ -4437,22 +4437,22 @@
    },
    "kept": {
     "R": [
-     "NQ9-R07",
-     "NQ9-R15",
      "NQ9-R16",
      "NQ9-R18",
      "NQ9-RF2-R01",
      "NQ9-RF2-R02",
-     "NQ9-RF2-R03"
+     "NQ9-RF2-R04",
+     "NQ9-RF2-R05",
+     "NQ9-RF2-R06"
     ],
     "P": [
      "NQ9-R02",
      "NQ9-R14",
-     "NQ9-RF2-P01",
-     "NQ9-RF2-P02",
-     "NQ9-RF2-P03",
      "NQ9-RF2-P05",
-     "NQ9-RF2-P06"
+     "NQ9-RF2-P06",
+     "NQ9-R07",
+     "NQ9-RF2-P07",
+     "NQ9-RF2-P08"
     ],
     "RP": [
      "NQ9-RP02",
@@ -4478,17 +4478,19 @@
     "carry": true,
     "evidence": "not compared on this game; carried"
    },
-   "notes": [],
+   "notes": [
+    "v4 row 2026-12-16 (runner lead): view fix build (freeze d2a21e0, tag bugfix-nquake-viewfix-v4-2026-12-16), replaces the refill v2 row. Drivers as frozen, unchanged; the driver's arm list is the round 2 one (no lone body narrowing; checked by diff against rf2_run.py). Live units on the old build do not count."
+   ],
    "files": [
     {
      "role": "batch",
-     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\nquake\\round2\\drivers\\rf2_batch.py",
-     "sha256": "81da2d2b9025b94d7d1a6bfbd8fecc49191ad32d83d40aa077af92067e5d0b5f"
+     "path": "D:\\wt\\core-reflex\\analysis\\nquake-view-jump-2026-12-16\\viewfix\\drivers\\vf_batch.py",
+     "sha256": "9907f97f7156dc33edab777dd25ce27734a6557e4f6ba60c1b1bed2fe54a8f2f"
     },
     {
      "role": "driver",
-     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\nquake\\round2\\drivers\\rf2_run.py",
-     "sha256": "873d627e971b5aa6c5d39aecbb499da831fdc4db572f6ee8f184a2970f1c345c"
+     "path": "D:\\wt\\core-reflex\\analysis\\nquake-view-jump-2026-12-16\\viewfix\\drivers\\vf_run.py",
+     "sha256": "d03a7c7081dc76fcd6e30a21726cbe7ed91dc132864c63b491ecf607178446b2"
     },
     {
      "role": "arming",
@@ -4497,18 +4499,18 @@
     },
     {
      "role": "evaluator",
-     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\nquake\\round2\\drivers\\rf2_eval.py",
-     "sha256": "f3bde9f8669269e3157a447cb2c25bad25f82d4d835c7c8289a9a952a9eafa27"
+     "path": "D:\\wt\\core-reflex\\analysis\\nquake-view-jump-2026-12-16\\viewfix\\drivers\\vf_eval.py",
+     "sha256": "85e5deca7a2f554d8599b10d56b3bc3dce59b3f194452957086b50f51a405dc9"
     },
     {
      "role": "freeze",
-     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\nquake-refill-v3-2026-12-14.json",
-     "sha256": "451e028882ee66d45f53c68690076b1c2e949b4229f1c81cd7b9c548510e2bce"
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\nquake-viewfix-v4-2026-12-16.json",
+     "sha256": "3a5a0ba0882a70b5e56ecb1b67b1ab08e21f99f2e020c5bb184c8fa4acb68dbc"
     },
     {
      "role": "support",
-     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\nquake\\round2\\drivers\\defs_rf2.py",
-     "sha256": "c016eb6143d654441316c3c78c5519fca6edd5be6d97a2d1faf71679a4984fcf"
+     "path": "D:\\wt\\core-reflex\\analysis\\nquake-view-jump-2026-12-16\\viewfix\\drivers\\defs_vf.py",
+     "sha256": "0dbb102044020aa94ec5703f1250afb5088cdcfce88b4f56bf4ab41b42e5acc7"
     }
    ]
   },
