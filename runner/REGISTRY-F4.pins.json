@@ -52,9 +52,9 @@
   "zombie_survival_fps": "29d1b30fdd8cd4dce571bd6359d593c6955ecb81ad75f26845da207184539ec9"
  },
  "arm_files": "33497584bf8d135bd31a6ed258bf97793bb31d80f4b9403d84328d64c9a54659",
- "listed_sha256": "b57b8297100aa43a7955faddb51559850840e6bc1d1ad102b14c3e44506a28e6",
+ "listed_sha256": "91883092bfa9549c29488cf7d360fa117c72ec2d683bacf55909ec43197b7dc8",
  "never_arm": "d62db59c9331e2b734797fb23d56604958212aa62ad3149140fd4833a30e93ec",
  "dev_seeds_sha256": "4539db39279f623bd5d4bd0379da9cddd9d7b2fd4216d40257e98b0c38d39320",
- "at": "2026-12-16 19:58:24",
- "reason": "blue_nebula v5 row: evaluator gate v5 (bn_v5_gate 769af884, eval_v5.py), development group 562270"
+ "at": "2026-12-16 21:10:03",
+ "reason": "runner 4.5b frozen (c3e51d3): listed detectors of 4.5b; rows unchanged"
 }
