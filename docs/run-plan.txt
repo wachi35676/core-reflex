@@ -101,7 +101,8 @@ Every row of the 33 games must be final and hashed before the first reserved see
 
 | game | open point | rule |
 |---|---|---|
-| blue_nebula | repair v5 of its bug set | leaves if v5 is not confirmed by Thursday 2026-12-17 12:00 (START-HERE section 2), and in any case if its row is not final under 2.2 item 1 |
+| blue_nebula | repair v5 of its bug set | if the v5 gate is not confirmed on fresh development groups by Thursday 2026-12-17 12:00, the game stays with the fallback set of bugs whose gates are verifiable (unverifiable bugs leave the scored set, D194o), currently P 1 / R 0 / RP 4, frozen and hashed like every row (D261o). It leaves only if no row is final before the first reserved seed of any game (2.2 item 1) |
+| vortex_arena | cannot be replayed step for step: the world differs at step 0 after a reset (3 of 315 recorded pairs identical) | plays under the normal rules; its live unit check is per game (it plays, is scored and passes the standing check, and per lone body at most 1 of 9 play measures lies outside the recorded per episode range) (D261o). Pairing by seed is nominal for this game (disclosure 17). et_legacy replays exactly from a fresh launch and keeps the normal rules |
 | nquake | repaired build (view fix, D246o) and its confirmation | its kinds come only from the two lone blocks of 18 episodes per body recorded on the repaired build in its confirmation, groups 564444 to 564449 and 564450 to 564455 (runner lead, 2026-12-16), so 6.3 is met; leaves if its proofs fail or its row is not final before the first reserved seed of any game |
 | librequake | plan bug build `bugs-librequake-planbugs-v1-2026-12-16` | if not frozen by Thursday 2026-12-17 midday, the v3 set of the registry is used (START-HERE section 6); it does not leave for this |
 | dead_signal_exclusion_zone | row now `bugs-dead_signal_exclusion_zone-planbugs-v1-2026-12-16`, 67 armed, kept P 11 / R 13 / RP 11 (registry at 16c02f13...) | main comparison list written by 6.3 on this build; DS8-R10 is never armed (registry `never_arm`) |
@@ -172,7 +173,7 @@ No agent, adapter, limit or rule of an agent changes after this registration. Th
 1. **Run.** One run is one seed group of three episodes (k = 3). One episode is 1,000 steps at 7.5 steps per second, about 133 seconds of game time. When the player dies, a new life starts in the same episode.
 2. **Armed leg.** Every agent of section 3 plays 10 runs of every game, groups B+60070 to B+60079, with the full armed list of the game's final build armed, exactly as in its confirmation leg (D182m a, registry `armed_list_rule`). Runner mode `armed`.
 3. **Clean leg.** Every agent of section 3 plays 3 runs of every game, groups B+60070 to B+60072, with every bug switched off (D232o). Runner mode `disarmed` on every game: the same patched build as the armed leg, every bug switched off (runner lead, C2). Condition the mode must meet: every bug switched off, on the same build as the armed leg of that game.
-4. **Same seeds for every agent.** Within a game every agent plays the same groups, so every comparison is paired by group.
+4. **Same seeds for every agent.** Within a game every agent plays the same groups, so every comparison is paired by group. For vortex_arena the pairing is nominal (2.3, disclosure 17).
 5. **Number of runs.** 10 runs, fixed by the student before any reserved seed (D230o). It is never raised after any result is seen.
 
 ## 5. Seeds
@@ -393,5 +394,7 @@ These points are stated in the thesis with the results.
 14. **The kept set is not equal per kind** in every game (dead_signal_exclusion_zone kept P 11 / R 13 / RP 11), so repeat two does not check equal numbers per kind.
 15. **Runner wording.** `evaluate_f4.py` calls `kept-f4.json` "the main reading"; for this registration it is a runner record and not the thesis reading (section 10.2).
 16. **Steps not compared.** Four of the 33 games (nazi_zombies_portable, librequake, audioquake, red_eclipse) are not compared step by step by the standing check; for them the evaluator's own totals decide (registry field `standing`).
+
+17. **vortex_arena is not repeatable step for step.** After a reset its world differs at step 0, so the same seed does not give the same episode (3 of 315 recorded pairs identical, D261o). Pairing by seed is therefore nominal for this game: its runs carry extra run to run noise, the same for every arm. This costs power and does not favour any arm.
 
 **What an examiner is most likely to press.** (a) Whether the bug lists of later games could have been shaped by early results. This is closed by freezing all 33 rows before the first reserved seed of any game (2.2 item 1). (b) That RQ2 and parts of RQ1 and RQ3 are close to guaranteed by how the kinds were selected (item 1). (c) That the not worse design, its margin, the kind rule and the choice of combined bugs for RQ4 were fixed while development mix results were known, and that the chosen mix failed its own noise control bar on development seeds (item 2).
