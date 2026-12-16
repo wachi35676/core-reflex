@@ -1,21 +1,29 @@
 # Analysis script of the full runs
 
-Implements sections 7 to 11 of `D:\wt\core-reflex\REGISTRATION-FULL-RUNS-2026-12-17.md` (written against its revision of commit e54d7c2, after the independent review).
+Implements sections 7 to 11 of `D:\wt\core-reflex\REGISTRATION-FULL-RUNS-2026-12-17.md` (version 1.5, written against its revisions up to 43dc2ba and the second review, `REGISTRATION-REVIEW-2-2026-12-16.md`, 695991e).
 Written and tested on synthetic data and on spent development units only, before any reserved group was opened.
 
 | file | what |
 |---|---|
-| `analyse_full_runs.py` | the analysis (`make-manifest`, `analyse`) |
-| `test_analyse_full_runs.py` | 40 unit tests on synthetic data with known answers (`python test_analyse_full_runs.py`) |
+| `analyse_full_runs.py` | the analysis (`write-plan`, `make-manifest`, `analyse`) |
+| `ANALYSIS-PLAN-FULL-RUNS.json` | the final analysis plan written by `write-plan` from the runner's lists, committed before the first reserved seed |
+| `test_analyse_full_runs.py` | 48 unit tests on synthetic data with known answers (`python test_analyse_full_runs.py`) |
 | `make_dev_plan.py` | writes the development dry run plan and stand in lists under `dev-dryrun/` (not committed) |
 
 Interpreter: `C:\Users\wasif\Documents\GitHub\thesis-env-eval\bridges\piqueserver\.venv\Scripts\python.exe` (numpy 1.26.4).
 
 ## How it is used for the full runs
 
-1. Write a plan JSON: `mode` `final`, `registry` (the final `REGISTRY-F4.json`), `clean_mode` (C2), `decision_time` (one entry per
-   timing table: `path`, `sweep`), `fairness` (true to read core and stream files for 9.4 item 12), optional `pins` (path to sha256, refused
-   on difference), and per game `list` (the main comparison list of 6.3), `armed_root`, `clean_root` (the runner units under `OUT/full/<game>`).
+1. The plan is written once, before the first reserved seed, by
+   `analyse_full_runs.py write-plan --runner-tree D:\wt\core-reflex-runner-f4 --out ANALYSIS-PLAN-FULL-RUNS.json [--primary-reading kept|strict]`.
+   It reads only the registry, `lists/LISTS-INDEX.json`, the 33 files of `lists/` and of `lists-strict/` (each checked against the index),
+   SUBSET-33 (checked against the index's `subset_sha256`) and the two timing tables; it refuses if the lists or the registry are not clean
+   in git, if a list fails the 6.3 checks, or if two timing rows name one game. It names the final units as paths only
+   (`OUT\full\<game>\armed` and `OUT\full\<game>\disarmed`) and never opens them. Fields: `mode` `final`, `registry`, `primary_reading`,
+   `clean_mode` `disarmed` (C2), `fairness` true (9.4 item 12), `whole_gate` (SUBSET-33, 9.4 item 16), `decision_time`, `pins` (every list,
+   the index, the registry, its pins file, SUBSET-33 and both timing tables), the runner commit, and per game `list`, `strict_list`,
+   `armed_root`, `clean_root`. The output has no time stamp and LF line ends, so it is reproducible. If the lists or the population variant
+   change, the plan is written again and committed again.
 2. `analyse_full_runs.py make-manifest --plan plan.json --out manifest.json` hashes exactly the files the analysis reads.
 3. `analyse_full_runs.py analyse --manifest manifest.json --out DIR` refuses on any missing or changed file and reads nothing outside the
    manifest. It writes `DIR/results.json` (with the sha256 of every input and of the script) and `DIR/TABLES.md`.
@@ -26,8 +34,9 @@ Interpreter: `C:\Users\wasif\Documents\GitHub\thesis-env-eval\bridges\piqueserve
 {"game": "<game>", "confirmed": [every confirmed bug, 6.1], "P": [...], "R": [...], "RP": [...]}
 ```
 Refused if a bug repeats, if two kinds share a bug, if a kind holds an unconfirmed bug, or if a confirmed bug is not on the registry row's
-armed list. Confirmed bugs in no kind are "other": they enter T1 and item 14 and are reported separately. Kinds always come from this file;
-the registry's `kept` keys follow the older class rule and are used only as the set of kept bugs (9.2).
+armed list, or if a kept cause of the registry row is not confirmed. In `lists/` (the kept list) each kind must equal the registry row's
+`kept` field of that kind, under either primary reading (6.3, registration 43dc2ba); the strict list is never compared with it. Confirmed
+bugs in no kind of the primary list are "other": they enter T1 and item 14 and are reported separately.
 
 ## Guards
 
@@ -64,8 +73,10 @@ the registry's `kept` keys follow the older class rule and are used only as the 
 12. Item 15: the second reading adds, per episode, every armed bug of a published listed case the server acted on (`standing-f4.json`
     `listed`, `server_acted` true), not only kept causes.
 13. Machine time: `runner_f4.json` `ended` minus `at` per arm, and the sum of `episodes.jsonl` `wall_s`; replay folders are not read.
-14. Failures are judged per arm. A row with evaluator errors, a missing row, a runner rc other than 0 or an episode not of 1,000 steps marks
-    that arm incomplete. An incomplete confirmatory arm (2.2 item 5) makes the game leave (final mode: refusal unless
+14. Failures are judged per arm. A row with evaluator errors, a missing row, a runner rc other than 0 or an incomplete episode (item 18)
+    marks that arm incomplete. A missing `DONE` removes the game: runner 4.5b writes `DONE` whenever only descriptive arms failed (a
+    dropped arm is moved out and the game's batch, which skips complete arms, is run again on the others and ends by writing `DONE`;
+    `run_f4.py` at c3e51d3, read from the code, every one of the 49 registry batch files ends that way), and writes none on a refusal. An incomplete confirmatory arm (2.2 item 5) makes the game leave (final mode: refusal unless
     `--apply-leave-rule`); any other incomplete arm is left out of that game's descriptive results and reported. The runner's evaluator
     exit code is unit wide; the script reads it per arm from `kept-f4.json` (`episodes_played`, `episodes_scored`, error keys) and notes a
     unit wide fault. A clean leg problem never removes a game. A leg without evaluator output is recorded by `make-manifest` and treated
@@ -78,17 +89,26 @@ the registry's `kept` keys follow the older class rule and are used only as the 
     Disclosure 2: T7 and T9 at margins 0.05 and 0.15 with the main seeds, unadjusted, and the RQ4 rule at those margins.
     Disclosure 11: per game, the combined bugs never found (and, where the rows carry gate passes, never gate passed) by any lone body on
     the armed leg of the full runs; the development count of 45 comes from `classes.json`, which the script does not read.
-17. Standing faults per arm (2.2 item 3): a `faults_per_arm` table in `standing-f4.json` is used if the adapted runner copy writes one
-    (C13); otherwise a fault keyed `arm|group|episode bug` counts against its arm and any other fault, or a fault beyond the listed first
-    40, against every arm. The format of the adapted copy must be checked against this before the first reserved seed.
+17. Standing faults per arm (2.2 item 3): runner 4.5b writes `faults_per_arm_count` (arm to count, `""` for faults that name no arm),
+    which is used first, and `faults_per_arm` (arm to list, `_no_arm` for faults that name no arm, also copied into every arm), used if
+    the count table is absent. A no arm key counts against every arm. Without either table a fault keyed `arm|group|episode bug` counts
+    against its arm and any other fault, or a fault beyond the listed first 40, against every arm.
 18. Complete episode (coordinator ruling, 2026-12-16): 1,000 steps, or an earlier end on the game's own end of match (`done_reason`
     `victory` or `defeat` in `episodes.jsonl`). Any other early end, or step counts of the evaluator row and `episodes.jsonl` that
     disagree, is a technical fault and makes the episode incomplete. This keeps sandstorm_cla_go, whose matches end on victory or defeat.
 19. Timing inputs for RQ1: `per-game.csv` sweep `sweep2` (decision time results, c0fb635) and `per-game-addendum-13.csv` sweep `sweep13`
     (d82fdf3), both named in the plan. A game with two timing rows is refused.
-20. Populations (ruling D281o, pre-data). T1 to T10 read the kinds of `lists/<game>.json` (P, R, RP hold the kept kinds). The second
-    registered repeat reads the strict every block kinds of `lists-strict/<game>.json` (same schema, plan key `strict_list`), with seeds
-    `[20261220, i]` and `[20261221, i]` and its own Holm family; results key `repeat_strict_kinds`. T1 uses all confirmed bugs in both. The
-    two files must name the same confirmed set; a main kind bug outside the registry kept set is listed in the notes.
-21. Not implemented: disclosure 19 (episode retries inside a unit per arm and game) has no record format in the runner output read here;
-    the runner lead's per arm record must carry it, or it is reported from the runner logs.
+20. Populations. Plan key `primary_reading`: `kept` (default, variant A) runs T1 to T10 on the kinds of `lists/<game>.json` and repeat two
+    on `lists-strict/<game>.json`; `strict` (variant B) swaps the two, so every descriptive item also follows the primary list. Any other
+    value is refused. Repeat two (9.2) is T2 to T10 only, nine tests with their own Holm family, seeds `[20261220, i]` and `[20261221, i]`
+    with i the test number (T2 = 2); T1 uses all confirmed bugs in both readings and is not repeated. Results keys `repeat_second_reading`,
+    `primary_reading`, `second_reading`, and `kept_bugs_meeting_the_same_strict_kind` (9.2, per game and kind, from the two files whatever
+    the primary reading). The two files must name the same confirmed set. Since 1.5 every sub family numbers its seeds by the test id, so
+    the descriptive handover comparisons (item 8, T4 to T10) now use i = 4 to 10 instead of 1 to 7; the main family is unchanged.
+21. Disclosure 19, retries: copied per arm from the runner's record (`kept-f4.json` `per_arm[arm]["episode_retry_count"]`) into
+    `per_arm_records` as `episode_retry_count_runner_record`; not computed by the script.
+22. 9.4 item 16: the combined bugs of SUBSET-33 `kinds.RP.rp_whole_gate_only` (plan key `whole_gate`, in the manifest), restricted to the
+    armed list, with the mean run share per arm and game, and the counts not on the armed list and not confirmed. Description only.
+23. 9.4 item 17: sandstorm_cla_go, per arm, the mean steps per episode (evaluator row steps, else `episodes.jsonl`), the number of
+    episodes and how many end below 1,000 steps.
+24. A plan unit folder without `unit-f4.json` (a unit never played) is recorded by `make-manifest` as missing; the leave rule then applies.

@@ -161,6 +161,23 @@ class Stats(unittest.TestCase):
         r = A.standing_faults({"pass": False, "faults_per_arm": {"handover8_v3": 2, "": 0}}, arms)
         self.assertEqual(set(r), {"handover8_v3"})
 
+    def test_standing_faults_runner_45b_format(self):
+        """Runner 4.5b (standing_f4.per_arm): faults_per_arm arm -> list with "_no_arm" (copied into every arm), faults_per_arm_count with ""."""
+        arms = ["coach5l_v3", "handover8_v3"]
+        rec = {"pass": False, "faults": 2, "first": [["handover8_v3|1|0 B1", {}], ["handover8_v3|1|1 B1", {}]],
+               "faults_per_arm": {"coach5l_v3": [], "handover8_v3": [["handover8_v3|1|0 B1", {}], ["handover8_v3|1|1 B1", {}]], "_no_arm": []},
+               "faults_per_arm_count": {"coach5l_v3": 0, "handover8_v3": 2, "": 0}}
+        self.assertEqual(A.standing_faults(rec, arms), {"handover8_v3": "standing faults 2"})
+        lists_only = {k: v for k, v in rec.items() if k != "faults_per_arm_count"}
+        self.assertEqual(set(A.standing_faults(lists_only, arms)), {"handover8_v3"})
+        f = ["eval-rows.json/viol", 1]
+        no_arm = {"pass": False, "faults": 1, "first": [f], "faults_per_arm": {"coach5l_v3": [f], "handover8_v3": [f], "_no_arm": [f]},
+                  "faults_per_arm_count": {"coach5l_v3": 1, "handover8_v3": 1, "": 1}}
+        self.assertEqual(set(A.standing_faults(no_arm, arms)), set(arms))
+        no_count = {k: v for k, v in no_arm.items() if k != "faults_per_arm_count"}
+        no_count["faults_per_arm"] = {"coach5l_v3": [], "handover8_v3": [], "_no_arm": [f]}     # "_no_arm" alone still counts against every arm
+        self.assertEqual(set(A.standing_faults(no_count, arms)), set(arms))
+
     def test_a12_and_label(self):
         self.assertEqual(A.a12([1, 2], [0, 0]), 1.0)
         self.assertEqual(A.a12([1, 1], [1, 1]), 0.5)
@@ -404,7 +421,7 @@ class EndToEnd(unittest.TestCase):
         for g in games:
             base = A.GAMES[g][2]
             armed = [f"{g}-{k}{i}" for k in ("P", "R", "RP") for i in range(3)] + [f"{g}-X0"]
-            row = {"base": base, "armed": armed, "kept": {"P": armed[0:2], "R": armed[3:5], "RP": armed[6:8]}, "eval_output": "eval-rows-refill.json",
+            row = {"base": base, "armed": armed, "kept": {"P": armed[0:3], "R": armed[3:6], "RP": armed[6:9]}, "eval_output": "eval-rows-refill.json",
                    "coach7": {"carry": True}}
             reg["games"][g] = row
             # main list (D281o): the kept kinds, 3 per kind; strict list: a smaller every block subset, 1 per kind
@@ -451,6 +468,8 @@ class EndToEnd(unittest.TestCase):
 
     def test_end_to_end_and_hash_refusal(self):
         self.build()
+        k = self.tmp / "full" / "openfire" / "armed" / "kept-f4.json"                 # disclosure 19: retries copied from the runner record
+        k.write_text(json.dumps({"complete": True, "episodes_with_evaluator_errors": [], "per_arm": {"split_v3": {"episode_retry_count": 2}}}))
         man = self.tmp / "man.json"
         A.make_manifest(str(self.tmp / "plan.json"), str(man))
         res = A.analyse(str(man), str(self.tmp / "out"), draws=2000)
@@ -462,6 +481,8 @@ class EndToEnd(unittest.TestCase):
         self.assertIn("RQ3", res["answers"])
         self.assertTrue((self.tmp / "out" / "TABLES.md").is_file())
         self.assertEqual(set(res["repeat_engine_family"]["T1"]["units"]), {"Godot", "Cube"})
+        self.assertEqual(res["per_arm_records"]["openfire"]["armed"]["split_v3"]["episode_retry_count_runner_record"], 2)
+        self.assertIsNone(res["per_arm_records"]["inexor"]["armed"]["split_v3"]["episode_retry_count_runner_record"])
         # change one input after the manifest: refused
         p = self.tmp / "full" / "inexor" / "armed" / "eval-rows-refill.json"
         p.write_text(p.read_text().replace('"steps": 1000', '"steps": 1000 ', 1))
@@ -473,22 +494,213 @@ class EndToEnd(unittest.TestCase):
         man = self.tmp / "man.json"
         A.make_manifest(str(self.tmp / "plan.json"), str(man))
         res = A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+        self.assertEqual((res["primary_reading"], res["second_reading"]), ("kept", "strict"))
         for tid, K in (("T2", "P"), ("T3", "R"), ("T4", "RP")):
             self.assertEqual({v["n_bugs"] for v in res["main"][tid]["per_game"].values()}, {3})
-            self.assertEqual({v["n_bugs"] for v in res["repeat_strict_kinds"][tid]["per_game"].values()}, {1})
-        # T1 uses all confirmed bugs in both readings
+            self.assertEqual({v["n_bugs"] for v in res["repeat_second_reading"][tid]["per_game"].values()}, {1})
+        # T1 uses all confirmed bugs, and is not repeated in repeat two (9.2, review 2 P1-2)
         self.assertEqual({v["n_bugs"] for v in res["main"]["T1"]["per_game"].values()}, {9})
-        self.assertEqual({v["n_bugs"] for v in res["repeat_strict_kinds"]["T1"]["per_game"].values()}, {9})
-        # swap the two list sets in the plan: the readings swap
-        for g, ent in plan["games"].items():
-            ent["list"], ent["strict_list"] = ent["strict_list"], ent["list"]
+        self.assertEqual(list(res["repeat_second_reading"]), [t[0] for t in A.TESTS[1:]])
+        self.assertEqual(res["kept_bugs_meeting_the_same_strict_kind"]["total"]["P"], {"kept_bugs": 9, "same_kind_by_strict_reading": 3})
+        # swap by the plan key (variant B): the readings swap, T1 stays
+        plan["primary_reading"] = "strict"
         (self.tmp / "plan.json").write_text(json.dumps(plan))
         A.make_manifest(str(self.tmp / "plan.json"), str(man))
         sw = A.analyse(str(man), str(self.tmp / "out2"), draws=2000)
+        self.assertEqual((sw["primary_reading"], sw["second_reading"]), ("strict", "kept"))
         for tid in ("T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10"):
-            self.assertEqual(sw["main"][tid]["units"], res["repeat_strict_kinds"][tid]["units"])
-            self.assertEqual(sw["repeat_strict_kinds"][tid]["units"], res["main"][tid]["units"])
+            self.assertEqual(sw["main"][tid]["units"], res["repeat_second_reading"][tid]["units"])
+            self.assertEqual(sw["repeat_second_reading"][tid]["units"], res["main"][tid]["units"])
         self.assertEqual(sw["main"]["T1"]["units"], res["main"]["T1"]["units"])
+        self.assertEqual(sw["kept_bugs_meeting_the_same_strict_kind"], res["kept_bugs_meeting_the_same_strict_kind"])
+        self.assertIn("Primary reading: strict", (self.tmp / "out2" / "TABLES.md").read_text())
+        plan["primary_reading"] = "both"
+        (self.tmp / "plan.json").write_text(json.dumps(plan))
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        with self.assertRaises(A.Refused):
+            A.analyse(str(man), str(self.tmp / "out3"), draws=2000)
+
+    def test_second_repeat_is_nine_tests_with_own_holm_and_test_seeds(self):
+        self.build()
+        man = self.tmp / "man.json"
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        res = A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+        rep = res["repeat_second_reading"]
+        self.assertEqual(len(rep), 9)
+        self.assertNotIn("T1", rep)
+        self.assertEqual(rep["T2"]["ci95"]["seed"], [A.SEED_KEPT_BOOT, 2])       # seeds [s, i] for test Ti, not the position in the family
+        self.assertEqual(rep["T10"]["ci95"]["seed"], [A.SEED_KEPT_BOOT, 10])
+        self.assertEqual(res["main"]["T2"]["ci95"]["seed"], [A.SEED_BOOT, 2])
+        pv = {t: r["p"] for t, r in rep.items()}
+        h = A.holm(pv)
+        for t in rep:
+            self.assertEqual(rep[t]["holm"], h[t])
+        smallest = min(pv, key=pv.get)
+        self.assertAlmostEqual(rep[smallest]["holm"]["p_adjusted"], min(1.0, 9 * pv[smallest]))
+        self.assertNotIn("second reading", json.dumps(res["repeat_disagreements"].get("T1", [])))
+
+    def test_kept_list_must_equal_registry_kept_kinds_under_both_readings(self):
+        plan = self.build(games=("openfire", "inexor"))
+        reg = json.loads((self.tmp / "REG.json").read_text())
+        reg["games"]["inexor"]["kept"]["P"] = reg["games"]["inexor"]["kept"]["P"][:2]      # the row keeps P0, P1; lists/ says P0, P1, P2
+        (self.tmp / "REG.json").write_text(json.dumps(reg))
+        for leg in ("armed", "clean"):                                                         # units name the row they were played under
+            u = self.tmp / "full" / "inexor" / leg / "unit-f4.json"
+            rec = json.loads(u.read_text())
+            rec["row_sha256"] = A.canon(reg["games"]["inexor"])
+            u.write_text(json.dumps(rec))
+        man = self.tmp / "man.json"
+        for primary in ("kept", "strict"):                                                     # registration 43dc2ba: both settings refuse
+            plan["primary_reading"] = primary
+            (self.tmp / "plan.json").write_text(json.dumps(plan))
+            A.make_manifest(str(self.tmp / "plan.json"), str(man))
+            with self.assertRaises(A.Refused):
+                A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+        # the strict list is never compared with the registry kept kinds
+        reg["games"]["inexor"]["kept"]["P"] = [f"inexor-P{i}" for i in range(3)]
+        (self.tmp / "REG.json").write_text(json.dumps(reg))
+        for leg in ("armed", "clean"):
+            u = self.tmp / "full" / "inexor" / leg / "unit-f4.json"
+            rec = json.loads(u.read_text())
+            rec["row_sha256"] = A.canon(reg["games"]["inexor"])
+            u.write_text(json.dumps(rec))
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        res = A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+        self.assertIn("inexor", res["analysed_games"])
+
+    def test_list_paths_swapped_refused(self):
+        plan = self.build(games=("openfire",))
+        for ent in plan["games"].values():
+            ent["list"], ent["strict_list"] = ent["strict_list"], ent["list"]
+        for primary in ("kept", "strict"):
+            plan["primary_reading"] = primary
+            (self.tmp / "plan.json").write_text(json.dumps(plan))
+            man = self.tmp / "man.json"
+            A.make_manifest(str(self.tmp / "plan.json"), str(man))
+            with self.assertRaises(A.Refused):
+                A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+
+    def test_descriptive_arm_dropped_by_runner_keeps_game(self):
+        """Runner 4.5b: a descriptive arm whose driver returned non zero is moved out of the unit, the batch is run again on the other arms
+        and writes DONE (run_f4.py at c3e51d3, the Drop branch); the evaluator has no rows for that arm. The game stays."""
+        self.build(games=("openfire", "inexor"))
+        root = self.tmp / "full" / "inexor" / "armed"
+        shutil.move(str(root / "handover8_v3"), str(self.tmp / "inexor-armed.dropped-handover8_v3"))
+        p = root / "eval-rows-refill.json"
+        rows = {k: v for k, v in json.loads(p.read_text()).items() if not k.startswith("handover8_v3|")}
+        p.write_text(json.dumps(rows))
+        (root / "descriptive-removed-f4.json").write_text(json.dumps([{"arm": "handover8_v3", "why": "driver rc 2"}]))
+        self.assertTrue((root / "DONE").is_file())
+        man = self.tmp / "man.json"
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        res = A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+        self.assertEqual(res["analysed_games"], ["openfire", "inexor"])
+        self.assertFalse(res["per_arm_records"]["inexor"]["armed"]["handover8_v3"]["complete"])
+        self.assertNotIn("handover8_v3", res["descriptive"]["2_union_over_runs"]["inexor"])
+        self.assertIn("handover8_v3", res["descriptive"]["2_union_over_runs"]["openfire"])
+        # without DONE (a refusal or a confirmatory failure, where the runner writes none) the game leaves, as before
+        (root / "DONE").unlink()
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        with self.assertRaises(A.Refused):
+            A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+
+    def test_unit_never_played_is_missing_not_a_crash(self):
+        self.build(games=("openfire", "inexor"))
+        shutil.rmtree(self.tmp / "full" / "inexor")
+        man = self.tmp / "man.json"
+        m = A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        self.assertIsNone(m["games"]["inexor"]["armed_root"])
+        self.assertIn("unit-f4.json", m["games"]["inexor"]["armed_missing"])
+        with self.assertRaises(A.Refused):
+            A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+        res = A.analyse(str(man), str(self.tmp / "out"), apply_leave_rule=True, draws=2000)
+        self.assertIn("inexor", res["games_left"])
+
+    def test_items_16_and_17(self):
+        plan = self.build(games=("sandstorm_cla_go", "inexor"))
+        sub = {"games": {g: {"kinds": {"RP": {"subset": [], "rp_whole_gate_only": [f"{g}-RP0", f"{g}-RP1", f"{g}-X0", f"{g}-ZZ"]}}}
+                         for g in ("sandstorm_cla_go", "inexor")}}
+        (self.tmp / "SUBSET.json").write_text(json.dumps(sub))
+        plan["whole_gate"] = str(self.tmp / "SUBSET.json")
+        (self.tmp / "plan.json").write_text(json.dumps(plan))
+        root = self.tmp / "full" / "sandstorm_cla_go" / "armed"
+        ev = json.loads((root / "eval-rows-refill.json").read_text())
+        base = A.GAMES["sandstorm_cla_go"][2]
+        ev[f"split_v3|{base + 60071}|1"]["steps"] = 600
+        (root / "eval-rows-refill.json").write_text(json.dumps(ev))
+        ep = [json.loads(x) for x in (root / "split_v3" / "episodes.jsonl").read_text().splitlines()]
+        for x in ep:
+            if x["group"] == base + 60071 and x["episode"] == 1:
+                x.update(steps=600, done_reason="victory")
+        (root / "split_v3" / "episodes.jsonl").write_text("\n".join(json.dumps(x) for x in ep))
+        man = self.tmp / "man.json"
+        m = A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        self.assertIn(str((self.tmp / "SUBSET.json").resolve()), m["files"])
+        res = A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+        w = res["descriptive"]["9_4_16_combined_by_whole_gate_alone"]
+        self.assertEqual(w["bugs_on_all_33_games"], 8)
+        self.assertEqual(w["per_game"]["inexor"]["bugs"], 3)
+        self.assertEqual(w["per_game"]["inexor"]["not_on_armed_list"], 1)
+        self.assertEqual(w["per_game"]["inexor"]["not_confirmed"], 1)
+        self.assertIn("split_v3", w["per_game"]["inexor"]["shares"])
+        s17 = res["descriptive"]["9_4_17_sandstorm_cla_go_steps_per_episode"]
+        self.assertEqual(s17["split_v3"]["episodes"], 30)
+        self.assertEqual(s17["split_v3"]["below_1000"], 1)
+        self.assertAlmostEqual(s17["split_v3"]["mean_steps"], (29 * 1000 + 600) / 30)
+        self.assertEqual(s17["coach5l_v3"]["mean_steps"], 1000.0)
+        self.assertIn("9.4 item 17", (self.tmp / "out" / "TABLES.md").read_text())
+
+    def test_write_plan(self):
+        """write-plan on a synthetic runner tree: 33 games, hashes checked against the index, roots named and never opened."""
+        tree = self.tmp / "tree"
+        (tree / "lists").mkdir(parents=True)
+        (tree / "lists-strict").mkdir()
+        reg, idx, sub = {"games": {}}, {"games": {}}, {"games": {}}
+        for g, (_, _, base) in A.GAMES.items():
+            armed = [f"{g}-{k}{i}" for k in ("P", "R", "RP") for i in range(2)] + [f"{g}-X0"]
+            kept = {"P": armed[0:2], "R": armed[2:4], "RP": armed[4:6]}
+            reg["games"][g] = {"base": base, "armed": armed, "kept": kept}
+            sub["games"][g] = {"kinds": {"RP": {"subset": [], "rp_whole_gate_only": armed[4:6]}}}
+            (tree / "lists" / f"{g}.json").write_text(json.dumps({"game": g, "confirmed": armed, **kept}))
+            (tree / "lists-strict" / f"{g}.json").write_text(json.dumps({"game": g, "confirmed": armed, "P": armed[0:1], "R": [], "RP": []}))
+            idx["games"][g] = {"file": f"{g}.json", "sha256": A.sha256_file(tree / "lists" / f"{g}.json"),
+                               "strict": {"file": f"../lists-strict/{g}.json", "sha256": A.sha256_file(tree / "lists-strict" / f"{g}.json")}}
+        (tree / "REGISTRY-F4.json").write_text(json.dumps(reg))
+        (tree / "REGISTRY-F4.pins.json").write_text("{}")
+        (tree / "SUBSET.json").write_text(json.dumps(sub))
+        idx.update(registry_sha256=A.sha256_file(tree / "REGISTRY-F4.json"), subset=str(tree / "SUBSET.json"),
+                   subset_sha256=A.sha256_file(tree / "SUBSET.json"))
+        (tree / "lists" / "LISTS-INDEX.json").write_text(json.dumps(idx))
+        t = self.tmp / "t.csv"
+        t.write_text("sweep,game,agent,p99\n" + "\n".join(f"s,{g},coach5l_v3,1.0" for g in list(A.GAMES)[:30]))
+        out = self.tmp / "plan.json"
+        full = self.tmp / "full-not-made"
+        kw = dict(full_out=str(full), timing=((str(t), "s"),), check_git=False)
+        plan = A.write_plan(str(tree), str(out), **kw)
+        self.assertFalse(full.exists())
+        self.assertEqual(len(plan["games"]), 33)
+        self.assertEqual(plan["primary_reading"], "kept")
+        self.assertEqual(plan["clean_mode"], "disarmed")
+        self.assertTrue(plan["games"]["openfire"]["clean_root"].endswith(str(Path("openfire") / "disarmed")))
+        self.assertEqual(len(plan["pins"]), 33 * 2 + 1 + 4)
+        self.assertTrue(any("RQ1 would read inconclusive" in n for n in plan["notes"]))
+        h = A.sha256_file(out)
+        A.write_plan(str(tree), str(out), **kw)
+        self.assertEqual(A.sha256_file(out), h)                                                 # deterministic
+        self.assertNotIn(b"\r\n", out.read_bytes())
+        # the plan feeds make-manifest: every final unit is missing, so the leave rule would apply to all
+        m = A.make_manifest(str(out), str(self.tmp / "man.json"))
+        self.assertTrue(all(v["armed_root"] is None for v in m["games"].values()))
+        self.assertEqual(A.write_plan(str(tree), str(out), "strict", **kw)["primary_reading"], "strict")
+        # a list that no longer matches the index refuses; a kept kind that differs from the registry refuses under both readings
+        (tree / "lists" / "cube.json").write_text(json.dumps({"game": "cube", "confirmed": reg["games"]["cube"]["armed"], "P": [], "R": [], "RP": []}))
+        with self.assertRaises(A.Refused):
+            A.write_plan(str(tree), str(out), **kw)
+        idx["games"]["cube"]["sha256"] = A.sha256_file(tree / "lists" / "cube.json")
+        (tree / "lists" / "LISTS-INDEX.json").write_text(json.dumps(idx))
+        for primary in ("kept", "strict"):
+            with self.assertRaises(A.Refused):
+                A.write_plan(str(tree), str(out), primary, **kw)
 
     def test_strict_list_must_share_confirmed(self):
         plan = self.build(games=("openfire",))

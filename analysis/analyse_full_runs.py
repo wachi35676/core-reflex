@@ -1,6 +1,11 @@
 r"""Analysis of the full runs, as registered in D:\wt\core-reflex\REGISTRATION-FULL-RUNS-2026-12-17.md (sections 7 to 11).
 
-Two commands.
+Three commands.
+
+  analyse_full_runs.py write-plan --runner-tree TREE --out PLAN.json [--primary-reading kept|strict] [--no-fairness]
+      Writes the final analysis plan from the runner tree's lists/ and lists-strict/ (checked against lists/LISTS-INDEX.json, the
+      registry and the 6.3 list rules), with every list, the index, the registry and the timing tables pinned by sha256, and the final
+      unit folders named as paths only (never opened). Committed by name before the first reserved seed (review 2 P1-4).
 
   analyse_full_runs.py make-manifest --plan PLAN.json --out MANIFEST.json
       Hashes exactly the files the analysis will read (registry, main comparison lists, decision time tables, and the named files of each
@@ -32,8 +37,8 @@ from pathlib import Path
 
 import numpy as np
 
-VERSION = "analyse_full_runs 1.4 2026-12-16"
-REGISTRATION = r"D:\wt\core-reflex\REGISTRATION-FULL-RUNS-2026-12-17.md (revision of commit e54d7c2)"
+VERSION = "analyse_full_runs 1.5 2026-12-16"
+REGISTRATION = r"D:\wt\core-reflex\REGISTRATION-FULL-RUNS-2026-12-17.md (revision of commit d976c31; second review 695991e)"
 
 # ---------------------------------------------------------------------------------------------------------------------------------
 # Registered constants
@@ -76,7 +81,8 @@ FAST_BAR_MS = 16.7
 TIME_STEPS = (250, 500, 750, 1000)                                                         # 9.4 item 1
 SEED_PERM, SEED_BOOT = 20261217, 20261218                                                  # 8.2 items 3 and 5
 SEED_FAM_BOOT = 20261219                                                                   # 9.1
-SEED_KEPT_PERM, SEED_KEPT_BOOT = 20261220, 20261221                                        # 9.2 (second repeat, strict kinds since D281o)
+SEED_KEPT_PERM, SEED_KEPT_BOOT = 20261220, 20261221                                        # 9.2 (second repeat, T2 to T10, the second reading)
+READINGS = ("kept", "strict")                                                              # plan key primary_reading (D281o; review 2 P1-4)
 SEED_DESC = 20261299                                                                       # unregistered descriptive comparisons (README)
 MC_CHUNK = 50_000
 
@@ -363,6 +369,8 @@ def make_manifest(plan_path: str, out_path: str) -> dict:
             refuse(f"pinned input {p} hashes {sha256_file(p)[:16]}, its pin is {h[:16]}")
     for t in plan.get("decision_time") or []:
         add(t["path"])
+    if plan.get("whole_gate"):
+        add(plan["whole_gate"])
     games = {}
     for g, spec in plan["games"].items():
         if g not in GAMES:
@@ -381,6 +389,10 @@ def make_manifest(plan_path: str, out_path: str) -> dict:
                 continue
             guard_path(root, base, mode)
             root = Path(root).resolve()
+            if not (root / "unit-f4.json").is_file():                 # a unit never played (or its folder never made): the leave rule applies
+                ent[f"{leg}_root"] = None
+                ent[f"{leg}_missing"] = f"no unit record unit-f4.json in {root}"
+                continue
             unit = json.loads((root / "unit-f4.json").read_text(encoding="utf-8"))["unit"]
             guard_unit(unit, g, base, mode, leg)
             fl = unit_file_list(root, row, unit, bool(plan.get("fairness")), leg, mode)
@@ -397,6 +409,104 @@ def make_manifest(plan_path: str, out_path: str) -> dict:
            "registry": reg_path, "games": games, "files": files}
     Path(out_path).write_text(json.dumps(man, indent=1), encoding="utf-8")
     return man
+
+
+FULL_OUT = r"D:\fps-slr\core-mix-2026-12-06\runner-f4-2026-12-16\full"          # runner full_common.root(): OUT\full\<game>\<mode>
+TIMING_TABLES = ((r"D:\wt\core-reflex\analysis\decision-time-2026-12-16\per-game.csv", "sweep2"),
+                 (r"D:\wt\core-reflex\analysis\decision-time-2026-12-16\per-game-addendum-13.csv", "sweep13"))
+
+
+def whole_gate_ids(sub: dict) -> dict:
+    """9.4 item 16: game -> the combined bugs of the strict reading by the whole gate alone (SUBSET-33 kinds.RP.rp_whole_gate_only)."""
+    out = {}
+    for g, v in (sub.get("games") or {}).items():
+        ids = ((v.get("kinds") or {}).get("RP") or {}).get("rp_whole_gate_only")
+        if ids is None:
+            refuse(f"{g}: the whole gate file holds no kinds.RP.rp_whole_gate_only")
+        out[g] = [x["id"] if isinstance(x, dict) else x for x in ids]
+    if not out:
+        refuse("the whole gate file names no game")
+    return out
+
+
+def _git(tree: Path, *args) -> str:
+    import subprocess
+    return subprocess.run(["git", "-C", str(tree), *args], capture_output=True, text=True, check=True).stdout.strip()
+
+
+def write_plan(tree: str, out_path: str, primary: str = "kept", fairness: bool = True, full_out: str = FULL_OUT,
+               timing=TIMING_TABLES, check_git: bool = True, whole_gate: str | None = None) -> dict:
+    """The final analysis plan (review 2 P1-4), written BEFORE the first reserved seed from the runner tree's lists. Reads only the
+    registry, the list index, the 33 main and 33 strict list files and the timing tables; names the final unit folders as paths and never
+    opens, lists or tests them. Deterministic output (no time stamp, LF), so the committed blob and the file hash agree."""
+    if primary not in READINGS:
+        refuse(f"primary_reading {primary!r}, it must be one of {READINGS}")
+    tree = Path(tree).resolve()
+    reg_p, pins_p, idx_p = tree / "REGISTRY-F4.json", tree / "REGISTRY-F4.pins.json", tree / "lists" / "LISTS-INDEX.json"
+    idx = json.loads(idx_p.read_text(encoding="utf-8"))
+    reg = json.loads(reg_p.read_text(encoding="utf-8"))
+    if idx.get("registry_sha256") != sha256_file(reg_p):
+        refuse(f"the list index names registry {str(idx.get('registry_sha256'))[:16]}, {reg_p} hashes {sha256_file(reg_p)[:16]}")
+    if set(idx["games"]) != set(GAMES):
+        refuse(f"the list index names {len(idx['games'])} games, not the 33 registered: {sorted(set(idx['games']) ^ set(GAMES))[:6]}")
+    git = {}
+    if check_git:
+        dirty = _git(tree, "status", "--porcelain", "--", "lists", "lists-strict", reg_p.name, pins_p.name)
+        if dirty:
+            refuse(f"the runner tree has uncommitted list or registry files: {dirty[:300]}")
+        git = {"runner_commit": _git(tree, "rev-parse", "HEAD"), "lists_and_registry_clean_in_git": True}
+    pins, games, notes = {}, {}, []
+    for g, (_, _, base) in GAMES.items():
+        e, row = idx["games"][g], reg["games"][g]
+        if row["base"] != base:
+            refuse(f"{g}: registry base {row['base']} differs from the registered table {base}")
+        lp, sp = (tree / "lists" / e["file"]).resolve(), (tree / "lists" / e["strict"]["file"]).resolve()
+        for p, h in ((lp, e["sha256"]), (sp, e["strict"]["sha256"])):
+            if sha256_file(p) != h:
+                refuse(f"{p} hashes {sha256_file(p)[:16]}, the list index says {h[:16]}")
+            pins[str(p)] = h
+        armed = list(row["armed"])
+        kept = [b for k in KINDS for b in row["kept"][k]]
+        lst = check_list(g, json.loads(lp.read_text(encoding="utf-8")), armed, kept)
+        st = check_list(g, json.loads(sp.read_text(encoding="utf-8")), armed, kept)
+        if sorted(lst["confirmed"]) != sorted(st["confirmed"]):
+            refuse(f"{g}: the strict list and the main list name different confirmed sets")
+        bad = [K for K in KINDS if set(lst[K]) != set(row["kept"][K])]
+        if bad:                                                        # 6.3: the kept list only, under either primary reading
+            refuse(f"{g}: the kinds {bad} of lists/ differ from the registry row's kept kinds (6.3)")
+        roots = {}
+        for leg, m in (("armed", "armed"), ("clean", "disarmed")):
+            r = str(Path(full_out) / g / m)
+            guard_path(r, base, "final")
+            roots[f"{leg}_root"] = r
+        games[g] = {"list": str(lp), "strict_list": str(sp), **roots}
+    seen = {}
+    for path, sweep in timing:
+        pins[str(Path(path).resolve())] = sha256_file(path)
+        with open(path, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("sweep") == sweep and r.get("agent") == "coach5l_v3" and r.get("game") in GAMES:
+                    seen.setdefault(r["game"], []).append(f"{Path(path).name} {sweep}")
+    two = {g: v for g, v in seen.items() if len(v) > 1}
+    if two:
+        refuse(f"two coach5l_v3 timing rows for {sorted(two)[:5]}")
+    no_time = [g for g in GAMES if g not in seen]
+    if no_time:
+        notes.append(f"no coach5l_v3 timing row for {no_time}: RQ1 would read inconclusive on these games")
+    wg_p = Path(whole_gate or idx["subset"]).resolve()                # SUBSET-33, the file the list index was written from
+    if sha256_file(wg_p) != idx.get("subset_sha256"):
+        refuse(f"{wg_p} hashes {sha256_file(wg_p)[:16]}, the list index names subset {str(idx.get('subset_sha256'))[:16]}")
+    whole_gate_ids(json.loads(wg_p.read_text(encoding="utf-8")))     # the file must parse as SUBSET-33 (9.4 item 16)
+    for p in (reg_p, pins_p, idx_p, wg_p):
+        pins[str(p)] = sha256_file(p)
+    plan = {"mode": "final", "label": "FULL RUNS, reserved groups B+60070..79 (armed) and B+60070..72 (clean leg, mode disarmed)",
+            "written_by": VERSION, "writer_sha256_lf": hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
+            "runner_tree": str(tree), **git, "list_index_sha256": sha256_file(idx_p), "registry": str(reg_p), "registry_sha256": sha256_file(reg_p),
+            "primary_reading": primary, "clean_mode": "disarmed", "fairness": bool(fairness), "whole_gate": str(wg_p),
+            "decision_time": [{"path": str(Path(p).resolve()), "sweep": s} for p, s in timing], "notes": notes,
+            "pins": dict(sorted(pins.items())), "games": games}
+    Path(out_path).write_bytes((json.dumps(plan, indent=1) + "\n").encode("utf-8"))
+    return plan
 
 
 class Inputs:
@@ -607,26 +717,31 @@ def read_leg(inp: Inputs, game: str, row: dict, root: str, leg: str, mode: str, 
         per_arm[arm] = {"episodes_played": (kept_rec or {}).get("episodes_played", {}).get(arm),
                         "episodes_scored": sum(1 for k in eps if k[0] == arm),
                         "episodes_with_evaluator_errors": len(row_errors.get(arm, [])),
-                        "standing_faults": st_faults.get(arm) if leg == "armed" else None, "complete": not complete[arm]}
+                        "standing_faults": st_faults.get(arm) if leg == "armed" else None, "complete": not complete[arm],
+                        "episode_retry_count_runner_record": (((kept_rec or {}).get("per_arm") or {}).get(arm) or {}).get("episode_retry_count")}   # disclosure 19, copied from kept-f4.json
     return {"groups": groups, "arms": list(unit["arms"]), "eps": eps, "arm_info": arm_info, "complete": complete, "unit_why": unit_why, "per_arm": per_arm,
             "row_ok": row_ok, "standing": standing, "second": second, "root": str(rootp)}
 
 
 def standing_faults(st: dict | None, arms: list[str]) -> dict:
-    """Standing faults per arm (2.2 items 3 and the descriptive arm rule). A per arm table `faults_per_arm` (arm -> count, key "" for a
-    fault that names no arm) is used when the record has one (the runner lead's adapted copy, C13). Otherwise the runner's record is read:
+    """Standing faults per arm (2.2 items 3 and the descriptive arm rule). A per arm table is used when the record has one: runner 4.5b
+    writes `faults_per_arm_count` (arm -> count, key "" for faults that name no arm) and `faults_per_arm` (arm -> list, key "_no_arm",
+    whose faults are also copied into every arm's list); the count table is preferred, and a no arm key counts against every arm. Otherwise the runner's record is read:
     a fault keyed "arm|group|episode bug" counts against that arm, any other fault (a summary total) against every arm, and faults beyond
     the listed first 40 against every arm."""
     if st is None:
         return {a: "no standing record" for a in arms}
     if st.get("pass"):
         return {}
-    per = st.get("faults_per_arm")
+    per = st.get("faults_per_arm_count")                               # runner 4.5b: arm -> int, "" for faults that name no arm
+    if not isinstance(per, dict):
+        per = st.get("faults_per_arm")                                 # runner 4.5b: arm -> list of faults, "_no_arm" (also copied into every arm)
     out = {}
     if isinstance(per, dict):
-        for k, n in per.items():
+        for k, v in per.items():
+            n = len(v) if isinstance(v, (list, tuple)) else v
             if n:
-                for a in (arms if k in ("", None, "none", "no arm") else [k]):
+                for a in (arms if k in ("", None, "none", "no arm", "_no_arm") else [k]):
                     if a in arms:
                         out[a] = f"standing faults {n}" + ("" if k in arms else " naming no arm")
         return out
@@ -702,8 +817,10 @@ def k8_accept(m: dict, n: dict) -> dict:
 # ---------------------------------------------------------------------------------------------------------------------------------
 class Game:
     def __init__(self, name, family, lists, kept, armed, groups, eps, arms, second=None, strict=None):
+        """lists: the PRIMARY reading's kinds (T1 to T10 and every descriptive item); strict: the SECOND reading's kinds (repeat two).
+        With primary_reading kept (default) these are lists/ and lists-strict/; with strict they are swapped by analyse()."""
         self.name, self.family = name, family
-        self.strict = strict                 # the strict every block kinds (D281o, second repeat), same schema as lists
+        self.strict = strict                 # the second reading's kinds (variant "strict" reads them), same schema as lists
         self.lists, self.kept, self.armed = lists, set(kept), list(armed)
         self.groups = list(groups)
         self.eps = eps                       # (arm, group, ep) -> {"found": {bug: first step}, "passes": set or None}
@@ -799,10 +916,18 @@ def decide(results: dict, holm_res: dict | None, unadjusted: bool = False) -> No
         r["few_units_flag"] = r["n"] < 8 if r["unit"] == "game" else r["n"] <= 4
 
 
+def test_index(tid: str) -> int:
+    m = re.fullmatch(r"T(\d+)", tid)
+    if not m:
+        refuse(f"test id {tid!r}")
+    return int(m.group(1))
+
+
 def run_family(games, perm, boot, variant="main", drop=None, second=False, unit="game", exact_max=EXACT_MAX, draws=MC_DRAWS,
                use_holm=True, tests=TESTS) -> dict:
     res = {}
-    for i, spec in enumerate(tests, start=1):
+    for spec in tests:
+        i = test_index(spec[0])                                        # 8.2 items 3 and 5: seeds [s, i] for test Ti, also inside a sub family
         r = family_test(games, spec, i, perm, boot, variant, drop, second, unit, exact_max, draws)
         r.update(question=spec[1])
         res[spec[0]] = r
@@ -1049,6 +1174,12 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
     clean_mode = plan.get("clean_mode")
     if clean_mode not in ("disarmed", "clean"):
         refuse(f"the plan names no clean leg mode (C2): {clean_mode!r}")
+    primary = plan.get("primary_reading", "kept")
+    if primary not in READINGS:
+        refuse(f"primary_reading {primary!r}, it must be one of {READINGS}")
+    second_name = "strict" if primary == "kept" else "kept"
+    same_kind, steps17 = {}, {}
+    wg = whole_gate_ids(inp.json(plan["whole_gate"])) if plan.get("whole_gate") else None
     notes, left, skipped = [], {}, {}
     games, machine, clean, fair, per_arm_rec = [], {}, {}, {}, {}
     for gname, ent in man["games"].items():
@@ -1064,9 +1195,12 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
         strict = check_list(gname, inp.json(ent["strict_list"]), armed, kept)
         if sorted(strict["confirmed"]) != sorted(lists["confirmed"]):
             refuse(f"{gname}: the strict list and the main list name different confirmed sets")
-        off = sorted(b for K in KINDS for b in lists[K] if b not in set(kept))
-        if off:
-            notes.append(f"{gname}: main list kinds hold bugs outside the registry kept set: {off[:8]}")
+        diff = {K: {"list_only": sorted(set(lists[K]) - set(row["kept"][K])), "registry_only": sorted(set(row["kept"][K]) - set(lists[K]))}
+                for K in KINDS if set(lists[K]) != set(row["kept"][K])}
+        if diff:                       # 6.3 (registration 43dc2ba): lists/ (the kept list) equals the row's kept kinds, under either primary reading
+            refuse(f"{gname}: the kinds of lists/ differ from the registry row's kept kinds (6.3): {json.dumps(diff)[:400]}")
+        same_kind[gname] = {K: {"kept_bugs": len(lists[K]), "same_kind_by_strict_reading": len(set(lists[K]) & set(strict[K]))} for K in KINDS}
+        prim_l, sec_l = (lists, strict) if primary == "kept" else (strict, lists)
         if not ent.get("armed_root"):
             why = ent.get("armed_missing", "no armed unit named in the plan")
             if mode == "final" and not apply_leave_rule:
@@ -1095,7 +1229,15 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
             notes.append(f"{gname}: arms left out of its descriptive results: {gaps}")
         if row["coach7"]["carry"] is False and "coach7_v3" in arms:
             refuse(f"{gname}: coach7_v3 played although not carried")
-        G = Game(gname, family, lists, kept, armed, A["groups"], A["eps"], arms, A["second"], strict)
+        G = Game(gname, family, prim_l, kept, armed, A["groups"], A["eps"], arms, A["second"], sec_l)
+        if gname == "sandstorm_cla_go":                                # 9.4 item 17: the match can end early
+            for arm in A["arms"]:
+                st = [x["steps"] if x["steps"] is not None else (A["arm_info"][arm]["episodes"].get((g, e)) or {}).get("steps")
+                      for (a_, g, e), x in A["eps"].items() if a_ == arm]
+                st = [int(v) for v in st if v is not None]
+                if st:
+                    steps17[arm] = {"episodes": len(st), "mean_steps": float(np.mean(st)), "below_1000": sum(v < STEPS for v in st),
+                                    "arm_complete": arm in arms}
         games.append(G)
         per_arm_rec[gname] = {"armed": A["per_arm"]}
         machine[gname] = {"armed": {a: {"wall_s": i["wall_s"], "episode_wall_s": i["episode_wall_s"]} for a, i in A["arm_info"].items()}}
@@ -1131,10 +1273,11 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
     rep1 = run_family(games, None, SEED_FAM_BOOT, unit="family", exact_max=10 ** 6, draws=draws, use_holm=False)
     for tid, r in rep1.items():
         r["agrees"] = r["rejected"] == main[tid]["rejected"]
-    rep2 = run_family(games, SEED_KEPT_PERM, SEED_KEPT_BOOT, variant="strict", exact_max=exact_max, draws=draws)
+    rep2 = run_family(games, SEED_KEPT_PERM, SEED_KEPT_BOOT, variant="strict", exact_max=exact_max, draws=draws, tests=TESTS[1:])   # 9.2: T2 to T10, own Holm
     for tid, r in rep2.items():
         r["agrees"] = r["rejected"] == main[tid]["rejected"]
-    disagree = {tid: [n for n, rep in (("engine family", rep1), ("strict every block kinds", rep2)) if not rep[tid]["agrees"]] for tid in main}
+    disagree = {tid: [n for n, rep in (("engine family", rep1), (f"second reading ({second_name} kinds)", rep2)) if tid in rep and not rep[tid]["agrees"]]
+                for tid in main}
     # descriptive
     mt_total = sum(v["wall_s"] or 0 for g in machine.values() for leg in g.values() for v in leg.values())
     desc = descriptive(games, analysed, {"machine_time": {"per_game": machine, "total_wall_s": mt_total,
@@ -1171,6 +1314,18 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
         never[G.name] = {"combined_bugs": len(rp), "never_found_by_a_lone_body": len(by_found),
                          "never_gate_passed_by_a_lone_body": len(by_gate) if gate_read else None}
     desc["16_11_combined_never_reached_on_the_armed_leg"] = never
+    if wg is None:
+        desc["9_4_16_combined_by_whole_gate_alone"] = "not computed: the plan names no whole gate file (SUBSET-33)"
+    else:
+        per16 = {}
+        for G in games:
+            ids = [b for b in wg.get(G.name, []) if b in set(G.armed)]
+            per16[G.name] = {"bugs": len(ids), "not_on_armed_list": len([b for b in wg.get(G.name, []) if b not in set(G.armed)]),
+                             "not_confirmed": len([b for b in ids if b not in set(G.lists["confirmed"])]),
+                             "shares": {arm: float(np.mean(G.run_shares(arm, ids))) for arm in G.arms} if ids else {}}
+        desc["9_4_16_combined_by_whole_gate_alone"] = {"source": plan["whole_gate"], "bugs_on_all_33_games": sum(len(v) for v in wg.values()),
+                                                       "per_game": per16, "note": "description only: mean run share per arm and game over these bugs"}
+    desc["9_4_17_sandstorm_cla_go_steps_per_episode"] = steps17 if steps17 else "sandstorm_cla_go not analysed"
     marg = {}
     for m in (0.05, 0.15):
         for tid in ("T7", "T9"):
@@ -1209,7 +1364,8 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
     kinds_n = {K: sum(1 for G in games if G.kind_list(K)) for K in (*KINDS, ALL)}
     res = {
         "DATA": "DEVELOPMENT DATA, NOT A RESULT OF THE FULL RUNS" if mode == "development" else "FULL RUNS (reserved groups B+60070..79)",
-        "mode": mode, "label": plan.get("label"), "script": VERSION, "script_sha256": sha256_file(__file__),
+        "mode": mode, "label": plan.get("label"), "primary_reading": primary, "second_reading": second_name, "plan_sha256": man.get("plan_sha256"),
+        "script": VERSION, "script_sha256": sha256_file(__file__),
         "script_sha256_lf": hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
         "registration": REGISTRATION, "manifest": str(Path(man_path).resolve()), "manifest_sha256": sha256_file(man_path),
         "inputs_sha256": man["files"], "made": _dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -1217,7 +1373,10 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
         "analysed_games": analysed, "games_left": left, "games_skipped_development": skipped, "games_per_kind": kinds_n,
         "kinds_with_fewer_than_8_games": [K for K, n in kinds_n.items() if n < 8],
         "notes": notes, "main": main, "answers": ans, "repeat_disagreements": {k: v for k, v in disagree.items() if v},
-        "per_arm_records": per_arm_rec, "time_part": tp, "repeat_engine_family": rep1, "repeat_strict_kinds": rep2, "strict_games_per_kind": {K: sum(1 for G in games if G.kind_list(K, "strict")) for K in KINDS}, "descriptive": desc, "reported_separately": sep,
+        "per_arm_records": per_arm_rec, "time_part": tp, "repeat_engine_family": rep1, "repeat_second_reading": rep2,
+        "second_reading_games_per_kind": {K: sum(1 for G in games if G.kind_list(K, "strict")) for K in KINDS},
+        "kept_bugs_meeting_the_same_strict_kind": {"per_game": {g: v for g, v in same_kind.items() if g in analysed},
+                                                   "total": {K: {x: sum(same_kind[g][K][x] for g in analysed) for x in ("kept_bugs", "same_kind_by_strict_reading")} for K in KINDS}}, "descriptive": desc, "reported_separately": sep,
     }
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -1229,6 +1388,7 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
 def tables(res: dict) -> str:
     L = [f"# Full runs analysis tables", "", f"**{res['DATA']}**", "",
          f"Script {res['script']}, sha256 {res['script_sha256']} (line ends normalised to LF: {res['script_sha256_lf']}). Manifest sha256 {res['manifest_sha256']}. Made {res['made']}.", "",
+         f"Primary reading: {res['primary_reading']} kinds (T1 to T10); second reading: {res['second_reading']} kinds (repeat two, T2 to T10). Plan sha256 {res['plan_sha256']}.", "",
          f"Analysed games ({len(res['analysed_games'])}): {', '.join(res['analysed_games'])}.", ""]
     if res["games_left"]:
         L += ["Games that left: " + "; ".join(f"{g}: {w}" for g, w in res["games_left"].items()), ""]
@@ -1254,7 +1414,7 @@ def tables(res: dict) -> str:
         L.append(f"- repeats that disagree: {json.dumps(res['repeat_disagreements'])}")
     tp = res["time_part"]
     L += ["", f"Time part: {tp['status']} (bar {tp['bar_ms']} ms); missing {tp['missing']}; failing {tp['failing']}.", ""]
-    for name, key in (("Repeat one, engine family as unit (unadjusted 0.05)", "repeat_engine_family"), ("Repeat two, strict every block kinds (own Holm family, D281o)", "repeat_strict_kinds")):
+    for name, key in (("Repeat one, engine family as unit (unadjusted 0.05)", "repeat_engine_family"), (f"Repeat two, T2 to T10 on the {res['second_reading']} kinds (own Holm family of nine)", "repeat_second_reading")):
         L += [f"## {name}", "", "| test | n units | D | 95% CI | p | rejected | agrees | flag |", "|---|---|---|---|---|---|---|---|"]
         for tid, r in res[key].items():
             L.append(f"| {tid} | {r['n']} | {fmt(r['D'])} | [{fmt(r['ci95']['lo'])}, {fmt(r['ci95']['hi'])}] | {fmt(r['p'], 6)} | {r['rejected']} | {r['agrees']} | "
@@ -1269,8 +1429,22 @@ def tables(res: dict) -> str:
     for tid, games in res["descriptive"]["9_10_per_game_and_family"]["per_game"].items():
         for g, v in games.items():
             L.append(f"| {tid} | {g} | {fmt(v.get('mean'))} | {fmt(v.get('sd'))} | {fmt(v.get('p_more'), 4)} | {fmt(v.get('p_fewer'), 4)} | {v['label']} | {fmt(v.get('A12'))} |")
+    sk = res["kept_bugs_meeting_the_same_strict_kind"]["total"]
+    L += ["", "## Kept bugs meeting the same kind by the strict reading (9.2)", ""] + [f"- {K}: {v['same_kind_by_strict_reading']} of {v['kept_bugs']}" for K, v in sk.items()]
     km = res["descriptive"]["13_kind_rule_on_full_runs"]["still_meet"]
     L += ["", "## Kind rule on the armed leg (report only)", ""] + [f"- {K}: {v['still_meet']} of {v['bugs']} still meet their bounds" for K, v in km.items()]
+    w16 = res["descriptive"]["9_4_16_combined_by_whole_gate_alone"]
+    L += ["", "## Combined bugs by the whole gate alone (9.4 item 16, description)", ""]
+    if isinstance(w16, str):
+        L.append(w16)
+    else:
+        L += ["| game | bugs | arm | mean share |", "|---|---|---|---|"]
+        for g, v in w16["per_game"].items():
+            for arm, x in v["shares"].items():
+                L.append(f"| {g} | {v['bugs']} | {arm} | {fmt(x)} |")
+    s17 = res["descriptive"]["9_4_17_sandstorm_cla_go_steps_per_episode"]
+    L += ["", "## sandstorm_cla_go, mean steps per episode per arm (9.4 item 17)", ""]
+    L += [s17] if isinstance(s17, str) else [f"- {arm}: {fmt(v['mean_steps'], 1)} over {v['episodes']} episodes, {v['below_1000']} below 1000" for arm, v in s17.items()]
     cl = res["descriptive"]["7_clean_leg"]["bugs_taken_out"]
     L += ["", f"Clean leg, bugs with a watcher discovery: {json.dumps(cl) if cl else 'none'}", "",
           f"Machine time, total wall seconds over arms: {fmt(res['descriptive']['5_machine_time']['total_wall_s'], 0)}", ""]
@@ -1290,7 +1464,18 @@ def main(argv=None) -> int:
     a.add_argument("--manifest", required=True)
     a.add_argument("--out", required=True)
     a.add_argument("--apply-leave-rule", action="store_true", help="final mode: apply 2.2 item 5 to an incomplete game instead of refusing")
+    w = sp.add_parser("write-plan")
+    w.add_argument("--runner-tree", required=True)
+    w.add_argument("--out", required=True)
+    w.add_argument("--primary-reading", default="kept", choices=READINGS)
+    w.add_argument("--no-fairness", action="store_true")
     x = ap.parse_args(argv)
+    if x.cmd == "write-plan":
+        plan = write_plan(x.runner_tree, x.out, x.primary_reading, not x.no_fairness)
+        print(f"plan {x.out}: {len(plan['games'])} games, primary reading {plan['primary_reading']}, {len(plan['pins'])} pins, sha256 {sha256_file(x.out)}")
+        for n in plan["notes"]:
+            print("note:", n)
+        return 0
     if x.cmd == "make-manifest":
         man = make_manifest(x.plan, x.out)
         print(f"manifest {x.out}: {len(man['files'])} files, mode {man['plan']['mode']}")
