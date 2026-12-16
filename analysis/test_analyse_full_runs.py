@@ -133,6 +133,34 @@ class Stats(unittest.TestCase):
         self.assertEqual(h["T1"]["rank"], 10)
         self.assertTrue(h["T1"]["rejected"])   # last rank, threshold 0.05
 
+    def test_skew_and_bca(self):
+        self.assertAlmostEqual(A.skewness([0.0, 0.0, 3.0]), 2 / 2 ** 1.5)
+        self.assertEqual(A.skewness([1.0, 1.0, 1.0]), 0.0)
+        self.assertIsNone(A.skewness([1.0, 2.0]))
+        d = [0.1, 0.25, -0.05, 0.3, 0.0, 0.12, 0.2, -0.1]
+        b = A.bca_ci(d, [20261218, 2])
+        self.assertLess(b["lo"], np.mean(d))
+        self.assertGreater(b["hi"], np.mean(d))
+        # symmetric data: z0 near 0, acceleration exactly 0, BCa close to the percentile interval
+        sym = [-0.2, -0.1, 0.0, 0.1, 0.2]
+        bs, ps = A.bca_ci(sym, [1, 1]), A.bootstrap_ci(sym, [1, 1])
+        self.assertAlmostEqual(bs["acceleration"], 0.0, places=12)
+        self.assertLess(abs(bs["lo"] - ps["lo"]), 0.02)
+        self.assertIsNone(A.bca_ci([0.0, 0.0, 0.0], [1, 1])["lo"])
+
+    def test_standing_faults_per_arm(self):
+        arms = ["coach5l_v3", "handover8_v3"]
+        self.assertEqual(A.standing_faults({"pass": True}, arms), {})
+        self.assertEqual(set(A.standing_faults(None, arms)), set(arms))
+        r = A.standing_faults({"pass": False, "faults": 1, "first": [["handover8_v3|1|0 B1", {"act without pass": 5}]]}, arms)
+        self.assertEqual(set(r), {"handover8_v3"})
+        r = A.standing_faults({"pass": False, "faults": 1, "first": [["eval-rows.json/viol_total", 3]]}, arms)
+        self.assertEqual(set(r), set(arms))
+        r = A.standing_faults({"pass": False, "faults": 2, "first": [["handover8_v3|1|0 B1", {}]]}, arms)
+        self.assertEqual(set(r), set(arms))                              # a fault beyond the listed ones names no arm
+        r = A.standing_faults({"pass": False, "faults_per_arm": {"handover8_v3": 2, "": 0}}, arms)
+        self.assertEqual(set(r), {"handover8_v3"})
+
     def test_a12_and_label(self):
         self.assertEqual(A.a12([1, 2], [0, 0]), 1.0)
         self.assertEqual(A.a12([1, 1], [1, 1]), 0.5)
@@ -196,6 +224,11 @@ class Measures(unittest.TestCase):
         self.assertEqual(c["p"], 1 / 8)
         u = A.comparison(gs, "split_v3", "coach5l_v3", "P", False, [1, 7], [2, 7])
         self.assertEqual(u["p"], 1.0)
+        self.assertEqual(c["not_worse_report"]["units_below_minus_margin"], 0)
+        self.assertAlmostEqual(c["not_worse_report"]["worst_d"], -0.05)
+        m = A.comparison(gs, "split_v3", "coach5l_v3", "P", 0.05, [1, 7], [2, 7])
+        self.assertEqual(m["p"], 1.0)                                    # d + 0.05 = 0 in every game: every pattern ties
+        self.assertEqual(m["margin"], 0.05)
 
     def test_family_unit_and_kept_variant(self):
         g1 = mk_game("g1", "Q", {"RP": ["a", "k"]}, {"split_v3": {1: {"a": 1}, 2: {"a": 1}}}, kept=["k"])
@@ -487,6 +520,23 @@ class EndToEnd(unittest.TestCase):
         self.assertNotIn("handover8_v3", res["descriptive"]["2_union_over_runs"]["inexor"])
         rows[next(k for k in rows if k.startswith("reflex_v3|"))]["errors"] = ["boom"]
         p.write_text(json.dumps(rows))
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        with self.assertRaises(A.Refused):
+            A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+
+    def test_standing_fault_by_arm(self):
+        self.build(games=("openfire", "inexor"))
+        s = self.tmp / "full" / "inexor" / "armed" / "standing-f4.json"
+        base = A.GAMES["inexor"][2]
+        s.write_text(json.dumps({"pass": False, "faults": 1, "first": [[f"handover8_v3|{base + 60071}|2 inexor-P0", {"act without pass": 7}]], "listed": []}))
+        man = self.tmp / "man.json"
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        res = A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+        self.assertIn("inexor", res["analysed_games"])
+        self.assertFalse(res["per_arm_records"]["inexor"]["armed"]["handover8_v3"]["complete"])
+        self.assertTrue(res["per_arm_records"]["inexor"]["armed"]["split_v3"]["complete"])
+        self.assertIn("16_2_margins_0.05_and_0.15", res["descriptive"])
+        s.write_text(json.dumps({"pass": False, "faults": 1, "first": [["eval-rows-refill.json/viol", 1]], "listed": []}))
         A.make_manifest(str(self.tmp / "plan.json"), str(man))
         with self.assertRaises(A.Refused):
             A.analyse(str(man), str(self.tmp / "out"), draws=2000)

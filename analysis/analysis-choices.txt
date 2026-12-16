@@ -1,12 +1,12 @@
 # Analysis script of the full runs
 
-Implements sections 7 to 11 of `D:\wt\core-reflex\REGISTRATION-FULL-RUNS-2026-12-17.md` (written against its commit e6f8742).
+Implements sections 7 to 11 of `D:\wt\core-reflex\REGISTRATION-FULL-RUNS-2026-12-17.md` (written against its revision of commit e54d7c2, after the independent review).
 Written and tested on synthetic data and on spent development units only, before any reserved group was opened.
 
 | file | what |
 |---|---|
 | `analyse_full_runs.py` | the analysis (`make-manifest`, `analyse`) |
-| `test_analyse_full_runs.py` | 34 unit tests on synthetic data with known answers (`python test_analyse_full_runs.py`) |
+| `test_analyse_full_runs.py` | 37 unit tests on synthetic data with known answers (`python test_analyse_full_runs.py`) |
 | `make_dev_plan.py` | writes the development dry run plan and stand in lists under `dev-dryrun/` (not committed) |
 
 Interpreter: `C:\Users\wasif\Documents\GitHub\thesis-env-eval\bridges\piqueserver\.venv\Scripts\python.exe` (numpy 1.26.4).
@@ -63,6 +63,7 @@ the registry's `kept` keys follow the older class rule and are used only as the 
     accepted control (item 12) reuse the main seeds.
 12. Item 15: the second reading adds, per episode, every armed bug of a published listed case the server acted on (`standing-f4.json`
     `listed`, `server_acted` true), not only kept causes.
+13. Machine time: `runner_f4.json` `ended` minus `at` per arm, and the sum of `episodes.jsonl` `wall_s`; replay folders are not read.
 14. Failures are judged per arm. A row with evaluator errors, a missing row, a runner rc other than 0 or an episode not of 1,000 steps marks
     that arm incomplete. An incomplete confirmatory arm (2.2 item 5) makes the game leave (final mode: refusal unless
     `--apply-leave-rule`); any other incomplete arm is left out of that game's descriptive results and reported. The runner's evaluator
@@ -71,4 +72,12 @@ the registry's `kept` keys follow the older class rule and are used only as the 
     as a missing unit.
 15. The script stamps its own sha256 and the sha256 with line ends normalised to LF; `.gitattributes` in this folder keeps the files LF on
     checkout, so the two agree with the committed blob.
-13. Machine time: `runner_f4.json` `ended` minus `at` per arm, and the sum of `episodes.jsonl` `wall_s`; replay folders are not read.
+16. Registration 8.2 item 9 (T7, T9): units below minus the margin, the worst unit and its d, and the skewness g1 = m3 / m2^1.5 with
+    biased moments. Disclosure 10: a BCa interval from the same resamples, z0 from the share of resample means below the observed mean,
+    acceleration from the jackknife of the mean, None where z0 is not finite. Disclosure 12: D weighted by the number of bugs of the kind.
+    Disclosure 2: T7 and T9 at margins 0.05 and 0.15 with the main seeds, unadjusted, and the RQ4 rule at those margins.
+    Disclosure 11: per game, the combined bugs never found (and, where the rows carry gate passes, never gate passed) by any lone body on
+    the armed leg of the full runs; the development count of 45 comes from `classes.json`, which the script does not read.
+17. Standing faults per arm (2.2 item 3): a `faults_per_arm` table in `standing-f4.json` is used if the adapted runner copy writes one
+    (C13); otherwise a fault keyed `arm|group|episode bug` counts against its arm and any other fault, or a fault beyond the listed first
+    40, against every arm. The format of the adapted copy must be checked against this before the first reserved seed.

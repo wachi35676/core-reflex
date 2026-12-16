@@ -32,8 +32,8 @@ from pathlib import Path
 
 import numpy as np
 
-VERSION = "analyse_full_runs 1.1 2026-12-16"
-REGISTRATION = r"D:\wt\core-reflex\REGISTRATION-FULL-RUNS-2026-12-17.md"
+VERSION = "analyse_full_runs 1.2 2026-12-16"
+REGISTRATION = r"D:\wt\core-reflex\REGISTRATION-FULL-RUNS-2026-12-17.md (revision of commit e54d7c2)"
 
 # ---------------------------------------------------------------------------------------------------------------------------------
 # Registered constants
@@ -170,6 +170,45 @@ def bootstrap_ci(d, seed, n_boot: int = N_BOOT) -> dict:
     means = d[idx].mean(axis=1)
     lo, hi = np.percentile(means, [2.5, 97.5])
     return {"lo": float(lo), "hi": float(hi), "n_boot": n_boot, "seed": list(seed) if isinstance(seed, (list, tuple)) else seed}
+
+
+def bca_ci(d, seed, n_boot: int = N_BOOT) -> dict:
+    """BCa 95 percent interval beside the percentile interval (registration 16 item 10). The same resamples as bootstrap_ci (same seed and
+    draw call); bias correction z0 from the share of resample means below the observed mean; acceleration from the jackknife of the mean.
+    Undefined (None) when z0 is not finite, for example when every resample mean equals the observed mean."""
+    from statistics import NormalDist
+    d = np.asarray(d, dtype=float)
+    n = d.size
+    if n < 2:
+        return {"lo": None, "hi": None, "why": "fewer than 2 units"}
+    rng = np.random.default_rng(seed)
+    means = np.sort(d[rng.integers(0, n, size=(n_boot, n))].mean(axis=1))
+    theta = float(d.mean())
+    share = float(np.mean(means < theta))
+    if share <= 0.0 or share >= 1.0:
+        return {"lo": None, "hi": None, "why": f"bias correction undefined (share below the mean {share})"}
+    N = NormalDist()
+    z0 = N.inv_cdf(share)
+    jack = (d.sum() - d) / (n - 1)
+    u = jack.mean() - jack
+    den = 6.0 * float((u ** 2).sum()) ** 1.5
+    acc = float((u ** 3).sum()) / den if den > 0 else 0.0
+    out = []
+    for q in (0.025, 0.975):
+        z = N.inv_cdf(q)
+        a2 = N.cdf(z0 + (z0 + z) / (1 - acc * (z0 + z)))
+        out.append(float(np.percentile(means, 100 * a2)))
+    return {"lo": out[0], "hi": out[1], "z0": z0, "acceleration": acc}
+
+
+def skewness(d) -> float | None:
+    """Sample skewness g1 = m3 / m2**1.5 (biased moments), for registration 8.2 item 9."""
+    d = np.asarray(d, dtype=float)
+    if d.size < 3:
+        return None
+    m = d.mean()
+    m2 = float(((d - m) ** 2).mean())
+    return float(((d - m) ** 3).mean()) / m2 ** 1.5 if m2 > 0 else 0.0
 
 
 def holm(pvals: dict, alpha: float = ALPHA) -> dict:
@@ -534,8 +573,9 @@ def read_leg(inp: Inputs, game: str, row: dict, root: str, leg: str, mode: str, 
         unit_why.append("no kept-f4.json (evaluator not completed)")
     elif not kept_rec.get("complete") or kept_rec.get("episodes_with_evaluator_errors"):
         notes.append(f"{game} {leg}: the evaluator record is not complete or lists errors (unit wide, evaluator rc not 0); judged per arm")
-    if leg == "armed" and (standing is None or not standing.get("pass")):
-        unit_why.append("standing check not passed")
+    st_faults = standing_faults(standing, unit["arms"]) if leg == "armed" else {}
+    for arm, why in st_faults.items():
+        complete[arm].append(why)
     second = {}
     if leg == "armed" and standing:
         for x in standing.get("listed") or []:
@@ -546,8 +586,50 @@ def read_leg(inp: Inputs, game: str, row: dict, root: str, leg: str, mode: str, 
         notes.append(f"{game} {leg}: discoveries of {len(outside)} ids outside the armed list were ignored: {sorted(outside)[:8]}")
     if cut:
         notes.append(f"{game} {leg}: {cut} rows of cut folders skipped")
-    return {"groups": groups, "arms": list(unit["arms"]), "eps": eps, "arm_info": arm_info, "complete": complete, "unit_why": unit_why,
+    per_arm = {}
+    for arm in unit["arms"]:
+        per_arm[arm] = {"episodes_played": (kept_rec or {}).get("episodes_played", {}).get(arm),
+                        "episodes_scored": sum(1 for k in eps if k[0] == arm),
+                        "episodes_with_evaluator_errors": len(row_errors.get(arm, [])),
+                        "standing_faults": st_faults.get(arm) if leg == "armed" else None, "complete": not complete[arm]}
+    return {"groups": groups, "arms": list(unit["arms"]), "eps": eps, "arm_info": arm_info, "complete": complete, "unit_why": unit_why, "per_arm": per_arm,
             "row_ok": row_ok, "standing": standing, "second": second, "root": str(rootp)}
+
+
+def standing_faults(st: dict | None, arms: list[str]) -> dict:
+    """Standing faults per arm (2.2 items 3 and the descriptive arm rule). A per arm table `faults_per_arm` (arm -> count, key "" for a
+    fault that names no arm) is used when the record has one (the runner lead's adapted copy, C13). Otherwise the runner's record is read:
+    a fault keyed "arm|group|episode bug" counts against that arm, any other fault (a summary total) against every arm, and faults beyond
+    the listed first 40 against every arm."""
+    if st is None:
+        return {a: "no standing record" for a in arms}
+    if st.get("pass"):
+        return {}
+    per = st.get("faults_per_arm")
+    out = {}
+    if isinstance(per, dict):
+        for k, n in per.items():
+            if n:
+                for a in (arms if k in ("", None, "none", "no arm") else [k]):
+                    if a in arms:
+                        out[a] = f"standing faults {n}" + ("" if k in arms else " naming no arm")
+        return out
+    first = st.get("first") or []
+    keyed = {}
+    every = len(first) < int(st.get("faults") or 0)
+    for f in first:
+        head = str(f[0] if isinstance(f, (list, tuple)) and f else f)
+        arm = head.split("|")[0] if "|" in head else None
+        if arm in arms:
+            keyed[arm] = keyed.get(arm, 0) + 1
+        else:
+            every = True
+    for a in arms:
+        if every:
+            out[a] = "standing fault naming no arm (or beyond the listed first faults)"
+        elif a in keyed:
+            out[a] = f"standing faults {keyed[a]}"
+    return out
 
 
 def read_fairness(inp: Inputs, root: str, arm: str, groups: list[int]) -> dict | None:
@@ -656,10 +738,18 @@ def comparison(games, a, b, K, shift, perm_seed, boot_seed, variant="main", drop
     else:
         units = {gname: v["d"] for gname, v in per_game.items()}
     d = np.array(list(units.values()), dtype=float)
-    test = signflip_p(d + (MARGIN if shift else 0.0), exact_max=exact_max, draws=draws, seed=perm_seed)
+    margin = (MARGIN if shift is True else float(shift)) if shift else 0.0
+    test = signflip_p(d + margin, exact_max=exact_max, draws=draws, seed=perm_seed)
     ci = bootstrap_ci(d, boot_seed)
-    return {"a": a, "b": b, "kind": K, "shifted": shift, "unit": unit, "n": int(d.size), "D": float(d.mean()) if d.size else None,
-            "p": test["p"], "test": test, "ci95": ci, "units": units, "per_game": per_game}
+    nb = sum(v["n_bugs"] for v in per_game.values())
+    out = {"a": a, "b": b, "kind": K, "shifted": bool(shift), "margin": margin, "unit": unit, "n": int(d.size), "D": float(d.mean()) if d.size else None,
+           "p": test["p"], "test": test, "ci95": ci, "ci95_bca": bca_ci(d, boot_seed),
+           "D_weighted_by_bugs": float(sum(v["n_bugs"] * v["d"] for v in per_game.values()) / nb) if nb else None,
+           "units": units, "per_game": per_game}
+    if shift and d.size:
+        worst = min(units, key=units.get)
+        out["not_worse_report"] = {"units_below_minus_margin": int(np.sum(d < -margin)), "worst": worst, "worst_d": units[worst], "skew": skewness(d)}
+    return out
 
 
 def family_test(games, spec, i, perm, boot, variant="main", drop=None, second=False, unit="game", exact_max=EXACT_MAX, draws=MC_DRAWS):
@@ -678,8 +768,9 @@ def decide(results: dict, holm_res: dict | None, unadjusted: bool = False) -> No
         if holm_res:
             r["holm"] = holm_res[tid]
         if r["shifted"]:
-            r["shown"] = bool(rej and lo is not None and lo > -MARGIN)
-            r["contradicted"] = bool(hi is not None and hi < -MARGIN)
+            m = r.get("margin", MARGIN)
+            r["shown"] = bool(rej and lo is not None and lo > -m)
+            r["contradicted"] = bool(hi is not None and hi < -m)
         else:
             r["shown"] = bool(rej)
             r["contradicted"] = bool(hi is not None and hi <= 0)
@@ -937,7 +1028,7 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
     if clean_mode not in ("disarmed", "clean"):
         refuse(f"the plan names no clean leg mode (C2): {clean_mode!r}")
     notes, left, skipped = [], {}, {}
-    games, machine, clean, fair = [], {}, {}, {}
+    games, machine, clean, fair, per_arm_rec = [], {}, {}, {}, {}
     for gname, ent in man["games"].items():
         if gname not in GAMES:
             refuse(f"{gname} is not a registered game")
@@ -978,6 +1069,7 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
             refuse(f"{gname}: coach7_v3 played although not carried")
         G = Game(gname, family, lists, kept, armed, A["groups"], A["eps"], arms, A["second"])
         games.append(G)
+        per_arm_rec[gname] = {"armed": A["per_arm"]}
         machine[gname] = {"armed": {a: {"wall_s": i["wall_s"], "episode_wall_s": i["episode_wall_s"]} for a, i in A["arm_info"].items()}}
         if plan.get("fairness"):
             fair[gname] = {}
@@ -994,6 +1086,7 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
                 for b in x["found"]:
                     cnt.setdefault(arm, {}).setdefault(b, 0)
                     cnt[arm][b] += 1
+            per_arm_rec[gname]["clean"] = C["per_arm"]
             clean[gname] = {"episodes": len(C["eps"]), "nonzero": cnt, "incomplete": {a: w for a, w in C["complete"].items() if w},
                             "unit_problems": C["unit_why"]}
             machine[gname]["clean"] = {a: {"wall_s": i["wall_s"], "episode_wall_s": i["episode_wall_s"]} for a, i in C["arm_info"].items()}
@@ -1038,6 +1131,31 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
     else:
         desc["12_noise_control_fairness"] = "not computed: the plan did not name core and stream files (fairness false)"
     desc["13_kind_rule_on_full_runs"] = kind_rule_on_full(games)
+    never = {}
+    for G in games:
+        lone = [a for a in ("coach5l_v3", "coach7_v3", "reflex_v3", "random") if a in G.arms]
+        rp = G.lists["RP"]
+        if not rp:
+            continue
+        by_found = [b for b in rp if not any(b in x["found"] for (a, g, e), x in G.eps.items() if a in lone)]
+        by_gate = [b for b in rp if not any(x["passes"] is not None and b in x["passes"] for (a, g, e), x in G.eps.items() if a in lone)]
+        gate_read = any(x["passes"] is not None for (a, g, e), x in G.eps.items() if a in lone)
+        never[G.name] = {"combined_bugs": len(rp), "never_found_by_a_lone_body": len(by_found),
+                         "never_gate_passed_by_a_lone_body": len(by_gate) if gate_read else None}
+    desc["16_11_combined_never_reached_on_the_armed_leg"] = never
+    marg = {}
+    for m in (0.05, 0.15):
+        for tid in ("T7", "T9"):
+            i = [t[0] for t in TESTS].index(tid) + 1
+            spec = TESTS[i - 1]
+            r = comparison(games, spec[2], spec[3], spec[4], m, [SEED_PERM, i], [SEED_BOOT, i], exact_max=exact_max, draws=draws)
+            lo, hi = r["ci95"]["lo"], r["ci95"]["hi"]
+            marg[f"{tid} margin {m}"] = {"n": r["n"], "D": r["D"], "p_unadjusted": r["p"], "ci95": r["ci95"],
+                                         "not_worse_at_0.05_unadjusted_and_interval": bool(r["n"] and r["p"] <= ALPHA and lo is not None and lo > -m),
+                                         "contradicted": bool(hi is not None and hi < -m), "report": r.get("not_worse_report")}
+        hi = main["T10"]["ci95"]["hi"]
+        marg[f"RQ4 rule margin {m}"] = "yes" if main["T10"]["shown"] else "no" if hi is not None and hi < m else "inconclusive"
+    desc["16_2_margins_0.05_and_0.15"] = marg
     every = {}
     for i, t in enumerate(TESTS, start=1):
         spec = (t[0], t[1], t[2], t[3], ALL, t[5])
@@ -1071,7 +1189,7 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
         "analysed_games": analysed, "games_left": left, "games_skipped_development": skipped, "games_per_kind": kinds_n,
         "kinds_with_fewer_than_8_games": [K for K, n in kinds_n.items() if n < 8],
         "notes": notes, "main": main, "answers": ans, "repeat_disagreements": {k: v for k, v in disagree.items() if v},
-        "time_part": tp, "repeat_engine_family": rep1, "repeat_kept_bugs": rep2, "descriptive": desc, "reported_separately": sep,
+        "per_arm_records": per_arm_rec, "time_part": tp, "repeat_engine_family": rep1, "repeat_kept_bugs": rep2, "descriptive": desc, "reported_separately": sep,
     }
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -1096,6 +1214,11 @@ def tables(res: dict) -> str:
         L.append(f"| {tid} | {r['question']} | {r['a']} | {r['b']} | {r['kind']}{' (shift 0.10)' if r['shifted'] else ''} | {r['n']} | {fmt(r['D'])} | "
                  f"[{fmt(r['ci95']['lo'])}, {fmt(r['ci95']['hi'])}] | {fmt(r['p'], 6)} | {fmt(r['holm']['p_adjusted'], 6)} | {r['rejected']} | "
                  f"{r['shown']} | {r['contradicted']} | {'yes' if r['few_units_flag'] else ''} |")
+    L += ["", "| test | BCa 95% CI | D weighted by bugs | not worse report (games below minus 0.10, worst, skew) |", "|---|---|---|---|"]
+    for tid, r in res["main"].items():
+        nw = r.get("not_worse_report")
+        L.append(f"| {tid} | [{fmt(r['ci95_bca']['lo'])}, {fmt(r['ci95_bca']['hi'])}] | {fmt(r['D_weighted_by_bugs'])} | "
+                 + (f"{nw['units_below_minus_margin']}, {nw['worst']} {fmt(nw['worst_d'])}, {fmt(nw['skew'])}" if nw else "") + " |")
     L += ["", "## Answers (section 11)", ""]
     for q, a in res["answers"].items():
         L.append(f"- {q}: **{a['answer']}** {json.dumps({k: v for k, v in a.items() if k != 'answer'})}")
