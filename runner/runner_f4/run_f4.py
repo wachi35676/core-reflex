@@ -12,7 +12,7 @@ The registry REGISTRY-F4.json is the only place that knows a game. See common_f4
 starts nothing.
 
 Before each arm wsl.exe and powershell.exe must answer. An arm ended by their silence is played again whole, at most 3 times (infra_f4.py).
-Exit codes: 0 done, 1 refused, 5 disk, 6 memory, 7 standing check, 8 more than 3 infrastructure retries of one arm, else the batch's own."""
+Exit codes: 0 done, 1 refused, 5 disk, 6 memory, 7 standing check, 8 the limit of infrastructure retries, else the batch's own."""
 from __future__ import annotations
 
 import argparse
@@ -144,7 +144,7 @@ def main() -> int:
                 r = I.set_aside(root, s.arm, s.cause)
                 print(f"INFRASTRUCTURE: {s.arm} ended by {s.cause['kind']}, failure {r['failure']}, kept in {r['evidence']} {r['at']}", flush=True)
                 if not r["replayed"]:
-                    (root / "FAILED").write_text(f"{s.arm}: more than {I.MAX_RETRIES} infrastructure retries {r['at']}\n")
+                    (root / "FAILED").write_text(f"{s.arm}: {r['stop']} {r['at']}\n")
                     C.stop_file(a.game).parent.mkdir(parents=True, exist_ok=True)
                     C.stop_file(a.game).write_text(json.dumps({"infra": I.records(root), "root": str(root)}, indent=1), encoding="utf-8")
                     rc = 8

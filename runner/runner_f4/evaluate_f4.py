@@ -76,9 +76,9 @@ def main(argv=None) -> int:
     have = {x: sum(k.split("|")[0] == x for k in out) for x in n}
     rec = {"game": a.game, "row_sha256": pins["rows"][a.game], "build": row["build"]["tag"], "episodes_played": n, "episodes_scored": have,
            "complete": n == have and bool(n), "episodes_with_evaluator_errors": err,
-           "infra_retries": I.records(root), "kept": out}
+           "infra_retries": I.records(root), "infra_retry_counts": I.counts(root), "kept": out}
     (root / "kept-f4.json").write_text(json.dumps(rec, indent=1), encoding="utf-8")
-    print(f"scored {a.game}: complete {rec['complete']}, episodes with evaluator errors {len(err)}")
+    print(f"scored {a.game}: complete {rec['complete']}, episodes with evaluator errors {len(err)}, infrastructure retries {sum(sum(x.values()) for x in I.counts(root).values())} {I.counts(root) or ''}")
     return 0 if rec["complete"] and not err else 4
 
 

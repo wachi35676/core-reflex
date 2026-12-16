@@ -104,7 +104,7 @@ def main() -> int:
         if seen["armed"] is None:
             C.refuse("the driver never ran its armed list check")
     except BaseException as e:                                         # what ended this arm; run_f4.py reads it, see infra_f4.py
-        rec["ended_by"] = {"type": type(e).__name__, "text": str(e)[:600], "infra": I.cause_of(e, root), "attempt": ATTEMPT}
+        rec["ended_by"] = {"type": type(e).__name__, "text": str(e)[:600], "infra": I.cause_of(e, root, arm), "attempt": ATTEMPT}
         raise
     finally:
         rec.update(rc=rc, ended=time.strftime("%F %T"), armed_list_checked=seen["armed"])

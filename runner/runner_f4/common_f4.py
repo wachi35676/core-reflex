@@ -21,7 +21,7 @@ VENDOR = HERE / "vendor"
 OUT = Path(r"D:\fps-slr\core-mix-2026-12-06\runner-f4-2026-12-16")
 PY = r"C:\Users\wasif\Documents\GitHub\thesis-env-eval\bridges\piqueserver\.venv\Scripts\python.exe"
 NOWIN = 0x08000000 if os.name == "nt" else 0
-VERSION = "runner-f4.2 2026-12-16 UNFROZEN"
+VERSION = "runner-f4.3 2026-12-16 UNFROZEN"
 CODE = ("run_f4.py", "inner_f4.py", "common_f4.py", "evaluate_f4.py", "spare_eval_f4.py", "standing_f4.py", "infra_f4.py", "arming_nz_f4.py")
 
 # arm -> role. The arm list of the full runs; `coach` and every other registered name are refused.
@@ -212,7 +212,8 @@ def stop_file(game: str) -> Path:
 def check_stop(game: str) -> None:
     p = stop_file(game)
     if p.exists():
-        why = "more than 3 infrastructure retries of one arm" if '"infra"' in p.read_text(encoding="utf-8") else "the standing check (an act off gate or a silent pass in a scored leg)"
+        rs = json.loads(p.read_text(encoding="utf-8")).get("infra")
+        why = f"the infrastructure rule ({rs[-1]['stop']})" if rs else "the standing check (an act off gate or a silent pass in a scored leg)"
         refuse(f"{game} is stopped by {why}, see {p}; nothing of it is played or scored")
 
 
