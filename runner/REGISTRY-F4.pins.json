@@ -52,7 +52,7 @@
   "zombie_survival_fps": "29d1b30fdd8cd4dce571bd6359d593c6955ecb81ad75f26845da207184539ec9"
  },
  "arm_files": "33497584bf8d135bd31a6ed258bf97793bb31d80f4b9403d84328d64c9a54659",
- "dev_seeds_sha256": "7a5038b9009a63e523cb8071e659248fb91485435ee265f3e854f8aad67d3ca5",
- "at": "2026-12-16 11:17:59",
- "reason": "nazi_zombies_portable: arming proof copy that knows the runner's 13 arm files (the frozen one lists the first 8)"
+ "dev_seeds_sha256": "37a038f4839470de6cc9939cbd7dacf2b60162ab5d4b07fb4b6608f789c49d8b",
+ "at": "2026-12-16 16:19:03",
+ "reason": "development groups of the 17 approved games for the live check, no game row changed"
 }
