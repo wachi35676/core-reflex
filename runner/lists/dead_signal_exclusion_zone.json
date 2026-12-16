@@ -53,18 +53,32 @@
   "DS8-PB-R03"
  ],
  "P": [
+  "DS8-P01",
   "DS8-P02",
+  "DS8-P03",
   "DS8-P04",
   "DS8-P05",
   "DS8-P07",
   "DS8-P08",
-  "DS8-P10"
+  "DS8-P10",
+  "DS8-R02",
+  "DS8-R03",
+  "DS8-R14"
  ],
  "R": [
+  "DS8-R12",
   "DS8-RF-R01",
   "DS8-RF-R02",
   "DS8-RF-R03",
-  "DS8-RF-R06"
+  "DS8-RF-R04",
+  "DS8-RF-R05",
+  "DS8-RF-R06",
+  "DS8-RF-R07",
+  "DS8-RF-R08",
+  "DS8-RF-R09",
+  "DS8-RF-R10",
+  "DS8-PB-R01",
+  "DS8-PB-R03"
  ],
  "RP": [
   "DS8-RF-RP01",
@@ -77,15 +91,6 @@
   "DS8-RF-RP08",
   "DS8-RF-RP09",
   "DS8-RF-RP10",
-  "DS8-RF-RP11",
-  "DS8-RF-RP12",
-  "DS8-RF-RP13",
-  "DS8-RF-RP14",
-  "DS8-RF-RP15",
-  "DS8-RF-RP16",
-  "DS8-RF-RP17",
-  "DS8-RF-RP18",
-  "DS8-RF-RP19",
-  "DS8-RF-RP20"
+  "DS8-RF-RP11"
  ]
 }

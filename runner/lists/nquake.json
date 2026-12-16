@@ -31,20 +31,31 @@
   "NQ9-RF2-P11",
   "NQ9-RF2-P12"
  ],
- "P": [],
+ "P": [
+  "NQ9-R02",
+  "NQ9-R14",
+  "NQ9-RF2-P05",
+  "NQ9-RF2-P06",
+  "NQ9-R07",
+  "NQ9-RF2-P07",
+  "NQ9-RF2-P08"
+ ],
  "R": [
+  "NQ9-R16",
+  "NQ9-R18",
   "NQ9-RF2-R01",
   "NQ9-RF2-R02",
   "NQ9-RF2-R04",
-  "NQ9-RF2-R05"
+  "NQ9-RF2-R05",
+  "NQ9-RF2-R06"
  ],
  "RP": [
-  "NQ9-RP18",
-  "NQ9-RP19",
-  "NQ9-RP20",
-  "NQ9-RP01",
   "NQ9-RP02",
   "NQ9-RP03",
-  "NQ9-RP04"
+  "NQ9-RP01",
+  "NQ9-RP04",
+  "NQ9-RP18",
+  "NQ9-RP19",
+  "NQ9-RP20"
  ]
 }

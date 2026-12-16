@@ -18,9 +18,22 @@
   "ETM-RF-RP07",
   "ETM-RF-RP08"
  ],
- "P": [],
+ "P": [
+  "ETM-R-01",
+  "ETM-RF-P01",
+  "ETM-RF-P02",
+  "ETM-RF-P03"
+ ],
  "R": [
+  "ETM-R-04",
+  "ETM-R-12",
+  "ETM-R-14",
   "ETM-R-17"
  ],
- "RP": []
+ "RP": [
+  "ETM-RF-RP01",
+  "ETM-RF-RP03",
+  "ETM-RF-RP04",
+  "ETM-RF-RP05"
+ ]
 }

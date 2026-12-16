@@ -27,13 +27,16 @@
  ],
  "R": [
   "IC-R02",
+  "IC-RF-R01",
+  "IC-RF-R02",
+  "IC-RF-R03",
   "IC-RF-R04"
  ],
  "RP": [
+  "IC-RF-RP07",
   "IC-RF-RP01",
   "IC-RF-RP02",
   "IC-RF-RP03",
-  "IC-RF-RP04",
-  "IC-RF-RP07"
+  "IC-RF-RP04"
  ]
 }

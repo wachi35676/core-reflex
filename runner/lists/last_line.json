@@ -26,17 +26,20 @@
   "LL-RF-P01",
   "LL-RF-P02",
   "LL-RF-P03",
-  "LL-RF-P04",
-  "LL-RF-P05",
-  "LL-RF-P06",
-  "LL-RF-P08"
+  "LL-RF-P04"
  ],
- "R": [],
+ "R": [
+  "LL-R7-04",
+  "LL-R7-18",
+  "LL-R8-01",
+  "LL-R8-02",
+  "LL-R8-03"
+ ],
  "RP": [
-  "LL-RP7-06",
   "LL-RP7-13",
   "LL-RP8-02",
   "LL-RP8-03",
+  "LL-RP7-06",
   "LL-RP8-04"
  ]
 }

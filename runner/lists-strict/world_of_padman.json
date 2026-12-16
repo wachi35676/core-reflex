@@ -1,0 +1,38 @@
+{
+ "game": "world_of_padman",
+ "confirmed": [
+  "W9-R10",
+  "W9-R12",
+  "W9-R13",
+  "W9-R15",
+  "W9-R17",
+  "W9-R01",
+  "W9-RF-R01",
+  "W9-RF-R02",
+  "W9-RF-R03",
+  "W9-RF-R04",
+  "W9-RF-R06",
+  "W9-RF-R07",
+  "W9-RF-R08",
+  "W9-RF-RP01",
+  "W9-RF-RP02",
+  "W9-RF-RP03",
+  "W9-RF-RP04",
+  "W9-RF-RP05",
+  "W9-RF-RP06",
+  "W9-RF-RP07",
+  "W9-RF-RP08",
+  "W9-RF-RP09",
+  "W9-RF-RP10"
+ ],
+ "P": [],
+ "R": [
+  "W9-RF-R01",
+  "W9-RF-R02",
+  "W9-RF-R03",
+  "W9-RF-R04",
+  "W9-RF-R06",
+  "W9-RF-R08"
+ ],
+ "RP": []
+}

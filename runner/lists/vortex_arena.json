@@ -41,15 +41,43 @@
   "VA8-RF-RP17",
   "VA8-RF-RP18"
  ],
- "P": [],
+ "P": [
+  "VA8-P01",
+  "VA8-P02",
+  "VA8-P03",
+  "VA8-P04",
+  "VA8-P09",
+  "VA8-R01",
+  "VA8-R03",
+  "VA8-R04",
+  "VA8-R05",
+  "VA8-R06",
+  "VA8-R08"
+ ],
  "R": [
+  "VA8-R02",
+  "VA8-R12",
   "VA8-RF-R01",
   "VA8-RF-R02",
   "VA8-RF-R03",
+  "VA8-RF-R04",
   "VA8-RF-R05",
+  "VA8-RF-R06",
+  "VA8-RF-R07",
   "VA8-RF-R08",
-  "VA8-RF-R10",
-  "VA8-RF-R14"
+  "VA8-RF-R10"
  ],
- "RP": []
+ "RP": [
+  "VA8-RF-RP03",
+  "VA8-RF-RP05",
+  "VA8-RF-RP06",
+  "VA8-RF-RP07",
+  "VA8-RF-RP09",
+  "VA8-RF-RP10",
+  "VA8-RF-RP11",
+  "VA8-RF-RP15",
+  "VA8-RF-RP16",
+  "VA8-RF-RP17",
+  "VA8-RF-RP18"
+ ]
 }

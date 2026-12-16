@@ -53,15 +53,45 @@
   "BB-RP-07"
  ],
  "P": [
+  "BB-AMS-07",
   "BB-AMS-08",
-  "BB-RLD-11"
+  "BB-CMB-01",
+  "BB-KIL-08",
+  "BB-KIL-09",
+  "BB-RLD-01",
+  "BB-RLD-03",
+  "BB-RLD-04",
+  "BB-RLD-05",
+  "BB-RLD-11",
+  "BB-RLD-13",
+  "BB-TRK-13"
  ],
  "R": [
+  "BB-RP-12",
   "BB-STR-01",
   "BB-STR-02",
+  "BB-STR-03",
+  "BB-STR-04",
+  "BB-STR-05",
   "BB-STR-06",
+  "BB-STR-07",
+  "BB-STR-08",
+  "BB-STR-09",
   "BB-TRK-01",
-  "BB-TRK-11"
+  "BB-TRK-02"
  ],
- "RP": []
+ "RP": [
+  "BB-RP-31",
+  "BB-RP-32",
+  "BB-RP-33",
+  "BB-RP-34",
+  "BB-RP-35",
+  "BB-RP-36",
+  "BB-RP-37",
+  "BB-RP-41",
+  "BB-RP-44",
+  "BB-RP-46",
+  "BB-RP-07",
+  "BB-RP-38"
+ ]
 }

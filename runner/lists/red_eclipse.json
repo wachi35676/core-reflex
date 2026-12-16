@@ -21,8 +21,24 @@
   "RE-RF-RP07"
  ],
  "P": [
-  "RE-AMM-167"
+  "RE-AMM-161",
+  "RE-AMM-162",
+  "RE-AMM-165",
+  "RE-AMM-167",
+  "RE-KIL-211"
  ],
- "R": [],
- "RP": []
+ "R": [
+  "RE-KIL-504",
+  "RE-KIL-513",
+  "RE-RF-R01",
+  "RE-RF-R03",
+  "RE-RF-R04"
+ ],
+ "RP": [
+  "RE-RF-RP01",
+  "RE-RF-RP03",
+  "RE-RF-RP04",
+  "RE-RF-RP05",
+  "RE-RF-RP07"
+ ]
 }

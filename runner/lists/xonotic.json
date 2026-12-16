@@ -16,7 +16,22 @@
   "XN8-RF-RP04",
   "XN8-RF-RP06"
  ],
- "P": [],
- "R": [],
- "RP": []
+ "P": [
+  "XN8-R13",
+  "XN8-RF-P01",
+  "XN8-RF-P02",
+  "XN8-RF-P03"
+ ],
+ "R": [
+  "XN8-R10",
+  "XN8-RF-R01",
+  "XN8-RF-R02",
+  "XN8-RF-R03"
+ ],
+ "RP": [
+  "XN8-RF-RP02",
+  "XN8-RF-RP03",
+  "XN8-RF-RP04",
+  "XN8-RF-RP06"
+ ]
 }

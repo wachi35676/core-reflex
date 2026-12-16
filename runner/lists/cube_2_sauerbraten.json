@@ -24,12 +24,25 @@
   "SB-RF-RP09",
   "SB-RF-RP10"
  ],
- "P": [],
+ "P": [
+  "SB-R01",
+  "SB-R03",
+  "SB-R08",
+  "SB-R09",
+  "SB-R13"
+ ],
  "R": [
+  "SB-R04",
+  "SB-R07",
   "SB-RF-R01",
   "SB-RF-R02",
-  "SB-RF-R03",
-  "SB-RF-R07"
+  "SB-RF-R03"
  ],
- "RP": []
+ "RP": [
+  "SB-RF-RP01",
+  "SB-RF-RP02",
+  "SB-RF-RP03",
+  "SB-RF-RP06",
+  "SB-RF-RP08"
+ ]
 }

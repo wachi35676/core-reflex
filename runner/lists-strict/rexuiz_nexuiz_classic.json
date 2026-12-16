@@ -1,0 +1,27 @@
+{
+ "game": "rexuiz_nexuiz_classic",
+ "confirmed": [
+  "RX8-P08",
+  "RX8-RF-R01",
+  "RX8-RF-R02",
+  "RX8-RF-R03",
+  "RX8-RF-R04",
+  "RX8-RF-R05",
+  "RX8-RF-P01",
+  "RX8-RF-P02",
+  "RX8-RF-P03",
+  "RX8-RF-P07",
+  "RX8-RF-RP01",
+  "RX8-RF-RP02",
+  "RX8-RF-RP03",
+  "RX8-RF-RP04",
+  "RX8-RF-RP05",
+  "RX8-RF-RP06",
+  "RX8-RF-RP07"
+ ],
+ "P": [],
+ "R": [
+  "RX8-RF-R04"
+ ],
+ "RP": []
+}
