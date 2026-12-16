@@ -27,13 +27,15 @@ Sources this document follows, and where it checks each fact:
 5. The decision time of the coach is already measured on the 20 games of the first list (D240o). It was measured offline on development observations, so no reserved seed was used.
 6. No group of section 5 has been played. Checked on 2026-12-16 at about 18:20: every mention of B+60070 to B+60093 for the 33 games in `SEED-LEDGER-CORE.md` is a "not touched" or reservation line, and a scan of 1,837,047 file and folder names under `D:\fps-slr` found no run named with any of these groups or their episode and launch seeds (the only six digit matches were fragments of file hashes), and the runner's full run folder `D:\fps-slr\core-mix-2026-12-06\runner-f4-2026-12-16\full` does not exist.
 
+7. The conflicts between chapter 3, the decision log and the runner found while writing this draft were settled on 2026-12-16 (decision log entry D256o, prefix "registration:"). Chapter 3 is corrected to match this document; the sentences are listed in `REGISTRATION-CH3-CHANGES-2026-12-17.md`.
+
 ## 2. The games
 
 ### 2.1 The 33 games and the order of play
 
 The games are the 33 of D245o, listed in Table 3.2 of chapter 3 (`tab:selected_games`), with the engine family given there. Games of one engine family share code. There are seven engine families: Quake (14 games), Cube (6), Browser three.js (7), Browser Babylon.js (2), Godot (2), Own engine (1), Irrlicht (1).
 
-Order of play (D245o): block A, the 20 games, then block B, the eight, then block C, the five, in the order of the table below. At most four games play at once (one game per lane, the lane locks in `D:\wt\core-reflex\pool-status\lanes`). A game starts when a lane frees and it is the next game in the order whose row is final (section 2.3). Within a game, the armed leg plays first and the clean leg after it (D217o). If time is short, clean legs wait until every armed leg has finished, so that complete armed results exist for as many games as possible. The clean leg is a check (9.4 item 7): a game whose clean leg is missing stays in the analysis and the missing leg is reported.
+Order of play (D245o): block A, the 20 games, then block B, the eight, then block C, the five, in the order of the table below. Games play in parallel up to the lane limit in force (one game per lane, the lane locks in `D:\wt\core-reflex\pool-status\lanes`). The order is by game and runs are not interleaved across games (run 1 in all games, then run 2), because the first games start before the last games are ready. A game starts when a lane frees and it is the next game in the order whose row is final (section 2.3). Within a game, the armed leg plays first and the clean leg after it (D217o). If time is short, clean legs wait until every armed leg has finished, so that complete armed results exist for as many games as possible. The clean leg is a check (9.4 item 7): a game whose clean leg is missing stays in the analysis and the missing leg is reported.
 
 B is the game's base group, field `base` of its row in `REGISTRY-F4.json` (the same base as its development and extension blocks, ledger line 637). The seed columns follow section 5.
 
@@ -143,7 +145,7 @@ The table holds what the registry says now (development tree, `REGISTRY-F4.json`
 
 ## 3. The agents
 
-The names are those of the runner (`runner_f4/common_f4.py`, dictionary `ARMS`, lines 28 to 31). The name `coach` is refused by the runner and does not play. Every agent plays under the same human like limits (field of view of the game, no sight through walls, reaction delay of two steps, turn limit of 400 degrees per second), through the same adapter of each game, as frozen in the arm folder `runner_f4/vendor/mixlab` pinned in the registry (`arm_files_lf`).
+The experiment has nine agents plus the lone check of the second coach version (`coach7_v3`), ten arms in the runner. The names are those of the runner (`runner_f4/common_f4.py`, dictionary `ARMS`, lines 28 to 31). The name `coach` is refused by the runner and does not play. Every agent plays under the same human like limits (field of view of the game, no sight through walls, reaction delay of two steps, turn limit of 400 degrees per second), through the same adapter of each game, as frozen in the arm folder `runner_f4/vendor/mixlab` pinned in the registry (`arm_files_lf`).
 
 | agent | role in this registration | where it plays |
 |---|---|---|
@@ -164,7 +166,7 @@ No agent, adapter, limit or rule of an agent changes after this registration. Th
 
 1. **Run.** One run is one seed group of three episodes (k = 3). One episode is 1,000 steps at 7.5 steps per second, about 133 seconds of game time. When the player dies, a new life starts in the same episode.
 2. **Armed leg.** Every agent of section 3 plays 10 runs of every game, groups B+60070 to B+60079, with the full armed list of the game's final build armed, exactly as in its confirmation leg (D182m a, registry `armed_list_rule`). Runner mode `armed`.
-3. **Clean leg.** Every agent of section 3 plays 3 runs of every game, groups B+60070 to B+60072, with every bug switched off (D232o). Runner mode `disarmed` (the patched build with every bug switched off, which is what chapter 3 describes). OPEN cell C2: the runner lead confirms the mode in the addendum; if the mode is `clean` (the build without patches) instead, the reason is written there.
+3. **Clean leg.** Every agent of section 3 plays 3 runs of every game, groups B+60070 to B+60072, with every bug switched off (D232o). Runner mode `disarmed` (the patched build with every bug switched off, which is what chapter 3 describes). OPEN cell C2: the runner lead decides the mode and writes it in the addendum. Condition the mode must meet: every bug switched off, on the same build as the armed leg of that game.
 4. **Same seeds for every agent.** Within a game every agent plays the same groups, so every comparison is paired by group.
 5. **Number of runs.** 10 runs, fixed by the student before any reserved seed (D230o). It is never raised after any result is seen.
 
@@ -194,7 +196,7 @@ The kind of a confirmed bug is given by Table 3.3 of chapter 3, applied by the c
 | reflex bug | below 0.25 | at least 0.50 | below 0.25 |
 | combined bug | below 0.25 | below 0.25 | below 0.25 |
 
-"Coach" means every coach body the reader uses, exactly as the rule file states: for a plan bug, both `coach` and `coach5l_v3` at 0.50 or more, `coach7_v3` shown and not required; for a reflex bug and a combined bug, every coach body below 0.25, `coach7_v3` included where it has a block. The bounds must hold in every block that exists for the game. A combined bug is read on its whole gate (the reading "RP, whole gate" of the analysis, section 1). Blocks are never averaged.
+"Coach" in the table means the coach that plays alone, `coach5l_v3`: a plan bug needs `coach5l_v3` at 0.50 or more of episodes. As the committed rule writes it, the older recorded coach body `coach` must also be at 0.50 or more where it has a block, and `coach7_v3` is shown and not required; for a reflex bug and a combined bug, every coach body below 0.25, `coach7_v3` included where it has a block. The bounds must hold in every block that exists for the game. A combined bug is read on its whole gate (the reading "RP, whole gate" of the analysis, section 1). Blocks are never averaged.
 
 An armed bug that is not confirmed stays armed as on its confirmation leg, enters no comparison and not RQ1, and its discoveries are reported separately.
 
@@ -308,7 +310,7 @@ The rules below are applied by the script. "Shown" means rejected by Holm in 8.2
 | RQ1 | the time part passes (99th percentile of `coach5l_v3` below 133.3 ms in every analysed game) and T1 is shown | the time part fails (99th percentile at or above 133.3 ms in a game; the answer names the games) or T1 is contradicted | any other combination |
 | RQ2 | T2 and T3 are both shown | T2 and T3 are both contradicted | otherwise; if exactly one of T2 and T3 is shown, the answer is "in one direction only" and names it |
 | RQ3 | T4, T5, T6, T7, T8 and T9 are all shown | at least one of T4 to T9 is contradicted | otherwise; the answer names the components that are shown and those that are not |
-| RQ4 | T10 is shown (the skill of the reflex policy explains the gain) | T10 is not shown and the upper end of the 95 percent interval of D(`split_v3`, `noisesplit_v3`) lies below plus 0.10 (random actions in its place find about as many) | otherwise |
+| RQ4 (margin 0.10, that is 10 percentage points, the same margin as in RQ3) | T10 is shown (the skill of the reflex policy explains the gain) | T10 is not shown and the upper end of the 95 percent interval of D(`split_v3`, `noisesplit_v3`) lies below plus 0.10 (random actions in its place find about as many) | otherwise |
 
 "In which games" (RQ3) is answered by the per game and per engine family labels of 9.4 item 9, as description. The two handover mixes are reported beside the main mix under RQ3 and RQ4 (9.4 item 8) and do not change these answers. Any disagreement of a registered repeat is stated with the answer (9.3).
 
