@@ -32,7 +32,7 @@ from pathlib import Path
 
 import numpy as np
 
-VERSION = "analyse_full_runs 1.3 2026-12-16"
+VERSION = "analyse_full_runs 1.4 2026-12-16"
 REGISTRATION = r"D:\wt\core-reflex\REGISTRATION-FULL-RUNS-2026-12-17.md (revision of commit e54d7c2)"
 
 # ---------------------------------------------------------------------------------------------------------------------------------
@@ -76,7 +76,7 @@ FAST_BAR_MS = 16.7
 TIME_STEPS = (250, 500, 750, 1000)                                                         # 9.4 item 1
 SEED_PERM, SEED_BOOT = 20261217, 20261218                                                  # 8.2 items 3 and 5
 SEED_FAM_BOOT = 20261219                                                                   # 9.1
-SEED_KEPT_PERM, SEED_KEPT_BOOT = 20261220, 20261221                                        # 9.2
+SEED_KEPT_PERM, SEED_KEPT_BOOT = 20261220, 20261221                                        # 9.2 (second repeat, strict kinds since D281o)
 SEED_DESC = 20261299                                                                       # unregistered descriptive comparisons (README)
 MC_CHUNK = 50_000
 
@@ -372,7 +372,8 @@ def make_manifest(plan_path: str, out_path: str) -> dict:
         if row["base"] != base:
             refuse(f"{g}: registry base {row['base']} differs from the registered table {base}")
         add(spec["list"])
-        ent = {"list": str(Path(spec["list"]).resolve())}
+        add(spec["strict_list"])
+        ent = {"list": str(Path(spec["list"]).resolve()), "strict_list": str(Path(spec["strict_list"]).resolve())}
         for leg in ("armed", "clean"):
             root = spec.get(f"{leg}_root")
             if not root:
@@ -700,8 +701,9 @@ def k8_accept(m: dict, n: dict) -> dict:
 # The analysis
 # ---------------------------------------------------------------------------------------------------------------------------------
 class Game:
-    def __init__(self, name, family, lists, kept, armed, groups, eps, arms, second=None):
+    def __init__(self, name, family, lists, kept, armed, groups, eps, arms, second=None, strict=None):
         self.name, self.family = name, family
+        self.strict = strict                 # the strict every block kinds (D281o, second repeat), same schema as lists
         self.lists, self.kept, self.armed = lists, set(kept), list(armed)
         self.groups = list(groups)
         self.eps = eps                       # (arm, group, ep) -> {"found": {bug: first step}, "passes": set or None}
@@ -709,7 +711,12 @@ class Game:
         self.second = second or {}           # (arm, group, ep) -> bugs added by the second reading
 
     def kind_list(self, K: str, variant: str = "main", drop=()) -> list[str]:
-        base = self.lists["confirmed"] if K == ALL else self.lists[K]
+        if variant == "strict" and K != ALL:
+            if self.strict is None:
+                refuse(f"{self.name}: no strict list")
+            base = self.strict[K]
+        else:
+            base = self.lists["confirmed"] if K == ALL else self.lists[K]
         if variant == "kept":
             base = [b for b in base if b in self.kept]
         return [b for b in base if b not in set(drop)]
@@ -1054,6 +1061,12 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
         armed = list(row["armed"])
         kept = [b for k in ("R", "P", "RP") for b in row["kept"][k]]
         lists = check_list(gname, inp.json(ent["list"]), armed, kept)
+        strict = check_list(gname, inp.json(ent["strict_list"]), armed, kept)
+        if sorted(strict["confirmed"]) != sorted(lists["confirmed"]):
+            refuse(f"{gname}: the strict list and the main list name different confirmed sets")
+        off = sorted(b for K in KINDS for b in lists[K] if b not in set(kept))
+        if off:
+            notes.append(f"{gname}: main list kinds hold bugs outside the registry kept set: {off[:8]}")
         if not ent.get("armed_root"):
             why = ent.get("armed_missing", "no armed unit named in the plan")
             if mode == "final" and not apply_leave_rule:
@@ -1082,7 +1095,7 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
             notes.append(f"{gname}: arms left out of its descriptive results: {gaps}")
         if row["coach7"]["carry"] is False and "coach7_v3" in arms:
             refuse(f"{gname}: coach7_v3 played although not carried")
-        G = Game(gname, family, lists, kept, armed, A["groups"], A["eps"], arms, A["second"])
+        G = Game(gname, family, lists, kept, armed, A["groups"], A["eps"], arms, A["second"], strict)
         games.append(G)
         per_arm_rec[gname] = {"armed": A["per_arm"]}
         machine[gname] = {"armed": {a: {"wall_s": i["wall_s"], "episode_wall_s": i["episode_wall_s"]} for a, i in A["arm_info"].items()}}
@@ -1118,10 +1131,10 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
     rep1 = run_family(games, None, SEED_FAM_BOOT, unit="family", exact_max=10 ** 6, draws=draws, use_holm=False)
     for tid, r in rep1.items():
         r["agrees"] = r["rejected"] == main[tid]["rejected"]
-    rep2 = run_family(games, SEED_KEPT_PERM, SEED_KEPT_BOOT, variant="kept", exact_max=exact_max, draws=draws)
+    rep2 = run_family(games, SEED_KEPT_PERM, SEED_KEPT_BOOT, variant="strict", exact_max=exact_max, draws=draws)
     for tid, r in rep2.items():
         r["agrees"] = r["rejected"] == main[tid]["rejected"]
-    disagree = {tid: [n for n, rep in (("engine family", rep1), ("kept bugs", rep2)) if not rep[tid]["agrees"]] for tid in main}
+    disagree = {tid: [n for n, rep in (("engine family", rep1), ("strict every block kinds", rep2)) if not rep[tid]["agrees"]] for tid in main}
     # descriptive
     mt_total = sum(v["wall_s"] or 0 for g in machine.values() for leg in g.values() for v in leg.values())
     desc = descriptive(games, analysed, {"machine_time": {"per_game": machine, "total_wall_s": mt_total,
@@ -1204,7 +1217,7 @@ def analyse(man_path: str, out_dir: str, apply_leave_rule: bool = False, exact_m
         "analysed_games": analysed, "games_left": left, "games_skipped_development": skipped, "games_per_kind": kinds_n,
         "kinds_with_fewer_than_8_games": [K for K, n in kinds_n.items() if n < 8],
         "notes": notes, "main": main, "answers": ans, "repeat_disagreements": {k: v for k, v in disagree.items() if v},
-        "per_arm_records": per_arm_rec, "time_part": tp, "repeat_engine_family": rep1, "repeat_kept_bugs": rep2, "descriptive": desc, "reported_separately": sep,
+        "per_arm_records": per_arm_rec, "time_part": tp, "repeat_engine_family": rep1, "repeat_strict_kinds": rep2, "strict_games_per_kind": {K: sum(1 for G in games if G.kind_list(K, "strict")) for K in KINDS}, "descriptive": desc, "reported_separately": sep,
     }
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -1241,7 +1254,7 @@ def tables(res: dict) -> str:
         L.append(f"- repeats that disagree: {json.dumps(res['repeat_disagreements'])}")
     tp = res["time_part"]
     L += ["", f"Time part: {tp['status']} (bar {tp['bar_ms']} ms); missing {tp['missing']}; failing {tp['failing']}.", ""]
-    for name, key in (("Repeat one, engine family as unit (unadjusted 0.05)", "repeat_engine_family"), ("Repeat two, kept bugs alone (own Holm family)", "repeat_kept_bugs")):
+    for name, key in (("Repeat one, engine family as unit (unadjusted 0.05)", "repeat_engine_family"), ("Repeat two, strict every block kinds (own Holm family, D281o)", "repeat_strict_kinds")):
         L += [f"## {name}", "", "| test | n units | D | 95% CI | p | rejected | agrees | flag |", "|---|---|---|---|---|---|---|---|"]
         for tid, r in res[key].items():
             L.append(f"| {tid} | {r['n']} | {fmt(r['D'])} | [{fmt(r['ci95']['lo'])}, {fmt(r['ci95']['hi'])}] | {fmt(r['p'], 6)} | {r['rejected']} | {r['agrees']} | "

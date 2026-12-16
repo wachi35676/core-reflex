@@ -6,7 +6,7 @@ Written and tested on synthetic data and on spent development units only, before
 | file | what |
 |---|---|
 | `analyse_full_runs.py` | the analysis (`make-manifest`, `analyse`) |
-| `test_analyse_full_runs.py` | 38 unit tests on synthetic data with known answers (`python test_analyse_full_runs.py`) |
+| `test_analyse_full_runs.py` | 40 unit tests on synthetic data with known answers (`python test_analyse_full_runs.py`) |
 | `make_dev_plan.py` | writes the development dry run plan and stand in lists under `dev-dryrun/` (not committed) |
 
 Interpreter: `C:\Users\wasif\Documents\GitHub\thesis-env-eval\bridges\piqueserver\.venv\Scripts\python.exe` (numpy 1.26.4).
@@ -86,3 +86,9 @@ the registry's `kept` keys follow the older class rule and are used only as the 
     disagree, is a technical fault and makes the episode incomplete. This keeps sandstorm_cla_go, whose matches end on victory or defeat.
 19. Timing inputs for RQ1: `per-game.csv` sweep `sweep2` (decision time results, c0fb635) and `per-game-addendum-13.csv` sweep `sweep13`
     (d82fdf3), both named in the plan. A game with two timing rows is refused.
+20. Populations (ruling D281o, pre-data). T1 to T10 read the kinds of `lists/<game>.json` (P, R, RP hold the kept kinds). The second
+    registered repeat reads the strict every block kinds of `lists-strict/<game>.json` (same schema, plan key `strict_list`), with seeds
+    `[20261220, i]` and `[20261221, i]` and its own Holm family; results key `repeat_strict_kinds`. T1 uses all confirmed bugs in both. The
+    two files must name the same confirmed set; a main kind bug outside the registry kept set is listed in the notes.
+21. Not implemented: disclosure 19 (episode retries inside a unit per arm and game) has no record format in the runner output read here;
+    the runner lead's per arm record must carry it, or it is reported from the runner logs.

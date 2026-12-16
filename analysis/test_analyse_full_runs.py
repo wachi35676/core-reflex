@@ -407,10 +407,15 @@ class EndToEnd(unittest.TestCase):
             row = {"base": base, "armed": armed, "kept": {"P": armed[0:2], "R": armed[3:5], "RP": armed[6:8]}, "eval_output": "eval-rows-refill.json",
                    "coach7": {"carry": True}}
             reg["games"][g] = row
+            # main list (D281o): the kept kinds, 3 per kind; strict list: a smaller every block subset, 1 per kind
             lst = {"game": g, "confirmed": armed[:9], "P": armed[0:3], "R": armed[3:6], "RP": armed[6:9]}
-            (self.tmp / f"{g}.list.json").write_text(json.dumps(lst))
+            strict = {"game": g, "confirmed": armed[:9], "P": armed[0:1], "R": armed[3:4], "RP": armed[6:7]}
+            (self.tmp / "lists").mkdir(exist_ok=True)
+            (self.tmp / "lists-strict").mkdir(exist_ok=True)
+            (self.tmp / "lists" / f"{g}.json").write_text(json.dumps(lst))
+            (self.tmp / "lists-strict" / f"{g}.json").write_text(json.dumps(strict))
             lines.append(f"s,{g},coach5l_v3,0.1,0.4,1.0,50,0,1,1000")
-            ent = {"list": str(self.tmp / f"{g}.list.json")}
+            ent = {"list": str(self.tmp / "lists" / f"{g}.json"), "strict_list": str(self.tmp / "lists-strict" / f"{g}.json")}
             for leg, n, mode in (("armed", 10, "armed"), ("clean", 3, "disarmed")):
                 root = self.tmp / "full" / g / leg
                 groups = list(range(base + 60070, base + 60070 + n))
@@ -462,6 +467,39 @@ class EndToEnd(unittest.TestCase):
         p.write_text(p.read_text().replace('"steps": 1000', '"steps": 1000 ', 1))
         with self.assertRaises(A.Refused):
             A.analyse(str(man), str(self.tmp / "out2"), draws=2000)
+
+    def test_main_uses_kept_kinds_and_repeat_uses_strict(self):
+        plan = self.build()
+        man = self.tmp / "man.json"
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        res = A.analyse(str(man), str(self.tmp / "out"), draws=2000)
+        for tid, K in (("T2", "P"), ("T3", "R"), ("T4", "RP")):
+            self.assertEqual({v["n_bugs"] for v in res["main"][tid]["per_game"].values()}, {3})
+            self.assertEqual({v["n_bugs"] for v in res["repeat_strict_kinds"][tid]["per_game"].values()}, {1})
+        # T1 uses all confirmed bugs in both readings
+        self.assertEqual({v["n_bugs"] for v in res["main"]["T1"]["per_game"].values()}, {9})
+        self.assertEqual({v["n_bugs"] for v in res["repeat_strict_kinds"]["T1"]["per_game"].values()}, {9})
+        # swap the two list sets in the plan: the readings swap
+        for g, ent in plan["games"].items():
+            ent["list"], ent["strict_list"] = ent["strict_list"], ent["list"]
+        (self.tmp / "plan.json").write_text(json.dumps(plan))
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        sw = A.analyse(str(man), str(self.tmp / "out2"), draws=2000)
+        for tid in ("T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10"):
+            self.assertEqual(sw["main"][tid]["units"], res["repeat_strict_kinds"][tid]["units"])
+            self.assertEqual(sw["repeat_strict_kinds"][tid]["units"], res["main"][tid]["units"])
+        self.assertEqual(sw["main"]["T1"]["units"], res["main"]["T1"]["units"])
+
+    def test_strict_list_must_share_confirmed(self):
+        plan = self.build(games=("openfire",))
+        p = Path(plan["games"]["openfire"]["strict_list"])
+        x = json.loads(p.read_text())
+        x["confirmed"] = x["confirmed"][:-1]
+        p.write_text(json.dumps(x))
+        man = self.tmp / "man.json"
+        A.make_manifest(str(self.tmp / "plan.json"), str(man))
+        with self.assertRaises(A.Refused):
+            A.analyse(str(man), str(self.tmp / "out"), draws=2000)
 
     def test_incomplete_game_refused_or_left(self):
         self.build()

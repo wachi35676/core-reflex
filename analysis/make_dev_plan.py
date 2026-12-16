@@ -1,9 +1,11 @@
 r"""Development dry run inputs for analyse_full_runs.py. DEVELOPMENT DATA ONLY.
 
 Writes, below dev-dryrun/:
-  lists/<game>.DEVSTANDIN.json   stand ins for the main comparison lists of registration 6.3 (which do not exist yet): confirmed = the bugs of
-                                 analysis/plan-bugs-2026-12-16/gates.json on the armed list of the registry row; P, R, RP = subset.json
-                                 every_block plus spares_every_block, on the armed list. Not the registered lists.
+  lists/<game>.DEVSTANDIN.json   stand ins for the main lists (D281o: the kept kinds): confirmed = the bugs of
+                                 analysis/plan-bugs-2026-12-16/gates.json on the armed list of the registry row, plus the kept causes;
+                                 P, R, RP = the registry row's kept causes by kind. Not the registered lists.
+  lists-strict/<game>.DEVSTANDIN.json   stand ins for the strict every block lists (second repeat): P, R, RP = subset.json every_block plus
+                                 spares_every_block, on the confirmed set.
   plan.json                      the plan: mode development, the runner's recorded development units dev/<game>/armed and dev/<game>/disarmed.
 
 Only games whose armed development unit holds its evaluator output are named. No folder under full/ is read; every unit is checked against
@@ -36,6 +38,7 @@ def main():
     gates = json.loads(GATES.read_text(encoding="utf-8"))
     out = HERE / "dev-dryrun"
     (out / "lists").mkdir(parents=True, exist_ok=True)
+    (out / "lists-strict").mkdir(parents=True, exist_ok=True)
     games = {}
     for g, (_, _, base) in A.GAMES.items():
         row = reg[g]
@@ -44,15 +47,19 @@ def main():
         if not (root / row["eval_output"]).is_file() or not (root / "unit-f4.json").is_file():
             continue
         armed = set(row["armed"])
-        conf = sorted(b for b in gates.get(g, {}) if b in armed)
-        lst = {"game": g, "DEVELOPMENT_STAND_IN": "not the registered main comparison list of 6.3", "confirmed": conf}
+        kept = {K: list(row["kept"][K]) for K in ("P", "R", "RP")}
+        conf = sorted({b for b in gates.get(g, {}) if b in armed} | {b for v in kept.values() for b in v})
+        lst = {"game": g, "DEVELOPMENT_STAND_IN": "not the registered main list", "confirmed": conf, **{K: sorted(v) for K, v in kept.items()}}
+        st = {"game": g, "DEVELOPMENT_STAND_IN": "not the registered strict list", "confirmed": conf}
         for K in ("P", "R", "RP"):
             ids = list(sub["every_block"].get(g, {}).get(K, [])) + list(sub["spares_every_block"].get(g, {}).get(K, []))
-            lst[K] = sorted(b for b in dict.fromkeys(ids) if b in conf)
+            st[K] = sorted(b for b in dict.fromkeys(ids) if b in conf)
         p = out / "lists" / f"{g}.DEVSTANDIN.json"
         p.write_text(json.dumps(lst, indent=1), encoding="utf-8")
+        ps = out / "lists-strict" / f"{g}.DEVSTANDIN.json"
+        ps.write_text(json.dumps(st, indent=1), encoding="utf-8")
         clean = DEV / g / "disarmed"
-        games[g] = {"list": str(p), "armed_root": str(root),
+        games[g] = {"list": str(p), "strict_list": str(ps), "armed_root": str(root),
                     "clean_root": str(clean) if (clean / row["eval_output"]).is_file() and (clean / "unit-f4.json").is_file() else None}
     plan = {"mode": "development", "label": "DRY RUN ON SPENT DEVELOPMENT UNITS (one group per game), NOT A RESULT", "registry": str(REGISTRY),
             "clean_mode": "disarmed", "fairness": a.fairness, "decision_time": [{"path": str(TIMING), "sweep": "sweep2"}, {"path": str(TIMING13), "sweep": "sweep13"}], "games": games}
