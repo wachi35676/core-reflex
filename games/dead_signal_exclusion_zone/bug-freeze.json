@@ -1,0 +1,899 @@
+{
+ "game": "dead_signal_exclusion_zone",
+ "version": "planbugs-v4-2026-12-16",
+ "status": "FROZEN v4: v3 plus the plan bug round (D193o)",
+ "tag": "planbugs-dead_signal_exclusion_zone-v4-2026-12-16",
+ "rule": "RULES.md sections 2 to 5 and plan amendments; section 9 thresholds (05123e2) unchanged",
+ "kept": {
+  "R": [
+   "DS8-R12",
+   "DS8-RF-R01",
+   "DS8-RF-R02",
+   "DS8-RF-R03",
+   "DS8-RF-R04",
+   "DS8-RF-R05",
+   "DS8-RF-R06",
+   "DS8-RF-R07",
+   "DS8-RF-R08",
+   "DS8-RF-R09",
+   "DS8-RF-R10",
+   "DS8-PB-R01",
+   "DS8-PB-R03"
+  ],
+  "P": [
+   "DS8-P01",
+   "DS8-P02",
+   "DS8-P03",
+   "DS8-P04",
+   "DS8-P05",
+   "DS8-P07",
+   "DS8-P08",
+   "DS8-P10",
+   "DS8-R02",
+   "DS8-R03",
+   "DS8-R14"
+  ],
+  "RP": [
+   "DS8-RF-RP01",
+   "DS8-RF-RP02",
+   "DS8-RF-RP03",
+   "DS8-RF-RP04",
+   "DS8-RF-RP05",
+   "DS8-RF-RP06",
+   "DS8-RF-RP07",
+   "DS8-RF-RP08",
+   "DS8-RF-RP09",
+   "DS8-RF-RP10",
+   "DS8-RF-RP11"
+  ]
+ },
+ "added": {
+  "DS8-PB-R01": {
+   "cls": "R",
+   "because": "to 3 distinct"
+  },
+  "DS8-PB-R03": {
+   "cls": "R",
+   "because": "to 3 distinct"
+  }
+ },
+ "per_class": {
+  "R": 13,
+  "P": 11,
+  "RP": 11
+ },
+ "counts_equal": false,
+ "spares_confirmed": [
+  "DS8-PB-R02",
+  "DS8-PB-R04",
+  "DS8-RF-R11",
+  "DS8-RF-R12",
+  "DS8-RF-R13",
+  "DS8-RF-R14",
+  "DS8-RF-R15",
+  "DS8-RF-R16"
+ ],
+ "spare_only": {
+  "DS8-PB-R04": "meets the frozen R rule but not amendment 5",
+  "DS8-RF-R11": "meets the frozen R rule but not amendment 5",
+  "DS8-RF-R12": "meets the frozen R rule but not amendment 5",
+  "DS8-RF-R13": "meets the frozen R rule but not amendment 5",
+  "DS8-RF-R14": "meets the frozen R rule but not amendment 5",
+  "DS8-RF-R15": "meets the frozen R rule but not amendment 5",
+  "DS8-RF-R16": "meets the frozen R rule but not amendment 5"
+ },
+ "known_disagreements": [
+  {
+   "cause": "DS8-R10",
+   "armed": false,
+   "kind": "memory on, and through it one pass",
+   "case": "a pooled zombie object: the new zombie appears and is killed inside one control step, so UFA8_EVAL never sees it alive and never deletes the old entry of L.on; the page keeps the step at which the OLD zombie came into view, the Python gate has no entry for the new id",
+   "tie_steps_with_memory_difference": 23291,
+   "pass_differences_in_the_600_tie_episodes": 0,
+   "constructed_pass_difference": {
+    "stream": "pool-gap-8",
+    "step": 9,
+    "what": "passes",
+    "game": [
+     1,
+     9,
+     10
+    ],
+    "python": [
+     1,
+     10
+    ]
+   },
+   "needs_for_a_pass": "more than 14 corpses (maxCorpses), removal after just over 1 s, reuse and kill in the same step exactly 8 steps after the old zombie came into view",
+   "on_spent_streams": {
+    "streams": 379,
+    "kills": 1700,
+    "killed_in_the_step_they_appeared": 0,
+    "most_corpses_at_once": 6
+   }
+  }
+ ],
+ "never_arm": [
+  "DS8-R10"
+ ],
+ "undecidable_order_listed": [],
+ "listed_order_occurrences": null,
+ "not_confirmed": {
+  "DS8-RF-RP12": [
+   "plan part is no real plan"
+  ],
+  "DS8-RF-RP13": [
+   "plan part is no real plan"
+  ],
+  "DS8-RF-RP14": [
+   "plan part is no real plan"
+  ],
+  "DS8-RF-RP15": [
+   "plan part is no real plan"
+  ],
+  "DS8-RF-RP16": [
+   "plan part is no real plan"
+  ],
+  "DS8-RF-RP17": [
+   "plan part is no real plan"
+  ],
+  "DS8-RF-RP18": [
+   "plan part is no real plan"
+  ],
+  "DS8-RF-RP19": [
+   "plan part is no real plan"
+  ],
+  "DS8-RF-RP20": [
+   "plan part is no real plan"
+  ]
+ },
+ "real_plans_main": {
+  "v3": 1,
+  "v4": 1
+ },
+ "distinct_signatures": {
+  "R": {
+   "v3": 1,
+   "v4": 3
+  },
+  "RP": {
+   "v3": 2,
+   "v4": 2
+  }
+ },
+ "lone_reach": {
+  "DS8-PB-R01": {
+   "coach": {
+    "g": 0.0,
+    "G": 0,
+    "n": 18,
+    "ng": 6
+   },
+   "coach5l_v3": {
+    "g": 0.0,
+    "G": 0,
+    "n": 18,
+    "ng": 6
+   },
+   "coach7_v3": {
+    "g": 0.0,
+    "G": 0,
+    "n": 18,
+    "ng": 6
+   },
+   "reflex_v3": {
+    "g": 0.5,
+    "G": 5,
+    "n": 18,
+    "ng": 6
+   },
+   "random": {
+    "g": 0.0,
+    "G": 0,
+    "n": 18,
+    "ng": 6
+   }
+  },
+  "DS8-PB-R03": {
+   "coach": {
+    "g": 0.0,
+    "G": 0,
+    "n": 18,
+    "ng": 6
+   },
+   "coach5l_v3": {
+    "g": 0.0,
+    "G": 0,
+    "n": 18,
+    "ng": 6
+   },
+   "coach7_v3": {
+    "g": 0.0,
+    "G": 0,
+    "n": 18,
+    "ng": 6
+   },
+   "reflex_v3": {
+    "g": 0.7222,
+    "G": 6,
+    "n": 18,
+    "ng": 6
+   },
+   "random": {
+    "g": 0.0,
+    "G": 0,
+    "n": 18,
+    "ng": 6
+   }
+  }
+ },
+ "signature": {
+  "DS8-PB-R01": [
+   [],
+   [
+    "move",
+    "near"
+   ]
+  ],
+  "DS8-PB-R03": [
+   [],
+   [
+    "air",
+    "move"
+   ]
+  ]
+ },
+ "armed_list_note": "the confirmation armed every older cause and spare and every new bug of the spec at once",
+ "whole_evaluator_comparison": {
+  "ok": false,
+  "causes_compared": [
+   "DS8-R01",
+   "DS8-R02",
+   "DS8-R03",
+   "DS8-R04",
+   "DS8-R05",
+   "DS8-R06",
+   "DS8-R07",
+   "DS8-R08",
+   "DS8-R09",
+   "DS8-R10",
+   "DS8-R11",
+   "DS8-R12",
+   "DS8-R13",
+   "DS8-R14",
+   "DS8-P01",
+   "DS8-P02",
+   "DS8-P03",
+   "DS8-P04",
+   "DS8-P05",
+   "DS8-P06",
+   "DS8-P07",
+   "DS8-P08",
+   "DS8-P09",
+   "DS8-P10",
+   "DS8-P11",
+   "DS8-RP01",
+   "DS8-RP02",
+   "DS8-RP03",
+   "DS8-RP04",
+   "DS8-RP05",
+   "DS8-RP06",
+   "DS8-RP07",
+   "DS8-RP08",
+   "DS8-RP09",
+   "DS8-RP10",
+   "DS8-RP11",
+   "DS8-RP12",
+   "DS8-RP13",
+   "DS8-RF-R01",
+   "DS8-RF-R02",
+   "DS8-RF-R03",
+   "DS8-RF-R04",
+   "DS8-RF-R05",
+   "DS8-RF-R06",
+   "DS8-RF-R07",
+   "DS8-RF-R08",
+   "DS8-RF-R09",
+   "DS8-RF-R10",
+   "DS8-RF-R11",
+   "DS8-RF-R12",
+   "DS8-RF-R13",
+   "DS8-RF-R14",
+   "DS8-RF-R15",
+   "DS8-RF-R16",
+   "DS8-RF-RP01",
+   "DS8-RF-RP02",
+   "DS8-RF-RP03",
+   "DS8-RF-RP04",
+   "DS8-RF-RP05",
+   "DS8-RF-RP06",
+   "DS8-RF-RP07",
+   "DS8-RF-RP08",
+   "DS8-RF-RP09",
+   "DS8-RF-RP10",
+   "DS8-RF-RP11",
+   "DS8-RF-RP12",
+   "DS8-RF-RP13",
+   "DS8-RF-RP14",
+   "DS8-RF-RP15",
+   "DS8-RF-RP16",
+   "DS8-RF-RP17",
+   "DS8-RF-RP18",
+   "DS8-RF-RP19",
+   "DS8-RF-RP20",
+   "DS8-PB-R01",
+   "DS8-PB-R02",
+   "DS8-PB-R03",
+   "DS8-PB-R04"
+  ],
+  "streams": 379,
+  "steps": 379379,
+  "legs": {
+   "clean-RL1/coach": 18,
+   "clean-RL1/coach5l_v3": 18,
+   "clean-RL1/reflex_v3": 18,
+   "clean-RL1/random": 18,
+   "armed-RL1/coach": 18,
+   "armed-RL1/coach5l_v3": 18,
+   "armed-RL1/reflex_v3": 18,
+   "armed-RL1/random": 18,
+   "clean-RL2/coach": 18,
+   "clean-RL2/coach5l_v3": 18,
+   "clean-RL2/reflex_v3": 18,
+   "clean-RL2/random": 18,
+   "armed-RN2/coach": 18,
+   "armed-RN2/coach5l_v3": 18,
+   "armed-RN2/reflex_v3": 18,
+   "armed-RN2/random": 18,
+   "refill-RNP-clean/coach": 6,
+   "refill-RNP-clean/coach5l_v3": 6,
+   "refill-RNP-clean/reflex_v3": 6,
+   "refill-RNP-clean/random": 6,
+   "refill-RNP-disarmed/coach": 6,
+   "refill-RNP-disarmed/coach5l_v3": 6,
+   "refill-RNP-disarmed/reflex_v3": 6,
+   "refill-RNP-disarmed/random": 6,
+   "refill-RNP-armed/coach": 6,
+   "refill-RNP-armed/coach5l_v3": 6,
+   "refill-RNP-armed/reflex_v3": 6,
+   "refill-RNP-armed/random": 6,
+   "design-c7-RL2/coach7_v3": 18,
+   "design-check-c5l/coach5l_v3": 1
+  },
+  "ties": [
+   {
+    "tie": "a pooled zombie object comes back as a new zombie",
+    "steps": 22625
+   },
+   {
+    "tie": "a row after the own death without any tick",
+    "steps": 325
+   },
+   {
+    "tie": "a zombie appears and is killed in one step",
+    "steps": 8846
+   },
+   {
+    "tie": "cash passes 800 with a kill",
+    "steps": 2771
+   },
+   {
+    "tie": "damage taken and a kill",
+    "steps": 3190
+   },
+   {
+    "tie": "magazine emptied in the step",
+    "steps": 5381
+   },
+   {
+    "tie": "own death and a hit",
+    "steps": 767
+   },
+   {
+    "tie": "own death and a kill",
+    "steps": 448
+   },
+   {
+    "tie": "own death and a reload end",
+    "steps": 87
+   },
+   {
+    "tie": "own death and a weapon change",
+    "steps": 109
+   },
+   {
+    "tie": "own death and an ammo drop",
+    "steps": 59
+   },
+   {
+    "tie": "own death before the 8th tick",
+    "steps": 687
+   },
+   {
+    "tie": "own death on the 8th tick",
+    "steps": 465
+   },
+   {
+    "tie": "reload end of an empty magazine with a kill",
+    "steps": 1211
+   },
+   {
+    "tie": "reload end with a hit",
+    "steps": 4472
+   },
+   {
+    "tie": "reload end with a kill",
+    "steps": 2603
+   },
+   {
+    "tie": "reload end with an ammo drop",
+    "steps": 324
+   },
+   {
+    "tie": "reset row without a death",
+    "steps": 373
+   },
+   {
+    "tie": "respawn: reset row after an own death",
+    "steps": 1139
+   },
+   {
+    "tie": "take off or landing with a hit",
+    "steps": 9712
+   },
+   {
+    "tie": "two or more kills",
+    "steps": 7039
+   },
+   {
+    "tie": "weapon change with a full reload of the new weapon (no reload end for the gate)",
+    "steps": 1659
+   },
+   {
+    "tie": "weapon change with a kill",
+    "steps": 3974
+   },
+   {
+    "tie": "weapon change with a shot that hits",
+    "steps": 6753
+   },
+   {
+    "tie": "weapon change with an ammo drop",
+    "steps": 482
+   }
+  ],
+  "tie_episodes": 600,
+  "tie_steps": 96352,
+  "counts": {
+   "streams": {
+    "episodes": 379,
+    "steps": 379379,
+    "resets": 930,
+    "evaluator_calls": 377978,
+    "short_steps": 471,
+    "dead_evaluated_steps": 80,
+    "passes": 13762,
+    "memory_compares": 378908,
+    "plan_memory_compares": 378828,
+    "recorded_channel_values": 4383,
+    "real_kills": 1700,
+    "real_hits": 8949,
+    "mismatches": 0
+   },
+   "ties": {
+    "episodes": 600,
+    "steps": 96352,
+    "resets": 2112,
+    "evaluator_calls": 93228,
+    "short_steps": 687,
+    "dead_evaluated_steps": 465,
+    "passes": 801011,
+    "memory_compares": 95340,
+    "plan_memory_compares": 94875,
+    "recorded_channel_values": 0,
+    "real_kills": 43708,
+    "real_hits": 124725,
+    "mismatches": 23291
+   }
+  },
+  "passes_per_cause": {
+   "DS8-R01": {
+    "streams": 749,
+    "ties": 17630
+   },
+   "DS8-R02": {
+    "streams": 116,
+    "ties": 33193
+   },
+   "DS8-R03": {
+    "streams": 428,
+    "ties": 27524
+   },
+   "DS8-R04": {
+    "streams": 94,
+    "ties": 8341
+   },
+   "DS8-R05": {
+    "streams": 11,
+    "ties": 3651
+   },
+   "DS8-R06": {
+    "streams": 15,
+    "ties": 6933
+   },
+   "DS8-R07": {
+    "streams": 53,
+    "ties": 8079
+   },
+   "DS8-R08": {
+    "streams": 26,
+    "ties": 20206
+   },
+   "DS8-R09": {
+    "streams": 63,
+    "ties": 11343
+   },
+   "DS8-R10": {
+    "streams": 240,
+    "ties": 19384
+   },
+   "DS8-R11": {
+    "streams": 36,
+    "ties": 24996
+   },
+   "DS8-R12": {
+    "streams": 40,
+    "ties": 13658
+   },
+   "DS8-R13": {
+    "streams": 19,
+    "ties": 8513
+   },
+   "DS8-R14": {
+    "streams": 329,
+    "ties": 9115
+   },
+   "DS8-P01": {
+    "streams": 353,
+    "ties": 3660
+   },
+   "DS8-P02": {
+    "streams": 1881,
+    "ties": 3045
+   },
+   "DS8-P03": {
+    "streams": 1062,
+    "ties": 2776
+   },
+   "DS8-P04": {
+    "streams": 882,
+    "ties": 12340
+   },
+   "DS8-P05": {
+    "streams": 935,
+    "ties": 2259
+   },
+   "DS8-P06": {
+    "streams": 21,
+    "ties": 4699
+   },
+   "DS8-P07": {
+    "streams": 472,
+    "ties": 4694
+   },
+   "DS8-P08": {
+    "streams": 836,
+    "ties": 746
+   },
+   "DS8-P09": {
+    "streams": 151,
+    "ties": 3160
+   },
+   "DS8-P10": {
+    "streams": 210,
+    "ties": 468
+   },
+   "DS8-P11": {
+    "streams": 700,
+    "ties": 14968
+   },
+   "DS8-RP01": {
+    "streams": 419,
+    "ties": 11776
+   },
+   "DS8-RP02": {
+    "streams": 49,
+    "ties": 4641
+   },
+   "DS8-RP03": {
+    "streams": 42,
+    "ties": 12549
+   },
+   "DS8-RP04": {
+    "streams": 224,
+    "ties": 12023
+   },
+   "DS8-RP05": {
+    "streams": 207,
+    "ties": 9416
+   },
+   "DS8-RP06": {
+    "streams": 232,
+    "ties": 3882
+   },
+   "DS8-RP07": {
+    "streams": 450,
+    "ties": 6206
+   },
+   "DS8-RP08": {
+    "streams": 40,
+    "ties": 6676
+   },
+   "DS8-RP09": {
+    "streams": 101,
+    "ties": 4239
+   },
+   "DS8-RP10": {
+    "streams": 285,
+    "ties": 3673
+   },
+   "DS8-RP11": {
+    "streams": 52,
+    "ties": 3848
+   },
+   "DS8-RP12": {
+    "streams": 175,
+    "ties": 9788
+   },
+   "DS8-RP13": {
+    "streams": 109,
+    "ties": 5876
+   },
+   "DS8-RF-R01": {
+    "streams": 255,
+    "ties": 28672
+   },
+   "DS8-RF-R02": {
+    "streams": 216,
+    "ties": 23979
+   },
+   "DS8-RF-R03": {
+    "streams": 150,
+    "ties": 16950
+   },
+   "DS8-RF-R04": {
+    "streams": 92,
+    "ties": 8818
+   },
+   "DS8-RF-R05": {
+    "streams": 68,
+    "ties": 5710
+   },
+   "DS8-RF-R06": {
+    "streams": 57,
+    "ties": 15433
+   },
+   "DS8-RF-R07": {
+    "streams": 50,
+    "ties": 13909
+   },
+   "DS8-RF-R08": {
+    "streams": 40,
+    "ties": 12529
+   },
+   "DS8-RF-R09": {
+    "streams": 32,
+    "ties": 11228
+   },
+   "DS8-RF-R10": {
+    "streams": 28,
+    "ties": 9909
+   },
+   "DS8-RF-R11": {
+    "streams": 26,
+    "ties": 8517
+   },
+   "DS8-RF-R12": {
+    "streams": 20,
+    "ties": 7085
+   },
+   "DS8-RF-R13": {
+    "streams": 16,
+    "ties": 5621
+   },
+   "DS8-RF-R14": {
+    "streams": 16,
+    "ties": 4249
+   },
+   "DS8-RF-R15": {
+    "streams": 45,
+    "ties": 27750
+   },
+   "DS8-RF-R16": {
+    "streams": 12,
+    "ties": 15779
+   },
+   "DS8-RF-RP01": {
+    "streams": 6,
+    "ties": 17083
+   },
+   "DS8-RF-RP02": {
+    "streams": 6,
+    "ties": 9966
+   },
+   "DS8-RF-RP03": {
+    "streams": 0,
+    "ties": 9142
+   },
+   "DS8-RF-RP04": {
+    "streams": 0,
+    "ties": 7403
+   },
+   "DS8-RF-RP05": {
+    "streams": 6,
+    "ties": 3361
+   },
+   "DS8-RF-RP06": {
+    "streams": 6,
+    "ties": 8121
+   },
+   "DS8-RF-RP07": {
+    "streams": 0,
+    "ties": 4358
+   },
+   "DS8-RF-RP08": {
+    "streams": 0,
+    "ties": 2846
+   },
+   "DS8-RF-RP09": {
+    "streams": 6,
+    "ties": 5026
+   },
+   "DS8-RF-RP10": {
+    "streams": 0,
+    "ties": 2930
+   },
+   "DS8-RF-RP11": {
+    "streams": 6,
+    "ties": 1899
+   },
+   "DS8-RF-RP12": {
+    "streams": 0,
+    "ties": 4515
+   },
+   "DS8-RF-RP13": {
+    "streams": 0,
+    "ties": 1966
+   },
+   "DS8-RF-RP14": {
+    "streams": 0,
+    "ties": 1453
+   },
+   "DS8-RF-RP15": {
+    "streams": 0,
+    "ties": 1343
+   },
+   "DS8-RF-RP16": {
+    "streams": 0,
+    "ties": 24043
+   },
+   "DS8-RF-RP17": {
+    "streams": 0,
+    "ties": 12780
+   },
+   "DS8-RF-RP18": {
+    "streams": 0,
+    "ties": 20905
+   },
+   "DS8-RF-RP19": {
+    "streams": 0,
+    "ties": 10860
+   },
+   "DS8-RF-RP20": {
+    "streams": 0,
+    "ties": 14653
+   },
+   "DS8-PB-R01": {
+    "streams": 97,
+    "ties": 7130
+   },
+   "DS8-PB-R02": {
+    "streams": 171,
+    "ties": 20154
+   },
+   "DS8-PB-R03": {
+    "streams": 157,
+    "ties": 20793
+   },
+   "DS8-PB-R04": {
+    "streams": 71,
+    "ties": 12169
+   }
+  },
+  "mismatches": [
+   {
+    "cause": "DS8-R10",
+    "armed": false,
+    "kind": "memory on, and through it one pass",
+    "case": "a pooled zombie object: the new zombie appears and is killed inside one control step, so UFA8_EVAL never sees it alive and never deletes the old entry of L.on; the page keeps the step at which the OLD zombie came into view, the Python gate has no entry for the new id",
+    "tie_steps_with_memory_difference": 23291,
+    "pass_differences_in_the_600_tie_episodes": 0,
+    "constructed_pass_difference": {
+     "stream": "pool-gap-8",
+     "step": 9,
+     "what": "passes",
+     "game": [
+      1,
+      9,
+      10
+     ],
+     "python": [
+      1,
+      10
+     ]
+    },
+    "needs_for_a_pass": "more than 14 corpses (maxCorpses), removal after just over 1 s, reuse and kill in the same step exactly 8 steps after the old zombie came into view",
+    "on_spent_streams": {
+     "streams": 379,
+     "kills": 1700,
+     "killed_in_the_step_they_appeared": 0,
+     "most_corpses_at_once": 6
+    }
+   }
+  ],
+  "all_other_causes": "0 differences in passes and memory, streams and ties",
+  "method": "The build's own Game.ts, EnemyManager.ts and config.ts, types stripped by the build's own tool (vite transformWithOxc), run in a node vm: the real Game.resetMission, step (8 ticks per control step, fewer at an own death), onKill, onPlayerHit, onDeath, EnemyManager.damage and kill, UFA8_RESET, UFA8_EVAL, all taps and all 78 cause lines, all ids armed. Player, weapons, zombie movement, hud and sound are stand ins that replay recorded values and events. Passes (exact list in mission.stats.ufa8) on every step; memory after every evaluated step.",
+  "limits": "The served bundle is minified from the same source and was not itself run offline. Steps cut short by the own death are not evaluated by the page, and no gate passes there. The plan bug memory is not compared on evaluated steps that end dead, because the page does not update it there (nothing reads it again before the reset).",
+  "script": [
+   "D:/wt/bugs-dead_signal_exclusion_zone-pb/bugs-work/dspb/whole_eval.py",
+   "D:/wt/bugs-dead_signal_exclusion_zone-pb/bugs-work/dspb/whole_eval.mjs",
+   "D:/wt/bugs-dead_signal_exclusion_zone-pb/bugs-work/dspb/pool_case.py"
+  ],
+  "sha256": {
+   "whole_eval.py": "376db9f1a2ff0b882d4238e6be1184b39824d69be37286b815131b3aa7d15815",
+   "whole_eval.mjs": "62000c764528335309ffd3a70917125e339d371af79504b35c34ffd2d9b3fa70",
+   "pool_case.py": "f6501288c324d14f04c05196fbe167743f1737aae8f5ff4145cb941866377502",
+   "whole-eval.json": "8fbd16e39a02046582c5e2c41118eceffb324218aea0c606a850ac06b2b4e86f",
+   "pool-case.json": "4c932e94b910229e56c5616897f46cabe075bac4988bfbc6f643f51015cd4771",
+   "src/core/Game.ts": "ccc82ea1e41451f093dfc46e870ac30b51727ea38a2d74e7963e4ea1f4a42147",
+   "src/enemies/EnemyManager.ts": "62c9a463004c36a491b318dc110eaf8ac8290b079d49727804cad37e417a2a6a",
+   "src/config.ts": "c966f05e4ac4cb483645435367fe522aba0312f736a1068d3db09a8d4504c0a2"
+  }
+ },
+ "v3_freeze_sha256": "1f86279b5122477f8c38abbb8c5ae08c4777437777c62740b667ebb7bad3cd04",
+ "reading_sha256": "6b62e9f5eab606c9c1f1a5b1b00a356cc80584030c7f8008a9e9e6cac1e9984e",
+ "rows_sha256": {
+  "clean_rows": "4e86021aec5136703b05cd089a3fdbab74387c21ea300a9a8bb014c66b361527",
+  "armed_rows": "73e108576e49f242cd7d12e71a8696eef99e6326f90d0c11b93a5b36644a946b",
+  "links_rows": "c00f416bc135e9a8d968894efda1688102415fc08d05be7b100b6315bc5df262"
+ },
+ "source": {
+  "worktree": "D:/wt/bugs-dead_signal_exclusion_zone-pb",
+  "tag": "bugs-dead_signal_exclusion_zone-planbugs-v1-2026-12-16",
+  "spec_rel": "ufa/adapters/dead_signal_exclusion_zone/bugs/armed_set-planbugs-2026-12-16.json",
+  "build": {
+   "patched_dist_tree": "40e6a4365c5cefabe337d79e0cbc6af6eb543710f519dd71bee36399127fafbb",
+   "Game.ts": "ccc82ea1e41451f093dfc46e870ac30b51727ea38a2d74e7963e4ea1f4a42147",
+   "refill_dist_tree": "420b2f29bd8fd834e756194d53ae4b4518b2334d2c92282ed8541967c4e77aaf",
+   "clean_dist_tree": "5dea708a13c75778880acd6e97ef037ce7717672cc4037449bd9a16e1a51345e",
+   "plugin custom_planbugs_2026_12_16.py": "073349d8bbe9377f1f1250e40a04731e6189136411eb244345de8f4ba38002c1",
+   "spec": "bd5325b40fb380f008c1dbf19dbb288c68264e94d8fbf79c0c64855aea9f82f9"
+  },
+  "proofs": {
+   "strip_hash": "D:/wt/bugs-dead_signal_exclusion_zone-pb/bugs-work/dspb/evidence/build-pb.json",
+   "whole_evaluator_comparison": "D:/wt/core-reflex/analysis/plan-bugs-round-2026-12-16/dead_signal_exclusion_zone/old-gates-compare.json",
+   "pool_case_DS8-R10": "D:/wt/bugs-dead_signal_exclusion_zone-pb/bugs-work/dspb/evidence/pool-case.json",
+   "never_armed_refusal_test": "D:/wt/core-reflex/analysis/plan-bugs-round-2026-12-16/dead_signal_exclusion_zone/drivers/test_never_armed.out",
+   "PB1P": {
+    "verdict": "PASS",
+    "faults": [],
+    "deaths_in_armed_leg": 41,
+    "armed_gate_steps": 1271,
+    "armed_acts": 1271,
+    "checks": "disarmed equals clean raw; armed equals clean with the channel and the counters masked; 0 acts off gate, 0 silent passes, 0 unexplained on every step, death steps included; older causes equal"
+   },
+   "PB1C_faults": []
+  }
+ },
+ "commit": "a6603d2b1288c0fc2b8906437bdf9bfa2dc71fd9"
+}
