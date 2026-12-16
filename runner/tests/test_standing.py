@@ -24,13 +24,15 @@ def run(g, root, how):
     r = subprocess.run(pre + [ev, *args], capture_output=True, text=True, errors="replace", env=env, cwd=row["eval_cwd"] or str(Path(C.role(row, "evaluator")).parent), creationflags=C.NOWIN)
     m = re.findall(r"MUTATED (\d+)", r.stdout); out = {"rc": r.returncode, "mutated": int(m[-1]) if m else None}
     if not (root / row["eval_output"]).exists(): return {**out, "faults": None, "tail": (r.stdout + r.stderr)[-400:]}
-    b = S.check(row, root); return {**out, "faults": len(b), "first": b[:3]}
+    p = subprocess.run([C.PY, "-B", str(R / "tests/standing_one.py"), g, str(root)], capture_output=True, text=True, creationflags=C.NOWIN)
+    if p.returncode: return {**out, "faults": None, "tail": p.stderr[-400:]}
+    b = json.loads(p.stdout.splitlines()[-1]); return {**out, "faults": len(b[0]), "listed": len(b[1]), "first": b[0][:3]}
 
 
 def one(g):
     try:
         root = NS["one"](g); x = {h or "real": run(g, root, h) for h in (None, "off", "silent")}
-        x["pass"] = x["real"]["faults"] == 0 and all(x[h]["faults"] for h in ("off", "silent"))
+        x["pass"] = x["real"]["faults"] == 0 and x["real"]["listed"] == 0 and all(x[h]["faults"] for h in ("off", "silent"))
         shutil.rmtree(root, ignore_errors=True)
     except Exception as e: x = {"pass": False, "error": repr(e)[:300]}
     print("PASS" if x["pass"] else "FAIL", g, {k: (v.get("rc"), v.get("mutated"), v.get("faults")) if isinstance(v, dict) else v for k, v in x.items() if k != "pass"}, "" if x["pass"] else json.dumps(x)[:900], flush=True); return g, x

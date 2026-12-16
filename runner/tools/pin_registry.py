@@ -7,7 +7,7 @@ import common_f4 as C
 ap = argparse.ArgumentParser(); ap.add_argument("--reason", required=True); a = ap.parse_args()
 reg = json.loads(C.REGISTRY.read_text(encoding="utf-8"))
 new = {"registry_sha256": C.sha(C.REGISTRY), "rows": {g: C.canon(r) for g, r in reg["games"].items()}, "arm_files": C.canon(reg["arm_files_lf"]),
-       "dev_seeds_sha256": C.sha(C.DEV_SEEDS), "at": time.strftime("%F %T"), "reason": a.reason}
+       "listed_sha256": C.sha(C.LISTED), "never_arm": C.canon(reg["never_arm"]), "dev_seeds_sha256": C.sha(C.DEV_SEEDS), "at": time.strftime("%F %T"), "reason": a.reason}
 if C.PINS.exists():
     old = json.loads(C.PINS.read_text(encoding="utf-8"))
     print("rows changed:", sorted(g for g in set(old["rows"]) | set(new["rows"]) if old["rows"].get(g) != new["rows"].get(g)))

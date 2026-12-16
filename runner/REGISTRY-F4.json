@@ -16,6 +16,12 @@
   "variants_improve9.py": "821e82ea23db813aa25d854bb90e3f01a6a4990e204b6e271e8d9d5d2fa37735",
   "variants_split.py": "9385963e30c5de777b162853fb199ec102da9e3842c9b2beebd7171e69d6d607"
  },
+ "never_arm": {
+  "dead_signal_exclusion_zone": [
+   "DS8-R10"
+  ]
+ },
+ "never_arm_evidence": "D:\\wt\\core-reflex\\analysis\\plan-bugs-round-2026-12-16\\dead_signal_exclusion_zone\\old-gates-compare.json",
  "games": {
   "alien_arena": {
    "base": 471000,

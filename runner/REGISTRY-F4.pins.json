@@ -1,5 +1,5 @@
 {
- "registry_sha256": "f97bfb56162d31737fe5b1a6d0949fcb0adecdd165d6ba4a672d5a5abc7d1505",
+ "registry_sha256": "2058ceab12c4dcf83840332ff7f4b9f5d343fc019d2463d76f4ef22448d70a3e",
  "rows": {
   "alien_arena": "c0e62686aa4968c158b8d89e5d45358c906ad8136f208f9a5a926fe021b98302",
   "arena": "2638f0e0fb3c5b7b3475a0799bcd4997a52546e35cec70d6791c12b33c1ce279",
@@ -52,7 +52,9 @@
   "zombie_survival_fps": "29d1b30fdd8cd4dce571bd6359d593c6955ecb81ad75f26845da207184539ec9"
  },
  "arm_files": "33497584bf8d135bd31a6ed258bf97793bb31d80f4b9403d84328d64c9a54659",
+ "listed_sha256": "b57b8297100aa43a7955faddb51559850840e6bc1d1ad102b14c3e44506a28e6",
+ "never_arm": "d62db59c9331e2b734797fb23d56604958212aa62ad3149140fd4833a30e93ec",
  "dev_seeds_sha256": "37a038f4839470de6cc9939cbd7dacf2b60162ab5d4b07fb4b6608f789c49d8b",
- "at": "2026-12-16 16:19:03",
- "reason": "development groups of the 17 approved games for the live check, no game row changed"
+ "at": "2026-12-16 16:59:10",
+ "reason": "4.4: librequake list word for word from plan amendment 8; no game row changed"
 }

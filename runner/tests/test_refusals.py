@@ -60,6 +60,12 @@ run("a row moved to a new freeze without a new pin", "its pin is", rdir=copy(v4)
 def v4p(d):
     v4(d); subprocess.run([C.PY, "-B", str(d / "tools/pin_registry.py"), "--reason", "test"], check=True, capture_output=True)
 run("a row moved to a new freeze and repinned passes with no code change", "", rdir=copy(v4p), rc_ok=True)
+run("the published list changed, pin not updated", "LISTED-F4.json differs", rdir=jedit("LISTED-F4.json", lambda x: x["games"].pop("last_line")))
+D = "dead_signal_exclusion_zone"; dd = json.loads(C.DEV_SEEDS.read_text())[D]["armed"]
+DS = dict(game=D, groups=dd[0], launch_seed=dd[1], root=C.OUT / "dev" / D / "t")
+run("dead_signal_exclusion_zone as it stands passes", "", rc_ok=True, **DS)
+run("DS8-R10 put into the armed list, repinned", "may never be armed", rdir=jedit("REGISTRY-F4.json", lambda x: x["games"][D]["armed"].append("DS8-R10"), True), **DS)
+run("the never arm table emptied, repinned", "never be armed differs", rdir=jedit("REGISTRY-F4.json", lambda x: x["never_arm"].clear(), True), **DS)
 # arms and games
 for a in ("coach", "handover10_v3", "handover9s_v3", "split", "reflex_v3,reflex_v3", ""):
     run(f"arm list {a!r}", "refused", arms=a)
@@ -76,14 +82,18 @@ run("output folder outside the runner's", "is not a folder below", root=r"D:\fps
 g1 = B + 60070; l1 = g1 * 10 + 9
 pins = json.loads(C.PINS.read_text())
 base = {"registration": "DUMMY FOR THE REFUSAL TEST", "status": "FROZEN", "game": G, "mode": "armed", "arms": ["split_v3", "noisesplit_v3"], "groups": [g1, g1 + 1], "k": 3, "steps": 1000,
-        "launch_seed": l1, "registry_sha256": pins["registry_sha256"], "row_sha256": pins["rows"][G], "runner_sha256": C.code_sha(), "ledger": "none, dummy"}
+        "launch_seed": l1, "row_sha256": pins["rows"][G], "arm_files_sha256": pins["arm_files"], "listed_sha256": pins["listed_sha256"], "runner_sha256": C.code_sha(), "ledger": "none, dummy"}
 def reg(name, want, change, rc_ok=False, **o):
     x = json.loads(json.dumps(base)); change(x); p = T / f"reg{len(res)}.json"; p.write_text(json.dumps(x))
     run(name, want, rc_ok=rc_ok, **{"registration": p, "groups": g1, "launch_seed": l1, "root": full, **o})
 reg("complete dummy registration is accepted at check only", "", lambda x: None, rc_ok=True)
 run("registration file missing", "does not exist", registration=T / "none.json", groups=g1, launch_seed=l1, root=full)
 reg("registration not frozen", "not FROZEN", lambda x: x.update(status="DRAFT"))
-reg("registration for another registry", "registry_sha256", lambda x: x.update(registry_sha256="0" * 64))
+reg("registration with another arm file table", "arm_files_sha256", lambda x: x.update(arm_files_sha256="0" * 64))
+reg("registration with another published list", "listed_sha256", lambda x: x.update(listed_sha256="0" * 64))
+reg("registration stays valid when another game's row changes", "", lambda x: None, rc_ok=True, rdir=jedit("REGISTRY-F4.json", lambda x: x["games"]["rind"]["standing"].update(why="test"), True))
+reg("registration falls when its own game's row changes", "row_sha256", lambda x: None, rdir=jedit("REGISTRY-F4.json", lambda x: x["games"][G]["standing"].update(why="test"), True))
+reg("registration with the old key registry_sha256", "missing or unknown", lambda x: x.update(registry_sha256="0" * 64))
 reg("registration for another row", "row_sha256", lambda x: x.update(row_sha256="0" * 64))
 reg("registration for other runner code", "runner_sha256", lambda x: x["runner_sha256"].update({"run_f4.py": "0" * 64}))
 reg("registration for another game", "registration game", lambda x: x.update(game="rind"))

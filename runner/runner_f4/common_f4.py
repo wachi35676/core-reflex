@@ -17,18 +17,21 @@ ROOT = HERE.parent
 REGISTRY = ROOT / "REGISTRY-F4.json"
 PINS = ROOT / "REGISTRY-F4.pins.json"
 DEV_SEEDS = ROOT / "DEV-SEEDS-F4.json"
+LISTED = ROOT / "LISTED-F4.json"
 VENDOR = HERE / "vendor"
 OUT = Path(r"D:\fps-slr\core-mix-2026-12-06\runner-f4-2026-12-16")
 PY = r"C:\Users\wasif\Documents\GitHub\thesis-env-eval\bridges\piqueserver\.venv\Scripts\python.exe"
 NOWIN = 0x08000000 if os.name == "nt" else 0
-VERSION = "runner-f4.3 2026-12-16 UNFROZEN"
-CODE = ("run_f4.py", "inner_f4.py", "common_f4.py", "evaluate_f4.py", "spare_eval_f4.py", "standing_f4.py", "infra_f4.py", "arming_nz_f4.py")
+VERSION = "runner-f4.4 2026-12-16 UNFROZEN"
+CODE = ("run_f4.py", "inner_f4.py", "common_f4.py", "evaluate_f4.py", "spare_eval_f4.py", "standing_f4.py", "listed_f4.py", "infra_f4.py", "arming_nz_f4.py")
 
 # arm -> role. The arm list of the full runs; `coach` and every other registered name are refused.
 ARMS = {"coach5l_v3": "coach alone", "coach7_v3": "coach alone, only on games whose row says it differs from coach5l_v3",
         "reflex_v3": "reflex alone", "random": "random body", "split_v3": "THE CHOSEN MIX (D184o)", "noisesplit_v3": "noise control of split_v3",
         "handover_v3": "mix, NOT CHOSEN", "noisehandover_v3": "noise control of handover_v3 (arms_ext, eight arm checks)",
         "handover8_v3": "mix, NOT CHOSEN", "noisehandover8_v3": "noise control of handover8_v3 (variants_improve8, eight arm checks)"}
+# a bug that may never be in an armed list of that game, whatever build its row names (evidence in the registry)
+NEVER_ARM = {"dead_signal_exclusion_zone": ["DS8-R10"]}
 EXTRA_IMPORTS = ("variants_improve9", "variants_improve10", "variants_split")     # after the drivers' own arms_ext, 5, 6, 7, 8
 
 
@@ -75,6 +78,10 @@ def load_registry() -> tuple[dict, dict]:
         refuse(f"registry rows differ from their pins: {bad}")
     if canon(reg["arm_files_lf"]) != pins["arm_files"]:
         refuse("the arm file table differs from its pin")
+    if sha(LISTED) != pins["listed_sha256"]:
+        refuse("LISTED-F4.json differs from its pin")
+    if reg["never_arm"] != NEVER_ARM or canon(reg["never_arm"]) != pins["never_arm"]:
+        refuse("the table of bugs that may never be armed differs from its pin")
     return reg, pins
 
 
@@ -98,6 +105,9 @@ def git(wt, *a) -> str:
 
 def verify_row(game: str, row: dict) -> None:
     """Every file the row names hashes to its pin, the build tag points at the pinned commit, and the lists are consistent."""
+    no = sorted(set(NEVER_ARM.get(game, ())) & {*row["armed"], *(x for v in row["kept"].values() for x in v)})
+    if no:
+        refuse(f"{game}: {no} may never be armed or counted")
     for f in row["files"]:
         if sha(f["path"]) != f["sha256"]:
             refuse(f"{game}: {f['role']} {f['path']} differs from its pin")
@@ -143,12 +153,13 @@ def check_arms(game: str, row: dict, arms: list[str]) -> None:
             refuse(f"coach7_v3 is not carried on {game}: {row['coach7']['evidence']}")
 
 
-REG_KEYS = {"registration", "status", "game", "mode", "arms", "groups", "k", "steps", "launch_seed", "registry_sha256", "row_sha256", "runner_sha256", "ledger"}
+REG_KEYS = {"registration", "status", "game", "mode", "arms", "groups", "k", "steps", "launch_seed", "row_sha256", "arm_files_sha256", "listed_sha256", "runner_sha256", "ledger"}
 
 
 def check_seeds(reg, pins, game, mode, arms, groups, k, steps, launch, regfile) -> dict:
     """Development groups must be named in DEV-SEEDS-F4.json (pinned). A reserved group, or a launch seed built from one, needs a
-    registration file that names exactly this run, this registry and this runner code."""
+    registration file that names exactly this run, this game's registry row, the arm files, the published list and this runner code. The hash of the
+    whole registry is not in it, so a later change of another game's row does not touch it."""
     if not groups or len(set(groups)) != len(groups):
         refuse("the group list is empty or repeats a group")
     res = sorted({g for g in [*groups, launch // 10] if is_reserved(g, reg, game)})
@@ -175,8 +186,8 @@ def check_seeds(reg, pins, game, mode, arms, groups, k, steps, launch, regfile) 
         refuse(f"registration file keys {sorted(set(r) ^ REG_KEYS)} are missing or unknown")
     if r["status"] != "FROZEN":
         refuse(f"registration status is {r['status']!r}, not FROZEN")
-    now = {"game": game, "mode": mode, "k": k, "steps": steps, "launch_seed": launch, "registry_sha256": pins["registry_sha256"],
-           "row_sha256": pins["rows"][game], "runner_sha256": code_sha()}
+    now = {"game": game, "mode": mode, "k": k, "steps": steps, "launch_seed": launch, "row_sha256": pins["rows"][game],
+           "arm_files_sha256": pins["arm_files"], "listed_sha256": pins["listed_sha256"], "runner_sha256": code_sha()}
     for key, v in now.items():
         if r[key] != v:
             refuse(f"registration {key} is {str(r[key])[:80]}, this run has {str(v)[:80]}")
