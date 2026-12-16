@@ -1,0 +1,85 @@
+## all 33 games: sweep2 for the earlier 20, sweep13 for the 13 new, wall time ms
+
+| agent | games | recorded decisions | decisions timed | median | 95th | 99th | longest | above 133.3 ms | above 16.7 ms | game medians |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| coach5l_v3 | 33 | 196,061 | 588,183 | 0.10 | 0.37 | 1.13 | 56.59 | 0 | 27 | 0.06 to 0.27 |
+| reflex_v3 | 33 | 197,286 | 591,858 | 0.01 | 0.03 | 0.05 | 26.17 | 0 | 2 | 0.01 to 0.03 |
+| split_v3 | 8 | 48,000 | 144,000 | 0.12 | 0.47 | 1.39 | 20.58 | 0 | 3 | 0.10 to 0.20 |
+
+## the 13 new games (sweep13), wall time ms
+
+| agent | games | recorded decisions | decisions timed | median | 95th | 99th | longest | above 133.3 ms | above 16.7 ms | game medians |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| coach5l_v3 | 13 | 78,000 | 234,000 | 0.10 | 0.40 | 1.56 | 23.56 | 0 | 2 | 0.07 to 0.27 |
+| reflex_v3 | 13 | 78,000 | 234,000 | 0.01 | 0.03 | 0.05 | 17.64 | 0 | 1 | 0.01 to 0.03 |
+| split_v3 | 4 | 24,000 | 72,000 | 0.11 | 0.30 | 0.74 | 20.58 | 0 | 1 | 0.10 to 0.20 |
+
+## the earlier 20 games (sweep2, as in REPORT.md), wall time ms
+
+| agent | games | recorded decisions | decisions timed | median | 95th | 99th | longest | above 133.3 ms | above 16.7 ms | game medians |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| coach5l_v3 | 20 | 118,061 | 354,183 | 0.09 | 0.34 | 0.96 | 56.59 | 0 | 25 | 0.06 to 0.17 |
+| reflex_v3 | 20 | 119,286 | 357,858 | 0.01 | 0.03 | 0.05 | 26.17 | 0 | 1 | 0.01 to 0.02 |
+| split_v3 | 4 | 24,000 | 72,000 | 0.13 | 0.83 | 1.60 | 17.67 | 0 | 2 | 0.11 to 0.15 |
+
+## all 33 games, thread cycles turned into ms (time another program held the core left out)
+
+| agent | games | recorded decisions | decisions timed | median | 95th | 99th | longest | above 133.3 ms | above 16.7 ms | game medians |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| coach5l_v3 | 33 | 196,061 | 588,183 | 0.10 | 0.33 | 0.75 | 11.70 | 0 | 0 | 0.06 to 0.27 |
+| reflex_v3 | 33 | 197,286 | 591,858 | 0.02 | 0.03 | 0.05 | 0.20 | 0 | 0 | 0.01 to 0.03 |
+| split_v3 | 8 | 48,000 | 144,000 | 0.12 | 0.39 | 1.25 | 14.90 | 0 | 0 | 0.10 to 0.20 |
+
+## all 33 games, agent plus human like limits, wall time ms
+
+| agent | games | recorded decisions | decisions timed | median | 95th | 99th | longest | above 133.3 ms | above 16.7 ms | game medians |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| coach5l_v3 | 33 | 196,061 | 588,183 | 0.11 | 0.38 | 1.17 | 56.63 | 0 | 28 | 0.06 to 0.28 |
+| reflex_v3 | 33 | 197,286 | 591,858 | 0.02 | 0.05 | 0.07 | 26.19 | 0 | 2 | 0.01 to 0.04 |
+| split_v3 | 8 | 48,000 | 144,000 | 0.12 | 0.48 | 1.41 | 20.58 | 0 | 3 | 0.10 to 0.20 |
+
+## control: the same two games of the earlier 20 under the addendum's conditions (control13) and in sweep2
+
+| game | agent | median sweep2 | median control13 | change | 99th sweep2 | 99th control13 | longest sweep2 | longest control13 | above 133.3 sweep2 | above 133.3 control13 | cycles median sweep2 | cycles median control13 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| nazi_zombies_portable | coach5l_v3 | 0.102 | 0.106 | +4% | 0.24 | 0.43 | 5.36 | 19.82 | 0 | 0 | 0.103 | 0.107 |
+| nazi_zombies_portable | reflex_v3 | 0.012 | 0.011 | -9% | 0.03 | 0.04 | 15.49 | 0.98 | 0 | 0 | 0.013 | 0.012 |
+| nazi_zombies_portable | split_v3 | 0.129 | 0.140 | +8% | 0.29 | 0.73 | 16.92 | 23.11 | 0 | 0 | 0.130 | 0.141 |
+| warsow | coach5l_v3 | 0.075 | 0.080 | +7% | 0.38 | 1.05 | 10.24 | 8.29 | 0 | 0 | 0.076 | 0.081 |
+| warsow | reflex_v3 | 0.013 | 0.008 | -34% | 0.06 | 0.04 | 9.40 | 1.54 | 0 | 0 | 0.013 | 0.009 |
+| warsow | split_v3 | 0.107 | 0.110 | +3% | 0.56 | 1.38 | 10.86 | 26.15 | 0 | 0 | 0.107 | 0.111 |
+
+## per game, the 13 new games (sweep13), ms
+
+| game | agent | recorded decisions | median | 99th | longest | above 133.3 | above 16.7 | longest of the median of three | median from cycles | recorded wall per step |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| alien_arena | coach5l_v3 | 6000 | 0.07 | 0.42 | 12.26 | 0 | 0 | 4.66 | 0.07 | 15.0 |
+| alien_arena | reflex_v3 | 6000 | 0.01 | 0.03 | 4.35 | 0 | 0 | 0.05 | 0.01 | 15.0 |
+| assaultcube | coach5l_v3 | 6000 | 0.08 | 0.34 | 7.54 | 0 | 0 | 0.96 | 0.08 | 1.7 |
+| assaultcube | reflex_v3 | 6000 | 0.01 | 0.03 | 17.64 | 0 | 1 | 0.10 | 0.01 | 1.5 |
+| assaultcube | split_v3 | 6000 | 0.10 | 0.35 | 5.54 | 0 | 0 | 1.03 | 0.10 | 1.6 |
+| blue_nebula | coach5l_v3 | 6000 | 0.09 | 1.08 | 10.30 | 0 | 0 | 8.85 | 0.09 | 2.3 |
+| blue_nebula | reflex_v3 | 6000 | 0.01 | 0.08 | 9.09 | 0 | 0 | 0.17 | 0.01 | 2.2 |
+| blue_nebula | split_v3 | 6000 | 0.11 | 1.29 | 8.43 | 0 | 0 | 2.87 | 0.11 | 2.6 |
+| cube | coach5l_v3 | 6000 | 0.08 | 0.36 | 6.11 | 0 | 0 | 0.92 | 0.08 | 8.8 |
+| cube | reflex_v3 | 6000 | 0.01 | 0.05 | 1.59 | 0 | 0 | 0.05 | 0.01 | 7.8 |
+| et_legacy | coach5l_v3 | 6000 | 0.08 | 0.44 | 5.57 | 0 | 0 | 1.24 | 0.08 | 4.0 |
+| et_legacy | reflex_v3 | 6000 | 0.01 | 0.04 | 5.16 | 0 | 0 | 0.06 | 0.01 | 4.0 |
+| et_legacy | split_v3 | 6000 | 0.10 | 0.58 | 10.25 | 0 | 0 | 1.51 | 0.10 | 3.9 |
+| irr_chung | coach5l_v3 | 6000 | 0.17 | 4.69 | 16.25 | 0 | 0 | 11.16 | 0.17 | 20.6 |
+| irr_chung | reflex_v3 | 6000 | 0.03 | 0.05 | 5.15 | 0 | 0 | 0.06 | 0.03 | 28.1 |
+| openarena | coach5l_v3 | 6000 | 0.27 | 3.60 | 23.56 | 0 | 1 | 7.28 | 0.27 | 3.9 |
+| openarena | reflex_v3 | 6000 | 0.01 | 0.07 | 9.48 | 0 | 0 | 0.06 | 0.02 | 4.0 |
+| red_eclipse | coach5l_v3 | 6000 | 0.17 | 0.51 | 8.99 | 0 | 0 | 6.46 | 0.17 | 12.9 |
+| red_eclipse | reflex_v3 | 6000 | 0.02 | 0.04 | 0.95 | 0 | 0 | 0.09 | 0.02 | 13.3 |
+| red_eclipse | split_v3 | 6000 | 0.20 | 1.02 | 20.58 | 0 | 1 | 1.46 | 0.20 | 13.3 |
+| rexuiz_nexuiz_classic | coach5l_v3 | 6000 | 0.10 | 1.11 | 11.75 | 0 | 0 | 6.81 | 0.10 | 2.3 |
+| rexuiz_nexuiz_classic | reflex_v3 | 6000 | 0.01 | 0.07 | 7.01 | 0 | 0 | 0.09 | 0.01 | 2.2 |
+| theasis | coach5l_v3 | 6000 | 0.14 | 0.96 | 12.97 | 0 | 0 | 11.55 | 0.14 | 46.5 |
+| theasis | reflex_v3 | 6000 | 0.03 | 0.07 | 6.38 | 0 | 0 | 0.20 | 0.03 | 61.3 |
+| unvanquished | coach5l_v3 | 6000 | 0.08 | 0.52 | 5.98 | 0 | 0 | 5.87 | 0.08 | 9.5 |
+| unvanquished | reflex_v3 | 6000 | 0.01 | 0.03 | 1.90 | 0 | 0 | 0.06 | 0.02 | 8.9 |
+| vortex_arena | coach5l_v3 | 6000 | 0.09 | 1.31 | 6.87 | 0 | 0 | 2.48 | 0.09 | 12.4 |
+| vortex_arena | reflex_v3 | 6000 | 0.01 | 0.05 | 5.95 | 0 | 0 | 0.08 | 0.01 | 74.4 |
+| xonotic | coach5l_v3 | 6000 | 0.08 | 1.45 | 22.27 | 0 | 1 | 1.69 | 0.08 | 12.5 |
+| xonotic | reflex_v3 | 6000 | 0.01 | 0.05 | 3.83 | 0 | 0 | 0.08 | 0.01 | 13.1 |
