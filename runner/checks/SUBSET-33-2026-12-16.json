@@ -1,0 +1,3078 @@
+{
+ "written": "2026-12-16",
+ "by": "helper H3, subset33.py",
+ "rule": "D241o: every confirmed bug that meets the rule of its kind in every block, provided it passed the same proofs; kept set alone is a registered repeat",
+ "sources": {
+  "classes": "D:\\wt\\core-reflex\\analysis\\class-meaning-2026-12-16\\classes.json",
+  "parts": "D:\\wt\\core-reflex\\analysis\\class-meaning-2026-12-16\\parts.json",
+  "registry": "D:\\wt\\core-reflex-runner-f4\\REGISTRY-F4.json"
+ },
+ "reading": {
+  "P": "every_w",
+  "R": "every_w",
+  "RP": "parts.json main in (shown, not readable); rp_whole_gate_only beside it"
+ },
+ "games": {
+  "nazi_zombies_portable": {
+   "registry_tag": "bugs-nazi_zombies_portable-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "NZE-P01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZE-P02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZE-P03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZE-P04",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZE-P08",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZE-P12",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZE-P13",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZE-R02",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "NZRF-R01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZRF-R03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZRF-R05",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZRF-R06",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZRF-R08",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZRF-R09",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "NZRF-R11",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "NZRF-R12",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [
+      {
+       "id": "NZE-RP03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZE-RP06",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZE-RP11",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZE-RP13",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZE-RP14",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZE-RP16",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZRF-RP01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZRF-RP02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NZRF-RP03",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "NZRF-RP04",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "NZE-RP03",
+      "NZE-RP06",
+      "NZE-RP11",
+      "NZE-RP13",
+      "NZE-RP14",
+      "NZE-RP16",
+      "NZRF-RP01",
+      "NZRF-RP02",
+      "NZRF-RP03",
+      "NZRF-RP04"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "NZE-P06",
+    "NZE-P07",
+    "NZE-P09",
+    "NZE-P10",
+    "NZE-P11",
+    "NZE-P14",
+    "NZE-P15",
+    "NZE-P16",
+    "NZE-R01",
+    "NZE-R03",
+    "NZE-R04",
+    "NZE-R08",
+    "NZE-R09",
+    "NZE-R10",
+    "NZE-R11",
+    "NZE-R13",
+    "NZE-R14",
+    "NZE-R15",
+    "NZE-R16",
+    "NZE-RP01",
+    "NZE-RP05",
+    "NZE-RP07",
+    "NZE-RP08",
+    "NZE-RP09",
+    "NZE-RP10",
+    "NZE-RP12",
+    "NZE-RP15",
+    "NZRF-R04",
+    "NZRF-R10"
+   ]
+  },
+  "world_of_padman": {
+   "registry_tag": "bugs-world_of_padman-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "W9-RF-R01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "W9-RF-R02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "W9-RF-R03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "W9-RF-R04",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "W9-RF-R06",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "W9-RF-R08",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "W9-RF-RP01",
+      "W9-RF-RP02",
+      "W9-RF-RP03",
+      "W9-RF-RP04",
+      "W9-RF-RP05",
+      "W9-RF-RP06",
+      "W9-RF-RP07",
+      "W9-RF-RP08",
+      "W9-RF-RP09",
+      "W9-RF-RP10"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "W9-P01",
+    "W9-P02",
+    "W9-P03",
+    "W9-P04",
+    "W9-P05",
+    "W9-P06",
+    "W9-P07",
+    "W9-P08",
+    "W9-P10",
+    "W9-R09",
+    "W9-R11",
+    "W9-R14",
+    "W9-RF-R05",
+    "W9-RP01",
+    "W9-RP02",
+    "W9-RP03",
+    "W9-RP04",
+    "W9-RP06",
+    "W9-RP07",
+    "W9-RP09",
+    "W9-RP10",
+    "W9-RP11"
+   ]
+  },
+  "last_line": {
+   "registry_tag": "bugs-last_line-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "LL-P7-14",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "LL-RF-P01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "LL-RF-P02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "LL-RF-P03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "LL-RF-P04",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "LL-RF-P05",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "LL-RF-P06",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "LL-RF-P08",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [
+      {
+       "id": "LL-RP7-06",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "LL-RP7-13",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "LL-RP8-02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "LL-RP8-03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "LL-RP8-04",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "LL-RP7-06",
+      "LL-RP7-13",
+      "LL-RP8-02",
+      "LL-RP8-03",
+      "LL-RP8-04"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "LL-P7-01",
+    "LL-P7-02",
+    "LL-P7-04",
+    "LL-P7-06",
+    "LL-P7-07",
+    "LL-P7-08",
+    "LL-P7-12",
+    "LL-P7-17",
+    "LL-P7-18",
+    "LL-P7-19",
+    "LL-P8-01",
+    "LL-P8-02",
+    "LL-P8-03",
+    "LL-P8-04",
+    "LL-R7-02",
+    "LL-R7-07",
+    "LL-R7-08",
+    "LL-R7-09",
+    "LL-R7-13",
+    "LL-R7-14",
+    "LL-R7-19",
+    "LL-R7-20",
+    "LL-R8-04",
+    "LL-R8-05",
+    "LL-RP7-02",
+    "LL-RP7-04",
+    "LL-RP7-12",
+    "LL-RP8-01",
+    "LL-RP8-05",
+    "LL-RP8-06",
+    "LL-RP8-07",
+    "LL-RP8-08",
+    "LL-RP8-09",
+    "LL-RP8-10"
+   ]
+  },
+  "survive_the_night": {
+   "registry_tag": "bugs-survive_the_night-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "STN-HAZ-04",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "STN-N05",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "STN-RP-30",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "STN-RF-RP01",
+      "STN-RF-RP02",
+      "STN-RF-RP03",
+      "STN-RF-RP04",
+      "STN-RF-RP05",
+      "STN-RF-RP06",
+      "STN-RF-RP07",
+      "STN-RF-RP08",
+      "STN-RF-RP09",
+      "STN-RF-RP10",
+      "STN-RF-RP11",
+      "STN-RF-RP12",
+      "STN-RP-17",
+      "STN-RP-20",
+      "STN-RP-21",
+      "STN-RP-24",
+      "STN-RP-27",
+      "STN-RP-28"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "STN-N01",
+    "STN-N06",
+    "STN-N08",
+    "STN-N09",
+    "STN-N14",
+    "STN-N15",
+    "STN-N18",
+    "STN-N22",
+    "STN-N23",
+    "STN-N28",
+    "STN-N29",
+    "STN-N30",
+    "STN-N33",
+    "STN-RF-P10",
+    "STN-RP-16",
+    "STN-RP-18",
+    "STN-RP-19",
+    "STN-RP-25",
+    "STN-RP-26",
+    "STN-RP-29",
+    "STN-RP-32",
+    "STN-RP-34",
+    "STN-RP-35"
+   ]
+  },
+  "dungeon_of_quake": {
+   "registry_tag": "bugs-dungeon_of_quake-refill-v2-2026-12-15",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "DQ8-RF2-P04",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "DQ8-R01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DQ8-RF-R01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DQ8-RF-R02",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [
+      {
+       "id": "DQ8-RF2-RP08",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "DQ8-RF2-RP09",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "DQ8-RF2-RP01",
+      "DQ8-RF2-RP02",
+      "DQ8-RF2-RP03",
+      "DQ8-RF2-RP04",
+      "DQ8-RF2-RP05",
+      "DQ8-RF2-RP06",
+      "DQ8-RF2-RP07",
+      "DQ8-RF2-RP08",
+      "DQ8-RF2-RP09"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "DQ8-P02",
+    "DQ8-P03",
+    "DQ8-P04",
+    "DQ8-R02",
+    "DQ8-R03",
+    "DQ8-R04",
+    "DQ8-RF-P01",
+    "DQ8-RF-P02",
+    "DQ8-RF-P03",
+    "DQ8-RF-P04",
+    "DQ8-RF-R03",
+    "DQ8-RF-RP01",
+    "DQ8-RF-RP02",
+    "DQ8-RF-RP03",
+    "DQ8-RF-RP04",
+    "DQ8-RP02",
+    "DQ8-RP03",
+    "DQ8-RP04"
+   ]
+  },
+  "openfire": {
+   "registry_tag": "bugs-openfire-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "OF8-P02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "OF8-RF-P02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "OF8-RF-P04",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "OF8-R01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "OF8-R02",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [
+      {
+       "id": "OF8-RF-RP04",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "OF8-RF-RP05",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "OF8-RF-RP06",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "OF8-RF-RP04",
+      "OF8-RF-RP05",
+      "OF8-RF-RP06",
+      "OF8-RP03"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "OF8-P04",
+    "OF8-P05",
+    "OF8-R07",
+    "OF8-R08",
+    "OF8-RF-P03",
+    "OF8-RF-RP01",
+    "OF8-RF-RP02",
+    "OF8-RF-RP03",
+    "OF8-RP04",
+    "OF8-RP05",
+    "OF8-RP11",
+    "OF8-RP13"
+   ]
+  },
+  "xo_beta": {
+   "registry_tag": "bugs-xo_beta-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "XO2-RF-R03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "XO2-RF-R04",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "XO2-RF-R13",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "XO2-RP02",
+      "XO2-RP08",
+      "XO2-RP11",
+      "XO2-RP15",
+      "XO2-RP16",
+      "XO2-RP18",
+      "XO2-RP19",
+      "XO2-RP20",
+      "XO2-RP21",
+      "XO2-RP22"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "XO2-P02",
+    "XO2-P03",
+    "XO2-P04",
+    "XO2-P08",
+    "XO2-P09",
+    "XO2-P10",
+    "XO2-P11",
+    "XO2-P14",
+    "XO2-P15",
+    "XO2-P16",
+    "XO2-R03",
+    "XO2-R04",
+    "XO2-R06",
+    "XO2-R07",
+    "XO2-R10",
+    "XO2-R12",
+    "XO2-R15",
+    "XO2-R17",
+    "XO2-RF-P01",
+    "XO2-RF-P03",
+    "XO2-RF-P04",
+    "XO2-RF-P05",
+    "XO2-RF-P06",
+    "XO2-RF-P07",
+    "XO2-RF-P08",
+    "XO2-RF-P10",
+    "XO2-RF-P11",
+    "XO2-RF-P12",
+    "XO2-RF-P13",
+    "XO2-RF-R10"
+   ]
+  },
+  "librequake": {
+   "registry_tag": "bugs-librequake-planbugs-v1-2026-12-16",
+   "status_note": "provisional (named so in the brief)",
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "LQ8-RF2-P04",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "LQ8-RF2-R03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "LQ8-RF2-R04",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "LQ8-RF2-R05",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "LQ8-RF-RP01",
+      "LQ8-RF-RP02",
+      "LQ8-RF-RP03",
+      "LQ8-RF-RP04",
+      "LQ8-RF-RP05"
+     ]
+    }
+   },
+   "kept_not_read": [
+    "LQ8-PB-R03"
+   ],
+   "armed_outside_population": [
+    "LQ8-P01",
+    "LQ8-P04",
+    "LQ8-P05",
+    "LQ8-PB-R01",
+    "LQ8-PB-R02",
+    "LQ8-R03",
+    "LQ8-RF-R01",
+    "LQ8-RF-R02",
+    "LQ8-RF-R03",
+    "LQ8-RF-R04",
+    "LQ8-RF-R05",
+    "LQ8-RF2-R07",
+    "LQ8-RP01",
+    "LQ8-RP02",
+    "LQ8-RP03",
+    "LQ8-RP04"
+   ],
+   "note_v4": "registry row is the plan bug round v4 (D256o, freeze 666d47e): LQ8-PB-R03 is kept there and absent from classes.json, so the every block reading was never computed for it; it stands under kept_not_read"
+  },
+  "chaosesque_anthology": {
+   "registry_tag": "bugs-chaosesque_anthology-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "CE8-R11",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "CE8-RF-RP32",
+      "CE8-RF-RP33",
+      "CE8-RF-RP34",
+      "CE8-RF-RP35",
+      "CE8-RF-RP36",
+      "CE8-RF-RP37",
+      "CE8-RF-RP38",
+      "CE8-RF-RP39",
+      "CE8-RF-RP40",
+      "CE8-RF-RP41",
+      "CE8-RF-RP42"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "CE8-P15",
+    "CE8-P20",
+    "CE8-P31",
+    "CE8-RP22",
+    "CE8-RP23",
+    "CE8-RP24",
+    "CE8-RP25",
+    "CE8-RP26"
+   ]
+  },
+  "cube_2_sauerbraten": {
+   "registry_tag": "bugs-cube_2_sauerbraten-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "SB-RF-R01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "SB-RF-R02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "SB-RF-R03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "SB-RF-R07",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "SB-RF-RP01",
+      "SB-RF-RP02",
+      "SB-RF-RP03",
+      "SB-RF-RP04",
+      "SB-RF-RP05",
+      "SB-RF-RP06",
+      "SB-RF-RP07",
+      "SB-RF-RP08",
+      "SB-RF-RP09",
+      "SB-RF-RP10"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "SB-P01",
+    "SB-P02",
+    "SB-P03",
+    "SB-P04",
+    "SB-P05",
+    "SB-P06",
+    "SB-P07",
+    "SB-P08",
+    "SB-P10",
+    "SB-P11",
+    "SB-P12",
+    "SB-P13",
+    "SB-R05",
+    "SB-R06",
+    "SB-R10",
+    "SB-R14",
+    "SB-R15",
+    "SB-RF-R04",
+    "SB-RF-R06",
+    "SB-RP01",
+    "SB-RP02",
+    "SB-RP04",
+    "SB-RP05",
+    "SB-RP06",
+    "SB-RP07",
+    "SB-RP08",
+    "SB-RP10",
+    "SB-RP12",
+    "SB-RP13",
+    "SB-RP14",
+    "SB-RP16"
+   ]
+  },
+  "nquake": {
+   "registry_tag": "bugs-nquake-refill-v2-2026-12-15",
+   "status_note": "provisional (named so in the brief)",
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "NQ9-RF2-P01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NQ9-RF2-P02",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "NQ9-R15",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NQ9-RF2-R01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NQ9-RF2-R03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NQ9-RF2-R04",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "NQ9-RP01",
+      "NQ9-RP02",
+      "NQ9-RP03",
+      "NQ9-RP04",
+      "NQ9-RP18",
+      "NQ9-RP19",
+      "NQ9-RP20"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "NQ9-P01",
+    "NQ9-P03",
+    "NQ9-P04",
+    "NQ9-P05",
+    "NQ9-P06",
+    "NQ9-P07",
+    "NQ9-P10",
+    "NQ9-P11",
+    "NQ9-P13",
+    "NQ9-P20",
+    "NQ9-R08",
+    "NQ9-R09",
+    "NQ9-R10",
+    "NQ9-R11",
+    "NQ9-R13",
+    "NQ9-RF2-P04",
+    "NQ9-RF2-P09",
+    "NQ9-RP21",
+    "NQ9-RP23",
+    "NQ9-RP24"
+   ]
+  },
+  "audioquake": {
+   "registry_tag": "bugs-audioquake-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "AQ8-RF-R01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AQ8-RF-R03",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AQ8-RF-R05",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "AQ8-RP01",
+      "AQ8-RP02",
+      "AQ8-RP04",
+      "AQ8-RP06"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "AQ8-P01",
+    "AQ8-P02",
+    "AQ8-P04",
+    "AQ8-P05",
+    "AQ8-P06",
+    "AQ8-P07",
+    "AQ8-P08",
+    "AQ8-R06",
+    "AQ8-R08",
+    "AQ8-RF-R04",
+    "AQ8-RF-RP01",
+    "AQ8-RP03",
+    "AQ8-RP05",
+    "AQ8-RP07",
+    "AQ8-RP08"
+   ]
+  },
+  "ashworth_station": {
+   "registry_tag": "bugs-ashworth_station-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "AS8-P03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AS8-P09",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "AS8-RF-R01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AS8-RF-R02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AS8-RF-R03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AS8-RF-R04",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AS8-RF-R05",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AS8-RF-R06",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AS8-RF-R10",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AS8-RF-R11",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AS8-RF-R13",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AS8-RF-R15",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AS8-RF-R16",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AS8-RF-R17",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AS8-RF-R18",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AS8-RF-R19",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AS8-RF-R20",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "AS8-RF-RP01",
+      "AS8-RF-RP02",
+      "AS8-RF-RP03",
+      "AS8-RF-RP04",
+      "AS8-RF-RP05",
+      "AS8-RF-RP07",
+      "AS8-RF-RP08",
+      "AS8-RF-RP09",
+      "AS8-RF-RP10",
+      "AS8-RF-RP11",
+      "AS8-RF-RP12",
+      "AS8-RF-RP13",
+      "AS8-RF-RP14",
+      "AS8-RF-RP15",
+      "AS8-RF-RP16",
+      "AS8-RF-RP17",
+      "AS8-RF-RP18",
+      "AS8-RF-RP19",
+      "AS8-RF-RP20",
+      "AS8-RF-RP21",
+      "AS8-RF-RP22",
+      "AS8-RF-RP23",
+      "AS8-RF-RP24",
+      "AS8-RF-RP25",
+      "AS8-RF-RP26"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "AS8-P10",
+    "AS8-R09",
+    "AS8-R10",
+    "AS8-R11",
+    "AS8-RF-R14",
+    "AS8-RF-RP06",
+    "AS8-RP01",
+    "AS8-RP02",
+    "AS8-RP03",
+    "AS8-RP04",
+    "AS8-RP05",
+    "AS8-RP06",
+    "AS8-RP07",
+    "AS8-RP08",
+    "AS8-RP10",
+    "AS8-RP11"
+   ]
+  },
+  "warsow": {
+   "registry_tag": "bugs-warsow-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "WS8-R01",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "WS8-R03",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "WS8-RF-RP02",
+      "WS8-RF-RP03",
+      "WS8-RF-RP05",
+      "WS8-RF-RP11"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "WS8-P01",
+    "WS8-P02",
+    "WS8-P03",
+    "WS8-P04",
+    "WS8-P06",
+    "WS8-P07",
+    "WS8-P08",
+    "WS8-P09",
+    "WS8-R02",
+    "WS8-RF-P02",
+    "WS8-RF-P03",
+    "WS8-RF-RP01",
+    "WS8-RF-RP04",
+    "WS8-RF-RP06",
+    "WS8-RF-RP07",
+    "WS8-RF-RP08",
+    "WS8-RF-RP09",
+    "WS8-RF-RP10",
+    "WS8-RP01",
+    "WS8-RP02",
+    "WS8-RP03",
+    "WS8-RP04",
+    "WS8-RP05",
+    "WS8-RP06",
+    "WS8-RP07",
+    "WS8-RP08"
+   ]
+  },
+  "astra_floor": {
+   "registry_tag": "bugs-astra_floor-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "AF9-P14",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AF9-RF-P02",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "AF9-RF-R03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AF9-RF-R05",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AF9-RF-R06",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [
+      {
+       "id": "AF9-RP01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AF9-RP04",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AF9-RP08",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AF9-RP09",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AF9-RP16",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "AF9-RP01",
+      "AF9-RP04",
+      "AF9-RP08",
+      "AF9-RP09",
+      "AF9-RP16"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "AF9-P07",
+    "AF9-P08",
+    "AF9-P12",
+    "AF9-P15",
+    "AF9-R12",
+    "AF9-R13",
+    "AF9-RF-R01",
+    "AF9-RF-R02",
+    "AF9-RP06"
+   ]
+  },
+  "dead_signal_exclusion_zone": {
+   "registry_tag": "bugs-dead_signal_exclusion_zone-planbugs-v1-2026-12-16",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "DS8-P02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-P04",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-P05",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-P07",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-P08",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-P10",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "DS8-RF-R01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-R02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-R03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-R06",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [
+      {
+       "id": "DS8-RF-RP01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP04",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP05",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP06",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP07",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP08",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP09",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP10",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP11",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP12",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP13",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP14",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP15",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP16",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP17",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP18",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP19",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "DS8-RF-RP20",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "DS8-RF-RP01",
+      "DS8-RF-RP02",
+      "DS8-RF-RP03",
+      "DS8-RF-RP04",
+      "DS8-RF-RP05",
+      "DS8-RF-RP06",
+      "DS8-RF-RP07",
+      "DS8-RF-RP08",
+      "DS8-RF-RP09",
+      "DS8-RF-RP10",
+      "DS8-RF-RP11",
+      "DS8-RF-RP12",
+      "DS8-RF-RP13",
+      "DS8-RF-RP14",
+      "DS8-RF-RP15",
+      "DS8-RF-RP16",
+      "DS8-RF-RP17",
+      "DS8-RF-RP18",
+      "DS8-RF-RP19",
+      "DS8-RF-RP20"
+     ]
+    }
+   },
+   "kept_not_read": [
+    "DS8-PB-R01",
+    "DS8-PB-R03"
+   ],
+   "armed_outside_population": [
+    "DS8-P06",
+    "DS8-PB-R02",
+    "DS8-PB-R04",
+    "DS8-R04",
+    "DS8-R07",
+    "DS8-R08",
+    "DS8-R11",
+    "DS8-R13",
+    "DS8-RP01",
+    "DS8-RP02",
+    "DS8-RP03",
+    "DS8-RP04",
+    "DS8-RP05",
+    "DS8-RP07",
+    "DS8-RP08",
+    "DS8-RP10",
+    "DS8-RP12"
+   ],
+   "note_v4": "registry row is the v4 freeze (D218o/D255o, commit 093f987): DS8-PB-R01 and DS8-PB-R03 are kept there and absent from classes.json, so the every block reading was never computed for them; they stand under kept_not_read"
+  },
+  "inexor": {
+   "registry_tag": "bugs-inexor-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "IXN-CGA-P25",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IXN-DTH-P26",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IXN-GLA-P24",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IXN-HPD-P21",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IXN-MXD-P22",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "IXN-ARU-R15",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IXN-DMG-R11",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IXN-MXU-R16",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IXN-RF-R03",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "IXN-SGA-R17",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [
+      {
+       "id": "IXN-DTD-RP45",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IXN-FRD-RP47",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IXN-FRG-RP41",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IXN-FST-RP48",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IXN-PSA-RP44",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "IXN-DTD-RP45",
+      "IXN-FRD-RP47",
+      "IXN-FRG-RP41",
+      "IXN-FST-RP48",
+      "IXN-PSA-RP44"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "IXN-RFA-R13"
+   ]
+  },
+  "ballpoint_breach": {
+   "registry_tag": "bugs-ballpoint_breach-freeze5",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "BB-AMS-08",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "BB-RLD-11",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "BB-STR-01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "BB-STR-02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "BB-STR-06",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "BB-TRK-01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "BB-TRK-11",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "BB-RP-07",
+      "BB-RP-31",
+      "BB-RP-32",
+      "BB-RP-33",
+      "BB-RP-34",
+      "BB-RP-35",
+      "BB-RP-36",
+      "BB-RP-37",
+      "BB-RP-38",
+      "BB-RP-41",
+      "BB-RP-42",
+      "BB-RP-43",
+      "BB-RP-44",
+      "BB-RP-46"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "BB-AMS-03",
+    "BB-KIL-10",
+    "BB-RLD-06",
+    "BB-RLD-12",
+    "BB-RLD-14",
+    "BB-RLD-15",
+    "BB-RP-08",
+    "BB-RP-47",
+    "BB-RP-48",
+    "BB-RP-49",
+    "BB-RP-51",
+    "BB-WAV-01",
+    "BB-WAV-02",
+    "BB-WAV-03"
+   ]
+  },
+  "sandstorm_cla_go": {
+   "registry_tag": "bugs-sandstorm_cla_go-freeze6",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "SS9-P-06",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "SS9-RP-01",
+      "SS9-RP-02",
+      "SS9-RP-04",
+      "SS9-RP-06",
+      "SS9-RP-18",
+      "SS9-RP-19",
+      "SS9-RP-20"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "SS9-P-07",
+    "SS9-P-08",
+    "SS9-P-09",
+    "SS9-P-10",
+    "SS9-P-11",
+    "SS9-P-20",
+    "SS9-R-01",
+    "SS9-R-03",
+    "SS9-R-04",
+    "SS9-R-05",
+    "SS9-R-07",
+    "SS9-R-08",
+    "SS9-R-11",
+    "SS9-R-12",
+    "SS9-R-13",
+    "SS9-R-14",
+    "SS9-RP-03",
+    "SS9-RP-05",
+    "SS9-RP-10",
+    "SS9-RP-12",
+    "SS9-RP-13",
+    "SS9-RP-16",
+    "SS9-RP-21"
+   ]
+  },
+  "nexuiz": {
+   "registry_tag": "bugs-nexuiz-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "NX10-RF-R01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "NX10-RF-R02",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "NX10-RF-RP01",
+      "NX10-RF-RP02",
+      "NX10-RF-RP03",
+      "NX10-RF-RP04",
+      "NX10-RF-RP05",
+      "NX10-RF-RP06",
+      "NX10-RF-RP07",
+      "NX10-RF-RP08",
+      "NX10-RF-RP09",
+      "NX10-RF-RP10",
+      "NX10-RF-RP11"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "NX10-P03",
+    "NX10-P04",
+    "NX10-R08",
+    "NX10-R10",
+    "NX10-R11",
+    "NX10-RP02",
+    "NX10-RP04",
+    "NX10-RP06",
+    "NX10-RP07",
+    "NX10-RP10",
+    "NX10-RP11"
+   ]
+  },
+  "cube": {
+   "registry_tag": "bugs-cube-freeze2",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "CU9-R31",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "CU9-R03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "CU9-R14",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "CU9-R24",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "CU9-RP21",
+      "CU9-RP22",
+      "CU9-RP35",
+      "CU9-RP36",
+      "CU9-RP38"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "CU9-P02",
+    "CU9-P03",
+    "CU9-P05",
+    "CU9-P08",
+    "CU9-P09",
+    "CU9-P10",
+    "CU9-R16",
+    "CU9-R17",
+    "CU9-R21",
+    "CU9-R22",
+    "CU9-RP23",
+    "CU9-RP26",
+    "CU9-RP27",
+    "CU9-RP37"
+   ]
+  },
+  "alien_arena": {
+   "registry_tag": "bugs-alien_arena-freeze2",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "AA9-R14",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [
+      {
+       "id": "AA9-RP01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP04",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP05",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP07",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP08",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP11",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP12",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP18",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP22",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP24",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP25",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP26",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP28",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP29",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP33",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP36",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP38",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP39",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP40",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP42",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP53",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP57",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP59",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "AA9-RP60",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "AA9-RP01",
+      "AA9-RP03",
+      "AA9-RP04",
+      "AA9-RP05",
+      "AA9-RP07",
+      "AA9-RP08",
+      "AA9-RP11",
+      "AA9-RP12",
+      "AA9-RP18",
+      "AA9-RP22",
+      "AA9-RP24",
+      "AA9-RP25",
+      "AA9-RP26",
+      "AA9-RP28",
+      "AA9-RP29",
+      "AA9-RP33",
+      "AA9-RP36",
+      "AA9-RP38",
+      "AA9-RP39",
+      "AA9-RP40",
+      "AA9-RP42",
+      "AA9-RP53",
+      "AA9-RP57",
+      "AA9-RP59",
+      "AA9-RP60"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "AA9-P08",
+    "AA9-P09",
+    "AA9-P10",
+    "AA9-P11",
+    "AA9-P12",
+    "AA9-P13",
+    "AA9-P14",
+    "AA9-P22",
+    "AA9-P23",
+    "AA9-P24",
+    "AA9-P25",
+    "AA9-P27",
+    "AA9-P29",
+    "AA9-P30",
+    "AA9-P32",
+    "AA9-R15",
+    "AA9-R19",
+    "AA9-R20",
+    "AA9-R23",
+    "AA9-R24"
+   ]
+  },
+  "xonotic": {
+   "registry_tag": "bugs-xonotic-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "XN8-RF-RP02",
+      "XN8-RF-RP03",
+      "XN8-RF-RP04",
+      "XN8-RF-RP06"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "XN8-P01",
+    "XN8-P03",
+    "XN8-P04",
+    "XN8-P05",
+    "XN8-P11",
+    "XN8-R08",
+    "XN8-R09",
+    "XN8-R11",
+    "XN8-RF-RP01",
+    "XN8-RF-RP05",
+    "XN8-RP02",
+    "XN8-RP04",
+    "XN8-RP06",
+    "XN8-RP07",
+    "XN8-RP10"
+   ]
+  },
+  "openarena": {
+   "registry_tag": "bugs-openarena-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [
+      {
+       "id": "OA8-RF-RP01",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "OA8-RF-RP02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "OA8-RF-RP03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "OA8-RF-RP04",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "OA8-RF-RP05",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "OA8-RF-RP06",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "OA8-RF-RP01",
+      "OA8-RF-RP02",
+      "OA8-RF-RP03",
+      "OA8-RF-RP04",
+      "OA8-RF-RP05",
+      "OA8-RF-RP06"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "OA8-P01",
+    "OA8-P02",
+    "OA8-P04",
+    "OA8-P06",
+    "OA8-P07",
+    "OA8-P08",
+    "OA8-P09",
+    "OA8-P11",
+    "OA8-P12",
+    "OA8-R01",
+    "OA8-R02",
+    "OA8-R11",
+    "OA8-R13",
+    "OA8-R14",
+    "OA8-RP01",
+    "OA8-RP02",
+    "OA8-RP03",
+    "OA8-RP04",
+    "OA8-RP05",
+    "OA8-RP06",
+    "OA8-RP07",
+    "OA8-RP08",
+    "OA8-RP10",
+    "OA8-RP13"
+   ]
+  },
+  "rexuiz_nexuiz_classic": {
+   "registry_tag": "bugs-rexuiz_nexuiz_classic-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "RX8-RF-R04",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "RX8-RF-RP01",
+      "RX8-RF-RP02",
+      "RX8-RF-RP03",
+      "RX8-RF-RP04",
+      "RX8-RF-RP05",
+      "RX8-RF-RP06",
+      "RX8-RF-RP07"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "RX8-P01",
+    "RX8-P03",
+    "RX8-P04",
+    "RX8-P11",
+    "RX8-R08",
+    "RX8-R09",
+    "RX8-R10",
+    "RX8-R11",
+    "RX8-R13",
+    "RX8-RF-P04",
+    "RX8-RF-P05",
+    "RX8-RF-P06",
+    "RX8-RF-RP08",
+    "RX8-RP02",
+    "RX8-RP04",
+    "RX8-RP06",
+    "RX8-RP07",
+    "RX8-RP10"
+   ]
+  },
+  "assaultcube": {
+   "registry_tag": "bugs-assaultcube-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "AC-RF-RP01",
+      "AC-RF-RP02",
+      "AC-RF-RP04",
+      "AC-RF-RP05",
+      "AC-RF-RP06",
+      "AC-RF-RP07",
+      "AC-RF-RP08",
+      "AC-RF-RP09",
+      "AC-RF-RP10",
+      "AC-RF-RP11",
+      "AC-RF-RP12",
+      "AC-RF-RP13",
+      "AC-RF-RP14"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "AC-P01",
+    "AC-P02",
+    "AC-P03",
+    "AC-P04",
+    "AC-P05",
+    "AC-P06",
+    "AC-P07",
+    "AC-P08",
+    "AC-P09",
+    "AC-P11",
+    "AC-P12",
+    "AC-P13",
+    "AC-P14",
+    "AC-P15",
+    "AC-P16",
+    "AC-P17",
+    "AC-P19",
+    "AC-P20",
+    "AC-P21",
+    "AC-R02",
+    "AC-R03",
+    "AC-R05",
+    "AC-R10",
+    "AC-R12",
+    "AC-R13",
+    "AC-R16",
+    "AC-R18",
+    "AC-R19",
+    "AC-R21",
+    "AC-RF-R03",
+    "AC-RF-R04",
+    "AC-RF-R05",
+    "AC-RF-R10",
+    "AC-RF-R11",
+    "AC-RF-RP03",
+    "AC-RP01",
+    "AC-RP03",
+    "AC-RP04",
+    "AC-RP05",
+    "AC-RP06",
+    "AC-RP07",
+    "AC-RP08",
+    "AC-RP09",
+    "AC-RP10",
+    "AC-RP11",
+    "AC-RP12",
+    "AC-RP13",
+    "AC-RP14",
+    "AC-RP15",
+    "AC-RP16",
+    "AC-RP17",
+    "AC-RP18",
+    "AC-RP19",
+    "AC-RP20",
+    "AC-RP21"
+   ]
+  },
+  "red_eclipse": {
+   "registry_tag": "bugs-red_eclipse-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "RE-AMM-167",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "RE-RF-RP01",
+      "RE-RF-RP03",
+      "RE-RF-RP04",
+      "RE-RF-RP05",
+      "RE-RF-RP07"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "RE-AMM-444",
+    "RE-HIT-508",
+    "RE-HIT-510",
+    "RE-HIT-525",
+    "RE-HIT-526",
+    "RE-HIT-527",
+    "RE-HIT-531",
+    "RE-KIL-102",
+    "RE-KIL-182",
+    "RE-KIL-184",
+    "RE-KIL-349",
+    "RE-KIL-401",
+    "RE-KIL-403",
+    "RE-KIL-422",
+    "RE-KIL-425",
+    "RE-KIL-426",
+    "RE-KIL-448",
+    "RE-KIL-501",
+    "RE-KIL-503",
+    "RE-KIL-505",
+    "RE-KIL-509",
+    "RE-KIL-522",
+    "RE-KIL-523",
+    "RE-KIL-529",
+    "RE-KIL-545",
+    "RE-RF-R02",
+    "RE-RF-R07",
+    "RE-RF-RP02",
+    "RE-RF-RP06"
+   ]
+  },
+  "blue_nebula": {
+   "registry_tag": "bugs-blue_nebula-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "BN7-RF-P01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "BN7-RF-P02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "BN7-RF-P03",
+       "status": "spare",
+       "armed": true
+      },
+      {
+       "id": "BN7-RF-P04",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "BN7-RF-RP01",
+      "BN7-RF-RP03",
+      "BN7-RF-RP04",
+      "BN7-RF-RP07"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "BN7-P01",
+    "BN7-P02",
+    "BN7-P03",
+    "BN7-P04",
+    "BN7-P05",
+    "BN7-P06",
+    "BN7-P07",
+    "BN7-P08",
+    "BN7-P09",
+    "BN7-P10",
+    "BN7-P11",
+    "BN7-P12",
+    "BN7-P14",
+    "BN7-P16",
+    "BN7-P18",
+    "BN7-R01",
+    "BN7-R02",
+    "BN7-R06",
+    "BN7-R09",
+    "BN7-R10",
+    "BN7-R11",
+    "BN7-R12",
+    "BN7-R13",
+    "BN7-R15",
+    "BN7-R18",
+    "BN7-R19",
+    "BN7-RF-RP02",
+    "BN7-RF-RP05",
+    "BN7-RF-RP06",
+    "BN7-RP09",
+    "BN7-RP10",
+    "BN7-RP14",
+    "BN7-RP17",
+    "BN7-RP18",
+    "BN7-RP27",
+    "BN7-RP28",
+    "BN7-RP29",
+    "BN7-RP30",
+    "BN7-RP31",
+    "BN7-RP32",
+    "BN7-RP33",
+    "BN7-RP34",
+    "BN7-RP35",
+    "BN7-RP36"
+   ]
+  },
+  "vortex_arena": {
+   "registry_tag": "bugs-vortex_arena-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "VA8-RF-R01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "VA8-RF-R02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "VA8-RF-R03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "VA8-RF-R05",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "VA8-RF-R08",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "VA8-RF-R10",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "VA8-RF-R14",
+       "status": "spare",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "VA8-RF-RP03",
+      "VA8-RF-RP05",
+      "VA8-RF-RP06",
+      "VA8-RF-RP07",
+      "VA8-RF-RP09",
+      "VA8-RF-RP10",
+      "VA8-RF-RP11",
+      "VA8-RF-RP15",
+      "VA8-RF-RP16",
+      "VA8-RF-RP17",
+      "VA8-RF-RP18",
+      "VA8-RP09"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "VA8-P05",
+    "VA8-P06",
+    "VA8-P07",
+    "VA8-P08",
+    "VA8-P10",
+    "VA8-P11",
+    "VA8-P12",
+    "VA8-R07",
+    "VA8-R09",
+    "VA8-R10",
+    "VA8-R11",
+    "VA8-RF-R09",
+    "VA8-RF-R12",
+    "VA8-RF-R13",
+    "VA8-RF-R16",
+    "VA8-RF-R17",
+    "VA8-RF-RP01",
+    "VA8-RF-RP02",
+    "VA8-RF-RP04",
+    "VA8-RF-RP08",
+    "VA8-RF-RP12",
+    "VA8-RF-RP13",
+    "VA8-RF-RP14",
+    "VA8-RP01",
+    "VA8-RP02",
+    "VA8-RP03",
+    "VA8-RP04",
+    "VA8-RP05",
+    "VA8-RP07",
+    "VA8-RP08",
+    "VA8-RP10",
+    "VA8-RP11",
+    "VA8-RP12"
+   ]
+  },
+  "et_legacy": {
+   "registry_tag": "bugs-et_legacy-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "ETM-R-17",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "ETM-RF-RP01",
+      "ETM-RF-RP03",
+      "ETM-RF-RP04",
+      "ETM-RF-RP05",
+      "ETM-RF-RP07",
+      "ETM-RF-RP08"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "ETL-P-01",
+    "ETL-P-02",
+    "ETL-P-03",
+    "ETL-P-04",
+    "ETL-P-05",
+    "ETL-RP-01",
+    "ETL-RP-02",
+    "ETL-RP-03",
+    "ETM-P-01",
+    "ETM-P-02",
+    "ETM-P-03",
+    "ETM-P-12",
+    "ETM-P-13",
+    "ETM-P-17",
+    "ETM-P-21",
+    "ETM-P-22",
+    "ETM-R-02",
+    "ETM-R-03",
+    "ETM-R-05",
+    "ETM-R-06",
+    "ETM-R-13",
+    "ETM-R-15",
+    "ETM-R-16",
+    "ETM-R-18",
+    "ETM-RF-RP02",
+    "ETM-RF-RP06",
+    "ETM-RP-01",
+    "ETM-RP-02",
+    "ETM-RP-05",
+    "ETM-RP-06",
+    "ETM-RP-15",
+    "ETM-RP-19",
+    "ETM-RP-21",
+    "ETM-RP-23",
+    "ETM-RP-24",
+    "ETM-RP-25"
+   ]
+  },
+  "unvanquished": {
+   "registry_tag": "bugs-unvanquished-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "UN8-RF-RP01",
+      "UN8-RF-RP02",
+      "UN8-RF-RP03",
+      "UN8-RP04"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "UN8-P01",
+    "UN8-P02",
+    "UN8-P04",
+    "UN8-P05",
+    "UN8-P06",
+    "UN8-P07",
+    "UN8-P09",
+    "UN8-P10",
+    "UN8-P11",
+    "UN8-P12",
+    "UN8-R03",
+    "UN8-R04",
+    "UN8-R05",
+    "UN8-R09",
+    "UN8-R11",
+    "UN8-R13",
+    "UN8-R14",
+    "UN8-RP01",
+    "UN8-RP02",
+    "UN8-RP03",
+    "UN8-RP05",
+    "UN8-RP06",
+    "UN8-RP07",
+    "UN8-RP08",
+    "UN8-RP09",
+    "UN8-RP10",
+    "UN8-RP11"
+   ]
+  },
+  "theasis": {
+   "registry_tag": "bugs-theasis-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "TH10-P01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "TH10-R02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "TH10-R04",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "TH10-R06",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "TH10-RF-R01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "TH10-RF-R04",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "TH10-RF-R05",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "TH10-RF-R06",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [
+      {
+       "id": "TH10-RF-RP01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "TH10-RF-RP02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "TH10-RF-RP03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "TH10-RF-RP04",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "TH10-RF-RP05",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "TH10-RF-RP06",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "TH10-RF-RP07",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "TH10-RF-RP01",
+      "TH10-RF-RP02",
+      "TH10-RF-RP03",
+      "TH10-RF-RP04",
+      "TH10-RF-RP05",
+      "TH10-RF-RP06",
+      "TH10-RF-RP07"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "TH10-P02",
+    "TH10-P03",
+    "TH10-P04",
+    "TH10-P05",
+    "TH10-P06",
+    "TH10-P07",
+    "TH10-P08",
+    "TH10-P09",
+    "TH10-P10",
+    "TH10-R07",
+    "TH10-R13",
+    "TH10-RP01",
+    "TH10-RP02",
+    "TH10-RP03",
+    "TH10-RP04",
+    "TH10-RP05",
+    "TH10-RP06",
+    "TH10-RP07",
+    "TH10-RP08",
+    "TH10-RP10",
+    "TH10-RP11"
+   ]
+  },
+  "irr_chung": {
+   "registry_tag": "bugs-irr_chung-refill-v1-2026-12-14",
+   "status_note": null,
+   "kinds": {
+    "P": {
+     "subset": [
+      {
+       "id": "IC-R05",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IC-RF-P01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IC-RF-P02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IC-RF-P03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IC-RF-P05",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "R": {
+     "subset": [
+      {
+       "id": "IC-R02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IC-RF-R04",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": []
+    },
+    "RP": {
+     "subset": [
+      {
+       "id": "IC-RF-RP01",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IC-RF-RP02",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IC-RF-RP03",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IC-RF-RP04",
+       "status": "kept",
+       "armed": true
+      },
+      {
+       "id": "IC-RF-RP07",
+       "status": "kept",
+       "armed": true
+      }
+     ],
+     "meets_but_not_armed": [],
+     "rp_whole_gate_only": [
+      "IC-RF-RP01",
+      "IC-RF-RP02",
+      "IC-RF-RP03",
+      "IC-RF-RP04",
+      "IC-RF-RP07"
+     ]
+    }
+   },
+   "kept_not_read": [],
+   "armed_outside_population": [
+    "IC-P02",
+    "IC-P06",
+    "IC-P08",
+    "IC-P09",
+    "IC-R01",
+    "IC-R04",
+    "IC-RF-P04",
+    "IC-RF-RP05",
+    "IC-RF-RP06",
+    "IC-RP01",
+    "IC-RP05",
+    "IC-RP07",
+    "IC-RP09"
+   ]
+  }
+ }
+}
