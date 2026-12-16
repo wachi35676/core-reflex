@@ -217,19 +217,19 @@
  "librequake": {
   "groups": [
    [
-    562818,
-    562818
+    562844,
+    562844
    ]
   ],
   "armed": [
-   562818,
-   5628189
+   562844,
+   5628449
   ],
   "proof": [
-   562818,
-   5628189
+   562844,
+   5628449
   ],
-  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF 17 GAMES 2026-12-16 (replays of a spent v3 confirmation group)"
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 librequake v4 2026-12-16 (replay of the first group of the spent v4 class reading PB1C; replaces 562818)"
  },
  "chaosesque_anthology": {
   "groups": [

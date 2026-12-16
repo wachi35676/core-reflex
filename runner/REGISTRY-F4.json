@@ -3778,12 +3778,12 @@
   "librequake": {
    "base": 472800,
    "build": {
-    "tag": "bugs-librequake-refill-v2-2026-12-15",
-    "commit": "eb9bfaeb3899bfe80383d27ec43b75f008a5cb5e",
-    "worktree": "D:\\wt\\bugs-librequake-refill",
-    "spec": "ufa/adapters/librequake/bugs/armed_set-refill2-2026-12-15.json",
-    "spec_sha256_lf": "29d689d175cbe72fcc5b63eab7b60502c0a820d0b18237c9bbef744b4434437c",
-    "played_commit": "eb9bfaeb3899bfe80383d27ec43b75f008a5cb5e",
+    "tag": "bugs-librequake-planbugs-v1-2026-12-16",
+    "commit": "6b6cbe830192dd785998dded716f9d42f5c02512",
+    "worktree": "D:\\wt\\bugs-librequake-pb",
+    "spec": "ufa/adapters/librequake/bugs/armed_set-planbugs-2026-12-16.json",
+    "spec_sha256_lf": "d9b741e112534fd1f3706130021591e200160cd34487a82aa03ea000fb0ad941",
+    "played_commit": "6b6cbe830192dd785998dded716f9d42f5c02512",
     "ufa_files_changed_between_played_and_tag": []
    },
    "armed": [
@@ -3820,7 +3820,10 @@
     "LQ8-RF2-P02",
     "LQ8-RF2-P03",
     "LQ8-RF2-P04",
-    "LQ8-RF2-P05"
+    "LQ8-RF2-P05",
+    "LQ8-PB-R01",
+    "LQ8-PB-R02",
+    "LQ8-PB-R03"
    ],
    "armed_check": {
     "function": "check_spec",
@@ -3835,7 +3838,8 @@
      "LQ8-RF2-R01",
      "LQ8-RF2-R02",
      "LQ8-RF2-R03",
-     "LQ8-RF2-R04"
+     "LQ8-RF2-R04",
+     "LQ8-PB-R03"
     ],
     "P": [
      "LQ8-P02",
@@ -3866,17 +3870,19 @@
     "carry": true,
     "evidence": "not compared on this game; carried"
    },
-   "notes": [],
+   "notes": [
+    "v4 row 2026-12-16 evening (runner lead, D256o): plan bug round v4 (freeze 666d47e). Evaluator = runner copy of mix_lq8a_pb_eval.py (every player folder; round 2 output names read by standing and the published list detector); equal rows and decode on PB1C (rows/librequake-v4/check-PB1C/EQUAL.json). Published list unchanged (the freeze names the same four orders)."
+   ],
    "files": [
     {
      "role": "batch",
-     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\librequake\\round2\\drivers\\mix_lq8a_rf2_batch.py",
-     "sha256": "dc105e29f12fe276541434407a3e0e7810b61fb5b831db3cae6e2d657693d3ce"
+     "path": "D:\\wt\\core-reflex\\analysis\\plan-bugs-round-2026-12-16\\librequake\\drivers\\lqpb_batch.py",
+     "sha256": "aca8abe2cd24eb74898a678e2b69eb8c31984a60e9ac237319065e50e1b8ac38"
     },
     {
      "role": "driver",
-     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\librequake\\round2\\drivers\\mix_lq8a_rf2_run.py",
-     "sha256": "388e900676e178b43c1c6a6d2f6735ccb49bb859cd7530fd27fa1e747c5f8992"
+     "path": "D:\\wt\\core-reflex\\analysis\\plan-bugs-round-2026-12-16\\librequake\\drivers\\lqpb_run.py",
+     "sha256": "be5e72c6e87619c3e380fe376270ad44fe14a8d9c9d2b72cb98e9d8e288de9d8"
     },
     {
      "role": "arming",
@@ -3885,13 +3891,13 @@
     },
     {
      "role": "evaluator",
-     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\librequake\\round2\\drivers\\mix_lq8a_rf2_eval.py",
-     "sha256": "cd355ac0fa54b703d9147f77340a6ecbe7331a2accd50df46ff968433a36c8a6"
+     "path": "D:\\wt\\core-reflex-runner-f4\\rows\\librequake-v4\\mix_lq8a_pb_eval_f4.py",
+     "sha256": "320a2554799730036a5b0c98ea761f952373323acac0a1faf58819aca4a92655"
     },
     {
      "role": "freeze",
-     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\librequake-refill-v3-2026-12-14.json",
-     "sha256": "d8c798d0586dc3081199af29247fd8c42d9370094c7179e27020e069ed03e493"
+     "path": "D:\\wt\\core-reflex\\analysis\\plan-bugs-round-2026-12-16\\freeze\\librequake-planbugs-v4-2026-12-16.json",
+     "sha256": "7b5b95d51116acea056739cbeff869d1b1dc227ecd931314d7c448f793365589"
     }
    ]
   },

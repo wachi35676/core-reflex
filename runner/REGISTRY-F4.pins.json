@@ -1,5 +1,5 @@
 {
- "registry_sha256": "8cf4f1a489af66b8bb531ef389310d12531b63b9c6898bd43e8494839c809729",
+ "registry_sha256": "16c02f1360d745123c7e3d34dc7b3ca8a8ea25d73acdd457cbfbe1cbb3384ade",
  "rows": {
   "alien_arena": "c0e62686aa4968c158b8d89e5d45358c906ad8136f208f9a5a926fe021b98302",
   "arena": "2638f0e0fb3c5b7b3475a0799bcd4997a52546e35cec70d6791c12b33c1ce279",
@@ -27,7 +27,7 @@
   "ironsight": "e8f88c28e7e71c51acd929f11b437ef2d51c21618ffd3247dd48904fdb72ea1d",
   "irr_chung": "a2b195ae4a795c0ffb8d64b878579871918c83f7d257a824619e3cd1df0566bb",
   "last_line": "53af009e6d206b55f0edf8e8249c8574dacb4c91d7c7329de9d9d246d78db7dc",
-  "librequake": "ea4a17e8e1bf0a7a8126384dda9ae5ee9887c366fabb1db5c4202516f0f79e30",
+  "librequake": "747ceff548a1b2077409640aec4281bca2113af6bf61824cd95a0794ae737891",
   "linkinland": "bbb7f0c1385e5004566dd826d396ccdeecdbe2e530509025d6406e8e4f9bd43b",
   "nazi_zombies_portable": "26af16905ddec79c0a05edeadb2228817556172ee779da8ae3192439f45cf804",
   "nexuiz": "4da57be4b6687737833b015763838301cb77df8b9905faa0b0e5c922e8bb06d2",
@@ -54,7 +54,7 @@
  "arm_files": "33497584bf8d135bd31a6ed258bf97793bb31d80f4b9403d84328d64c9a54659",
  "listed_sha256": "b57b8297100aa43a7955faddb51559850840e6bc1d1ad102b14c3e44506a28e6",
  "never_arm": "d62db59c9331e2b734797fb23d56604958212aa62ad3149140fd4833a30e93ec",
- "dev_seeds_sha256": "d5d5ab7f8917a9eade69f03bb1298199056100b9cfd103657f38829082a2ea3e",
- "at": "2026-12-16 18:20:23",
- "reason": "dead_signal_exclusion_zone v4 row (D218o, D255o, evaluator copy with review F1 F2, equal on PB1C); development groups of 10 new games and dead_signal v4 for the live check (ledger 2026-12-16 18:55)"
+ "dev_seeds_sha256": "e13a808de2c84ef99ecb8af28568c7a4070518c62daf143d2d3c8c5add31a42b",
+ "at": "2026-12-16 18:31:54",
+ "reason": "librequake v4 row (freeze 666d47e, D256o, evaluator copy equal on PB1C); development group 562844 (ledger 19:05); seed file without trailing newline as before"
 }
