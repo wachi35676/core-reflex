@@ -56,7 +56,7 @@ v = {"MAIN": tab(h, ALL, MAIN), "REST": tab(h, ALL, REST), "CYC": tab(h, CYC, MA
 w = {a: [float(r["recorded_wall_ms_per_step"]) for r in rows if r["sweep"] == h and r["agent"] == a] for a in MAIN}
 for a, k in (("coach5l_v3", "C"), ("reflex_v3", "R")):
     r, c = J["results"][h][ALL][a], J["results"][h][CYC][a]
-    v.update({k + "N": n(r["n"]), k + "MED": f"{r['median']:.2f}", k + "P99": f"{r['p99']:.2f}", k + "MAX": f"{r['max']:.1f}", k + "O16": str(r["over_16_7"]), k + "O133": str(r["over_133"]), k + "CMED": f"{c['median']:.2f}",
+    v.update({k + "N": n(r["n"]), k + "D": n(r["n"] // 3), k + "MED": f"{r['median']:.2f}", k + "P99": f"{r['p99']:.2f}", k + "MAX": f"{r['max']:.1f}", k + "O16": str(r["over_16_7"]), k + "O133": str(r["over_133"]), k + "CMED": f"{c['median']:.2f}",
               k + "CMAX": f"{c['max']:.1f}", k + "CO16": str(c["over_16_7"]), k + "SHARE": f"{100 * r['step_share']:.2f}", k + "GLO": f"{min(r['game_medians']):.2f}", k + "GHI": f"{max(r['game_medians']):.2f}",
               k + "WLO": f"{min(w[a]):.1f}", k + "WMED": f"{np.median(w[a]):.1f}", k + "WHI": f"{max(w[a]):.1f}", k + "MAXSHARE": f"{100 * r['max'] / (1000 / 7.5):.0f}"})
 t = (H / "REPORT.template.md").read_text(encoding="utf-8")
