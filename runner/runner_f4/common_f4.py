@@ -21,7 +21,7 @@ VENDOR = HERE / "vendor"
 OUT = Path(r"D:\fps-slr\core-mix-2026-12-06\runner-f4-2026-12-16")
 PY = r"C:\Users\wasif\Documents\GitHub\thesis-env-eval\bridges\piqueserver\.venv\Scripts\python.exe"
 NOWIN = 0x08000000 if os.name == "nt" else 0
-VERSION = "runner-f4.1 2026-12-16 UNFROZEN"
+VERSION = "runner-f4.2 2026-12-16 UNFROZEN"
 CODE = ("run_f4.py", "inner_f4.py", "common_f4.py", "evaluate_f4.py", "spare_eval_f4.py", "standing_f4.py", "infra_f4.py", "arming_nz_f4.py")
 
 # arm -> role. The arm list of the full runs; `coach` and every other registered name are refused.

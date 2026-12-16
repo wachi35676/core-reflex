@@ -24,6 +24,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common_f4 as C
 import infra_f4 as I
 
+ATTEMPT = os.environ.pop("F4_ATTEMPT", None)                          # for run_f4.py only: the driver and the game never see it
+
 
 def walk(x, path):
     for p in path:
@@ -102,7 +104,7 @@ def main() -> int:
         if seen["armed"] is None:
             C.refuse("the driver never ran its armed list check")
     except BaseException as e:                                         # what ended this arm; run_f4.py reads it, see infra_f4.py
-        rec["ended_by"] = {"type": type(e).__name__, "text": str(e)[:600], "infra": I.cause_of(e, root), "attempt": os.environ.get("F4_ATTEMPT")}
+        rec["ended_by"] = {"type": type(e).__name__, "text": str(e)[:600], "infra": I.cause_of(e, root), "attempt": ATTEMPT}
         raise
     finally:
         rec.update(rc=rc, ended=time.strftime("%F %T"), armed_list_checked=seen["armed"])
