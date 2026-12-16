@@ -1,0 +1,338 @@
+{
+ "written_by": "tools/make_lists.py",
+ "subset": "D:\\wt\\core-reflex-runner-f4\\new13\\h3\\SUBSET-33-2026-12-16.json",
+ "subset_sha256": "90de53397a4a32d802e09a359647360237936d77b8c0b633c8f9fc6009771cbc",
+ "registry_sha256": "1a4eda9c3580989906bfaa66b9a4df7cd0e443c566ddfeced3436a9f6be79118",
+ "games": {
+  "nazi_zombies_portable": {
+   "file": "nazi_zombies_portable.json",
+   "sha256": "d53f1b0b9e866cc2a7828fb2a7617347ce558441effa973e1c54ffa918dbac70",
+   "confirmed": 35,
+   "P": 8,
+   "R": 8,
+   "RP": 10,
+   "other": 9,
+   "provisional": null
+  },
+  "world_of_padman": {
+   "file": "world_of_padman.json",
+   "sha256": "c8fad76131307ab6b3f374fddd64ef2b4147ce95b8f385e907db87b4ddb01819",
+   "confirmed": 23,
+   "P": 0,
+   "R": 6,
+   "RP": 0,
+   "other": 17,
+   "provisional": null
+  },
+  "last_line": {
+   "file": "last_line.json",
+   "sha256": "cce6f0cc23bf2f37e9f8b07c478e9280ac739cb1d5052688ecc305554f3fe8a4",
+   "confirmed": 19,
+   "P": 8,
+   "R": 0,
+   "RP": 5,
+   "other": 6,
+   "provisional": null
+  },
+  "survive_the_night": {
+   "file": "survive_the_night.json",
+   "sha256": "7123bfd99fbe4c91908ad52018075f66b62680541bfebaaa0d9618ca727eceec",
+   "confirmed": 47,
+   "P": 0,
+   "R": 3,
+   "RP": 0,
+   "other": 44,
+   "provisional": null
+  },
+  "dungeon_of_quake": {
+   "file": "dungeon_of_quake.json",
+   "sha256": "ff24f91f3a3c7dace0b24fda6211acba34fab362d4bd453d22d8aa036d32cae5",
+   "confirmed": 22,
+   "P": 1,
+   "R": 3,
+   "RP": 2,
+   "other": 16,
+   "provisional": null
+  },
+  "openfire": {
+   "file": "openfire.json",
+   "sha256": "01d3d7297d1d94b13aca2945d98bbfcc1875de4e6f5f22ee244fbd6a34257d8a",
+   "confirmed": 13,
+   "P": 3,
+   "R": 2,
+   "RP": 3,
+   "other": 5,
+   "provisional": null
+  },
+  "xo_beta": {
+   "file": "xo_beta.json",
+   "sha256": "a02d1cc520f39039a51e15a585ff08950cea876b8fbe89628f6eeec46756b9ef",
+   "confirmed": 28,
+   "P": 0,
+   "R": 3,
+   "RP": 0,
+   "other": 25,
+   "provisional": null
+  },
+  "librequake": {
+   "file": "librequake.json",
+   "sha256": "06df68d5ef802cbd291dfa03308d80f42ddc947241f9df4ac2796cded4e71d6f",
+   "confirmed": 21,
+   "P": 1,
+   "R": 3,
+   "RP": 0,
+   "other": 17,
+   "provisional": "provisional (named so in the brief)"
+  },
+  "chaosesque_anthology": {
+   "file": "chaosesque_anthology.json",
+   "sha256": "75c386ad918c8471470d1917e9d10b9d3a7c3740c3d90bbb3a63e07bad9e1351",
+   "confirmed": 24,
+   "P": 0,
+   "R": 1,
+   "RP": 0,
+   "other": 23,
+   "provisional": null
+  },
+  "cube_2_sauerbraten": {
+   "file": "cube_2_sauerbraten.json",
+   "sha256": "4020dc35ec0364c3266a77636d545f20ce3fe6c18883c54092986cc7855bed2a",
+   "confirmed": 22,
+   "P": 0,
+   "R": 4,
+   "RP": 0,
+   "other": 18,
+   "provisional": null
+  },
+  "nquake": {
+   "file": "nquake.json",
+   "sha256": "5786c7d1c85dbd856c93fd678026c2517f07413d14b4fb0c6eb73b92df71e307",
+   "confirmed": 29,
+   "P": 2,
+   "R": 4,
+   "RP": 0,
+   "other": 23,
+   "provisional": "provisional (named so in the brief)"
+  },
+  "audioquake": {
+   "file": "audioquake.json",
+   "sha256": "21b725f1f7179105e7a50e5d9c781f1c35b14a99b4966d20f2dff01877451c26",
+   "confirmed": 16,
+   "P": 0,
+   "R": 3,
+   "RP": 0,
+   "other": 13,
+   "provisional": null
+  },
+  "ashworth_station": {
+   "file": "ashworth_station.json",
+   "sha256": "9699c40ed2b91b29a2e07c1fad9cb9429de4e6c3c915e3ebc07cea74110dc06d",
+   "confirmed": 60,
+   "P": 2,
+   "R": 15,
+   "RP": 0,
+   "other": 43,
+   "provisional": null
+  },
+  "warsow": {
+   "file": "warsow.json",
+   "sha256": "7246ea3a48b023c8fe8ceecd910a7f16c74f60a42e38b10310a750f4ff53bf8c",
+   "confirmed": 12,
+   "P": 1,
+   "R": 1,
+   "RP": 0,
+   "other": 10,
+   "provisional": null
+  },
+  "astra_floor": {
+   "file": "astra_floor.json",
+   "sha256": "22238af111785efb47e1fcefa07f48ae8b396a5ea7db7c9b89bc3a6f45e47f72",
+   "confirmed": 18,
+   "P": 2,
+   "R": 3,
+   "RP": 5,
+   "other": 8,
+   "provisional": null
+  },
+  "dead_signal_exclusion_zone": {
+   "file": "dead_signal_exclusion_zone.json",
+   "sha256": "34659796ad86056677842b127bc2240a5992a5dd99e96c69bed4935b9b30a0ba",
+   "confirmed": 50,
+   "P": 6,
+   "R": 4,
+   "RP": 20,
+   "other": 20,
+   "provisional": null
+  },
+  "inexor": {
+   "file": "inexor.json",
+   "sha256": "7d9f4d03203c2438ecd06ed54815664ac3557533209868fd5e3dc49853747543",
+   "confirmed": 17,
+   "P": 5,
+   "R": 5,
+   "RP": 5,
+   "other": 2,
+   "provisional": null
+  },
+  "ballpoint_breach": {
+   "file": "ballpoint_breach.json",
+   "sha256": "490d76032e2d7b5a650440a5cfb1187556ee209010eb53498f35b4e3a6f4b0cc",
+   "confirmed": 50,
+   "P": 2,
+   "R": 5,
+   "RP": 0,
+   "other": 43,
+   "provisional": null
+  },
+  "sandstorm_cla_go": {
+   "file": "sandstorm_cla_go.json",
+   "sha256": "9bb1c00efd70adcae2b677e720e90fcc513e1a6b8a3ede36595419cda3272230",
+   "confirmed": 18,
+   "P": 1,
+   "R": 0,
+   "RP": 0,
+   "other": 17,
+   "provisional": null
+  },
+  "nexuiz": {
+   "file": "nexuiz.json",
+   "sha256": "c128f3695d7b9655ed461a8fc50e2804ddf13558c8366178769757db1b770faf",
+   "confirmed": 27,
+   "P": 0,
+   "R": 2,
+   "RP": 0,
+   "other": 25,
+   "provisional": null
+  },
+  "cube": {
+   "file": "cube.json",
+   "sha256": "61888eb976c9dc96f1af7c6465357897c864afb44ee5d7ec171a69594407a78c",
+   "confirmed": 27,
+   "P": 1,
+   "R": 3,
+   "RP": 0,
+   "other": 23,
+   "provisional": null
+  },
+  "alien_arena": {
+   "file": "alien_arena.json",
+   "sha256": "94cb9aaa86e64405f93bbd16052cf701240fb7684fc4a2211beb4f725e3e8ed2",
+   "confirmed": 39,
+   "P": 0,
+   "R": 1,
+   "RP": 25,
+   "other": 13,
+   "provisional": null
+  },
+  "xonotic": {
+   "file": "xonotic.json",
+   "sha256": "b9a7d9953b201b726f41dc4b0cd5e80e7374c6c210a5216e5ab68d088f745864",
+   "confirmed": 14,
+   "P": 0,
+   "R": 0,
+   "RP": 0,
+   "other": 14,
+   "provisional": null
+  },
+  "openarena": {
+   "file": "openarena.json",
+   "sha256": "684d1c8c79ff422fa04354364d489c4b320921e47133cd28eb066870c7186234",
+   "confirmed": 12,
+   "P": 0,
+   "R": 0,
+   "RP": 6,
+   "other": 6,
+   "provisional": null
+  },
+  "rexuiz_nexuiz_classic": {
+   "file": "rexuiz_nexuiz_classic.json",
+   "sha256": "ff1550842acb3badc5543664b86e527558e95a84ad9165b87eaa0f61e55d406d",
+   "confirmed": 17,
+   "P": 0,
+   "R": 1,
+   "RP": 0,
+   "other": 16,
+   "provisional": null
+  },
+  "assaultcube": {
+   "file": "assaultcube.json",
+   "sha256": "e0a74b34d6fdb980fadd86bdf821a1ac5a1d7aaf20c79898ec9bde89144e2e85",
+   "confirmed": 31,
+   "P": 0,
+   "R": 0,
+   "RP": 0,
+   "other": 31,
+   "provisional": null
+  },
+  "red_eclipse": {
+   "file": "red_eclipse.json",
+   "sha256": "90f80d8e1f836bcb2c6ed803b76a9b056c8b498b45f5b90a781c2904dfd862b1",
+   "confirmed": 18,
+   "P": 1,
+   "R": 0,
+   "RP": 0,
+   "other": 17,
+   "provisional": null
+  },
+  "blue_nebula": {
+   "file": "blue_nebula.json",
+   "sha256": "8423887276b5f296eb9bfa0851a6447c49168b586918e7364a7109434c3549bd",
+   "confirmed": 12,
+   "P": 4,
+   "R": 0,
+   "RP": 0,
+   "other": 8,
+   "provisional": null
+  },
+  "vortex_arena": {
+   "file": "vortex_arena.json",
+   "sha256": "64ee115485e1e1ed2632f88870fb66d78c2477b6b0a7703ba0ac3b48e3c7aaad",
+   "confirmed": 39,
+   "P": 0,
+   "R": 7,
+   "RP": 0,
+   "other": 32,
+   "provisional": null
+  },
+  "et_legacy": {
+   "file": "et_legacy.json",
+   "sha256": "635326a3cebc9d28aefa6597a6a8faca2a25edc7f2d2abb67d3641bc70d78805",
+   "confirmed": 16,
+   "P": 0,
+   "R": 1,
+   "RP": 0,
+   "other": 15,
+   "provisional": null
+  },
+  "unvanquished": {
+   "file": "unvanquished.json",
+   "sha256": "dae8f758ebc1d00d8317daa7c4e19d13c024ed4af62f3558eba8b32b7300da82",
+   "confirmed": 12,
+   "P": 0,
+   "R": 0,
+   "RP": 0,
+   "other": 12,
+   "provisional": null
+  },
+  "theasis": {
+   "file": "theasis.json",
+   "sha256": "152218ed6089c91a8729eb7507934aac787e774914cdbde5a71d59284dba8fce",
+   "confirmed": 25,
+   "P": 4,
+   "R": 4,
+   "RP": 7,
+   "other": 10,
+   "provisional": null
+  },
+  "irr_chung": {
+   "file": "irr_chung.json",
+   "sha256": "cb8413f8738cfca3cd97cb577e013d4f1202816dce835846fa72506570095381",
+   "confirmed": 16,
+   "P": 5,
+   "R": 2,
+   "RP": 5,
+   "other": 4,
+   "provisional": null
+  }
+ }
+}

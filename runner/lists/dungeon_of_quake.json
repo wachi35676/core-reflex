@@ -1,0 +1,39 @@
+{
+ "game": "dungeon_of_quake",
+ "confirmed": [
+  "DQ8-R01",
+  "DQ8-P01",
+  "DQ8-RP05",
+  "DQ8-RF-R01",
+  "DQ8-RF-R02",
+  "DQ8-RF2-P01",
+  "DQ8-RF2-P02",
+  "DQ8-RF2-P03",
+  "DQ8-RF2-P04",
+  "DQ8-RF2-P05",
+  "DQ8-RF2-P06",
+  "DQ8-RF2-P07",
+  "DQ8-RF2-P08",
+  "DQ8-RF2-RP01",
+  "DQ8-RF2-RP02",
+  "DQ8-RF2-RP03",
+  "DQ8-RF2-RP04",
+  "DQ8-RF2-RP05",
+  "DQ8-RF2-RP06",
+  "DQ8-RF2-RP07",
+  "DQ8-RF2-RP08",
+  "DQ8-RF2-RP09"
+ ],
+ "P": [
+  "DQ8-RF2-P04"
+ ],
+ "R": [
+  "DQ8-R01",
+  "DQ8-RF-R01",
+  "DQ8-RF-R02"
+ ],
+ "RP": [
+  "DQ8-RF2-RP08",
+  "DQ8-RF2-RP09"
+ ]
+}

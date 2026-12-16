@@ -1,0 +1,51 @@
+{
+ "game": "theasis",
+ "confirmed": [
+  "TH10-R03",
+  "TH10-R04",
+  "TH10-R05",
+  "TH10-R08",
+  "TH10-R10",
+  "TH10-R01",
+  "TH10-R02",
+  "TH10-R06",
+  "TH10-P01",
+  "TH10-RF-R01",
+  "TH10-RF-R02",
+  "TH10-RF-R03",
+  "TH10-RF-R04",
+  "TH10-RF-R05",
+  "TH10-RF-R06",
+  "TH10-RF-R07",
+  "TH10-RF-R08",
+  "TH10-RF-R09",
+  "TH10-RF-RP01",
+  "TH10-RF-RP02",
+  "TH10-RF-RP03",
+  "TH10-RF-RP04",
+  "TH10-RF-RP05",
+  "TH10-RF-RP06",
+  "TH10-RF-RP07"
+ ],
+ "P": [
+  "TH10-P01",
+  "TH10-R02",
+  "TH10-R04",
+  "TH10-R06"
+ ],
+ "R": [
+  "TH10-RF-R01",
+  "TH10-RF-R04",
+  "TH10-RF-R05",
+  "TH10-RF-R06"
+ ],
+ "RP": [
+  "TH10-RF-RP01",
+  "TH10-RF-RP02",
+  "TH10-RF-RP03",
+  "TH10-RF-RP04",
+  "TH10-RF-RP05",
+  "TH10-RF-RP06",
+  "TH10-RF-RP07"
+ ]
+}
