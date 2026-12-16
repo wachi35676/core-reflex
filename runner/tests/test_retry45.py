@@ -219,7 +219,8 @@ src = src.replace(a_, 'os.environ["F4_TEST_HELPER_LOG"] = str(T / "helper-calls.
                       f'(d / "runner_f4/common_f4.py").write_text((d / "runner_f4/common_f4.py").read_text(encoding="utf-8") + {SHIM!r}, encoding="utf-8")\n' + a_)
 # 4.5b, F11: the one old expectation that changes on purpose (a batch rc of 3 is a failure, rc 1)
 a_ = 'case("driver return code", ["rc3", "ok"], 3, [1, 1, 0], 0)'
-assert src.count(a_) == 1
+b_ = 'case("driver return code (4.5b F11: a batch rc 3 becomes rc 1)", ["rc3", "ok"], 1, [1, 1, 0], 0)'   # test_retry.py itself now carries it
+assert src.count(a_) + src.count(b_) == 1
 src = src.replace(a_, 'case("driver return code (4.5b F11: rc 1, was 3)", ["rc3", "ok"], 1, [1, 1, 0], 0)')
 __file__ = str(Path(__file__).with_name("test_retry.py"))
 exec(compile(src, __file__, "exec"))
