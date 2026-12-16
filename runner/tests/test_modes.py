@@ -55,7 +55,7 @@ def one(x):
 
 
 todo = [(g, m, a) for g in (args or G) for m in ("clean", "disarmed", "armed") for a in C.ARMS if (a != "coach7_v3" or G[g]["coach7"]["carry"]) and (not only or a in only)]
-with ThreadPoolExecutor(4) as ex: res = dict(ex.map(one, todo))
+with ThreadPoolExecutor(int(os.environ.get("F4_WORKERS", "2"))) as ex: res = dict(ex.map(one, todo))
 shutil.rmtree(d.parent, ignore_errors=True); good = sum(x["ok"] for x in res.values())
 Path(__file__).with_name("modes-result.json").write_text(json.dumps({"at": time.strftime("%F %T"), "reached_the_launch": good, "of": len(res), "games": len({k.split('|')[0] for k in res}), "cases": res}, indent=0))
 print(f"{good} of {len(res)} mode and arm combinations reach the launch"); sys.exit(good != len(res))

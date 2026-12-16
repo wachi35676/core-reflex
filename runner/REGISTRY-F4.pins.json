@@ -1,5 +1,5 @@
 {
- "registry_sha256": "30829e9cc819702c75f886908b92bb448819531831bb9d826078373d1277c39b",
+ "registry_sha256": "f97bfb56162d31737fe5b1a6d0949fcb0adecdd165d6ba4a672d5a5abc7d1505",
  "rows": {
   "alien_arena": "c0e62686aa4968c158b8d89e5d45358c906ad8136f208f9a5a926fe021b98302",
   "arena": "2638f0e0fb3c5b7b3475a0799bcd4997a52546e35cec70d6791c12b33c1ce279",
@@ -29,7 +29,7 @@
   "last_line": "53af009e6d206b55f0edf8e8249c8574dacb4c91d7c7329de9d9d246d78db7dc",
   "librequake": "ea4a17e8e1bf0a7a8126384dda9ae5ee9887c366fabb1db5c4202516f0f79e30",
   "linkinland": "bbb7f0c1385e5004566dd826d396ccdeecdbe2e530509025d6406e8e4f9bd43b",
-  "nazi_zombies_portable": "626d0a526229bef25c11f0550e996c8ceb60bd17411e5a6cd7585ed831d52123",
+  "nazi_zombies_portable": "26af16905ddec79c0a05edeadb2228817556172ee779da8ae3192439f45cf804",
   "nexuiz": "4da57be4b6687737833b015763838301cb77df8b9905faa0b0e5c922e8bb06d2",
   "nquake": "699d71cd2e4c13850c7a4d2f730b1976e2c3f2098207ad39d5eaac01f2629200",
   "openarena": "2038e45c5d2d22258ad464ec1190f26775f301d442b8aa355d06cf32af7c28a9",
@@ -53,6 +53,6 @@
  },
  "arm_files": "33497584bf8d135bd31a6ed258bf97793bb31d80f4b9403d84328d64c9a54659",
  "dev_seeds_sha256": "7a5038b9009a63e523cb8071e659248fb91485435ee265f3e854f8aad67d3ca5",
- "at": "2026-12-16 10:55:18",
- "reason": "standing check field added to every row; coach7 evidence of et_legacy, blue_nebula, warsow"
+ "at": "2026-12-16 11:17:59",
+ "reason": "nazi_zombies_portable: arming proof copy that knows the runner's 13 arm files (the frozen one lists the first 8)"
 }

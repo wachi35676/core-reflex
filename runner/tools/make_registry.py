@@ -18,9 +18,9 @@ WT = {g: W / f"core-reflex-mix-{g}-8arms/drivers" / f for g, f in {"openarena": 
       "inexor": "mix_ixm8_rn_batch.py", "world_of_padman": "mix_wpm8_rn_batch.py"}.items()}                   # these find their folder from __file__; the refill folder holds copies
 A4 = W / "core-reflex-mix-improve/armv4"
 OVER = {"nazi_zombies_portable": {"driver": A4 / "final-2026-12-16/drivers/fin_nz8_run.py",                   # the refill driver admits four lone arms only; this copy was proven in the final mix choice (A2)
-                                  "arming": A4 / "tools/v4_arming_nz8.py"}}                                   # D156: knows the coach class of the later arms
+                                  "arming": Path(r"D:\wt\core-reflex-runner-f4\runner_f4\arming_nz_f4.py")}}                                   # D156: knows the coach class of the later arms
 NZ = W / "core-reflex-mix-nazi_zombies_portable-f4-8arms/drivers"
-CLEAN = {"nazi_zombies_portable": {"batch_clean": NZ / "mix_nz8_batch.py", "driver_clean": NZ / "mix_nz8_run.py", "arming_clean": A4 / "tools/v4_arming_nz8.py",
+CLEAN = {"nazi_zombies_portable": {"batch_clean": NZ / "mix_nz8_batch.py", "driver_clean": NZ / "mix_nz8_run.py", "arming_clean": Path(r"D:\wt\core-reflex-runner-f4\runner_f4\arming_nz_f4.py"),
                                    "batch_arming_clean": NZ / "arming_nz8.py"}}                               # the armed driver refuses clean legs
 BATCH_ARGS = {"claude_of_duty": ["--lane", "A"], "xo_beta": ["--lane", "B"]}                                  # as the refill chains
 EVAL = {"openarena": W / "core-reflex-mix-openarena-8arms/drivers/mix_om8_eval_rn.py"}

@@ -4165,8 +4165,8 @@
     },
     {
      "role": "arming",
-     "path": "D:\\wt\\core-reflex-mix-improve\\armv4\\tools\\v4_arming_nz8.py",
-     "sha256": "4361a9c8c18f0e6f213c5ae32dccaffc5ec4224f2b108976d23807905e0773ad"
+     "path": "D:\\wt\\core-reflex-runner-f4\\runner_f4\\arming_nz_f4.py",
+     "sha256": "7fa93a6cc85a7d4f48f4eff9e9d7eb111a387ccbc418f47eac7b32f2008fa807"
     },
     {
      "role": "evaluator",
@@ -4200,8 +4200,8 @@
     },
     {
      "role": "arming_clean",
-     "path": "D:\\wt\\core-reflex-mix-improve\\armv4\\tools\\v4_arming_nz8.py",
-     "sha256": "4361a9c8c18f0e6f213c5ae32dccaffc5ec4224f2b108976d23807905e0773ad"
+     "path": "D:\\wt\\core-reflex-runner-f4\\runner_f4\\arming_nz_f4.py",
+     "sha256": "7fa93a6cc85a7d4f48f4eff9e9d7eb111a387ccbc418f47eac7b32f2008fa807"
     },
     {
      "role": "batch_arming_clean",
