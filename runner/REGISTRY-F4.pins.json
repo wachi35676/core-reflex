@@ -1,5 +1,5 @@
 {
- "registry_sha256": "2058ceab12c4dcf83840332ff7f4b9f5d343fc019d2463d76f4ef22448d70a3e",
+ "registry_sha256": "8cf4f1a489af66b8bb531ef389310d12531b63b9c6898bd43e8494839c809729",
  "rows": {
   "alien_arena": "c0e62686aa4968c158b8d89e5d45358c906ad8136f208f9a5a926fe021b98302",
   "arena": "2638f0e0fb3c5b7b3475a0799bcd4997a52546e35cec70d6791c12b33c1ce279",
@@ -15,7 +15,7 @@
   "claude_of_duty": "0ecc8d67e7355ed62a1d40bb270c7dc704ec18fa40dd0b1b855743252b4175f9",
   "cube": "96eb41416de1db6c236b0936c249cfbf3b8a33919ee5e88599b35b876c2298b1",
   "cube_2_sauerbraten": "f8cd0765dbde2c92be704da1dd17a085a6aa2d69d945ad25b595eec96f053bd2",
-  "dead_signal_exclusion_zone": "7b20f486ddad3841ef837aa9bfe64aaa9207090274e05660a250348de4d27eed",
+  "dead_signal_exclusion_zone": "db7a6192cd8bf0fcb54ee8e57ebc74498a2b68bc4ce9795db7d918bcc71159ee",
   "dungeon_of_quake": "15e102e24d720ae910a243b5217e3934be16837a04bd8e8062da502866a9a9b2",
   "dust_corridor": "6e4bfd07df4cc9f0d24825db0eb31b85b5412b7e70306c29d55c79b107965163",
   "enemy_lines_3": "06b9d68d9e9108918a6d56b7985a135acf81fb6ffa120854c21c86c602a25831",
@@ -54,7 +54,7 @@
  "arm_files": "33497584bf8d135bd31a6ed258bf97793bb31d80f4b9403d84328d64c9a54659",
  "listed_sha256": "b57b8297100aa43a7955faddb51559850840e6bc1d1ad102b14c3e44506a28e6",
  "never_arm": "d62db59c9331e2b734797fb23d56604958212aa62ad3149140fd4833a30e93ec",
- "dev_seeds_sha256": "37a038f4839470de6cc9939cbd7dacf2b60162ab5d4b07fb4b6608f789c49d8b",
- "at": "2026-12-16 16:59:10",
- "reason": "4.4: librequake list word for word from plan amendment 8; no game row changed"
+ "dev_seeds_sha256": "d5d5ab7f8917a9eade69f03bb1298199056100b9cfd103657f38829082a2ea3e",
+ "at": "2026-12-16 18:20:23",
+ "reason": "dead_signal_exclusion_zone v4 row (D218o, D255o, evaluator copy with review F1 F2, equal on PB1C); development groups of 10 new games and dead_signal v4 for the live check (ledger 2026-12-16 18:55)"
 }

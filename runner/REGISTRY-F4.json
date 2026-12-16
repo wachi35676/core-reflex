@@ -2149,12 +2149,12 @@
   "dead_signal_exclusion_zone": {
    "base": 472500,
    "build": {
-    "tag": "bugs-dead_signal_exclusion_zone-refill-v1-2026-12-14",
-    "commit": "9b8bb50ed1382423159ceb6d3bbea3cf467328b9",
-    "worktree": "D:\\wt\\bugs-dead_signal_exclusion_zone-refill",
-    "spec": "ufa/adapters/dead_signal_exclusion_zone/bugs/armed_set-refill-2026-12-14.json",
-    "spec_sha256_lf": "86ba93d09394d3a239f3c3cecae28d025ea6450d77106c22d848798c745c214b",
-    "played_commit": "9b8bb50ed1382423159ceb6d3bbea3cf467328b9",
+    "tag": "bugs-dead_signal_exclusion_zone-planbugs-v1-2026-12-16",
+    "commit": "a6603d2b1288c0fc2b8906437bdf9bfa2dc71fd9",
+    "worktree": "D:\\wt\\bugs-dead_signal_exclusion_zone-pb",
+    "spec": "ufa/adapters/dead_signal_exclusion_zone/bugs/armed_set-planbugs-2026-12-16.json",
+    "spec_sha256_lf": "f87ebd858d5b3dd06613fde74266f1d55f1c112b181e3bbc166d168a33a81148",
+    "played_commit": "a6603d2b1288c0fc2b8906437bdf9bfa2dc71fd9",
     "ufa_files_changed_between_played_and_tag": []
    },
    "armed": [
@@ -2220,7 +2220,11 @@
     "DS8-RF-RP17",
     "DS8-RF-RP18",
     "DS8-RF-RP19",
-    "DS8-RF-RP20"
+    "DS8-RF-RP20",
+    "DS8-PB-R01",
+    "DS8-PB-R02",
+    "DS8-PB-R03",
+    "DS8-PB-R04"
    ],
    "armed_check": {
     "function": "check_armed",
@@ -2241,7 +2245,9 @@
      "DS8-RF-R07",
      "DS8-RF-R08",
      "DS8-RF-R09",
-     "DS8-RF-R10"
+     "DS8-RF-R10",
+     "DS8-PB-R01",
+     "DS8-PB-R03"
     ],
     "P": [
      "DS8-P01",
@@ -2273,7 +2279,7 @@
    "batch_args": [],
    "eval_kind": "refill",
    "eval_args": [],
-   "eval_output": "eval-rows-refill.json",
+   "eval_output": "eval-rows-refill-pb.json",
    "standing": {
     "compare_steps": true,
     "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
@@ -2284,17 +2290,19 @@
     "carry": true,
     "evidence": "not compared on this game; carried"
    },
-   "notes": [],
+   "notes": [
+    "v4 row 2026-12-16 evening (runner lead, D255o): v3 plus DS8-PB-R01 and R03 (freeze 093f987). Evaluator is the runner's copy of mix_ds8_pb_eval.py with review points F1 and F2 applied; equal rows and decode on PB1C (rows/dead_signal_exclusion_zone-v4/check-PB1C/EQUAL.json). DS8-R10 stays never armed."
+   ],
    "files": [
     {
      "role": "batch",
-     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\dead_signal_exclusion_zone\\drivers\\mix_ds8_rf_batch.py",
-     "sha256": "1d89f1a2ddb59bec705348714a2b9bd8514d90025f5467a00e5b83cadf99bce8"
+     "path": "D:\\wt\\core-reflex\\analysis\\plan-bugs-round-2026-12-16\\dead_signal_exclusion_zone\\drivers\\mix_ds8_pb_batch.py",
+     "sha256": "0296b98659d27b2f3ebaa0303e038d7f47a3cdb49ed5051fe2751dc86e757e83"
     },
     {
      "role": "driver",
-     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\dead_signal_exclusion_zone\\drivers\\mix_ds8_rf_run.py",
-     "sha256": "f443da5382d2f261e56229399112b1fca74922239166169fc4e051a4e538f94d"
+     "path": "D:\\wt\\core-reflex\\analysis\\plan-bugs-round-2026-12-16\\dead_signal_exclusion_zone\\drivers\\mix_ds8_pb_run.py",
+     "sha256": "c485bcc0646a50c6c65080f6a0f0d9ffb192e086ccbfbdb43a6789732cd6e94a"
     },
     {
      "role": "arming",
@@ -2303,13 +2311,13 @@
     },
     {
      "role": "evaluator",
-     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\dead_signal_exclusion_zone\\drivers\\mix_ds8_rf_eval.py",
-     "sha256": "94dc07a3ff46cde18606a09ada77446dfcfb26299a74f07fbb30e55fae1ed906"
+     "path": "D:\\wt\\core-reflex-runner-f4\\rows\\dead_signal_exclusion_zone-v4\\mix_ds8_pb_eval_f4.py",
+     "sha256": "57cd87f02d1276e859ae4a238e751b2b41ca92176e1069520db9ff8211cbb81b"
     },
     {
      "role": "freeze",
-     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\dead_signal_exclusion_zone-refill-v3-2026-12-14.json",
-     "sha256": "1f86279b5122477f8c38abbb8c5ae08c4777437777c62740b667ebb7bad3cd04"
+     "path": "D:\\wt\\core-reflex\\analysis\\plan-bugs-round-2026-12-16\\freeze\\dead_signal_exclusion_zone-planbugs-v4-2026-12-16.json",
+     "sha256": "aa4001af0f9d6b3773c888c09b8ff654cb50f39e4bbfa0f13561ed3d66532447"
     }
    ]
   },
