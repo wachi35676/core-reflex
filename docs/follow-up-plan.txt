@@ -1,0 +1,66 @@
+# Plan of the follow-up run: handover_v3 on new seeds, 2026-12-17
+
+Written and committed before any seed group of section 3 is played. On the student's instruction of 2026-12-17.
+
+## 1. Why this run exists
+
+1. The full runs (`REGISTRATION-FULL-RUNS-2026-12-17.md`, results at 5090016, 32 games) tested split_v3 as the main mix. On the combined bugs it was not shown to find more than the coach (T4) or more than the reflex (T5), so the answer to RQ3 was no.
+2. handover_v3 was registered there as a descriptive arm. It had the highest mean share of confirmed bugs of all arms, 0.615 against 0.520 for the reflex and 0.398 for the coach.
+3. **handover_v3 is chosen for this run because of those results.** They can therefore not count as its test. This run tests it on seed groups that no arm has played, and nothing of the first run is pooled into its tests.
+4. When this plan was written, the 32 game results were known. The 33 game reading (Amendment 2, irr_chung) was being computed and had not been read.
+5. The registration says that groups B+60080 to B+60093 are not opened under it. They are opened here by a new plan on the student's instruction, B+60080 to B+60089 only. B+60090 to B+60093 stay closed.
+
+## 2. What is run
+
+1. **Arms, all four required:** `coach5l_v3`, `reflex_v3`, `handover_v3`, `noisehandover_v3`. No other arm is played.
+2. **Games:** the 33 games of the first registration, with the same builds, bug lists, kinds and evaluator.
+3. **Leg:** armed only. The disarmed leg of the first run found no confirmed bug in any of the 32 analysed games, and builds and evaluators are unchanged.
+4. **Size:** 10 seed groups per game, 3 episodes each, 1,000 steps. 33 x 4 x 10 x 3 = 3,960 episodes.
+5. **Code:** the play tree `D:\wt\core-reflex-runner-f47` (5ac8414), which played the full runs, unchanged. Chain driver, registration writer and shared values are in `D:\wt\core-reflex-runner-f4\follow-up-handover\`. One registration file per game, status FROZEN, pins the registry row, the agent files and the runner code by hash.
+
+## 3. Seeds
+
+1. Groups B+60080 to B+60089 of every game, episode seed 10 x g + k (k = 0, 1, 2), launch seed 10 x (B+60080) + 9. The use record is in `SEED-LEDGER-CORE.md` and is committed with this plan.
+2. The development tiers of the ledger cannot be used, because the pinned runner accepts only listed development seeds or a frozen registration that names reserved groups. The reserve is the range that needs no change to a pinned file.
+
+## 4. Order
+
+1. All games run on parallel lanes, longest first, with the memory guard, the one engine rule and the lane rule of the first runs. The chain driver and the Windows processes start below normal priority. Games that run inside WSL do not take that priority over. Order and lanes change no seed.
+
+## 5. Faults
+
+1. **Crashed episode.** An episode is complete at 1,000 steps, or if it ends earlier on the game's own victory or defeat. Any other early end is a crashed episode, `game_crash` included. It is played again on the same seed, at most 3 plays in all, and the plays the runner repeats by itself count. The chain driver checks every unit for such episodes before it is scored, plays the arm and the group again in a new folder, and puts only the crashed episode of the first complete replay into a copy of the unit (`splice_episode.py`, sha256 5008897c...). The original stays unchanged. This closes the gap that removed irr_chung from the first reading.
+2. **Cut unit.** A unit cut by a restart, a lost session or the chain driver's end is played again whole on the same seeds. The cut folder is kept as `.cut-<n>`.
+3. **Failed unit.** A unit that the runner refuses or ends with an error can be started again on the same seeds only for a technical cause that is written down (`--relaunch GAME --cause TEXT`), before any of its scores are read. The causes are those of registration 5.4 and a fault in the follow-up tools.
+4. **A game leaves the analysis** if, after these steps, one of its four arms is incomplete, has evaluator errors, or has a standing fault. The reason is reported. No game, bug, run or arm leaves because of what it shows.
+
+## 6. What is tested
+
+Per game, a run is one seed group. Its score is the share of the game's bugs that it finds in its 3 episodes. The game's difference is the mean over the 10 groups of the score of a minus the score of b.
+
+| test | a | b | bugs |
+|---|---|---|---|
+| F1 | handover_v3 | coach5l_v3 | all confirmed |
+| F2 | handover_v3 | reflex_v3 | all confirmed |
+| F3 | handover_v3 | coach5l_v3 | combined |
+| F4 | handover_v3 | reflex_v3 | combined |
+| F5 | handover_v3 | noisehandover_v3 | combined |
+
+1. Each test is one sided (a finds more) with the sign flip permutation test over games of the first registration, 1,000,000 draws with seed [20261801, i], exact for 20 games or fewer. Holm correction over the five at 0.05.
+2. A test is shown if Holm rejects it. Every difference is given with its 95 percent bootstrap interval over games (10,000 resamples, seed [20261802, i]).
+3. Answers, fixed now:
+   - handover_v3 finds more of all confirmed bugs than each part alone: yes if F1 and F2 are shown, otherwise no.
+   - handover_v3 finds more combined bugs than each part alone: yes if F3 and F4 are shown, otherwise no.
+   - handover_v3 finds more combined bugs than its noise control: yes if F5 is shown, otherwise no.
+
+## 7. What else is reported
+
+1. The plan and the reflex differences of handover_v3 against both parts, with intervals and without a verdict, **including where handover_v3 is weaker**. In the first run it was below the coach on plan bugs (minus 0.105, interval minus 0.162 to minus 0.056), and the same is expected here.
+2. handover_v3 against its noise control on plan, reflex and all bugs, and the coach against the reflex on every kind.
+3. Two checks: the five tests with the engine family as the unit, and the five tests on the strict kinds.
+4. Mean shares per arm and game, bugs found only by handover_v3 and only by a part, likeness of the noise control, kills and deaths, crashed episodes and replays, games that left.
+5. Script: `analysis/follow-up-handover-2026-12-17/analyse_follow_up.py`. It imports the statistics and the unit checks of the pinned `analyse_full_runs.py` 1.5 (0061ebe3...). On the first full runs it must give the same differences as the first analysis (`--validate`), which was checked before this plan was committed (`validation.out`: PASS, nine differences equal, 32 games).
+
+## 8. Reporting
+
+The result is reported whatever it is, beside the first result, with the sentence that handover_v3 was chosen after the full runs and tested on new seeds. The first run's reading of RQ3 stays as registered. No second follow-up on other groups replaces this one.
