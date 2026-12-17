@@ -1,0 +1,266 @@
+{
+ "game": "blue_nebula",
+ "version": "v5-2026-12-16",
+ "status": "CANDIDATE, not frozen: waits for the coordinator's review. v3 stays frozen.",
+ "rule": "D173(e) keep rule (DECISIONS-LOG-2026-12-08.md), section 9 thresholds (05123e2) unchanged",
+ "from": "blue_nebula-refill-v3-2026-12-14.json",
+ "per_class": 3,
+ "scorable": true,
+ "kept": {
+  "R": [
+   "BN7-R07",
+   "BN7-R08",
+   "BN7-R14"
+  ],
+  "P": [
+   "BN7-R04",
+   "BN7-RF-P01",
+   "BN7-RF-P02"
+  ],
+  "RP": [
+   "BN7-RF-RP01",
+   "BN7-RF-RP03",
+   "BN7-RF-RP04"
+  ]
+ },
+ "order": {
+  "R": [
+   "BN7-R07",
+   "BN7-R08",
+   "BN7-R14"
+  ],
+  "P": [
+   "BN7-R04",
+   "BN7-RF-P01",
+   "BN7-RF-P02",
+   "BN7-RF-P03",
+   "BN7-RF-P04"
+  ],
+  "RP": [
+   "BN7-RF-RP01",
+   "BN7-RF-RP03",
+   "BN7-RF-RP04",
+   "BN7-RF-RP07"
+  ]
+ },
+ "reread_on_the_fresh_block": {
+  "BN7-P03": {
+   "class": "U",
+   "why": "item 5 fails",
+   "v3_class": "U",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 3,
+     "ng": 6,
+     "g": 0.1667
+    }
+   },
+   "no_blocking": {
+    "clean_G": 0,
+    "armed_gate_G": 0,
+    "armed_disc_G": 0,
+    "armed_pass_eps": 3,
+    "armed_disc_eps": 3,
+    "armed_viol": 0,
+    "flag": false
+   }
+  },
+  "BN7-P06": {
+   "class": "U",
+   "why": "item 5 fails",
+   "v3_class": "U",
+   "lone_reach": {
+    "coach": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "coach5l_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "reflex_v3": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "no_blocking": {
+    "clean_G": 0,
+    "armed_gate_G": 0,
+    "armed_disc_G": 0,
+    "armed_pass_eps": 0,
+    "armed_disc_eps": 0,
+    "armed_viol": 0,
+    "flag": false
+   }
+  },
+  "BN7-RF-P01": {
+   "class": "P",
+   "why": "item 5 holds",
+   "v3_class": "P",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8333
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.8333
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "no_blocking": {
+    "clean_G": 6,
+    "armed_gate_G": 6,
+    "armed_disc_G": 6,
+    "armed_pass_eps": 31,
+    "armed_disc_eps": 31,
+    "armed_viol": 0,
+    "flag": false
+   }
+  },
+  "BN7-RF-P02": {
+   "class": "P",
+   "why": "item 5 holds",
+   "v3_class": "P",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7778
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.7778
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "no_blocking": {
+    "clean_G": 6,
+    "armed_gate_G": 6,
+    "armed_disc_G": 6,
+    "armed_pass_eps": 29,
+    "armed_disc_eps": 29,
+    "armed_viol": 0,
+    "flag": false
+   }
+  },
+  "BN7-RF-P04": {
+   "class": "P",
+   "why": "item 5 holds",
+   "v3_class": "P",
+   "lone_reach": {
+    "coach": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "coach5l_v3": {
+     "G": 6,
+     "ng": 6,
+     "g": 0.6667
+    },
+    "reflex_v3": {
+     "G": 1,
+     "ng": 6,
+     "g": 0.0556
+    },
+    "random": {
+     "G": 0,
+     "ng": 6,
+     "g": 0.0
+    }
+   },
+   "no_blocking": {
+    "clean_G": 6,
+    "armed_gate_G": 6,
+    "armed_disc_G": 6,
+    "armed_pass_eps": 25,
+    "armed_disc_eps": 25,
+    "armed_viol": 0,
+    "flag": false
+   }
+  }
+ },
+ "untouched": "every other cause keeps its v3 reading",
+ "same_kept_set_as_v3": true,
+ "spec": {
+  "path": "D:\\wt\\core-reflex-runner-f4\\new13\\blue_nebula\\armed_set-v5-2026-12-16.json",
+  "sha256": "29c14ab834441b29fb62b840a4a75220c13609555ff554fe141c3e16ec6afb4a",
+  "gate": "D:\\wt\\core-reflex-runner-f4\\new13\\blue_nebula\\bn_v5_gate.py"
+ },
+ "touched": {
+  "shot_five": [
+   "BN7-P03",
+   "BN7-P06",
+   "BN7-RF-P01",
+   "BN7-RF-P02",
+   "BN7-RF-P04"
+  ],
+  "changed_v3_to_v5": [
+   "BN7-RF-P01",
+   "BN7-RF-P02"
+  ],
+  "touched": [
+   "BN7-P03",
+   "BN7-P06",
+   "BN7-RF-P01",
+   "BN7-RF-P02",
+   "BN7-RF-P04"
+  ],
+  "sources": {
+   "D:\\fps-slr\\core-mix-2026-12-06\\bn-v5-2026-12-16\\blue_nebula\\clean-v5c.standing\\PROOF-V5.json": 2,
+   "D:\\fps-slr\\core-mix-2026-12-06\\bn-v5-2026-12-16\\blue_nebula\\armed-v5c.standing\\PROOF-V5.json": 2
+  }
+ },
+ "touched_rp_not_reread_lead_reads_parts": [],
+ "sources": {
+  "clean": "D:\\fps-slr\\core-mix-2026-12-06\\bn-v5-2026-12-16\\blue_nebula\\clean-v5c\\eval-rows-refill.json",
+  "clean_sha256": "4e654621d8fc10e8febb09e55325cc9d9234c6bfd237bf88f24e79623477bcbb",
+  "armed": "D:\\fps-slr\\core-mix-2026-12-06\\bn-v5-2026-12-16\\blue_nebula\\armed-v5c\\eval-rows-refill.json",
+  "armed_sha256": "1d4097d98308a1b856e74a64b0ef9d48ed1fbd845f4cd9c7d53eb1d149630969"
+ }
+}
