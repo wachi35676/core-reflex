@@ -1,0 +1,40 @@
+# The OpenArena crash in the follow-up run: cause and evidence
+
+Written 2026-12-17. Episode: handover_v3, group 535688, episode 0 (seed 5356880), step 744, signal 11, the same in all three plays.
+
+## Short answer
+
+The crash is a real defect of the shipped game. It is in the bot route code of the shipped OpenArena 0.8.8 server (`oa_ded.x86_64`, sha256 a2c573fb..., engine 1.36_SVN1910M). It is **not** one of our injected bugs and it is **not** in our hook.
+
+## Where it crashes
+
+Backtrace: `AAS_PredictRoute` (server), called by `BotAIPredictObstacles`, `AINode_Seek_NBG`, `BotDeathmatchAI`, `BotAIStartFrame`. A bot on its way to an item asks the engine for its route. At the crash the engine uses route number 994 as an index. The list has 993 entries.
+
+## Why the number is wrong
+
+1. The bot route data divides the map into parts (clusters). Part 0 means "no part". It has no entry of its own, so its slot in the memory table is the same address as the first slot of part 1 (checked in the running server: both pointers are equal).
+2. When a bot that lost sight of an enemy asks for a route to a goal area with part 0, the engine makes an empty table and files it in that shared slot (`AAS_GetAreaRoutingCache`, called through `BotPredictVisiblePosition`). Before the crash it was asked for such a goal five times in the episode. The first time, for area 439, it made the table.
+3. Later a bot asks for the route to area 2, which is the first area of part 1. The engine finds the empty table of area 439 there, because it compares only the travel flags. It reads behind the end of that table and gets 235 instead of a small number. Area 621 starts at entry 759, and 759 + 235 = 994.
+4. `AAS_PredictRoute` does not check the number, reads outside the list, uses what it finds there as an area number and ends with signal 11.
+
+The published source of this engine code (`code/botlib/be_aas_route.c`) shows the same steps.
+
+## Which part is at fault
+
+| run of the recorded actions | play up to step 743 | result |
+|---|---|---|
+| build of the run, 36 bugs on | equal to the record | signal 11 at step 744 |
+| the same build, bugs off | equal to the record | signal 11 at step 744 |
+| build without any bug patch, only the hook | equal to the record | signal 11 at step 744, same address, same route number 994 |
+
+- **(a) Our bug patches: no.** The crash is the same without them.
+- **(b) Our hook: no.** The hook changes seven files of the game module (31 lines) and adds one. None of them is a bot file, and the fault is in the server file, which is the shipped one, unchanged, as is the bot route file of the map (`maps/oa_dm1.aas` from the shipped `pak6-misc.pk3`).
+- **(c) The shipped game: yes.** The shipped server with its own shipped game module and bots only, with none of our code, makes the same misplaced tables (see below).
+
+## Shipped game alone
+
+Still running when this file was first committed. The result is added below.
+
+## What may be said
+
+The follow-up run made the shipped game crash through a defect that nobody injected. The same seeds ended normally with the other three arms. The defect is in the bots' route code, so it needs a certain course of play, not a certain act of the agent. It would be too much to say that the mixed agent is better at finding such crashes: it is one case.

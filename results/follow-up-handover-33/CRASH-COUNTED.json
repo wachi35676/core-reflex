@@ -1,0 +1,1688 @@
+{
+ "games": [
+  "nazi_zombies_portable",
+  "world_of_padman",
+  "last_line",
+  "survive_the_night",
+  "dungeon_of_quake",
+  "openfire",
+  "xo_beta",
+  "librequake",
+  "chaosesque_anthology",
+  "cube_2_sauerbraten",
+  "nquake",
+  "audioquake",
+  "ashworth_station",
+  "warsow",
+  "astra_floor",
+  "dead_signal_exclusion_zone",
+  "inexor",
+  "ballpoint_breach",
+  "sandstorm_cla_go",
+  "nexuiz",
+  "cube",
+  "alien_arena",
+  "xonotic",
+  "openarena",
+  "rexuiz_nexuiz_classic",
+  "assaultcube",
+  "red_eclipse",
+  "blue_nebula",
+  "vortex_arena",
+  "et_legacy",
+  "unvanquished",
+  "theasis",
+  "irr_chung"
+ ],
+ "tests": {
+  "T1": {
+   "a": "handover_v3",
+   "b": "coach5l_v3",
+   "kind": "all",
+   "shifted": false,
+   "margin": 0.0,
+   "unit": "game",
+   "n": 33,
+   "D": 0.19590252082060225,
+   "p": 9.99999000001e-07,
+   "test": {
+    "n": 33,
+    "T": 0.19590252082060225,
+    "p": 9.99999000001e-07,
+    "method": "monte carlo",
+    "patterns": 1000000,
+    "count": 0,
+    "seed": [
+     20261801,
+     1
+    ]
+   },
+   "ci95": {
+    "lo": 0.15430297331958348,
+    "hi": 0.24286895073736475,
+    "n_boot": 10000,
+    "seed": [
+     20261802,
+     1
+    ]
+   },
+   "ci95_bca": {
+    "lo": 0.15793057453980205,
+    "hi": 0.24914208339796828,
+    "z0": 0.034347559784252864,
+    "acceleration": 0.03476531630581501
+   },
+   "D_weighted_by_bugs": 0.20969325153374233,
+   "units": {
+    "nazi_zombies_portable": 0.1771428571428571,
+    "world_of_padman": 0.3695652173913043,
+    "last_line": 0.11578947368421053,
+    "survive_the_night": 0.03617021276595745,
+    "dungeon_of_quake": 0.07727272727272726,
+    "openfire": 0.36923076923076925,
+    "xo_beta": 0.05357142857142857,
+    "librequake": 0.275,
+    "chaosesque_anthology": 0.2833333333333334,
+    "cube_2_sauerbraten": 0.2681818181818182,
+    "nquake": 0.23478260869565215,
+    "audioquake": 0.25625,
+    "ashworth_station": 0.3633333333333333,
+    "warsow": 0.29999999999999993,
+    "astra_floor": 0.21666666666666665,
+    "dead_signal_exclusion_zone": 0.6465116279069767,
+    "inexor": 0.22352941176470584,
+    "ballpoint_breach": 0.22999999999999998,
+    "sandstorm_cla_go": 0.07222222222222223,
+    "nexuiz": 0.15925925925925927,
+    "cube": 0.04814814814814815,
+    "alien_arena": 0.08205128205128205,
+    "xonotic": 0.21428571428571427,
+    "openarena": 0.07499999999999998,
+    "rexuiz_nexuiz_classic": 0.2823529411764706,
+    "assaultcube": 0.15161290322580648,
+    "red_eclipse": 0.10000000000000002,
+    "blue_nebula": 5.551115123125783e-18,
+    "vortex_arena": 0.23076923076923075,
+    "et_legacy": 0.1375,
+    "unvanquished": 0.14999999999999997,
+    "theasis": 0.18400000000000002,
+    "irr_chung": 0.08125
+   },
+   "per_game": {
+    "nazi_zombies_portable": {
+     "family": "Quake",
+     "n_bugs": 35,
+     "S_a": 0.5314285714285714,
+     "S_b": 0.35428571428571426,
+     "d": 0.1771428571428571
+    },
+    "world_of_padman": {
+     "family": "Quake",
+     "n_bugs": 23,
+     "S_a": 0.6260869565217391,
+     "S_b": 0.25652173913043474,
+     "d": 0.3695652173913043
+    },
+    "last_line": {
+     "family": "Browser, Babylon.js",
+     "n_bugs": 19,
+     "S_a": 0.5368421052631579,
+     "S_b": 0.42105263157894735,
+     "d": 0.11578947368421053
+    },
+    "survive_the_night": {
+     "family": "Browser, three.js",
+     "n_bugs": 47,
+     "S_a": 0.5212765957446809,
+     "S_b": 0.48510638297872344,
+     "d": 0.03617021276595745
+    },
+    "dungeon_of_quake": {
+     "family": "Own engine",
+     "n_bugs": 22,
+     "S_a": 0.6,
+     "S_b": 0.5227272727272727,
+     "d": 0.07727272727272726
+    },
+    "openfire": {
+     "family": "Godot",
+     "n_bugs": 13,
+     "S_a": 0.8,
+     "S_b": 0.43076923076923085,
+     "d": 0.36923076923076925
+    },
+    "xo_beta": {
+     "family": "Browser, three.js",
+     "n_bugs": 28,
+     "S_a": 0.22857142857142856,
+     "S_b": 0.175,
+     "d": 0.05357142857142857
+    },
+    "librequake": {
+     "family": "Quake",
+     "n_bugs": 20,
+     "S_a": 0.635,
+     "S_b": 0.36,
+     "d": 0.275
+    },
+    "chaosesque_anthology": {
+     "family": "Quake",
+     "n_bugs": 24,
+     "S_a": 0.6583333333333334,
+     "S_b": 0.375,
+     "d": 0.2833333333333334
+    },
+    "cube_2_sauerbraten": {
+     "family": "Cube",
+     "n_bugs": 22,
+     "S_a": 0.5727272727272726,
+     "S_b": 0.3045454545454545,
+     "d": 0.2681818181818182
+    },
+    "nquake": {
+     "family": "Quake",
+     "n_bugs": 23,
+     "S_a": 0.7260869565217392,
+     "S_b": 0.4913043478260869,
+     "d": 0.23478260869565215
+    },
+    "audioquake": {
+     "family": "Quake",
+     "n_bugs": 16,
+     "S_a": 0.69375,
+     "S_b": 0.4375,
+     "d": 0.25625
+    },
+    "ashworth_station": {
+     "family": "Browser, three.js",
+     "n_bugs": 60,
+     "S_a": 0.6366666666666667,
+     "S_b": 0.2733333333333333,
+     "d": 0.3633333333333333
+    },
+    "warsow": {
+     "family": "Quake",
+     "n_bugs": 12,
+     "S_a": 0.7166666666666667,
+     "S_b": 0.4166666666666667,
+     "d": 0.29999999999999993
+    },
+    "astra_floor": {
+     "family": "Browser, three.js",
+     "n_bugs": 18,
+     "S_a": 0.711111111111111,
+     "S_b": 0.49444444444444446,
+     "d": 0.21666666666666665
+    },
+    "dead_signal_exclusion_zone": {
+     "family": "Browser, three.js",
+     "n_bugs": 43,
+     "S_a": 0.9046511627906977,
+     "S_b": 0.25813953488372093,
+     "d": 0.6465116279069767
+    },
+    "inexor": {
+     "family": "Cube",
+     "n_bugs": 17,
+     "S_a": 0.5588235294117647,
+     "S_b": 0.33529411764705885,
+     "d": 0.22352941176470584
+    },
+    "ballpoint_breach": {
+     "family": "Browser, three.js",
+     "n_bugs": 50,
+     "S_a": 0.46799999999999997,
+     "S_b": 0.238,
+     "d": 0.22999999999999998
+    },
+    "sandstorm_cla_go": {
+     "family": "Browser, three.js",
+     "n_bugs": 18,
+     "S_a": 0.45555555555555555,
+     "S_b": 0.38333333333333336,
+     "d": 0.07222222222222223
+    },
+    "nexuiz": {
+     "family": "Quake",
+     "n_bugs": 27,
+     "S_a": 0.6037037037037037,
+     "S_b": 0.4444444444444445,
+     "d": 0.15925925925925927
+    },
+    "cube": {
+     "family": "Cube",
+     "n_bugs": 27,
+     "S_a": 0.7814814814814814,
+     "S_b": 0.7333333333333332,
+     "d": 0.04814814814814815
+    },
+    "alien_arena": {
+     "family": "Quake",
+     "n_bugs": 39,
+     "S_a": 0.35641025641025637,
+     "S_b": 0.2743589743589744,
+     "d": 0.08205128205128205
+    },
+    "xonotic": {
+     "family": "Quake",
+     "n_bugs": 14,
+     "S_a": 0.7142857142857142,
+     "S_b": 0.5,
+     "d": 0.21428571428571427
+    },
+    "openarena": {
+     "family": "Quake",
+     "n_bugs": 12,
+     "S_a": 0.4333333333333334,
+     "S_b": 0.3583333333333333,
+     "d": 0.07499999999999998
+    },
+    "rexuiz_nexuiz_classic": {
+     "family": "Quake",
+     "n_bugs": 17,
+     "S_a": 0.6647058823529413,
+     "S_b": 0.38235294117647056,
+     "d": 0.2823529411764706
+    },
+    "assaultcube": {
+     "family": "Cube",
+     "n_bugs": 31,
+     "S_a": 0.5870967741935484,
+     "S_b": 0.4354838709677419,
+     "d": 0.15161290322580648
+    },
+    "red_eclipse": {
+     "family": "Cube",
+     "n_bugs": 18,
+     "S_a": 0.5722222222222222,
+     "S_b": 0.47222222222222215,
+     "d": 0.10000000000000002
+    },
+    "blue_nebula": {
+     "family": "Cube",
+     "n_bugs": 12,
+     "S_a": 0.5166666666666666,
+     "S_b": 0.5166666666666668,
+     "d": 5.551115123125783e-18
+    },
+    "vortex_arena": {
+     "family": "Godot",
+     "n_bugs": 39,
+     "S_a": 0.5512820512820512,
+     "S_b": 0.32051282051282054,
+     "d": 0.23076923076923075
+    },
+    "et_legacy": {
+     "family": "Quake",
+     "n_bugs": 16,
+     "S_a": 0.5375,
+     "S_b": 0.4,
+     "d": 0.1375
+    },
+    "unvanquished": {
+     "family": "Quake",
+     "n_bugs": 12,
+     "S_a": 0.4916666666666667,
+     "S_b": 0.3416666666666667,
+     "d": 0.14999999999999997
+    },
+    "theasis": {
+     "family": "Browser, Babylon.js",
+     "n_bugs": 25,
+     "S_a": 0.5760000000000002,
+     "S_b": 0.392,
+     "d": 0.18400000000000002
+    },
+    "irr_chung": {
+     "family": "Irrlicht",
+     "n_bugs": 16,
+     "S_a": 0.46875,
+     "S_b": 0.3875,
+     "d": 0.08125
+    }
+   },
+   "question": "F1",
+   "rejected": true,
+   "holm": {
+    "rank": 1,
+    "threshold": 0.01,
+    "rejected": true,
+    "p_adjusted": 4.999995000005e-06
+   },
+   "shown": true,
+   "contradicted": false,
+   "few_units_flag": false
+  },
+  "T2": {
+   "a": "handover_v3",
+   "b": "reflex_v3",
+   "kind": "all",
+   "shifted": false,
+   "margin": 0.0,
+   "unit": "game",
+   "n": 33,
+   "D": 0.06497306592617545,
+   "p": 0.003194996805003195,
+   "test": {
+    "n": 33,
+    "T": 0.06497306592617545,
+    "p": 0.003194996805003195,
+    "method": "monte carlo",
+    "patterns": 1000000,
+    "count": 3194,
+    "seed": [
+     20261801,
+     2
+    ]
+   },
+   "ci95": {
+    "lo": 0.02220909651000467,
+    "hi": 0.1105702195821584,
+    "n_boot": 10000,
+    "seed": [
+     20261802,
+     2
+    ]
+   },
+   "ci95_bca": {
+    "lo": 0.024141220665755792,
+    "hi": 0.1128274998165575,
+    "z0": 0.01855011304703803,
+    "acceleration": 0.013966734534468951
+   },
+   "D_weighted_by_bugs": 0.05018404907975459,
+   "units": {
+    "nazi_zombies_portable": 0.20857142857142855,
+    "world_of_padman": 0.01304347826086955,
+    "last_line": 0.37894736842105264,
+    "survive_the_night": -0.1702127659574468,
+    "dungeon_of_quake": 0.10454545454545454,
+    "openfire": 0.1769230769230769,
+    "xo_beta": -0.20714285714285716,
+    "librequake": -0.01499999999999999,
+    "chaosesque_anthology": 0.1125,
+    "cube_2_sauerbraten": 0.04090909090909089,
+    "nquake": 0.08695652173913043,
+    "audioquake": 0.00625,
+    "ashworth_station": 0.05333333333333332,
+    "warsow": 0.0833333333333333,
+    "astra_floor": 0.07222222222222222,
+    "dead_signal_exclusion_zone": 0.37906976744186044,
+    "inexor": 0.13529411764705884,
+    "ballpoint_breach": -0.029999999999999992,
+    "sandstorm_cla_go": 0.12222222222222223,
+    "nexuiz": -0.007407407407407418,
+    "cube": -0.040740740740740744,
+    "alien_arena": -0.01538461538461538,
+    "xonotic": 0.13571428571428573,
+    "openarena": 0.24999999999999994,
+    "rexuiz_nexuiz_classic": -0.023529411764705865,
+    "assaultcube": -0.06451612903225803,
+    "red_eclipse": 0.1388888888888889,
+    "blue_nebula": 0.21666666666666665,
+    "vortex_arena": -0.05384615384615389,
+    "et_legacy": -0.025,
+    "unvanquished": -0.05000000000000001,
+    "theasis": 0.04400000000000001,
+    "irr_chung": 0.0875
+   },
+   "per_game": {
+    "nazi_zombies_portable": {
+     "family": "Quake",
+     "n_bugs": 35,
+     "S_a": 0.5314285714285714,
+     "S_b": 0.32285714285714284,
+     "d": 0.20857142857142855
+    },
+    "world_of_padman": {
+     "family": "Quake",
+     "n_bugs": 23,
+     "S_a": 0.6260869565217391,
+     "S_b": 0.6130434782608696,
+     "d": 0.01304347826086955
+    },
+    "last_line": {
+     "family": "Browser, Babylon.js",
+     "n_bugs": 19,
+     "S_a": 0.5368421052631579,
+     "S_b": 0.15789473684210525,
+     "d": 0.37894736842105264
+    },
+    "survive_the_night": {
+     "family": "Browser, three.js",
+     "n_bugs": 47,
+     "S_a": 0.5212765957446809,
+     "S_b": 0.6914893617021276,
+     "d": -0.1702127659574468
+    },
+    "dungeon_of_quake": {
+     "family": "Own engine",
+     "n_bugs": 22,
+     "S_a": 0.6,
+     "S_b": 0.4954545454545454,
+     "d": 0.10454545454545454
+    },
+    "openfire": {
+     "family": "Godot",
+     "n_bugs": 13,
+     "S_a": 0.8,
+     "S_b": 0.6230769230769232,
+     "d": 0.1769230769230769
+    },
+    "xo_beta": {
+     "family": "Browser, three.js",
+     "n_bugs": 28,
+     "S_a": 0.22857142857142856,
+     "S_b": 0.4357142857142858,
+     "d": -0.20714285714285716
+    },
+    "librequake": {
+     "family": "Quake",
+     "n_bugs": 20,
+     "S_a": 0.635,
+     "S_b": 0.6499999999999999,
+     "d": -0.01499999999999999
+    },
+    "chaosesque_anthology": {
+     "family": "Quake",
+     "n_bugs": 24,
+     "S_a": 0.6583333333333334,
+     "S_b": 0.5458333333333334,
+     "d": 0.1125
+    },
+    "cube_2_sauerbraten": {
+     "family": "Cube",
+     "n_bugs": 22,
+     "S_a": 0.5727272727272726,
+     "S_b": 0.5318181818181817,
+     "d": 0.04090909090909089
+    },
+    "nquake": {
+     "family": "Quake",
+     "n_bugs": 23,
+     "S_a": 0.7260869565217392,
+     "S_b": 0.6391304347826087,
+     "d": 0.08695652173913043
+    },
+    "audioquake": {
+     "family": "Quake",
+     "n_bugs": 16,
+     "S_a": 0.69375,
+     "S_b": 0.6875,
+     "d": 0.00625
+    },
+    "ashworth_station": {
+     "family": "Browser, three.js",
+     "n_bugs": 60,
+     "S_a": 0.6366666666666667,
+     "S_b": 0.5833333333333333,
+     "d": 0.05333333333333332
+    },
+    "warsow": {
+     "family": "Quake",
+     "n_bugs": 12,
+     "S_a": 0.7166666666666667,
+     "S_b": 0.6333333333333334,
+     "d": 0.0833333333333333
+    },
+    "astra_floor": {
+     "family": "Browser, three.js",
+     "n_bugs": 18,
+     "S_a": 0.711111111111111,
+     "S_b": 0.6388888888888888,
+     "d": 0.07222222222222222
+    },
+    "dead_signal_exclusion_zone": {
+     "family": "Browser, three.js",
+     "n_bugs": 43,
+     "S_a": 0.9046511627906977,
+     "S_b": 0.5255813953488373,
+     "d": 0.37906976744186044
+    },
+    "inexor": {
+     "family": "Cube",
+     "n_bugs": 17,
+     "S_a": 0.5588235294117647,
+     "S_b": 0.4235294117647059,
+     "d": 0.13529411764705884
+    },
+    "ballpoint_breach": {
+     "family": "Browser, three.js",
+     "n_bugs": 50,
+     "S_a": 0.46799999999999997,
+     "S_b": 0.49800000000000005,
+     "d": -0.029999999999999992
+    },
+    "sandstorm_cla_go": {
+     "family": "Browser, three.js",
+     "n_bugs": 18,
+     "S_a": 0.45555555555555555,
+     "S_b": 0.3333333333333333,
+     "d": 0.12222222222222223
+    },
+    "nexuiz": {
+     "family": "Quake",
+     "n_bugs": 27,
+     "S_a": 0.6037037037037037,
+     "S_b": 0.6111111111111109,
+     "d": -0.007407407407407418
+    },
+    "cube": {
+     "family": "Cube",
+     "n_bugs": 27,
+     "S_a": 0.7814814814814814,
+     "S_b": 0.8222222222222222,
+     "d": -0.040740740740740744
+    },
+    "alien_arena": {
+     "family": "Quake",
+     "n_bugs": 39,
+     "S_a": 0.35641025641025637,
+     "S_b": 0.3717948717948718,
+     "d": -0.01538461538461538
+    },
+    "xonotic": {
+     "family": "Quake",
+     "n_bugs": 14,
+     "S_a": 0.7142857142857142,
+     "S_b": 0.5785714285714286,
+     "d": 0.13571428571428573
+    },
+    "openarena": {
+     "family": "Quake",
+     "n_bugs": 12,
+     "S_a": 0.4333333333333334,
+     "S_b": 0.18333333333333335,
+     "d": 0.24999999999999994
+    },
+    "rexuiz_nexuiz_classic": {
+     "family": "Quake",
+     "n_bugs": 17,
+     "S_a": 0.6647058823529413,
+     "S_b": 0.6882352941176471,
+     "d": -0.023529411764705865
+    },
+    "assaultcube": {
+     "family": "Cube",
+     "n_bugs": 31,
+     "S_a": 0.5870967741935484,
+     "S_b": 0.6516129032258065,
+     "d": -0.06451612903225803
+    },
+    "red_eclipse": {
+     "family": "Cube",
+     "n_bugs": 18,
+     "S_a": 0.5722222222222222,
+     "S_b": 0.4333333333333334,
+     "d": 0.1388888888888889
+    },
+    "blue_nebula": {
+     "family": "Cube",
+     "n_bugs": 12,
+     "S_a": 0.5166666666666666,
+     "S_b": 0.3,
+     "d": 0.21666666666666665
+    },
+    "vortex_arena": {
+     "family": "Godot",
+     "n_bugs": 39,
+     "S_a": 0.5512820512820512,
+     "S_b": 0.6051282051282051,
+     "d": -0.05384615384615389
+    },
+    "et_legacy": {
+     "family": "Quake",
+     "n_bugs": 16,
+     "S_a": 0.5375,
+     "S_b": 0.5625,
+     "d": -0.025
+    },
+    "unvanquished": {
+     "family": "Quake",
+     "n_bugs": 12,
+     "S_a": 0.4916666666666667,
+     "S_b": 0.5416666666666667,
+     "d": -0.05000000000000001
+    },
+    "theasis": {
+     "family": "Browser, Babylon.js",
+     "n_bugs": 25,
+     "S_a": 0.5760000000000002,
+     "S_b": 0.532,
+     "d": 0.04400000000000001
+    },
+    "irr_chung": {
+     "family": "Irrlicht",
+     "n_bugs": 16,
+     "S_a": 0.46875,
+     "S_b": 0.38125,
+     "d": 0.0875
+    }
+   },
+   "question": "F2",
+   "rejected": true,
+   "holm": {
+    "rank": 4,
+    "threshold": 0.025,
+    "rejected": true,
+    "p_adjusted": 0.00638999361000639
+   },
+   "shown": true,
+   "contradicted": false,
+   "few_units_flag": false
+  },
+  "T3": {
+   "a": "handover_v3",
+   "b": "coach5l_v3",
+   "kind": "RP",
+   "shifted": false,
+   "margin": 0.0,
+   "unit": "game",
+   "n": 33,
+   "D": 0.13348318348318347,
+   "p": 0.000541999458000542,
+   "test": {
+    "n": 33,
+    "T": 0.13348318348318347,
+    "p": 0.000541999458000542,
+    "method": "monte carlo",
+    "patterns": 1000000,
+    "count": 541,
+    "seed": [
+     20261801,
+     3
+    ]
+   },
+   "ci95": {
+    "lo": 0.06030934343434343,
+    "hi": 0.21364874267146985,
+    "n_boot": 10000,
+    "seed": [
+     20261802,
+     3
+    ]
+   },
+   "ci95_bca": {
+    "lo": 0.06551773160329805,
+    "hi": 0.22071667718920446,
+    "z0": 0.032341141724867746,
+    "acceleration": 0.025251618385590494
+   },
+   "D_weighted_by_bugs": 0.1492462311557789,
+   "units": {
+    "nazi_zombies_portable": 0.15,
+    "world_of_padman": 0.21999999999999997,
+    "last_line": 0.06,
+    "survive_the_night": 0.03636363636363636,
+    "dungeon_of_quake": -0.175,
+    "openfire": 0.65,
+    "xo_beta": -0.3,
+    "librequake": -0.14,
+    "chaosesque_anthology": 0.4800000000000001,
+    "cube_2_sauerbraten": 0.26,
+    "nquake": -0.02857142857142856,
+    "audioquake": -0.05,
+    "ashworth_station": 0.2692307692307693,
+    "warsow": 0.45,
+    "astra_floor": 0.059999999999999984,
+    "dead_signal_exclusion_zone": 0.7727272727272727,
+    "inexor": 0.13999999999999999,
+    "ballpoint_breach": 0.05833333333333333,
+    "sandstorm_cla_go": 0.05,
+    "nexuiz": 0.08571428571428572,
+    "cube": 0.22000000000000003,
+    "alien_arena": 0.0,
+    "xonotic": 0.225,
+    "openarena": -0.1,
+    "rexuiz_nexuiz_classic": 0.25,
+    "assaultcube": 0.13333333333333336,
+    "red_eclipse": -0.1,
+    "blue_nebula": 0.33333333333333337,
+    "vortex_arena": 0.0909090909090909,
+    "et_legacy": 0.175,
+    "unvanquished": 0.0,
+    "theasis": 0.02857142857142857,
+    "irr_chung": 0.1
+   },
+   "per_game": {
+    "nazi_zombies_portable": {
+     "family": "Quake",
+     "n_bugs": 10,
+     "S_a": 0.4,
+     "S_b": 0.25,
+     "d": 0.15
+    },
+    "world_of_padman": {
+     "family": "Quake",
+     "n_bugs": 5,
+     "S_a": 0.24,
+     "S_b": 0.02,
+     "d": 0.21999999999999997
+    },
+    "last_line": {
+     "family": "Browser, Babylon.js",
+     "n_bugs": 5,
+     "S_a": 0.1,
+     "S_b": 0.04,
+     "d": 0.06
+    },
+    "survive_the_night": {
+     "family": "Browser, three.js",
+     "n_bugs": 11,
+     "S_a": 0.09090909090909091,
+     "S_b": 0.05454545454545455,
+     "d": 0.03636363636363636
+    },
+    "dungeon_of_quake": {
+     "family": "Own engine",
+     "n_bugs": 4,
+     "S_a": 0.1,
+     "S_b": 0.275,
+     "d": -0.175
+    },
+    "openfire": {
+     "family": "Godot",
+     "n_bugs": 4,
+     "S_a": 0.725,
+     "S_b": 0.075,
+     "d": 0.65
+    },
+    "xo_beta": {
+     "family": "Browser, three.js",
+     "n_bugs": 4,
+     "S_a": 0.0,
+     "S_b": 0.3,
+     "d": -0.3
+    },
+    "librequake": {
+     "family": "Quake",
+     "n_bugs": 5,
+     "S_a": 0.0,
+     "S_b": 0.14,
+     "d": -0.14
+    },
+    "chaosesque_anthology": {
+     "family": "Quake",
+     "n_bugs": 5,
+     "S_a": 0.54,
+     "S_b": 0.06000000000000001,
+     "d": 0.4800000000000001
+    },
+    "cube_2_sauerbraten": {
+     "family": "Cube",
+     "n_bugs": 5,
+     "S_a": 0.26,
+     "S_b": 0.0,
+     "d": 0.26
+    },
+    "nquake": {
+     "family": "Quake",
+     "n_bugs": 7,
+     "S_a": 0.2857142857142857,
+     "S_b": 0.3142857142857142,
+     "d": -0.02857142857142856
+    },
+    "audioquake": {
+     "family": "Quake",
+     "n_bugs": 4,
+     "S_a": 0.175,
+     "S_b": 0.225,
+     "d": -0.05
+    },
+    "ashworth_station": {
+     "family": "Browser, three.js",
+     "n_bugs": 13,
+     "S_a": 0.33076923076923076,
+     "S_b": 0.06153846153846154,
+     "d": 0.2692307692307693
+    },
+    "warsow": {
+     "family": "Quake",
+     "n_bugs": 4,
+     "S_a": 0.475,
+     "S_b": 0.025,
+     "d": 0.45
+    },
+    "astra_floor": {
+     "family": "Browser, three.js",
+     "n_bugs": 5,
+     "S_a": 0.4,
+     "S_b": 0.33999999999999997,
+     "d": 0.059999999999999984
+    },
+    "dead_signal_exclusion_zone": {
+     "family": "Browser, three.js",
+     "n_bugs": 11,
+     "S_a": 0.7727272727272727,
+     "S_b": 0.0,
+     "d": 0.7727272727272727
+    },
+    "inexor": {
+     "family": "Cube",
+     "n_bugs": 5,
+     "S_a": 0.13999999999999999,
+     "S_b": 0.0,
+     "d": 0.13999999999999999
+    },
+    "ballpoint_breach": {
+     "family": "Browser, three.js",
+     "n_bugs": 12,
+     "S_a": 0.06666666666666667,
+     "S_b": 0.008333333333333333,
+     "d": 0.05833333333333333
+    },
+    "sandstorm_cla_go": {
+     "family": "Browser, three.js",
+     "n_bugs": 4,
+     "S_a": 0.125,
+     "S_b": 0.075,
+     "d": 0.05
+    },
+    "nexuiz": {
+     "family": "Quake",
+     "n_bugs": 7,
+     "S_a": 0.15714285714285714,
+     "S_b": 0.07142857142857142,
+     "d": 0.08571428571428572
+    },
+    "cube": {
+     "family": "Cube",
+     "n_bugs": 5,
+     "S_a": 0.44000000000000006,
+     "S_b": 0.22000000000000003,
+     "d": 0.22000000000000003
+    },
+    "alien_arena": {
+     "family": "Quake",
+     "n_bugs": 6,
+     "S_a": 0.16666666666666666,
+     "S_b": 0.16666666666666666,
+     "d": 0.0
+    },
+    "xonotic": {
+     "family": "Quake",
+     "n_bugs": 4,
+     "S_a": 0.45,
+     "S_b": 0.225,
+     "d": 0.225
+    },
+    "openarena": {
+     "family": "Quake",
+     "n_bugs": 3,
+     "S_a": 0.1,
+     "S_b": 0.19999999999999998,
+     "d": -0.1
+    },
+    "rexuiz_nexuiz_classic": {
+     "family": "Quake",
+     "n_bugs": 4,
+     "S_a": 0.325,
+     "S_b": 0.075,
+     "d": 0.25
+    },
+    "assaultcube": {
+     "family": "Cube",
+     "n_bugs": 9,
+     "S_a": 0.2777777777777778,
+     "S_b": 0.14444444444444443,
+     "d": 0.13333333333333336
+    },
+    "red_eclipse": {
+     "family": "Cube",
+     "n_bugs": 5,
+     "S_a": 0.12,
+     "S_b": 0.22000000000000003,
+     "d": -0.1
+    },
+    "blue_nebula": {
+     "family": "Cube",
+     "n_bugs": 3,
+     "S_a": 0.4,
+     "S_b": 0.06666666666666667,
+     "d": 0.33333333333333337
+    },
+    "vortex_arena": {
+     "family": "Godot",
+     "n_bugs": 11,
+     "S_a": 0.14545454545454545,
+     "S_b": 0.05454545454545454,
+     "d": 0.0909090909090909
+    },
+    "et_legacy": {
+     "family": "Quake",
+     "n_bugs": 4,
+     "S_a": 0.175,
+     "S_b": 0.0,
+     "d": 0.175
+    },
+    "unvanquished": {
+     "family": "Quake",
+     "n_bugs": 3,
+     "S_a": 0.0,
+     "S_b": 0.0,
+     "d": 0.0
+    },
+    "theasis": {
+     "family": "Browser, Babylon.js",
+     "n_bugs": 7,
+     "S_a": 0.02857142857142857,
+     "S_b": 0.0,
+     "d": 0.02857142857142857
+    },
+    "irr_chung": {
+     "family": "Irrlicht",
+     "n_bugs": 5,
+     "S_a": 0.14,
+     "S_b": 0.04,
+     "d": 0.1
+    }
+   },
+   "question": "F3",
+   "rejected": true,
+   "holm": {
+    "rank": 3,
+    "threshold": 0.016666666666666666,
+    "rejected": true,
+    "p_adjusted": 0.0016259983740016261
+   },
+   "shown": true,
+   "contradicted": false,
+   "few_units_flag": false
+  },
+  "T4": {
+   "a": "handover_v3",
+   "b": "reflex_v3",
+   "kind": "RP",
+   "shifted": false,
+   "margin": 0.0,
+   "unit": "game",
+   "n": 33,
+   "D": 0.08569433933070297,
+   "p": 0.007688992311007689,
+   "test": {
+    "n": 33,
+    "T": 0.08569433933070297,
+    "p": 0.007688992311007689,
+    "method": "monte carlo",
+    "patterns": 1000000,
+    "count": 7688,
+    "seed": [
+     20261801,
+     4
+    ]
+   },
+   "ci95": {
+    "lo": 0.023400033888670256,
+    "hi": 0.1564392287005923,
+    "n_boot": 10000,
+    "seed": [
+     20261802,
+     4
+    ]
+   },
+   "ci95_bca": {
+    "lo": 0.030311474183752192,
+    "hi": 0.16659378504296637,
+    "z0": 0.05316555488880454,
+    "acceleration": 0.036874764125549665
+   },
+   "D_weighted_by_bugs": 0.09296482412060302,
+   "units": {
+    "nazi_zombies_portable": 0.4,
+    "world_of_padman": -0.04,
+    "last_line": 0.1,
+    "survive_the_night": -0.2727272727272727,
+    "dungeon_of_quake": -0.15,
+    "openfire": 0.4,
+    "xo_beta": 0.0,
+    "librequake": -0.06000000000000001,
+    "chaosesque_anthology": 0.28,
+    "cube_2_sauerbraten": 0.1,
+    "nquake": 0.2857142857142857,
+    "audioquake": -0.025,
+    "ashworth_station": 0.1384615384615385,
+    "warsow": 0.175,
+    "astra_floor": 0.22000000000000003,
+    "dead_signal_exclusion_zone": 0.7727272727272727,
+    "inexor": 0.13999999999999999,
+    "ballpoint_breach": -0.008333333333333335,
+    "sandstorm_cla_go": 0.1,
+    "nexuiz": -0.028571428571428564,
+    "cube": -0.13999999999999999,
+    "alien_arena": -0.016666666666666666,
+    "xonotic": 0.175,
+    "openarena": 0.1,
+    "rexuiz_nexuiz_classic": -0.025,
+    "assaultcube": -0.07777777777777778,
+    "red_eclipse": -0.02,
+    "blue_nebula": 0.33333333333333337,
+    "vortex_arena": -0.08181818181818182,
+    "et_legacy": -0.075,
+    "unvanquished": 0.0,
+    "theasis": 0.02857142857142857,
+    "irr_chung": 0.1
+   },
+   "per_game": {
+    "nazi_zombies_portable": {
+     "family": "Quake",
+     "n_bugs": 10,
+     "S_a": 0.4,
+     "S_b": 0.0,
+     "d": 0.4
+    },
+    "world_of_padman": {
+     "family": "Quake",
+     "n_bugs": 5,
+     "S_a": 0.24,
+     "S_b": 0.28,
+     "d": -0.04
+    },
+    "last_line": {
+     "family": "Browser, Babylon.js",
+     "n_bugs": 5,
+     "S_a": 0.1,
+     "S_b": 0.0,
+     "d": 0.1
+    },
+    "survive_the_night": {
+     "family": "Browser, three.js",
+     "n_bugs": 11,
+     "S_a": 0.09090909090909091,
+     "S_b": 0.36363636363636365,
+     "d": -0.2727272727272727
+    },
+    "dungeon_of_quake": {
+     "family": "Own engine",
+     "n_bugs": 4,
+     "S_a": 0.1,
+     "S_b": 0.25,
+     "d": -0.15
+    },
+    "openfire": {
+     "family": "Godot",
+     "n_bugs": 4,
+     "S_a": 0.725,
+     "S_b": 0.325,
+     "d": 0.4
+    },
+    "xo_beta": {
+     "family": "Browser, three.js",
+     "n_bugs": 4,
+     "S_a": 0.0,
+     "S_b": 0.0,
+     "d": 0.0
+    },
+    "librequake": {
+     "family": "Quake",
+     "n_bugs": 5,
+     "S_a": 0.0,
+     "S_b": 0.06000000000000001,
+     "d": -0.06000000000000001
+    },
+    "chaosesque_anthology": {
+     "family": "Quake",
+     "n_bugs": 5,
+     "S_a": 0.54,
+     "S_b": 0.25999999999999995,
+     "d": 0.28
+    },
+    "cube_2_sauerbraten": {
+     "family": "Cube",
+     "n_bugs": 5,
+     "S_a": 0.26,
+     "S_b": 0.16,
+     "d": 0.1
+    },
+    "nquake": {
+     "family": "Quake",
+     "n_bugs": 7,
+     "S_a": 0.2857142857142857,
+     "S_b": 0.0,
+     "d": 0.2857142857142857
+    },
+    "audioquake": {
+     "family": "Quake",
+     "n_bugs": 4,
+     "S_a": 0.175,
+     "S_b": 0.2,
+     "d": -0.025
+    },
+    "ashworth_station": {
+     "family": "Browser, three.js",
+     "n_bugs": 13,
+     "S_a": 0.33076923076923076,
+     "S_b": 0.19230769230769232,
+     "d": 0.1384615384615385
+    },
+    "warsow": {
+     "family": "Quake",
+     "n_bugs": 4,
+     "S_a": 0.475,
+     "S_b": 0.3,
+     "d": 0.175
+    },
+    "astra_floor": {
+     "family": "Browser, three.js",
+     "n_bugs": 5,
+     "S_a": 0.4,
+     "S_b": 0.18000000000000002,
+     "d": 0.22000000000000003
+    },
+    "dead_signal_exclusion_zone": {
+     "family": "Browser, three.js",
+     "n_bugs": 11,
+     "S_a": 0.7727272727272727,
+     "S_b": 0.0,
+     "d": 0.7727272727272727
+    },
+    "inexor": {
+     "family": "Cube",
+     "n_bugs": 5,
+     "S_a": 0.13999999999999999,
+     "S_b": 0.0,
+     "d": 0.13999999999999999
+    },
+    "ballpoint_breach": {
+     "family": "Browser, three.js",
+     "n_bugs": 12,
+     "S_a": 0.06666666666666667,
+     "S_b": 0.07499999999999998,
+     "d": -0.008333333333333335
+    },
+    "sandstorm_cla_go": {
+     "family": "Browser, three.js",
+     "n_bugs": 4,
+     "S_a": 0.125,
+     "S_b": 0.025,
+     "d": 0.1
+    },
+    "nexuiz": {
+     "family": "Quake",
+     "n_bugs": 7,
+     "S_a": 0.15714285714285714,
+     "S_b": 0.1857142857142857,
+     "d": -0.028571428571428564
+    },
+    "cube": {
+     "family": "Cube",
+     "n_bugs": 5,
+     "S_a": 0.44000000000000006,
+     "S_b": 0.5800000000000001,
+     "d": -0.13999999999999999
+    },
+    "alien_arena": {
+     "family": "Quake",
+     "n_bugs": 6,
+     "S_a": 0.16666666666666666,
+     "S_b": 0.18333333333333332,
+     "d": -0.016666666666666666
+    },
+    "xonotic": {
+     "family": "Quake",
+     "n_bugs": 4,
+     "S_a": 0.45,
+     "S_b": 0.275,
+     "d": 0.175
+    },
+    "openarena": {
+     "family": "Quake",
+     "n_bugs": 3,
+     "S_a": 0.1,
+     "S_b": 0.0,
+     "d": 0.1
+    },
+    "rexuiz_nexuiz_classic": {
+     "family": "Quake",
+     "n_bugs": 4,
+     "S_a": 0.325,
+     "S_b": 0.35,
+     "d": -0.025
+    },
+    "assaultcube": {
+     "family": "Cube",
+     "n_bugs": 9,
+     "S_a": 0.2777777777777778,
+     "S_b": 0.35555555555555557,
+     "d": -0.07777777777777778
+    },
+    "red_eclipse": {
+     "family": "Cube",
+     "n_bugs": 5,
+     "S_a": 0.12,
+     "S_b": 0.13999999999999999,
+     "d": -0.02
+    },
+    "blue_nebula": {
+     "family": "Cube",
+     "n_bugs": 3,
+     "S_a": 0.4,
+     "S_b": 0.06666666666666667,
+     "d": 0.33333333333333337
+    },
+    "vortex_arena": {
+     "family": "Godot",
+     "n_bugs": 11,
+     "S_a": 0.14545454545454545,
+     "S_b": 0.2272727272727273,
+     "d": -0.08181818181818182
+    },
+    "et_legacy": {
+     "family": "Quake",
+     "n_bugs": 4,
+     "S_a": 0.175,
+     "S_b": 0.25,
+     "d": -0.075
+    },
+    "unvanquished": {
+     "family": "Quake",
+     "n_bugs": 3,
+     "S_a": 0.0,
+     "S_b": 0.0,
+     "d": 0.0
+    },
+    "theasis": {
+     "family": "Browser, Babylon.js",
+     "n_bugs": 7,
+     "S_a": 0.02857142857142857,
+     "S_b": 0.0,
+     "d": 0.02857142857142857
+    },
+    "irr_chung": {
+     "family": "Irrlicht",
+     "n_bugs": 5,
+     "S_a": 0.14,
+     "S_b": 0.04,
+     "d": 0.1
+    }
+   },
+   "question": "F4",
+   "rejected": true,
+   "holm": {
+    "rank": 5,
+    "threshold": 0.05,
+    "rejected": true,
+    "p_adjusted": 0.007688992311007689
+   },
+   "shown": true,
+   "contradicted": false,
+   "few_units_flag": false
+  },
+  "T5": {
+   "a": "handover_v3",
+   "b": "noisehandover_v3",
+   "kind": "RP",
+   "shifted": false,
+   "margin": 0.0,
+   "unit": "game",
+   "n": 33,
+   "D": 0.18981932209204935,
+   "p": 1.999998000002e-06,
+   "test": {
+    "n": 33,
+    "T": 0.18981932209204935,
+    "p": 1.999998000002e-06,
+    "method": "monte carlo",
+    "patterns": 1000000,
+    "count": 1,
+    "seed": [
+     20261801,
+     5
+    ]
+   },
+   "ci95": {
+    "lo": 0.12726259346713892,
+    "hi": 0.2558470342788524,
+    "n_boot": 10000,
+    "seed": [
+     20261802,
+     5
+    ]
+   },
+   "ci95_bca": {
+    "lo": 0.12895042204878393,
+    "hi": 0.25826155107044213,
+    "z0": 0.0012533144654324167,
+    "acceleration": 0.01314014605015468
+   },
+   "D_weighted_by_bugs": 0.19748743718592968,
+   "units": {
+    "nazi_zombies_portable": 0.08000000000000003,
+    "world_of_padman": 0.24,
+    "last_line": 0.06,
+    "survive_the_night": 0.07272727272727272,
+    "dungeon_of_quake": 0.075,
+    "openfire": 0.475,
+    "xo_beta": -0.3,
+    "librequake": 0.0,
+    "chaosesque_anthology": 0.48,
+    "cube_2_sauerbraten": 0.26,
+    "nquake": 0.2571428571428571,
+    "audioquake": 0.15,
+    "ashworth_station": 0.33076923076923076,
+    "warsow": 0.175,
+    "astra_floor": 0.4,
+    "dead_signal_exclusion_zone": 0.7363636363636364,
+    "inexor": 0.13999999999999999,
+    "ballpoint_breach": 0.06666666666666667,
+    "sandstorm_cla_go": 0.125,
+    "nexuiz": 0.14285714285714285,
+    "cube": 0.24000000000000005,
+    "alien_arena": 0.08333333333333333,
+    "xonotic": 0.425,
+    "openarena": 0.06666666666666667,
+    "rexuiz_nexuiz_classic": 0.325,
+    "assaultcube": 0.2666666666666667,
+    "red_eclipse": 0.12,
+    "blue_nebula": 0.4,
+    "vortex_arena": 0.02727272727272727,
+    "et_legacy": 0.175,
+    "unvanquished": 0.0,
+    "theasis": 0.02857142857142857,
+    "irr_chung": 0.14
+   },
+   "per_game": {
+    "nazi_zombies_portable": {
+     "family": "Quake",
+     "n_bugs": 10,
+     "S_a": 0.4,
+     "S_b": 0.31999999999999995,
+     "d": 0.08000000000000003
+    },
+    "world_of_padman": {
+     "family": "Quake",
+     "n_bugs": 5,
+     "S_a": 0.24,
+     "S_b": 0.0,
+     "d": 0.24
+    },
+    "last_line": {
+     "family": "Browser, Babylon.js",
+     "n_bugs": 5,
+     "S_a": 0.1,
+     "S_b": 0.04,
+     "d": 0.06
+    },
+    "survive_the_night": {
+     "family": "Browser, three.js",
+     "n_bugs": 11,
+     "S_a": 0.09090909090909091,
+     "S_b": 0.01818181818181818,
+     "d": 0.07272727272727272
+    },
+    "dungeon_of_quake": {
+     "family": "Own engine",
+     "n_bugs": 4,
+     "S_a": 0.1,
+     "S_b": 0.025,
+     "d": 0.075
+    },
+    "openfire": {
+     "family": "Godot",
+     "n_bugs": 4,
+     "S_a": 0.725,
+     "S_b": 0.25,
+     "d": 0.475
+    },
+    "xo_beta": {
+     "family": "Browser, three.js",
+     "n_bugs": 4,
+     "S_a": 0.0,
+     "S_b": 0.3,
+     "d": -0.3
+    },
+    "librequake": {
+     "family": "Quake",
+     "n_bugs": 5,
+     "S_a": 0.0,
+     "S_b": 0.0,
+     "d": 0.0
+    },
+    "chaosesque_anthology": {
+     "family": "Quake",
+     "n_bugs": 5,
+     "S_a": 0.54,
+     "S_b": 0.06,
+     "d": 0.48
+    },
+    "cube_2_sauerbraten": {
+     "family": "Cube",
+     "n_bugs": 5,
+     "S_a": 0.26,
+     "S_b": 0.0,
+     "d": 0.26
+    },
+    "nquake": {
+     "family": "Quake",
+     "n_bugs": 7,
+     "S_a": 0.2857142857142857,
+     "S_b": 0.02857142857142857,
+     "d": 0.2571428571428571
+    },
+    "audioquake": {
+     "family": "Quake",
+     "n_bugs": 4,
+     "S_a": 0.175,
+     "S_b": 0.025,
+     "d": 0.15
+    },
+    "ashworth_station": {
+     "family": "Browser, three.js",
+     "n_bugs": 13,
+     "S_a": 0.33076923076923076,
+     "S_b": 0.0,
+     "d": 0.33076923076923076
+    },
+    "warsow": {
+     "family": "Quake",
+     "n_bugs": 4,
+     "S_a": 0.475,
+     "S_b": 0.3,
+     "d": 0.175
+    },
+    "astra_floor": {
+     "family": "Browser, three.js",
+     "n_bugs": 5,
+     "S_a": 0.4,
+     "S_b": 0.0,
+     "d": 0.4
+    },
+    "dead_signal_exclusion_zone": {
+     "family": "Browser, three.js",
+     "n_bugs": 11,
+     "S_a": 0.7727272727272727,
+     "S_b": 0.03636363636363636,
+     "d": 0.7363636363636364
+    },
+    "inexor": {
+     "family": "Cube",
+     "n_bugs": 5,
+     "S_a": 0.13999999999999999,
+     "S_b": 0.0,
+     "d": 0.13999999999999999
+    },
+    "ballpoint_breach": {
+     "family": "Browser, three.js",
+     "n_bugs": 12,
+     "S_a": 0.06666666666666667,
+     "S_b": 0.0,
+     "d": 0.06666666666666667
+    },
+    "sandstorm_cla_go": {
+     "family": "Browser, three.js",
+     "n_bugs": 4,
+     "S_a": 0.125,
+     "S_b": 0.0,
+     "d": 0.125
+    },
+    "nexuiz": {
+     "family": "Quake",
+     "n_bugs": 7,
+     "S_a": 0.15714285714285714,
+     "S_b": 0.014285714285714285,
+     "d": 0.14285714285714285
+    },
+    "cube": {
+     "family": "Cube",
+     "n_bugs": 5,
+     "S_a": 0.44000000000000006,
+     "S_b": 0.2,
+     "d": 0.24000000000000005
+    },
+    "alien_arena": {
+     "family": "Quake",
+     "n_bugs": 6,
+     "S_a": 0.16666666666666666,
+     "S_b": 0.08333333333333333,
+     "d": 0.08333333333333333
+    },
+    "xonotic": {
+     "family": "Quake",
+     "n_bugs": 4,
+     "S_a": 0.45,
+     "S_b": 0.025,
+     "d": 0.425
+    },
+    "openarena": {
+     "family": "Quake",
+     "n_bugs": 3,
+     "S_a": 0.1,
+     "S_b": 0.03333333333333333,
+     "d": 0.06666666666666667
+    },
+    "rexuiz_nexuiz_classic": {
+     "family": "Quake",
+     "n_bugs": 4,
+     "S_a": 0.325,
+     "S_b": 0.0,
+     "d": 0.325
+    },
+    "assaultcube": {
+     "family": "Cube",
+     "n_bugs": 9,
+     "S_a": 0.2777777777777778,
+     "S_b": 0.01111111111111111,
+     "d": 0.2666666666666667
+    },
+    "red_eclipse": {
+     "family": "Cube",
+     "n_bugs": 5,
+     "S_a": 0.12,
+     "S_b": 0.0,
+     "d": 0.12
+    },
+    "blue_nebula": {
+     "family": "Cube",
+     "n_bugs": 3,
+     "S_a": 0.4,
+     "S_b": 0.0,
+     "d": 0.4
+    },
+    "vortex_arena": {
+     "family": "Godot",
+     "n_bugs": 11,
+     "S_a": 0.14545454545454545,
+     "S_b": 0.11818181818181817,
+     "d": 0.02727272727272727
+    },
+    "et_legacy": {
+     "family": "Quake",
+     "n_bugs": 4,
+     "S_a": 0.175,
+     "S_b": 0.0,
+     "d": 0.175
+    },
+    "unvanquished": {
+     "family": "Quake",
+     "n_bugs": 3,
+     "S_a": 0.0,
+     "S_b": 0.0,
+     "d": 0.0
+    },
+    "theasis": {
+     "family": "Browser, Babylon.js",
+     "n_bugs": 7,
+     "S_a": 0.02857142857142857,
+     "S_b": 0.0,
+     "d": 0.02857142857142857
+    },
+    "irr_chung": {
+     "family": "Irrlicht",
+     "n_bugs": 5,
+     "S_a": 0.14,
+     "S_b": 0.0,
+     "d": 0.14
+    }
+   },
+   "question": "F5",
+   "rejected": true,
+   "holm": {
+    "rank": 2,
+    "threshold": 0.0125,
+    "rejected": true,
+    "p_adjusted": 7.999992000008e-06
+   },
+   "shown": true,
+   "contradicted": false,
+   "few_units_flag": false
+  }
+ },
+ "openarena_shares": {
+  "coach5l_v3": {
+   "P": 0.9333333333333332,
+   "R": 0.2,
+   "RP": 0.19999999999999998,
+   "all": 0.3583333333333333
+  },
+  "reflex_v3": {
+   "P": 0.4,
+   "R": 0.3333333333333333,
+   "RP": 0.0,
+   "all": 0.18333333333333335
+  },
+  "handover_v3": {
+   "P": 0.6666666666666666,
+   "R": 0.6666666666666667,
+   "RP": 0.1,
+   "all": 0.4333333333333334
+  },
+  "noisehandover_v3": {
+   "P": 0.33333333333333337,
+   "R": 0.0,
+   "RP": 0.03333333333333333,
+   "all": 0.09166666666666667
+  }
+ },
+ "crashed_episode": {
+  "steps": 743,
+  "found": [
+   [
+    "OA8-R11",
+    43
+   ],
+   [
+    "OA8-R03",
+    201
+   ],
+   [
+    "OA8-R13",
+    201
+   ],
+   [
+    "OA8-R10",
+    277
+   ],
+   [
+    "OA8-P09",
+    287
+   ],
+   [
+    "OA8-P06",
+    296
+   ],
+   [
+    "OA8-P11",
+    452
+   ]
+  ]
+ }
+}

@@ -72,3 +72,20 @@ The result is reported whatever it is, beside the first result, with the sentenc
 3. The same check is applied to any other game that leaves because its handover_v3 arm alone did not finish. A game that leaves for another reason is only reported.
 
 Disclosure to Addendum 1, added 2026-12-17 after the run: while the cause of the openarena fault was looked up, the last progress lines of that arm were on screen. They print hits, kills and deaths for five episodes (groups 535686 and 535687). No bug count of any game had been read.
+
+## Addendum 2, 2026-12-17, written after the follow-up results were known and before the repaired build was started for the first time
+
+This addendum was made **after the results of the 32 game reading and of the worst case check had been read**. It adds a second reading. It replaces nothing.
+
+1. **Cause.** The openarena crash is in the shipped game server itself, not in our bug patches and not in our hook. The server keeps a table of bot routes per part of the map. For a goal in a map area that belongs to no part, it files an empty table in the wrong place, and a later bot picks that table up, reads a route number behind the end of the route list and the server ends with signal 11. The recorded actions give the same play and the same crash at step 744 with all bugs off, and also in the build that has no bug patches. Evidence: `analysis/follow-up-handover-33-2026-12-18/OPENARENA-CRASH.md`.
+2. **What is changed.** One check in a copy of the shipped server file: in `AAS_PredictRoute`, a route number that is not inside the route list is answered with the function's own "no route" reply instead of being used. The patched copy differs in 33 bytes (`patch_server.py`, sha256 of the copy 7f9caad4acef5da76e0d421b617dcc50e3959b415ef20db26d7aace51e7debbd). The game module with the bugs is the same file as before (sha256 70a40221...). The check can only act where the shipped server would already read outside its list.
+3. **Checks before play.** All must hold.
+   - a. All 114 complete recorded armed episodes of openarena of this follow-up run, and the 120 armed episodes of the same four arms of the first full runs, are replayed on the repaired server. Every state must equal the recorded one at every step (not compared: the sight field, which the human limits layer writes, and the fixed view angle).
+   - b. The crashed episode replays equal up to step 743 and goes on past step 744 without a crash.
+   - c. Bugs off: 30 of these episodes give equal play on the repaired server with bugs off, on the old patched build with bugs off, and on the build without bug patches.
+   - d. Bugs on: the same 30 episodes with bugs on and off differ only in the values that carry the bugs' symptoms (the suffix on the bot names).
+   - e. The bug module is the same file, by hash, so its own build checks (all patches taken out give the original source) still stand.
+4. **Play.** If the checks hold, all four arms of openarena are played again in full on the same ten seed groups (535680 to 535689, 3 episodes, launch seed 5356809) with the repaired server, the same runner code, arm files, bug list and evaluator. The paths of the pinned driver and registry row that name the server are changed in copies; the pinned files stay. At most 3 tries per episode as in section 5. One full play, no second one.
+5. **Reading.** openarena is then included **whatever it shows**, and the five tests are computed for 33 games with the same script rules, seeds and Holm correction. The 32 game reading stays the planned one. Both are reported side by side, together with the worst case check of Addendum 1.
+6. **If a check fails or the arm does not finish again**, nothing is changed, openarena stays out, and the reason is reported.
+7. **For the record, already computed:** the five tests with openarena in, where handover_v3 counts with what it found up to the crash and the rest counts as not found (`results/CRASH-COUNTED.md`). It was made after the results were known and it has no verdict of its own.

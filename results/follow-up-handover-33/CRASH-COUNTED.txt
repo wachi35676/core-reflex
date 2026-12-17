@@ -1,0 +1,22 @@
+# Follow-up with openarena counted up to the crash (for the record)
+
+Computed after the follow-up results were known. 33 games. In openarena handover_v3 has 24 full episodes and the crashed one up to step 743. The rest of that episode and the five episodes that were never played count as nothing found.
+
+| test | b | bugs | n games | D | 95% CI | p | Holm adj p | shown |
+|---|---|---|---|---|---|---|---|---|
+| F1 | coach5l_v3 | all | 33 | 0.196 | [0.154, 0.243] | 0.000001 | 0.000005 | yes |
+| F2 | reflex_v3 | all | 33 | 0.065 | [0.022, 0.111] | 0.003195 | 0.006390 | yes |
+| F3 | coach5l_v3 | RP | 33 | 0.133 | [0.060, 0.214] | 0.000542 | 0.001626 | yes |
+| F4 | reflex_v3 | RP | 33 | 0.086 | [0.023, 0.156] | 0.007689 | 0.007689 | yes |
+| F5 | noisehandover_v3 | RP | 33 | 0.190 | [0.127, 0.256] | 0.000002 | 0.000008 | yes |
+
+openarena, mean share of bugs found per run
+
+| arm | plan | reflex | combined | all confirmed |
+|---|---|---|---|---|
+| coach5l_v3 | 0.933 | 0.200 | 0.200 | 0.358 |
+| reflex_v3 | 0.400 | 0.333 | 0.000 | 0.183 |
+| handover_v3 | 0.667 | 0.667 | 0.100 | 0.433 |
+| noisehandover_v3 | 0.333 | 0.000 | 0.033 | 0.092 |
+
+Found in the crashed episode before the crash: OA8-R11 (step 43), OA8-R03 (step 201), OA8-R13 (step 201), OA8-R10 (step 277), OA8-P09 (step 287), OA8-P06 (step 296), OA8-P11 (step 452).
