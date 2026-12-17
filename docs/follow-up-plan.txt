@@ -64,3 +64,9 @@ Per game, a run is one seed group. Its score is the share of the game's bugs tha
 ## 8. Reporting
 
 The result is reported whatever it is, beside the first result, with the sentence that handover_v3 was chosen after the full runs and tested on new seeds. The first run's reading of RQ3 stays as registered. No second follow-up on other groups replaces this one.
+
+## Addendum 1, 2026-12-17 20:35, written while the run was still playing and before any score of it was read
+
+1. In openarena the handover_v3 arm did not finish. In group 535688, episode 0, the connection to the game was closed at step 744 in all three plays that section 5 allows, at the same step each time. The runner ended the arm there. Under section 5, item 4, **openarena leaves the analysis**. The game is not changed and no fourth play is made.
+2. The fault happened in the arm under test, so leaving the game out could favour handover_v3. One check is therefore added: the five tests again with openarena in, where handover_v3 **is counted as having found no bug at all in openarena** and the other three arms count as played. This is the worst case for handover_v3. It is reported beside the main reading, with the same seeds and Holm correction, and it does not replace the main reading.
+3. The same check is applied to any other game that leaves because its handover_v3 arm alone did not finish. A game that leaves for another reason is only reported.
