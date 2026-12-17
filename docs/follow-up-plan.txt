@@ -126,4 +126,5 @@ Ruling of the lead, on the student's standing instruction of 2026-12-17 ("keep i
 ### Outcome of Addendum 3, 2026-12-17 22:48
 
 1. The play on the repaired server ended without a crash and without a second try: 120 of 120 episodes, all scored, no evaluator error (about 13 minutes).
-2. All 114 episodes already recorded on the shipped server came out identical, step by step (`COMPARE-STREAMS.json` in `follow-up-handover\openarena-fixed\ (results.json, TABLES.md, COMPARE-32-33.md, pairs-follow-up.json).
+2. All 114 episodes already recorded on the shipped server came out identical, step by step (`COMPARE-STREAMS.json` in `follow-up-handover\openarena-fixed\` of the runner tree). Only the six handover_v3 episodes that the crash had prevented are new: 535688 and 535689, episodes 0 to 2.
+3. With openarena in, all five tests are shown for 33 games, as for the 32 games planned. The shares of the 32 games are unchanged. Files: `analysis\follow-up-handover-33-2026-12-18\results\` (results.json, TABLES.md, COMPARE-32-33.md, pairs-follow-up.json).
