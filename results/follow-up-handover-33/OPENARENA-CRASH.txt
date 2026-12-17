@@ -42,3 +42,10 @@ Server, game module (`vm/qagame.qvm`) and data exactly as shipped in OpenArena 0
 ## What may be said
 
 The follow-up run made the shipped game crash through a defect that nobody injected. The same seeds ended normally with the other three arms. The defect is in the bots' route code, so it needs a certain course of play, not a certain act of the agent. It would be too much to say that the mixed agent is better at finding such crashes: it is one case.
+
+## Limits and notes
+
+- The runs of the shipped game alone used fixed memory addresses and fixed time steps, not the settings of a normal evening of play. How often it crashes there is not known.
+- The run without the debugger shows signal 11 but not the function.
+- In the raw debugger logs two labels are wrong: `curareanum(r15)` is not the current area (it is 621, the route's end area) and `route.time` is not the time (it is 602).
+- The scoring used for `results/CRASH-COUNTED.md` was checked: the same call on a copy of the noise control arm gives exactly its official 30 rows.
