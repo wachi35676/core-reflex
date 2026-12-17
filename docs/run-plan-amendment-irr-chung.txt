@@ -1,0 +1,34 @@
+# Amendment 2 to the registration of the full runs: irr_chung, 2026-12-17
+
+Amends `REGISTRATION-FULL-RUNS-2026-12-17.md` (frozen at 3a40cc4, Amendment 1 at 113e103 and 840c13b). The registration file itself is not edited. Written and committed before the crashed episode is played again.
+
+## 1. When and why
+
+1. This amendment is made AFTER the results of the 32 analysed games were known (commit 5090016) and on the student's instruction of 2026-12-17 that all 33 games count.
+2. No result of irr_chung for any comparison is known. The analysis refused the game before reading its scores (ruling D303o), and the 32 game results file holds only the reason it left. The evaluator's rows of irr_chung were written by the runner on 2026-12-17 and have not been opened by the author of this amendment.
+3. What the author did see of irr_chung's armed leg: step counts and end reasons of all episodes, file names and hashes, the runner's status lines (arming proof, "scored complete"), and the progress lines of the random player's log, which print hits, kills and deaths for a few episodes. No bug count.
+
+## 2. What happened
+
+1. In the armed leg, arm `random`, group 535475, episode 2 (seed 5354752) the game process died during the episode. The episode ended at step 649 with `done_reason` `game_crash`.
+2. The runner plays an episode again, on the same seed and at most 3 tries in all, when its process crashes (registration 5.4, fifth cause). That retry starts only when the game driver raises `EpisodeCrashed`. The irr_chung adapter reports a crash of the game as an ending of the episode instead, so the retry did not start.
+3. A scan of all 12,792 episodes of both legs of the 33 games (`analysis/full-runs-33-2026-12-17/SCAN-EARLY-ENDS.txt`) finds this one episode and no other that ended early for any reason except victory or defeat. Victory and defeat occur only in sandstorm_cla_go, as registered.
+4. The same crash of this game is on record once before, in a development episode of the random player (D147, step 988).
+
+## 3. What is changed
+
+This departs from 2.2 items 2 and 5, from cell C1 (no relaunch decided after a result is seen) and from the closed list of 5.4, for this one episode only.
+
+1. **The episode is played again on the same seed**, under the rule the registration gives to crashed episodes, at most 3 tries in all. The recorded play is try 1, so at most two more follow. A crash inside the replay that the driver does catch and retry counts as a try as well.
+2. **Unit.** The smallest unit the runner accepts: arm `random`, group 535475, three episodes, launch seed 5354709, 1,000 steps, mode `armed`, with the frozen registration file `irr_chung-armed.json` (sha256 a361f2fc...) and the play tree `D:\wt\core-reflex-runner-f47` (5ac8414) that played the full runs. irr_chung starts a fresh game process for every episode. The runner checks the hashes of the build, the agents, the drivers and its own code before and after play.
+3. **Folders.** The replays go to `full\irr_chung\armed-crash-replay-2` and, if needed, `armed-crash-replay-3`. The original folder `armed` stays byte for byte as it is (`irr_chung-armed-ORIGINAL.sha256`, 1,010 files, sha256 e580ccb3...).
+4. **What is used.** Only episode 2 of the first replay in which it is complete. Episodes 0 and 1 of the replay are compared with the original ones and reported, and never used.
+5. **Splice.** `splice_episode.py` (sha256 5008897c...) copies the original unit to `full\irr_chung\armed-spliced` and puts the replayed episode in the place of the crashed one. The unchanged evaluator `evaluate_f4.py` then scores all 300 episodes of the copy again. The other 299 rows must equal the rows of the original unit.
+6. **Analysis.** The unchanged script `analyse_full_runs.py` 1.5 (sha256 0061ebe3...) runs without its leave rule on `analysis/full-runs-33-2026-12-17/ANALYSIS-PLAN-33.json` (sha256 f6446c4a...). This plan differs from the registered one (b344f8c3...) in one line, the armed folder of irr_chung.
+
+## 4. What follows, fixed now
+
+1. If the replay is complete, irr_chung is included whatever it shows, and the 33 game reading is reported. The 32 game reading stays as the registered result under the rules as first written, and both are reported side by side.
+2. If the standing check finds a fault in a confirmatory arm, irr_chung leaves under 2.2 item 3 and the 32 game reading stands alone.
+3. If all three tries crash, irr_chung stays out, the game is not changed, and the steps of the crashes are reported.
+4. No other episode, arm or game is played again.

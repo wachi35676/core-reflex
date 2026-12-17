@@ -1,0 +1,301 @@
+{
+ "mode": "final",
+ "label": "FULL RUNS, reserved groups B+60070..79 (armed) and B+60070..72 (clean leg, mode disarmed)",
+ "written_by": "analyse_full_runs 1.5 2026-12-16",
+ "writer_sha256_lf": "0061ebe39c3a463a233971323a73496616aa8ccdd2d0dcc49ade64b2b7b0c2b3",
+ "runner_tree": "D:\\wt\\core-reflex-runner-f4",
+ "runner_commit": "b7b103834be67532eb73a8601330c818459a4207",
+ "lists_and_registry_clean_in_git": true,
+ "list_index_sha256": "097e29dcaa46090a2fc9e519b528d929e568cdc296a843a57d14d9265a51dde3",
+ "registry": "D:\\wt\\core-reflex-runner-f4\\REGISTRY-F4.json",
+ "registry_sha256": "1a4eda9c3580989906bfaa66b9a4df7cd0e443c566ddfeced3436a9f6be79118",
+ "primary_reading": "kept",
+ "clean_mode": "disarmed",
+ "fairness": true,
+ "whole_gate": "D:\\wt\\core-reflex-runner-f4\\new13\\h3\\SUBSET-33-2026-12-16.json",
+ "decision_time": [
+  {
+   "path": "D:\\wt\\core-reflex\\analysis\\decision-time-2026-12-16\\per-game.csv",
+   "sweep": "sweep2"
+  },
+  {
+   "path": "D:\\wt\\core-reflex\\analysis\\decision-time-2026-12-16\\per-game-addendum-13.csv",
+   "sweep": "sweep13"
+  }
+ ],
+ "notes": [],
+ "pins": {
+  "D:\\wt\\core-reflex-runner-f4\\REGISTRY-F4.json": "1a4eda9c3580989906bfaa66b9a4df7cd0e443c566ddfeced3436a9f6be79118",
+  "D:\\wt\\core-reflex-runner-f4\\REGISTRY-F4.pins.json": "b7037af7c8bac36c075bc62ef79223b27d46a2daa22c892178ee151d971fbe51",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\alien_arena.json": "94cb9aaa86e64405f93bbd16052cf701240fb7684fc4a2211beb4f725e3e8ed2",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\ashworth_station.json": "9699c40ed2b91b29a2e07c1fad9cb9429de4e6c3c915e3ebc07cea74110dc06d",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\assaultcube.json": "e0a74b34d6fdb980fadd86bdf821a1ac5a1d7aaf20c79898ec9bde89144e2e85",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\astra_floor.json": "22238af111785efb47e1fcefa07f48ae8b396a5ea7db7c9b89bc3a6f45e47f72",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\audioquake.json": "21b725f1f7179105e7a50e5d9c781f1c35b14a99b4966d20f2dff01877451c26",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\ballpoint_breach.json": "490d76032e2d7b5a650440a5cfb1187556ee209010eb53498f35b4e3a6f4b0cc",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\blue_nebula.json": "8423887276b5f296eb9bfa0851a6447c49168b586918e7364a7109434c3549bd",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\chaosesque_anthology.json": "75c386ad918c8471470d1917e9d10b9d3a7c3740c3d90bbb3a63e07bad9e1351",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\cube.json": "61888eb976c9dc96f1af7c6465357897c864afb44ee5d7ec171a69594407a78c",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\cube_2_sauerbraten.json": "4020dc35ec0364c3266a77636d545f20ce3fe6c18883c54092986cc7855bed2a",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\dead_signal_exclusion_zone.json": "c6cf587d2255eec1471c26b3a7c1ae3cdc3b554e34c1616dd8af5b2da86dc14a",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\dungeon_of_quake.json": "ff24f91f3a3c7dace0b24fda6211acba34fab362d4bd453d22d8aa036d32cae5",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\et_legacy.json": "635326a3cebc9d28aefa6597a6a8faca2a25edc7f2d2abb67d3641bc70d78805",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\inexor.json": "7d9f4d03203c2438ecd06ed54815664ac3557533209868fd5e3dc49853747543",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\irr_chung.json": "cb8413f8738cfca3cd97cb577e013d4f1202816dce835846fa72506570095381",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\last_line.json": "cce6f0cc23bf2f37e9f8b07c478e9280ac739cb1d5052688ecc305554f3fe8a4",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\librequake.json": "de7d994e44f42869787faf39fa90e38442d71f7e807d7f18e627653a42113304",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\nazi_zombies_portable.json": "d53f1b0b9e866cc2a7828fb2a7617347ce558441effa973e1c54ffa918dbac70",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\nexuiz.json": "c128f3695d7b9655ed461a8fc50e2804ddf13558c8366178769757db1b770faf",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\nquake.json": "2e9e15f070671d83e76e2639dfb0b7be5e193825b79465aa948039a9de0b078b",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\openarena.json": "684d1c8c79ff422fa04354364d489c4b320921e47133cd28eb066870c7186234",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\openfire.json": "01d3d7297d1d94b13aca2945d98bbfcc1875de4e6f5f22ee244fbd6a34257d8a",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\red_eclipse.json": "90f80d8e1f836bcb2c6ed803b76a9b056c8b498b45f5b90a781c2904dfd862b1",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\rexuiz_nexuiz_classic.json": "ff1550842acb3badc5543664b86e527558e95a84ad9165b87eaa0f61e55d406d",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\sandstorm_cla_go.json": "9bb1c00efd70adcae2b677e720e90fcc513e1a6b8a3ede36595419cda3272230",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\survive_the_night.json": "7123bfd99fbe4c91908ad52018075f66b62680541bfebaaa0d9618ca727eceec",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\theasis.json": "152218ed6089c91a8729eb7507934aac787e774914cdbde5a71d59284dba8fce",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\unvanquished.json": "dae8f758ebc1d00d8317daa7c4e19d13c024ed4af62f3558eba8b32b7300da82",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\vortex_arena.json": "64ee115485e1e1ed2632f88870fb66d78c2477b6b0a7703ba0ac3b48e3c7aaad",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\warsow.json": "7246ea3a48b023c8fe8ceecd910a7f16c74f60a42e38b10310a750f4ff53bf8c",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\world_of_padman.json": "c8fad76131307ab6b3f374fddd64ef2b4147ce95b8f385e907db87b4ddb01819",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\xo_beta.json": "a02d1cc520f39039a51e15a585ff08950cea876b8fbe89628f6eeec46756b9ef",
+  "D:\\wt\\core-reflex-runner-f4\\lists-strict\\xonotic.json": "b9a7d9953b201b726f41dc4b0cd5e80e7374c6c210a5216e5ab68d088f745864",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\LISTS-INDEX.json": "097e29dcaa46090a2fc9e519b528d929e568cdc296a843a57d14d9265a51dde3",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\alien_arena.json": "81d1f18341141fa2de4a42eafc65eb059c742fe461fe607babc32df8304666bc",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\ashworth_station.json": "a44ec9474bbd93e7b9b3beb2616ce49a19b1ad0c904bacfcbef116ea84c40f3b",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\assaultcube.json": "188cd837aeb25a5509b24dad0925ba70f8415855023eb412e802c68ec013da8a",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\astra_floor.json": "3b18eefad989db9d7f6062d15178c1e9268e38c1c5b6c8400e2f6d9fc0d9a0fd",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\audioquake.json": "9c5b2a5281093c988d6229c3c06707bdb63dda2db8882a67fb1ff12510026ba1",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\ballpoint_breach.json": "d4eec513e1e3965bf3e7a8476dbe9614288c4915181f2eb619b5198f3bd37069",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\blue_nebula.json": "3c0680c9853fc961425f6c2d807532709f89546869c37bbcff0d3950d2071221",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\chaosesque_anthology.json": "047fc2d2f4debd1c03378ae92b746387b0964fe18602f6094fece7922814620a",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\cube.json": "57420290de82e900943c75e3579f150bd2e3d1d24a83538415c4e452e772f942",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\cube_2_sauerbraten.json": "c1e6d7d77d696acadf938bbb49b7568c22b5e914d169eeb79b8f3b9611e7bef9",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\dead_signal_exclusion_zone.json": "6bfb78b269604867f7deaf3215eafb2032b71050afeba595b3f9d494b0d25cb1",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\dungeon_of_quake.json": "2b93152a8f00d6cac28c7d1887f412e531e32569fcfdf72499d4ef7f460c1551",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\et_legacy.json": "17ab1ede3169f2dc9b88ff52039246197b9a17a389ca502832d9f3481cf555f8",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\inexor.json": "f85beec52301cf0eb5a1631e193a92d2aefa44975ed309d7117b2a3d15240bc8",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\irr_chung.json": "81aef7c916c4f99fad559b6a6df99cf5f6949bf77e9b26bd8e64ab006015171a",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\last_line.json": "6e1dc1b7e67b0b485e1950df07a77d08961f5cc54a1850bbeb3cb8fdceb11628",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\librequake.json": "a202d7851bc78106ca34fc9bd052ef9d584f3876d47d9d4b4d1475ee84391c60",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\nazi_zombies_portable.json": "3f9c31b86eb39f1ed2af0c3f83f2ff20ea27db5db1788276727ca978494040fe",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\nexuiz.json": "6063b6576ada3eb39ec7a926cd3505e6d8e52ad0e3837c6bd06cf9152550ba97",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\nquake.json": "3258d0db1669cb713d0ff75b7366ab35b50708ff233b8a5e61d5b9902a31eabb",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\openarena.json": "837100bdb546786feaf9158f4c1dd7dd707751e99217511d9fb87669aee81344",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\openfire.json": "f20b859878049188c8830bf1fbdfb7bf9049f6f1f172ed342dfc95ac8cf58634",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\red_eclipse.json": "bc3259d631caf067958d399ed7bb94f765dab70e925ccf073616cc00614f0295",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\rexuiz_nexuiz_classic.json": "7ed79c6be2bf4dc14672bb666b8d655396fa6d7ef568c32d54b308aa14dbf47f",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\sandstorm_cla_go.json": "12a953a967a71cf3224c836b04f98451a0376e4e8bcdebaa6750c97a43d0a326",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\survive_the_night.json": "0ad1e7a951529d02256ef88baa9e1420c2d9e98ffb4f81b125fc2d511c6b4179",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\theasis.json": "af91e16dc12382247bb6c50a9d97c53a38280aa3ebe03b2ec8bd56f63efded30",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\unvanquished.json": "4b97a4723eb3aae51129cea6ecb236f9333329bd9fcc2fdb57e0adb77fb8c3de",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\vortex_arena.json": "e4208eaa9c8517f2253c1b15f0e81481b33c188c8723066a3bd6aa33e003e33f",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\warsow.json": "f1892e65703779a27d534fd15b07fcdf797ef07ca4618af0edbca9b4a5684e2d",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\world_of_padman.json": "dc2332292601865bf202c8d5d9342a0114e0cecf8cdde124394c655e66656f88",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\xo_beta.json": "9ac58eae5f749df067ce659f972b85b539fe9f08afc8da9c54584dff886b95c2",
+  "D:\\wt\\core-reflex-runner-f4\\lists\\xonotic.json": "147b90649d0b9840e8ef7b872e0c0caf0ed620372dda34d2ad195798783ade6e",
+  "D:\\wt\\core-reflex-runner-f4\\new13\\h3\\SUBSET-33-2026-12-16.json": "90de53397a4a32d802e09a359647360237936d77b8c0b633c8f9fc6009771cbc",
+  "D:\\wt\\core-reflex\\analysis\\decision-time-2026-12-16\\per-game-addendum-13.csv": "8718d794fca97c08ae12c59efabad32a820a0c096808d87c6470aeb374e4be8a",
+  "D:\\wt\\core-reflex\\analysis\\decision-time-2026-12-16\\per-game.csv": "d02b8a7f74d3fb45259b6c8bc1e3119ace089c3c8046c8df7e63f6ce83e20a3a"
+ },
+ "games": {
+  "nazi_zombies_portable": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\nazi_zombies_portable.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\nazi_zombies_portable.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\nazi_zombies_portable\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\nazi_zombies_portable\\disarmed"
+  },
+  "world_of_padman": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\world_of_padman.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\world_of_padman.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\world_of_padman\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\world_of_padman\\disarmed"
+  },
+  "last_line": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\last_line.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\last_line.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\last_line\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\last_line\\disarmed"
+  },
+  "survive_the_night": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\survive_the_night.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\survive_the_night.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\survive_the_night\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\survive_the_night\\disarmed"
+  },
+  "dungeon_of_quake": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\dungeon_of_quake.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\dungeon_of_quake.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\dungeon_of_quake\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\dungeon_of_quake\\disarmed"
+  },
+  "openfire": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\openfire.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\openfire.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\openfire\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\openfire\\disarmed"
+  },
+  "xo_beta": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\xo_beta.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\xo_beta.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\xo_beta\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\xo_beta\\disarmed"
+  },
+  "librequake": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\librequake.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\librequake.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\librequake\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\librequake\\disarmed"
+  },
+  "chaosesque_anthology": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\chaosesque_anthology.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\chaosesque_anthology.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\chaosesque_anthology\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\chaosesque_anthology\\disarmed"
+  },
+  "cube_2_sauerbraten": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\cube_2_sauerbraten.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\cube_2_sauerbraten.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\cube_2_sauerbraten\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\cube_2_sauerbraten\\disarmed"
+  },
+  "nquake": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\nquake.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\nquake.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\nquake\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\nquake\\disarmed"
+  },
+  "audioquake": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\audioquake.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\audioquake.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\audioquake\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\audioquake\\disarmed"
+  },
+  "ashworth_station": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\ashworth_station.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\ashworth_station.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\ashworth_station\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\ashworth_station\\disarmed"
+  },
+  "warsow": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\warsow.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\warsow.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\warsow\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\warsow\\disarmed"
+  },
+  "astra_floor": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\astra_floor.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\astra_floor.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\astra_floor\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\astra_floor\\disarmed"
+  },
+  "dead_signal_exclusion_zone": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\dead_signal_exclusion_zone.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\dead_signal_exclusion_zone.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\dead_signal_exclusion_zone\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\dead_signal_exclusion_zone\\disarmed"
+  },
+  "inexor": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\inexor.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\inexor.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\inexor\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\inexor\\disarmed"
+  },
+  "ballpoint_breach": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\ballpoint_breach.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\ballpoint_breach.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\ballpoint_breach\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\ballpoint_breach\\disarmed"
+  },
+  "sandstorm_cla_go": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\sandstorm_cla_go.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\sandstorm_cla_go.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\sandstorm_cla_go\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\sandstorm_cla_go\\disarmed"
+  },
+  "nexuiz": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\nexuiz.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\nexuiz.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\nexuiz\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\nexuiz\\disarmed"
+  },
+  "cube": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\cube.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\cube.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\cube\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\cube\\disarmed"
+  },
+  "alien_arena": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\alien_arena.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\alien_arena.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\alien_arena\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\alien_arena\\disarmed"
+  },
+  "xonotic": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\xonotic.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\xonotic.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\xonotic\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\xonotic\\disarmed"
+  },
+  "openarena": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\openarena.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\openarena.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\openarena\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\openarena\\disarmed"
+  },
+  "rexuiz_nexuiz_classic": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\rexuiz_nexuiz_classic.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\rexuiz_nexuiz_classic.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\rexuiz_nexuiz_classic\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\rexuiz_nexuiz_classic\\disarmed"
+  },
+  "assaultcube": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\assaultcube.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\assaultcube.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\assaultcube\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\assaultcube\\disarmed"
+  },
+  "red_eclipse": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\red_eclipse.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\red_eclipse.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\red_eclipse\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\red_eclipse\\disarmed"
+  },
+  "blue_nebula": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\blue_nebula.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\blue_nebula.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\blue_nebula\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\blue_nebula\\disarmed"
+  },
+  "vortex_arena": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\vortex_arena.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\vortex_arena.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\vortex_arena\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\vortex_arena\\disarmed"
+  },
+  "et_legacy": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\et_legacy.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\et_legacy.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\et_legacy\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\et_legacy\\disarmed"
+  },
+  "unvanquished": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\unvanquished.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\unvanquished.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\unvanquished\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\unvanquished\\disarmed"
+  },
+  "theasis": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\theasis.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\theasis.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\theasis\\armed",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\theasis\\disarmed"
+  },
+  "irr_chung": {
+   "list": "D:\\wt\\core-reflex-runner-f4\\lists\\irr_chung.json",
+   "strict_list": "D:\\wt\\core-reflex-runner-f4\\lists-strict\\irr_chung.json",
+   "armed_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\irr_chung\\armed-spliced",
+   "clean_root": "D:\\fps-slr\\core-mix-2026-12-06\\runner-f4-2026-12-16\\full\\irr_chung\\disarmed"
+  }
+ }
+}
