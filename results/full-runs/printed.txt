@@ -1,0 +1,13 @@
+FULL RUNS (reserved groups B+60070..79)
+T1 n 32 D 0.337 p 0.000001 shown True
+T2 n 32 D 0.276 p 0.000001 shown True
+T3 n 32 D 0.573 p 0.000001 shown True
+T4 n 32 D 0.031 p 0.049480 shown False
+T5 n 32 D -0.025 p 0.775133 shown False
+T6 n 32 D 0.216 p 0.000019 shown True
+T7 n 32 D -0.060 p 0.100397 shown False
+T8 n 32 D 0.131 p 0.000043 shown True
+T9 n 32 D -0.442 p 1.000000 shown False
+T10 n 32 D 0.080 p 0.000007 shown True
+{'RQ1': 'yes', 'RQ2': 'yes', 'RQ3': 'no', 'RQ4': 'yes'}
+rc=0

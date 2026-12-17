@@ -1,0 +1,1083 @@
+# Full runs analysis tables
+
+**FULL RUNS (reserved groups B+60070..79)**
+
+Script analyse_full_runs 1.5 2026-12-16, sha256 0061ebe39c3a463a233971323a73496616aa8ccdd2d0dcc49ade64b2b7b0c2b3 (line ends normalised to LF: 0061ebe39c3a463a233971323a73496616aa8ccdd2d0dcc49ade64b2b7b0c2b3). Manifest sha256 c0caf3245b6ba272a1bcb5813b901e15a449f8de674f3ee6fc913f594594abe5. Made 2026-12-17 09:08:25.
+
+Primary reading: kept kinds (T1 to T10); second reading: strict kinds (repeat two, T2 to T10). Plan sha256 b344f8c3d2306549a8d1885a743bd1fe67b9c3f98f273e8c69e7180b4ad43029.
+
+Analysed games (32): nazi_zombies_portable, world_of_padman, last_line, survive_the_night, dungeon_of_quake, openfire, xo_beta, librequake, chaosesque_anthology, cube_2_sauerbraten, nquake, audioquake, ashworth_station, warsow, astra_floor, dead_signal_exclusion_zone, inexor, ballpoint_breach, sandstorm_cla_go, nexuiz, cube, alien_arena, xonotic, openarena, rexuiz_nexuiz_classic, assaultcube, red_eclipse, blue_nebula, vortex_arena, et_legacy, unvanquished, theasis.
+
+Games that left: irr_chung: 2.2 item 5: ['incomplete confirmatory arms {\'random\': ["random|535475|2 has 649 steps, done_reason \'game_crash\'"]}']
+
+Games per kind: P 32, R 32, RP 32, all 32
+
+## Main reading, T1 to T10 (Holm over the family)
+
+| test | question | a | b | kind | n games | D | 95% CI | p | Holm adj p | rejected | shown | contradicted | few games |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T1 | RQ1 | coach5l_v3 | random | all | 32 | 0.337 | [0.301, 0.372] | 0.000001 | 0.000010 | True | True | False |  |
+| T2 | RQ2 | coach5l_v3 | reflex_v3 | P | 32 | 0.276 | [0.180, 0.381] | 0.000001 | 0.000010 | True | True | False |  |
+| T3 | RQ2 | reflex_v3 | coach5l_v3 | R | 32 | 0.573 | [0.500, 0.646] | 0.000001 | 0.000010 | True | True | False |  |
+| T4 | RQ3 | split_v3 | coach5l_v3 | RP | 32 | 0.031 | [-0.002, 0.070] | 0.049480 | 0.197920 | False | False | False |  |
+| T5 | RQ3 | split_v3 | reflex_v3 | RP | 32 | -0.025 | [-0.085, 0.039] | 0.775133 | 1.000000 | False | False | False |  |
+| T6 | RQ3 | split_v3 | reflex_v3 | P | 32 | 0.216 | [0.122, 0.317] | 0.000019 | 0.000114 | True | True | False |  |
+| T7 | RQ3 | split_v3 | coach5l_v3 | P (shift 0.10) | 32 | -0.060 | [-0.128, -0.016] | 0.100397 | 0.301191 | False | False | False |  |
+| T8 | RQ3 | split_v3 | coach5l_v3 | R | 32 | 0.131 | [0.073, 0.195] | 0.000043 | 0.000215 | True | True | False |  |
+| T9 | RQ3 | split_v3 | reflex_v3 | R (shift 0.10) | 32 | -0.442 | [-0.522, -0.363] | 1.000000 | 1.000000 | False | False | True |  |
+| T10 | RQ4 | split_v3 | noisesplit_v3 | RP | 32 | 0.080 | [0.044, 0.122] | 0.000007 | 0.000049 | True | True | False |  |
+
+| test | BCa 95% CI | D weighted by bugs | not worse report (games below minus 0.10, worst, skew) |
+|---|---|---|---|
+| T1 | [0.299, 0.371] | 0.323 |  |
+| T2 | [0.188, 0.392] | 0.285 |  |
+| T3 | [0.499, 0.645] | 0.604 |  |
+| T4 | [0.002, 0.076] | 0.024 |  |
+| T5 | [-0.082, 0.042] | -0.034 |  |
+| T6 | [0.128, 0.325] | 0.227 |  |
+| T7 | [-0.161, -0.023] | -0.058 | 6, openfire -0.900, -3.980 |
+| T8 | [0.077, 0.199] | 0.129 |  |
+| T9 | [-0.522, -0.363] | -0.474 | 30, dead_signal_exclusion_zone -0.854, -0.010 |
+| T10 | [0.049, 0.129] | 0.068 |  |
+
+## Answers (section 11)
+
+- RQ1: **yes** {}
+- RQ2: **yes** {}
+- RQ3: **no** {"contradicted": ["T9"]}
+- RQ4: **yes** {}
+- repeats that disagree: {"T10": ["second reading (strict kinds)"]}
+
+Time part: pass (bar 133.3 ms); missing []; failing [].
+
+## Repeat one, engine family as unit (unadjusted 0.05)
+
+| test | n units | D | 95% CI | p | rejected | agrees | flag |
+|---|---|---|---|---|---|---|---|
+| T1 | 6 | 0.367 | [0.308, 0.433] | 0.015625 | True | True |  |
+| T2 | 6 | 0.357 | [0.240, 0.514] | 0.015625 | True | True |  |
+| T3 | 6 | 0.621 | [0.549, 0.713] | 0.015625 | True | True |  |
+| T4 | 6 | 0.050 | [-0.016, 0.132] | 0.171875 | False | True |  |
+| T5 | 6 | 0.010 | [-0.105, 0.158] | 0.437500 | False | True |  |
+| T6 | 6 | 0.241 | [0.099, 0.394] | 0.031250 | True | True |  |
+| T7 | 6 | -0.116 | [-0.248, -0.018] | 0.546875 | False | True |  |
+| T8 | 6 | 0.119 | [0.093, 0.145] | 0.015625 | True | True |  |
+| T9 | 6 | -0.502 | [-0.609, -0.424] | 1.000000 | False | True |  |
+| T10 | 6 | 0.117 | [0.033, 0.244] | 0.015625 | True | True |  |
+
+## Repeat two, T2 to T10 on the strict kinds (own Holm family of nine)
+
+| test | n units | D | 95% CI | p | rejected | agrees | flag |
+|---|---|---|---|---|---|---|---|
+| T2 | 15 | 0.738 | [0.613, 0.846] | 0.000031 | True | True |  |
+| T3 | 24 | 0.732 | [0.646, 0.812] | 0.000001 | True | True |  |
+| T4 | 11 | 0.026 | [-0.032, 0.118] | 0.460938 | False | True |  |
+| T5 | 11 | 0.116 | [-0.003, 0.247] | 0.054688 | False | True |  |
+| T6 | 15 | 0.532 | [0.347, 0.699] | 0.000214 | True | True |  |
+| T7 | 15 | -0.205 | [-0.346, -0.085] | 0.924774 | False | True |  |
+| T8 | 24 | 0.145 | [0.052, 0.237] | 0.003229 | True | True |  |
+| T9 | 24 | -0.588 | [-0.702, -0.472] | 1.000000 | False | True |  |
+| T10 | 11 | 0.096 | [0.010, 0.216] | 0.039062 | False | False |  |
+
+## Scores per game (mean share over runs)
+
+| game | arm | P | R | RP | all |
+|---|---|---|---|---|---|
+| nazi_zombies_portable | coach5l_v3 | 0.950 | 0.070 | 0.360 | 0.394 |
+| nazi_zombies_portable | coach7_v3 | 0.910 | 0.060 | 0.300 | 0.363 |
+| nazi_zombies_portable | reflex_v3 | 0.030 | 0.770 | 0.000 | 0.306 |
+| nazi_zombies_portable | random | 0.030 | 0.050 | 0.000 | 0.023 |
+| nazi_zombies_portable | split_v3 | 0.920 | 0.250 | 0.300 | 0.423 |
+| nazi_zombies_portable | noisesplit_v3 | 0.910 | 0.130 | 0.270 | 0.377 |
+| nazi_zombies_portable | handover_v3 | 0.660 | 0.740 | 0.460 | 0.554 |
+| nazi_zombies_portable | noisehandover_v3 | 0.410 | 0.240 | 0.270 | 0.263 |
+| nazi_zombies_portable | handover8_v3 | 0.680 | 0.570 | 0.350 | 0.477 |
+| nazi_zombies_portable | noisehandover8_v3 | 0.430 | 0.110 | 0.250 | 0.226 |
+| world_of_padman | coach5l_v3 | 0.960 | 0.100 | 0.040 | 0.261 |
+| world_of_padman | coach7_v3 | 0.940 | 0.060 | 0.040 | 0.248 |
+| world_of_padman | reflex_v3 | 0.940 | 1.000 | 0.380 | 0.709 |
+| world_of_padman | random | 0.060 | 0.000 | 0.000 | 0.013 |
+| world_of_padman | split_v3 | 0.940 | 0.300 | 0.080 | 0.330 |
+| world_of_padman | noisesplit_v3 | 0.800 | 0.020 | 0.000 | 0.178 |
+| world_of_padman | handover_v3 | 0.920 | 0.980 | 0.500 | 0.739 |
+| world_of_padman | noisehandover_v3 | 0.680 | 0.060 | 0.000 | 0.178 |
+| world_of_padman | handover8_v3 | 0.900 | 0.960 | 0.380 | 0.661 |
+| world_of_padman | noisehandover8_v3 | 0.800 | 0.280 | 0.100 | 0.335 |
+| last_line | coach5l_v3 | 0.940 | 0.100 | 0.100 | 0.495 |
+| last_line | coach7_v3 | 0.940 | 0.100 | 0.100 | 0.495 |
+| last_line | reflex_v3 | 0.000 | 0.300 | 0.000 | 0.079 |
+| last_line | random | 0.000 | 0.020 | 0.000 | 0.005 |
+| last_line | split_v3 | 0.760 | 0.140 | 0.040 | 0.395 |
+| last_line | noisesplit_v3 | 0.800 | 0.100 | 0.000 | 0.395 |
+| last_line | handover_v3 | 0.740 | 0.340 | 0.180 | 0.500 |
+| last_line | noisehandover_v3 | 0.720 | 0.140 | 0.000 | 0.363 |
+| last_line | handover8_v3 | 0.880 | 0.340 | 0.180 | 0.558 |
+| last_line | noisehandover8_v3 | 0.800 | 0.180 | 0.020 | 0.426 |
+| survive_the_night | coach5l_v3 | 0.991 | 0.418 | 0.036 | 0.491 |
+| survive_the_night | coach7_v3 | 0.991 | 0.418 | 0.036 | 0.491 |
+| survive_the_night | reflex_v3 | 1.000 | 0.782 | 0.318 | 0.679 |
+| survive_the_night | random | 0.000 | 0.164 | 0.000 | 0.040 |
+| survive_the_night | split_v3 | 1.000 | 0.382 | 0.036 | 0.483 |
+| survive_the_night | noisesplit_v3 | 1.000 | 0.309 | 0.045 | 0.466 |
+| survive_the_night | handover_v3 | 1.000 | 0.473 | 0.082 | 0.528 |
+| survive_the_night | noisehandover_v3 | 0.391 | 0.255 | 0.000 | 0.221 |
+| survive_the_night | handover8_v3 | 0.982 | 0.409 | 0.055 | 0.496 |
+| survive_the_night | noisehandover8_v3 | 0.918 | 0.409 | 0.164 | 0.498 |
+| dungeon_of_quake | coach5l_v3 | 1.000 | 0.100 | 0.275 | 0.514 |
+| dungeon_of_quake | coach7_v3 | 1.000 | 0.125 | 0.250 | 0.527 |
+| dungeon_of_quake | reflex_v3 | 0.750 | 0.925 | 0.150 | 0.518 |
+| dungeon_of_quake | random | 0.025 | 0.000 | 0.000 | 0.009 |
+| dungeon_of_quake | split_v3 | 1.000 | 0.175 | 0.500 | 0.695 |
+| dungeon_of_quake | noisesplit_v3 | 0.975 | 0.025 | 0.075 | 0.464 |
+| dungeon_of_quake | handover_v3 | 1.000 | 0.325 | 0.225 | 0.591 |
+| dungeon_of_quake | noisehandover_v3 | 1.000 | 0.000 | 0.000 | 0.386 |
+| dungeon_of_quake | handover8_v3 | 1.000 | 0.075 | 0.225 | 0.514 |
+| dungeon_of_quake | noisehandover8_v3 | 0.975 | 0.000 | 0.200 | 0.459 |
+| openfire | coach5l_v3 | 1.000 | 0.050 | 0.050 | 0.415 |
+| openfire | coach7_v3 | 1.000 | 0.050 | 0.050 | 0.415 |
+| openfire | reflex_v3 | 0.450 | 0.725 | 0.225 | 0.454 |
+| openfire | random | 0.200 | 0.325 | 0.025 | 0.177 |
+| openfire | split_v3 | 0.100 | 0.000 | 0.000 | 0.031 |
+| openfire | noisesplit_v3 | 0.250 | 0.450 | 0.000 | 0.215 |
+| openfire | handover_v3 | 0.900 | 0.775 | 0.600 | 0.746 |
+| openfire | noisehandover_v3 | 0.975 | 0.400 | 0.050 | 0.515 |
+| openfire | handover8_v3 | 0.850 | 0.600 | 0.225 | 0.577 |
+| openfire | noisehandover8_v3 | 1.000 | 0.450 | 0.125 | 0.562 |
+| xo_beta | coach5l_v3 | 0.800 | 0.025 | 0.275 | 0.229 |
+| xo_beta | reflex_v3 | 0.150 | 0.800 | 0.000 | 0.361 |
+| xo_beta | random | 0.225 | 0.000 | 0.225 | 0.086 |
+| xo_beta | split_v3 | 0.850 | 0.150 | 0.300 | 0.282 |
+| xo_beta | noisesplit_v3 | 0.850 | 0.025 | 0.200 | 0.193 |
+| xo_beta | handover_v3 | 0.250 | 0.625 | 0.000 | 0.282 |
+| xo_beta | noisehandover_v3 | 0.400 | 0.000 | 0.375 | 0.161 |
+| xo_beta | handover8_v3 | 0.675 | 0.100 | 0.300 | 0.214 |
+| xo_beta | noisehandover8_v3 | 0.750 | 0.050 | 0.225 | 0.200 |
+| librequake | coach5l_v3 | 1.000 | 0.217 | 0.040 | 0.375 |
+| librequake | coach7_v3 | 1.000 | 0.217 | 0.080 | 0.385 |
+| librequake | reflex_v3 | 0.700 | 0.917 | 0.000 | 0.620 |
+| librequake | random | 0.260 | 0.000 | 0.000 | 0.105 |
+| librequake | split_v3 | 0.940 | 0.517 | 0.000 | 0.510 |
+| librequake | noisesplit_v3 | 0.820 | 0.033 | 0.000 | 0.260 |
+| librequake | handover_v3 | 0.760 | 0.800 | 0.000 | 0.590 |
+| librequake | noisehandover_v3 | 0.440 | 0.033 | 0.000 | 0.210 |
+| librequake | handover8_v3 | 0.940 | 0.817 | 0.000 | 0.620 |
+| librequake | noisehandover8_v3 | 0.700 | 0.100 | 0.040 | 0.245 |
+| chaosesque_anthology | coach5l_v3 | 0.960 | 0.500 | 0.060 | 0.475 |
+| chaosesque_anthology | coach7_v3 | 0.960 | 0.500 | 0.060 | 0.475 |
+| chaosesque_anthology | reflex_v3 | 0.760 | 0.880 | 0.200 | 0.562 |
+| chaosesque_anthology | random | 0.140 | 0.080 | 0.000 | 0.062 |
+| chaosesque_anthology | split_v3 | 0.920 | 0.580 | 0.220 | 0.554 |
+| chaosesque_anthology | noisesplit_v3 | 0.700 | 0.360 | 0.060 | 0.358 |
+| chaosesque_anthology | handover_v3 | 0.800 | 0.900 | 0.400 | 0.650 |
+| chaosesque_anthology | noisehandover_v3 | 0.380 | 0.420 | 0.060 | 0.267 |
+| chaosesque_anthology | handover8_v3 | 0.960 | 0.840 | 0.420 | 0.700 |
+| chaosesque_anthology | noisehandover8_v3 | 0.560 | 0.440 | 0.040 | 0.321 |
+| cube_2_sauerbraten | coach5l_v3 | 0.980 | 0.380 | 0.020 | 0.355 |
+| cube_2_sauerbraten | coach7_v3 | 0.980 | 0.360 | 0.000 | 0.341 |
+| cube_2_sauerbraten | reflex_v3 | 0.900 | 0.820 | 0.180 | 0.568 |
+| cube_2_sauerbraten | random | 0.260 | 0.000 | 0.000 | 0.064 |
+| cube_2_sauerbraten | split_v3 | 1.000 | 0.280 | 0.100 | 0.364 |
+| cube_2_sauerbraten | noisesplit_v3 | 0.700 | 0.240 | 0.000 | 0.241 |
+| cube_2_sauerbraten | handover_v3 | 0.920 | 0.840 | 0.220 | 0.559 |
+| cube_2_sauerbraten | noisehandover_v3 | 0.560 | 0.220 | 0.000 | 0.191 |
+| cube_2_sauerbraten | handover8_v3 | 0.920 | 0.820 | 0.100 | 0.514 |
+| cube_2_sauerbraten | noisehandover8_v3 | 0.860 | 0.300 | 0.020 | 0.295 |
+| nquake | coach5l_v3 | 0.986 | 0.143 | 0.414 | 0.557 |
+| nquake | coach7_v3 | 0.957 | 0.086 | 0.486 | 0.552 |
+| nquake | reflex_v3 | 0.986 | 0.829 | 0.000 | 0.639 |
+| nquake | random | 0.257 | 0.014 | 0.000 | 0.091 |
+| nquake | split_v3 | 0.929 | 0.386 | 0.414 | 0.613 |
+| nquake | noisesplit_v3 | 0.643 | 0.057 | 0.143 | 0.343 |
+| nquake | handover_v3 | 1.000 | 0.814 | 0.414 | 0.765 |
+| nquake | noisehandover_v3 | 0.557 | 0.071 | 0.029 | 0.239 |
+| nquake | handover8_v3 | 1.000 | 0.729 | 0.414 | 0.739 |
+| nquake | noisehandover8_v3 | 0.843 | 0.229 | 0.271 | 0.491 |
+| audioquake | coach5l_v3 | 0.950 | 0.275 | 0.150 | 0.481 |
+| audioquake | coach7_v3 | 0.950 | 0.275 | 0.150 | 0.481 |
+| audioquake | reflex_v3 | 0.925 | 0.625 | 0.125 | 0.650 |
+| audioquake | random | 0.200 | 0.100 | 0.000 | 0.087 |
+| audioquake | split_v3 | 1.000 | 0.150 | 0.075 | 0.400 |
+| audioquake | noisesplit_v3 | 0.925 | 0.125 | 0.000 | 0.325 |
+| audioquake | handover_v3 | 0.925 | 0.650 | 0.275 | 0.713 |
+| audioquake | noisehandover_v3 | 0.300 | 0.300 | 0.000 | 0.200 |
+| audioquake | handover8_v3 | 1.000 | 0.475 | 0.150 | 0.631 |
+| audioquake | noisehandover8_v3 | 0.925 | 0.350 | 0.050 | 0.475 |
+| ashworth_station | coach5l_v3 | 0.962 | 0.115 | 0.000 | 0.240 |
+| ashworth_station | coach7_v3 | 0.962 | 0.115 | 0.000 | 0.240 |
+| ashworth_station | reflex_v3 | 0.862 | 0.854 | 0.138 | 0.568 |
+| ashworth_station | random | 0.146 | 0.262 | 0.000 | 0.127 |
+| ashworth_station | split_v3 | 0.885 | 0.269 | 0.115 | 0.352 |
+| ashworth_station | noisesplit_v3 | 0.931 | 0.369 | 0.115 | 0.383 |
+| ashworth_station | handover_v3 | 0.877 | 0.915 | 0.369 | 0.640 |
+| ashworth_station | noisehandover_v3 | 0.323 | 0.485 | 0.000 | 0.255 |
+| ashworth_station | handover8_v3 | 0.900 | 0.792 | 0.246 | 0.543 |
+| ashworth_station | noisehandover8_v3 | 0.762 | 0.677 | 0.062 | 0.455 |
+| warsow | coach5l_v3 | 0.950 | 0.125 | 0.250 | 0.442 |
+| warsow | coach7_v3 | 0.975 | 0.125 | 0.275 | 0.458 |
+| warsow | reflex_v3 | 0.725 | 0.675 | 0.300 | 0.567 |
+| warsow | random | 0.150 | 0.075 | 0.000 | 0.075 |
+| warsow | split_v3 | 0.925 | 0.225 | 0.300 | 0.483 |
+| warsow | noisesplit_v3 | 0.725 | 0.200 | 0.050 | 0.325 |
+| warsow | handover_v3 | 0.875 | 0.875 | 0.800 | 0.850 |
+| warsow | noisehandover_v3 | 0.625 | 0.200 | 0.200 | 0.342 |
+| warsow | handover8_v3 | 0.925 | 0.525 | 0.450 | 0.633 |
+| warsow | noisehandover8_v3 | 0.800 | 0.225 | 0.400 | 0.475 |
+| astra_floor | coach5l_v3 | 1.000 | 0.140 | 0.240 | 0.494 |
+| astra_floor | coach7_v3 | 1.000 | 0.140 | 0.240 | 0.494 |
+| astra_floor | reflex_v3 | 0.600 | 0.920 | 0.140 | 0.583 |
+| astra_floor | random | 0.080 | 0.320 | 0.000 | 0.111 |
+| astra_floor | split_v3 | 0.780 | 0.700 | 0.240 | 0.589 |
+| astra_floor | noisesplit_v3 | 0.880 | 0.260 | 0.120 | 0.461 |
+| astra_floor | handover_v3 | 0.800 | 0.960 | 0.460 | 0.767 |
+| astra_floor | noisehandover_v3 | 0.140 | 0.440 | 0.000 | 0.161 |
+| astra_floor | handover8_v3 | 0.620 | 0.920 | 0.280 | 0.639 |
+| astra_floor | noisehandover8_v3 | 0.640 | 0.500 | 0.360 | 0.500 |
+| dead_signal_exclusion_zone | coach5l_v3 | 1.000 | 0.046 | 0.036 | 0.279 |
+| dead_signal_exclusion_zone | coach7_v3 | 1.000 | 0.046 | 0.036 | 0.279 |
+| dead_signal_exclusion_zone | reflex_v3 | 0.418 | 0.915 | 0.000 | 0.516 |
+| dead_signal_exclusion_zone | random | 0.073 | 0.062 | 0.000 | 0.037 |
+| dead_signal_exclusion_zone | split_v3 | 0.991 | 0.062 | 0.000 | 0.277 |
+| dead_signal_exclusion_zone | noisesplit_v3 | 0.945 | 0.031 | 0.000 | 0.251 |
+| dead_signal_exclusion_zone | handover_v3 | 0.964 | 1.000 | 0.727 | 0.912 |
+| dead_signal_exclusion_zone | noisehandover_v3 | 0.609 | 0.177 | 0.082 | 0.242 |
+| dead_signal_exclusion_zone | handover8_v3 | 0.973 | 0.931 | 0.864 | 0.888 |
+| dead_signal_exclusion_zone | noisehandover8_v3 | 0.864 | 0.054 | 0.009 | 0.242 |
+| inexor | coach5l_v3 | 0.980 | 0.040 | 0.000 | 0.335 |
+| inexor | coach7_v3 | 0.980 | 0.040 | 0.000 | 0.335 |
+| inexor | reflex_v3 | 0.040 | 0.900 | 0.000 | 0.394 |
+| inexor | random | 0.160 | 0.000 | 0.000 | 0.053 |
+| inexor | split_v3 | 0.860 | 0.060 | 0.000 | 0.312 |
+| inexor | noisesplit_v3 | 0.840 | 0.020 | 0.060 | 0.288 |
+| inexor | handover_v3 | 0.420 | 0.960 | 0.160 | 0.571 |
+| inexor | noisehandover_v3 | 0.100 | 0.040 | 0.000 | 0.059 |
+| inexor | handover8_v3 | 0.820 | 0.920 | 0.000 | 0.629 |
+| inexor | noisehandover8_v3 | 0.920 | 0.120 | 0.040 | 0.388 |
+| ballpoint_breach | coach5l_v3 | 0.983 | 0.042 | 0.000 | 0.250 |
+| ballpoint_breach | coach7_v3 | 0.983 | 0.042 | 0.000 | 0.250 |
+| ballpoint_breach | reflex_v3 | 0.492 | 0.792 | 0.150 | 0.518 |
+| ballpoint_breach | random | 0.033 | 0.000 | 0.000 | 0.008 |
+| ballpoint_breach | split_v3 | 0.783 | 0.125 | 0.042 | 0.232 |
+| ballpoint_breach | noisesplit_v3 | 0.933 | 0.017 | 0.000 | 0.228 |
+| ballpoint_breach | handover_v3 | 0.775 | 0.833 | 0.333 | 0.606 |
+| ballpoint_breach | noisehandover_v3 | 0.142 | 0.050 | 0.000 | 0.046 |
+| ballpoint_breach | handover8_v3 | 0.783 | 0.808 | 0.225 | 0.570 |
+| ballpoint_breach | noisehandover8_v3 | 0.775 | 0.125 | 0.117 | 0.248 |
+| sandstorm_cla_go | coach5l_v3 | 1.000 | 0.150 | 0.025 | 0.428 |
+| sandstorm_cla_go | coach7_v3 | 1.000 | 0.150 | 0.025 | 0.428 |
+| sandstorm_cla_go | reflex_v3 | 0.725 | 0.600 | 0.150 | 0.461 |
+| sandstorm_cla_go | random | 0.000 | 0.000 | 0.000 | 0.000 |
+| sandstorm_cla_go | split_v3 | 0.925 | 0.400 | 0.075 | 0.461 |
+| sandstorm_cla_go | noisesplit_v3 | 0.850 | 0.075 | 0.050 | 0.350 |
+| sandstorm_cla_go | handover_v3 | 0.950 | 0.475 | 0.125 | 0.489 |
+| sandstorm_cla_go | noisehandover_v3 | 0.250 | 0.100 | 0.025 | 0.128 |
+| sandstorm_cla_go | handover8_v3 | 0.925 | 0.400 | 0.175 | 0.483 |
+| sandstorm_cla_go | noisehandover8_v3 | 0.325 | 0.025 | 0.000 | 0.144 |
+| nexuiz | coach5l_v3 | 1.000 | 0.300 | 0.186 | 0.485 |
+| nexuiz | coach7_v3 | 1.000 | 0.300 | 0.129 | 0.459 |
+| nexuiz | reflex_v3 | 0.971 | 0.729 | 0.186 | 0.596 |
+| nexuiz | random | 0.114 | 0.100 | 0.000 | 0.081 |
+| nexuiz | split_v3 | 1.000 | 0.343 | 0.071 | 0.433 |
+| nexuiz | noisesplit_v3 | 0.943 | 0.186 | 0.000 | 0.367 |
+| nexuiz | handover_v3 | 1.000 | 0.600 | 0.314 | 0.615 |
+| nexuiz | noisehandover_v3 | 0.686 | 0.114 | 0.000 | 0.278 |
+| nexuiz | handover8_v3 | 1.000 | 0.514 | 0.014 | 0.485 |
+| nexuiz | noisehandover8_v3 | 0.929 | 0.143 | 0.057 | 0.370 |
+| cube | coach5l_v3 | 1.000 | 0.240 | 0.020 | 0.674 |
+| cube | coach7_v3 | 1.000 | 0.240 | 0.020 | 0.674 |
+| cube | reflex_v3 | 1.000 | 0.840 | 0.600 | 0.815 |
+| cube | random | 0.280 | 0.280 | 0.000 | 0.159 |
+| cube | split_v3 | 1.000 | 0.860 | 0.360 | 0.844 |
+| cube | noisesplit_v3 | 1.000 | 0.680 | 0.080 | 0.756 |
+| cube | handover_v3 | 1.000 | 0.760 | 0.380 | 0.770 |
+| cube | noisehandover_v3 | 0.860 | 0.600 | 0.120 | 0.530 |
+| cube | handover8_v3 | 1.000 | 0.680 | 0.280 | 0.785 |
+| cube | noisehandover8_v3 | 1.000 | 0.820 | 0.100 | 0.752 |
+| alien_arena | coach5l_v3 | 0.967 | 0.200 | 0.217 | 0.285 |
+| alien_arena | coach7_v3 | 0.933 | 0.233 | 0.200 | 0.277 |
+| alien_arena | reflex_v3 | 0.883 | 0.633 | 0.217 | 0.349 |
+| alien_arena | random | 0.100 | 0.283 | 0.033 | 0.064 |
+| alien_arena | split_v3 | 0.933 | 0.400 | 0.150 | 0.313 |
+| alien_arena | noisesplit_v3 | 0.833 | 0.300 | 0.150 | 0.238 |
+| alien_arena | handover_v3 | 0.967 | 0.633 | 0.167 | 0.354 |
+| alien_arena | noisehandover_v3 | 0.333 | 0.350 | 0.133 | 0.136 |
+| alien_arena | handover8_v3 | 0.933 | 0.567 | 0.133 | 0.333 |
+| alien_arena | noisehandover8_v3 | 0.800 | 0.583 | 0.133 | 0.318 |
+| xonotic | coach5l_v3 | 0.900 | 0.125 | 0.075 | 0.386 |
+| xonotic | coach7_v3 | 0.750 | 0.075 | 0.075 | 0.321 |
+| xonotic | reflex_v3 | 0.900 | 0.800 | 0.400 | 0.707 |
+| xonotic | random | 0.100 | 0.000 | 0.000 | 0.086 |
+| xonotic | split_v3 | 0.875 | 0.300 | 0.100 | 0.457 |
+| xonotic | noisesplit_v3 | 0.650 | 0.125 | 0.025 | 0.286 |
+| xonotic | handover_v3 | 0.975 | 0.850 | 0.450 | 0.764 |
+| xonotic | noisehandover_v3 | 0.600 | 0.150 | 0.075 | 0.321 |
+| xonotic | handover8_v3 | 1.000 | 0.250 | 0.075 | 0.457 |
+| xonotic | noisehandover8_v3 | 0.900 | 0.275 | 0.100 | 0.450 |
+| openarena | coach5l_v3 | 0.867 | 0.067 | 0.200 | 0.308 |
+| openarena | coach7_v3 | 0.867 | 0.067 | 0.233 | 0.317 |
+| openarena | reflex_v3 | 0.533 | 0.333 | 0.000 | 0.217 |
+| openarena | random | 0.267 | 0.000 | 0.000 | 0.067 |
+| openarena | split_v3 | 0.933 | 0.333 | 0.200 | 0.392 |
+| openarena | noisesplit_v3 | 0.700 | 0.100 | 0.233 | 0.275 |
+| openarena | handover_v3 | 0.867 | 0.667 | 0.367 | 0.608 |
+| openarena | noisehandover_v3 | 0.267 | 0.000 | 0.000 | 0.067 |
+| openarena | handover8_v3 | 0.933 | 0.500 | 0.100 | 0.417 |
+| openarena | noisehandover8_v3 | 0.733 | 0.067 | 0.200 | 0.300 |
+| rexuiz_nexuiz_classic | coach5l_v3 | 1.000 | 0.150 | 0.025 | 0.294 |
+| rexuiz_nexuiz_classic | coach7_v3 | 1.000 | 0.150 | 0.025 | 0.294 |
+| rexuiz_nexuiz_classic | reflex_v3 | 0.925 | 0.700 | 0.175 | 0.547 |
+| rexuiz_nexuiz_classic | random | 0.200 | 0.250 | 0.000 | 0.112 |
+| rexuiz_nexuiz_classic | split_v3 | 1.000 | 0.400 | 0.175 | 0.459 |
+| rexuiz_nexuiz_classic | noisesplit_v3 | 0.950 | 0.325 | 0.100 | 0.353 |
+| rexuiz_nexuiz_classic | handover_v3 | 1.000 | 0.700 | 0.375 | 0.618 |
+| rexuiz_nexuiz_classic | noisehandover_v3 | 0.550 | 0.325 | 0.050 | 0.241 |
+| rexuiz_nexuiz_classic | handover8_v3 | 1.000 | 0.600 | 0.225 | 0.553 |
+| rexuiz_nexuiz_classic | noisehandover8_v3 | 0.650 | 0.250 | 0.025 | 0.247 |
+| assaultcube | coach5l_v3 | 0.978 | 0.233 | 0.122 | 0.390 |
+| assaultcube | coach7_v3 | 0.978 | 0.178 | 0.111 | 0.371 |
+| assaultcube | reflex_v3 | 0.922 | 0.756 | 0.278 | 0.574 |
+| assaultcube | random | 0.078 | 0.022 | 0.000 | 0.029 |
+| assaultcube | split_v3 | 1.000 | 0.211 | 0.033 | 0.365 |
+| assaultcube | noisesplit_v3 | 0.956 | 0.200 | 0.022 | 0.348 |
+| assaultcube | handover_v3 | 0.978 | 0.622 | 0.267 | 0.577 |
+| assaultcube | noisehandover_v3 | 0.567 | 0.167 | 0.011 | 0.216 |
+| assaultcube | handover8_v3 | 0.978 | 0.633 | 0.289 | 0.584 |
+| assaultcube | noisehandover8_v3 | 0.933 | 0.211 | 0.067 | 0.355 |
+| red_eclipse | coach5l_v3 | 0.980 | 0.140 | 0.040 | 0.378 |
+| red_eclipse | reflex_v3 | 0.980 | 0.660 | 0.400 | 0.689 |
+| red_eclipse | random | 0.020 | 0.000 | 0.000 | 0.006 |
+| red_eclipse | split_v3 | 0.960 | 0.320 | 0.320 | 0.539 |
+| red_eclipse | noisesplit_v3 | 0.820 | 0.000 | 0.000 | 0.261 |
+| red_eclipse | handover_v3 | 0.920 | 0.480 | 0.180 | 0.533 |
+| red_eclipse | noisehandover_v3 | 0.000 | 0.000 | 0.000 | 0.000 |
+| red_eclipse | handover8_v3 | 0.960 | 0.380 | 0.080 | 0.483 |
+| red_eclipse | noisehandover8_v3 | 0.700 | 0.080 | 0.000 | 0.256 |
+| blue_nebula | coach5l_v3 | 0.967 | 0.233 | 0.033 | 0.467 |
+| blue_nebula | coach7_v3 | 0.967 | 0.233 | 0.033 | 0.467 |
+| blue_nebula | reflex_v3 | 0.467 | 0.733 | 0.133 | 0.383 |
+| blue_nebula | random | 0.033 | 0.167 | 0.000 | 0.050 |
+| blue_nebula | split_v3 | 1.000 | 0.400 | 0.067 | 0.583 |
+| blue_nebula | noisesplit_v3 | 0.933 | 0.067 | 0.000 | 0.425 |
+| blue_nebula | handover_v3 | 0.700 | 0.767 | 0.133 | 0.492 |
+| blue_nebula | noisehandover_v3 | 0.233 | 0.333 | 0.000 | 0.158 |
+| blue_nebula | handover8_v3 | 0.967 | 0.633 | 0.200 | 0.617 |
+| blue_nebula | noisehandover8_v3 | 0.833 | 0.533 | 0.100 | 0.533 |
+| vortex_arena | coach5l_v3 | 0.882 | 0.245 | 0.109 | 0.400 |
+| vortex_arena | coach7_v3 | 0.864 | 0.191 | 0.091 | 0.367 |
+| vortex_arena | reflex_v3 | 0.673 | 0.736 | 0.264 | 0.536 |
+| vortex_arena | random | 0.136 | 0.082 | 0.000 | 0.069 |
+| vortex_arena | split_v3 | 0.918 | 0.564 | 0.118 | 0.521 |
+| vortex_arena | noisesplit_v3 | 0.636 | 0.373 | 0.073 | 0.341 |
+| vortex_arena | handover_v3 | 0.918 | 0.800 | 0.191 | 0.628 |
+| vortex_arena | noisehandover_v3 | 0.764 | 0.327 | 0.055 | 0.385 |
+| vortex_arena | handover8_v3 | 0.918 | 0.482 | 0.045 | 0.467 |
+| vortex_arena | noisehandover8_v3 | 0.827 | 0.236 | 0.073 | 0.367 |
+| et_legacy | coach5l_v3 | 0.950 | 0.150 | 0.000 | 0.406 |
+| et_legacy | coach7_v3 | 0.950 | 0.150 | 0.000 | 0.406 |
+| et_legacy | reflex_v3 | 0.850 | 0.525 | 0.125 | 0.506 |
+| et_legacy | random | 0.025 | 0.000 | 0.000 | 0.006 |
+| et_legacy | split_v3 | 0.975 | 0.125 | 0.000 | 0.400 |
+| et_legacy | noisesplit_v3 | 0.600 | 0.150 | 0.000 | 0.300 |
+| et_legacy | handover_v3 | 0.975 | 0.625 | 0.250 | 0.631 |
+| et_legacy | noisehandover_v3 | 0.125 | 0.050 | 0.000 | 0.050 |
+| et_legacy | handover8_v3 | 0.775 | 0.475 | 0.200 | 0.506 |
+| et_legacy | noisehandover8_v3 | 0.550 | 0.400 | 0.000 | 0.362 |
+| unvanquished | coach5l_v3 | 0.833 | 0.533 | 0.000 | 0.342 |
+| unvanquished | coach7_v3 | 0.833 | 0.533 | 0.000 | 0.342 |
+| unvanquished | reflex_v3 | 0.833 | 0.600 | 0.000 | 0.425 |
+| unvanquished | random | 0.000 | 0.000 | 0.000 | 0.000 |
+| unvanquished | split_v3 | 0.833 | 0.333 | 0.000 | 0.300 |
+| unvanquished | noisesplit_v3 | 0.733 | 0.333 | 0.000 | 0.283 |
+| unvanquished | handover_v3 | 0.800 | 0.633 | 0.000 | 0.442 |
+| unvanquished | noisehandover_v3 | 0.000 | 0.000 | 0.000 | 0.000 |
+| unvanquished | handover8_v3 | 0.767 | 0.733 | 0.000 | 0.475 |
+| unvanquished | noisehandover8_v3 | 0.333 | 0.233 | 0.067 | 0.183 |
+| theasis | coach5l_v3 | 1.000 | 0.029 | 0.043 | 0.416 |
+| theasis | coach7_v3 | 1.000 | 0.029 | 0.043 | 0.416 |
+| theasis | reflex_v3 | 0.486 | 0.957 | 0.000 | 0.528 |
+| theasis | random | 0.100 | 0.071 | 0.000 | 0.056 |
+| theasis | split_v3 | 0.843 | 0.143 | 0.014 | 0.416 |
+| theasis | noisesplit_v3 | 0.886 | 0.100 | 0.014 | 0.400 |
+| theasis | handover_v3 | 0.729 | 0.843 | 0.071 | 0.600 |
+| theasis | noisehandover_v3 | 0.886 | 0.314 | 0.000 | 0.476 |
+| theasis | handover8_v3 | 0.971 | 0.171 | 0.043 | 0.484 |
+| theasis | noisehandover8_v3 | 0.986 | 0.143 | 0.014 | 0.440 |
+
+## Per game labels (9.4 item 9)
+
+| test | game | mean d | sd | p more | p fewer | label | A12 |
+|---|---|---|---|---|---|---|---|
+| T1 | nazi_zombies_portable | 0.371 | 0.052 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | world_of_padman | 0.248 | 0.094 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | last_line | 0.489 | 0.105 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | survive_the_night | 0.451 | 0.070 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | dungeon_of_quake | 0.505 | 0.133 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | openfire | 0.238 | 0.168 | 0.0039 | 0.9990 | more | 0.910 |
+| T1 | xo_beta | 0.143 | 0.170 | 0.0176 | 0.9883 | more | 0.845 |
+| T1 | librequake | 0.270 | 0.092 | 0.0010 | 1.0000 | more | 0.990 |
+| T1 | chaosesque_anthology | 0.412 | 0.150 | 0.0010 | 1.0000 | more | 0.960 |
+| T1 | cube_2_sauerbraten | 0.291 | 0.112 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | nquake | 0.465 | 0.109 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | audioquake | 0.394 | 0.167 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | ashworth_station | 0.113 | 0.054 | 0.0010 | 1.0000 | more | 0.960 |
+| T1 | warsow | 0.367 | 0.249 | 0.0020 | 0.9990 | more | 0.965 |
+| T1 | astra_floor | 0.383 | 0.100 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | dead_signal_exclusion_zone | 0.242 | 0.058 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | inexor | 0.282 | 0.077 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | ballpoint_breach | 0.242 | 0.020 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | sandstorm_cla_go | 0.428 | 0.059 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | nexuiz | 0.404 | 0.187 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | cube | 0.515 | 0.211 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | alien_arena | 0.221 | 0.114 | 0.0010 | 1.0000 | more | 0.995 |
+| T1 | xonotic | 0.300 | 0.130 | 0.0010 | 1.0000 | more | 0.995 |
+| T1 | openarena | 0.242 | 0.173 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | rexuiz_nexuiz_classic | 0.182 | 0.137 | 0.0039 | 0.9990 | more | 0.915 |
+| T1 | assaultcube | 0.361 | 0.060 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | red_eclipse | 0.372 | 0.087 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | blue_nebula | 0.417 | 0.096 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | vortex_arena | 0.331 | 0.114 | 0.0010 | 1.0000 | more | 0.985 |
+| T1 | et_legacy | 0.400 | 0.089 | 0.0010 | 1.0000 | more | 1.000 |
+| T1 | unvanquished | 0.342 | 0.133 | 0.0020 | 1.0000 | more | 0.950 |
+| T1 | theasis | 0.360 | 0.088 | 0.0010 | 1.0000 | more | 0.970 |
+| T2 | nazi_zombies_portable | 0.920 | 0.092 | 0.0010 | 1.0000 | more | 1.000 |
+| T2 | world_of_padman | 0.020 | 0.114 | 0.5000 | 0.8750 | no clear difference | 0.550 |
+| T2 | last_line | 0.940 | 0.135 | 0.0010 | 1.0000 | more | 1.000 |
+| T2 | survive_the_night | -0.009 | 0.029 | 1.0000 | 0.5000 | no clear difference | 0.450 |
+| T2 | dungeon_of_quake | 0.250 | 0.204 | 0.0078 | 1.0000 | more | 0.850 |
+| T2 | openfire | 0.550 | 0.438 | 0.0078 | 1.0000 | more | 0.850 |
+| T2 | xo_beta | 0.650 | 0.428 | 0.0039 | 1.0000 | more | 0.935 |
+| T2 | librequake | 0.300 | 0.194 | 0.0039 | 1.0000 | more | 0.900 |
+| T2 | chaosesque_anthology | 0.200 | 0.267 | 0.0625 | 1.0000 | no clear difference | 0.660 |
+| T2 | cube_2_sauerbraten | 0.080 | 0.103 | 0.0625 | 1.0000 | no clear difference | 0.700 |
+| T2 | nquake | 0.000 | 0.067 | 0.7500 | 0.7500 | no clear difference | 0.500 |
+| T2 | audioquake | 0.025 | 0.249 | 0.5000 | 0.7500 | no clear difference | 0.545 |
+| T2 | ashworth_station | 0.100 | 0.073 | 0.0039 | 1.0000 | more | 0.925 |
+| T2 | warsow | 0.225 | 0.219 | 0.0156 | 1.0000 | more | 0.830 |
+| T2 | astra_floor | 0.400 | 0.189 | 0.0020 | 1.0000 | more | 0.950 |
+| T2 | dead_signal_exclusion_zone | 0.582 | 0.130 | 0.0010 | 1.0000 | more | 1.000 |
+| T2 | inexor | 0.940 | 0.135 | 0.0010 | 1.0000 | more | 1.000 |
+| T2 | ballpoint_breach | 0.492 | 0.144 | 0.0010 | 1.0000 | more | 1.000 |
+| T2 | sandstorm_cla_go | 0.275 | 0.362 | 0.0625 | 1.0000 | no clear difference | 0.700 |
+| T2 | nexuiz | 0.029 | 0.090 | 0.5000 | 1.0000 | no clear difference | 0.550 |
+| T2 | cube | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T2 | alien_arena | 0.083 | 0.180 | 0.1406 | 0.9531 | no clear difference | 0.670 |
+| T2 | xonotic | 0.000 | 0.312 | 0.5938 | 0.5938 | no clear difference | 0.470 |
+| T2 | openarena | 0.333 | 0.222 | 0.0039 | 1.0000 | more | 0.860 |
+| T2 | rexuiz_nexuiz_classic | 0.075 | 0.169 | 0.2500 | 1.0000 | no clear difference | 0.600 |
+| T2 | assaultcube | 0.056 | 0.079 | 0.0625 | 1.0000 | no clear difference | 0.710 |
+| T2 | red_eclipse | 0.000 | 0.094 | 0.7500 | 0.7500 | no clear difference | 0.500 |
+| T2 | blue_nebula | 0.500 | 0.324 | 0.0039 | 1.0000 | more | 0.885 |
+| T2 | vortex_arena | 0.209 | 0.329 | 0.0430 | 0.9766 | more | 0.735 |
+| T2 | et_legacy | 0.100 | 0.357 | 0.3438 | 0.8438 | no clear difference | 0.560 |
+| T2 | unvanquished | 0.000 | 0.351 | 0.6250 | 0.6250 | no clear difference | 0.530 |
+| T2 | theasis | 0.514 | 0.100 | 0.0010 | 1.0000 | more | 1.000 |
+| T3 | nazi_zombies_portable | 0.700 | 0.291 | 0.0020 | 1.0000 | more | 0.970 |
+| T3 | world_of_padman | 0.900 | 0.194 | 0.0010 | 1.0000 | more | 1.000 |
+| T3 | last_line | 0.200 | 0.249 | 0.0312 | 1.0000 | more | 0.710 |
+| T3 | survive_the_night | 0.364 | 0.254 | 0.0020 | 1.0000 | more | 0.905 |
+| T3 | dungeon_of_quake | 0.825 | 0.169 | 0.0010 | 1.0000 | more | 1.000 |
+| T3 | openfire | 0.675 | 0.121 | 0.0010 | 1.0000 | more | 1.000 |
+| T3 | xo_beta | 0.775 | 0.275 | 0.0010 | 1.0000 | more | 0.995 |
+| T3 | librequake | 0.700 | 0.233 | 0.0010 | 1.0000 | more | 1.000 |
+| T3 | chaosesque_anthology | 0.380 | 0.319 | 0.0078 | 0.9980 | more | 0.880 |
+| T3 | cube_2_sauerbraten | 0.440 | 0.227 | 0.0020 | 1.0000 | more | 0.855 |
+| T3 | nquake | 0.686 | 0.060 | 0.0010 | 1.0000 | more | 1.000 |
+| T3 | audioquake | 0.350 | 0.175 | 0.0020 | 1.0000 | more | 0.940 |
+| T3 | ashworth_station | 0.738 | 0.182 | 0.0010 | 1.0000 | more | 1.000 |
+| T3 | warsow | 0.550 | 0.405 | 0.0039 | 0.9980 | more | 0.880 |
+| T3 | astra_floor | 0.780 | 0.148 | 0.0010 | 1.0000 | more | 1.000 |
+| T3 | dead_signal_exclusion_zone | 0.869 | 0.238 | 0.0010 | 1.0000 | more | 1.000 |
+| T3 | inexor | 0.860 | 0.190 | 0.0010 | 1.0000 | more | 1.000 |
+| T3 | ballpoint_breach | 0.750 | 0.157 | 0.0010 | 1.0000 | more | 1.000 |
+| T3 | sandstorm_cla_go | 0.450 | 0.284 | 0.0020 | 1.0000 | more | 0.900 |
+| T3 | nexuiz | 0.429 | 0.381 | 0.0078 | 0.9980 | more | 0.905 |
+| T3 | cube | 0.600 | 0.298 | 0.0010 | 1.0000 | more | 0.990 |
+| T3 | alien_arena | 0.433 | 0.522 | 0.0215 | 0.9883 | more | 0.820 |
+| T3 | xonotic | 0.675 | 0.374 | 0.0020 | 1.0000 | more | 0.950 |
+| T3 | openarena | 0.267 | 0.492 | 0.0938 | 0.9688 | no clear difference | 0.700 |
+| T3 | rexuiz_nexuiz_classic | 0.550 | 0.329 | 0.0039 | 1.0000 | more | 0.960 |
+| T3 | assaultcube | 0.522 | 0.216 | 0.0010 | 1.0000 | more | 0.955 |
+| T3 | red_eclipse | 0.520 | 0.483 | 0.0088 | 0.9951 | more | 0.875 |
+| T3 | blue_nebula | 0.500 | 0.360 | 0.0039 | 1.0000 | more | 0.860 |
+| T3 | vortex_arena | 0.491 | 0.301 | 0.0020 | 0.9990 | more | 0.900 |
+| T3 | et_legacy | 0.375 | 0.243 | 0.0039 | 0.9990 | more | 0.905 |
+| T3 | unvanquished | 0.067 | 0.378 | 0.3906 | 0.7969 | no clear difference | 0.570 |
+| T3 | theasis | 0.929 | 0.101 | 0.0010 | 1.0000 | more | 1.000 |
+| T4 | nazi_zombies_portable | -0.060 | 0.217 | 0.8359 | 0.2422 | no clear difference | 0.390 |
+| T4 | world_of_padman | 0.040 | 0.227 | 0.5000 | 0.8750 | no clear difference | 0.550 |
+| T4 | last_line | -0.060 | 0.250 | 0.8125 | 0.3125 | no clear difference | 0.405 |
+| T4 | survive_the_night | 0.000 | 0.096 | 0.6250 | 0.6250 | no clear difference | 0.500 |
+| T4 | dungeon_of_quake | 0.225 | 0.343 | 0.0625 | 0.9844 | no clear difference | 0.700 |
+| T4 | openfire | -0.050 | 0.105 | 1.0000 | 0.2500 | no clear difference | 0.400 |
+| T4 | xo_beta | 0.025 | 0.079 | 0.5000 | 1.0000 | no clear difference | 0.525 |
+| T4 | librequake | -0.040 | 0.084 | 1.0000 | 0.2500 | no clear difference | 0.400 |
+| T4 | chaosesque_anthology | 0.160 | 0.158 | 0.0156 | 1.0000 | more | 0.790 |
+| T4 | cube_2_sauerbraten | 0.080 | 0.140 | 0.1250 | 1.0000 | no clear difference | 0.605 |
+| T4 | nquake | -0.000 | 0.462 | 0.5391 | 0.5391 | no clear difference | 0.510 |
+| T4 | audioquake | -0.075 | 0.355 | 0.8125 | 0.3438 | no clear difference | 0.440 |
+| T4 | ashworth_station | 0.115 | 0.104 | 0.0078 | 1.0000 | more | 0.850 |
+| T4 | warsow | 0.050 | 0.438 | 0.4219 | 0.7031 | no clear difference | 0.570 |
+| T4 | astra_floor | -0.000 | 0.298 | 0.5859 | 0.5859 | no clear difference | 0.500 |
+| T4 | dead_signal_exclusion_zone | -0.036 | 0.115 | 1.0000 | 0.5000 | no clear difference | 0.450 |
+| T4 | inexor | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T4 | ballpoint_breach | 0.042 | 0.132 | 0.5000 | 1.0000 | no clear difference | 0.550 |
+| T4 | sandstorm_cla_go | 0.050 | 0.158 | 0.5000 | 1.0000 | no clear difference | 0.555 |
+| T4 | nexuiz | -0.114 | 0.380 | 0.8125 | 0.2500 | no clear difference | 0.465 |
+| T4 | cube | 0.340 | 0.341 | 0.0078 | 1.0000 | more | 0.825 |
+| T4 | alien_arena | -0.067 | 0.263 | 0.8379 | 0.2803 | no clear difference | 0.375 |
+| T4 | xonotic | 0.025 | 0.275 | 0.5000 | 0.7188 | no clear difference | 0.480 |
+| T4 | openarena | 0.000 | 0.272 | 0.6562 | 0.6562 | no clear difference | 0.460 |
+| T4 | rexuiz_nexuiz_classic | 0.150 | 0.394 | 0.2500 | 0.8750 | no clear difference | 0.560 |
+| T4 | assaultcube | -0.089 | 0.126 | 0.9922 | 0.0469 | fewer | 0.305 |
+| T4 | red_eclipse | 0.280 | 0.483 | 0.0625 | 0.9688 | no clear difference | 0.670 |
+| T4 | blue_nebula | 0.033 | 0.246 | 0.5000 | 0.7500 | no clear difference | 0.505 |
+| T4 | vortex_arena | 0.009 | 0.240 | 0.5000 | 0.5938 | no clear difference | 0.540 |
+| T4 | et_legacy | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T4 | unvanquished | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T4 | theasis | -0.029 | 0.113 | 0.8750 | 0.3750 | no clear difference | 0.445 |
+| T5 | nazi_zombies_portable | 0.300 | 0.149 | 0.0010 | 1.0000 | more | 1.000 |
+| T5 | world_of_padman | -0.300 | 0.141 | 1.0000 | 0.0020 | fewer | 0.150 |
+| T5 | last_line | 0.040 | 0.126 | 0.5000 | 1.0000 | no clear difference | 0.550 |
+| T5 | survive_the_night | -0.282 | 0.208 | 1.0000 | 0.0020 | fewer | 0.080 |
+| T5 | dungeon_of_quake | 0.350 | 0.175 | 0.0010 | 1.0000 | more | 0.860 |
+| T5 | openfire | -0.225 | 0.381 | 1.0000 | 0.1250 | no clear difference | 0.350 |
+| T5 | xo_beta | 0.300 | 0.284 | 0.0156 | 1.0000 | more | 0.800 |
+| T5 | librequake | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T5 | chaosesque_anthology | 0.020 | 0.239 | 0.5000 | 0.7031 | no clear difference | 0.590 |
+| T5 | cube_2_sauerbraten | -0.080 | 0.215 | 0.9219 | 0.2031 | no clear difference | 0.315 |
+| T5 | nquake | 0.414 | 0.365 | 0.0039 | 1.0000 | more | 0.900 |
+| T5 | audioquake | -0.050 | 0.387 | 0.6875 | 0.4375 | no clear difference | 0.495 |
+| T5 | ashworth_station | -0.023 | 0.232 | 0.6406 | 0.4258 | no clear difference | 0.540 |
+| T5 | warsow | 0.000 | 0.601 | 0.5586 | 0.5586 | no clear difference | 0.555 |
+| T5 | astra_floor | 0.100 | 0.435 | 0.2969 | 0.8203 | no clear difference | 0.645 |
+| T5 | dead_signal_exclusion_zone | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T5 | inexor | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T5 | ballpoint_breach | -0.108 | 0.184 | 0.9688 | 0.0703 | no clear difference | 0.230 |
+| T5 | sandstorm_cla_go | -0.075 | 0.313 | 0.8125 | 0.3125 | no clear difference | 0.440 |
+| T5 | nexuiz | -0.114 | 0.162 | 0.9922 | 0.0469 | fewer | 0.290 |
+| T5 | cube | -0.240 | 0.420 | 0.9629 | 0.0703 | no clear difference | 0.310 |
+| T5 | alien_arena | -0.067 | 0.179 | 0.9219 | 0.2031 | no clear difference | 0.375 |
+| T5 | xonotic | -0.300 | 0.369 | 0.9902 | 0.0273 | fewer | 0.200 |
+| T5 | openarena | 0.200 | 0.322 | 0.0625 | 1.0000 | no clear difference | 0.700 |
+| T5 | rexuiz_nexuiz_classic | 0.000 | 0.553 | 0.5938 | 0.5938 | no clear difference | 0.470 |
+| T5 | assaultcube | -0.244 | 0.215 | 0.9990 | 0.0049 | fewer | 0.095 |
+| T5 | red_eclipse | -0.080 | 0.402 | 0.7500 | 0.3281 | no clear difference | 0.410 |
+| T5 | blue_nebula | -0.067 | 0.410 | 0.7500 | 0.3750 | no clear difference | 0.450 |
+| T5 | vortex_arena | -0.145 | 0.402 | 0.8750 | 0.1543 | no clear difference | 0.350 |
+| T5 | et_legacy | -0.125 | 0.212 | 1.0000 | 0.1250 | no clear difference | 0.350 |
+| T5 | unvanquished | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T5 | theasis | 0.014 | 0.045 | 0.5000 | 1.0000 | no clear difference | 0.550 |
+| T6 | nazi_zombies_portable | 0.890 | 0.099 | 0.0010 | 1.0000 | more | 1.000 |
+| T6 | world_of_padman | -0.000 | 0.189 | 0.6250 | 0.6250 | no clear difference | 0.535 |
+| T6 | last_line | 0.760 | 0.295 | 0.0020 | 1.0000 | more | 0.950 |
+| T6 | survive_the_night | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T6 | dungeon_of_quake | 0.250 | 0.204 | 0.0078 | 1.0000 | more | 0.850 |
+| T6 | openfire | -0.350 | 0.516 | 0.9766 | 0.0469 | fewer | 0.275 |
+| T6 | xo_beta | 0.700 | 0.369 | 0.0020 | 1.0000 | more | 0.965 |
+| T6 | librequake | 0.240 | 0.280 | 0.0234 | 0.9922 | more | 0.840 |
+| T6 | chaosesque_anthology | 0.160 | 0.363 | 0.1875 | 0.9375 | no clear difference | 0.600 |
+| T6 | cube_2_sauerbraten | 0.100 | 0.105 | 0.0312 | 1.0000 | more | 0.750 |
+| T6 | nquake | -0.057 | 0.120 | 0.9688 | 0.1562 | no clear difference | 0.345 |
+| T6 | audioquake | 0.075 | 0.169 | 0.2500 | 1.0000 | no clear difference | 0.600 |
+| T6 | ashworth_station | 0.023 | 0.081 | 0.2812 | 0.8828 | no clear difference | 0.635 |
+| T6 | warsow | 0.200 | 0.197 | 0.0156 | 1.0000 | more | 0.795 |
+| T6 | astra_floor | 0.180 | 0.274 | 0.0625 | 0.9844 | no clear difference | 0.730 |
+| T6 | dead_signal_exclusion_zone | 0.573 | 0.142 | 0.0010 | 1.0000 | more | 1.000 |
+| T6 | inexor | 0.820 | 0.257 | 0.0010 | 1.0000 | more | 0.990 |
+| T6 | ballpoint_breach | 0.292 | 0.230 | 0.0039 | 0.9990 | more | 0.930 |
+| T6 | sandstorm_cla_go | 0.200 | 0.329 | 0.1250 | 1.0000 | no clear difference | 0.645 |
+| T6 | nexuiz | 0.029 | 0.090 | 0.5000 | 1.0000 | no clear difference | 0.550 |
+| T6 | cube | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T6 | alien_arena | 0.050 | 0.158 | 0.2500 | 0.8750 | no clear difference | 0.590 |
+| T6 | xonotic | -0.025 | 0.249 | 0.7500 | 0.5000 | no clear difference | 0.460 |
+| T6 | openarena | 0.400 | 0.306 | 0.0039 | 1.0000 | more | 0.930 |
+| T6 | rexuiz_nexuiz_classic | 0.075 | 0.169 | 0.2500 | 1.0000 | no clear difference | 0.600 |
+| T6 | assaultcube | 0.078 | 0.075 | 0.0156 | 1.0000 | more | 0.800 |
+| T6 | red_eclipse | -0.020 | 0.114 | 0.8750 | 0.5000 | no clear difference | 0.450 |
+| T6 | blue_nebula | 0.533 | 0.322 | 0.0039 | 1.0000 | more | 0.900 |
+| T6 | vortex_arena | 0.245 | 0.335 | 0.0234 | 0.9902 | more | 0.725 |
+| T6 | et_legacy | 0.125 | 0.339 | 0.2500 | 0.9375 | no clear difference | 0.605 |
+| T6 | unvanquished | 0.000 | 0.351 | 0.6250 | 0.6250 | no clear difference | 0.530 |
+| T6 | theasis | 0.357 | 0.193 | 0.0020 | 1.0000 | more | 0.925 |
+| T7 | nazi_zombies_portable | -0.030 | 0.149 | 0.7500 | 0.3125 | no clear difference | 0.395 |
+| T7 | world_of_padman | -0.020 | 0.175 | 0.7500 | 0.5000 | no clear difference | 0.490 |
+| T7 | last_line | -0.180 | 0.305 | 0.9766 | 0.0703 | no clear difference | 0.260 |
+| T7 | survive_the_night | 0.009 | 0.029 | 0.5000 | 1.0000 | no clear difference | 0.550 |
+| T7 | dungeon_of_quake | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T7 | openfire | -0.900 | 0.175 | 1.0000 | 0.0010 | fewer | 0.000 |
+| T7 | xo_beta | 0.050 | 0.158 | 0.5000 | 1.0000 | no clear difference | 0.520 |
+| T7 | librequake | -0.060 | 0.097 | 1.0000 | 0.1250 | no clear difference | 0.350 |
+| T7 | chaosesque_anthology | -0.040 | 0.207 | 0.8125 | 0.3750 | no clear difference | 0.410 |
+| T7 | cube_2_sauerbraten | 0.020 | 0.063 | 0.5000 | 1.0000 | no clear difference | 0.550 |
+| T7 | nquake | -0.057 | 0.100 | 1.0000 | 0.1250 | no clear difference | 0.345 |
+| T7 | audioquake | 0.050 | 0.158 | 0.5000 | 1.0000 | no clear difference | 0.550 |
+| T7 | ashworth_station | -0.077 | 0.051 | 1.0000 | 0.0039 | fewer | 0.150 |
+| T7 | warsow | -0.025 | 0.142 | 0.8750 | 0.5000 | no clear difference | 0.450 |
+| T7 | astra_floor | -0.220 | 0.220 | 1.0000 | 0.0156 | fewer | 0.200 |
+| T7 | dead_signal_exclusion_zone | -0.009 | 0.029 | 1.0000 | 0.5000 | no clear difference | 0.450 |
+| T7 | inexor | -0.120 | 0.286 | 0.9375 | 0.1875 | no clear difference | 0.390 |
+| T7 | ballpoint_breach | -0.200 | 0.131 | 1.0000 | 0.0020 | fewer | 0.040 |
+| T7 | sandstorm_cla_go | -0.075 | 0.237 | 1.0000 | 0.5000 | no clear difference | 0.450 |
+| T7 | nexuiz | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T7 | cube | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T7 | alien_arena | -0.033 | 0.131 | 0.8906 | 0.3438 | no clear difference | 0.400 |
+| T7 | xonotic | -0.025 | 0.299 | 0.6875 | 0.5000 | no clear difference | 0.485 |
+| T7 | openarena | 0.067 | 0.263 | 0.3438 | 0.8906 | no clear difference | 0.600 |
+| T7 | rexuiz_nexuiz_classic | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T7 | assaultcube | 0.022 | 0.047 | 0.2500 | 1.0000 | no clear difference | 0.600 |
+| T7 | red_eclipse | -0.020 | 0.114 | 0.8750 | 0.5000 | no clear difference | 0.450 |
+| T7 | blue_nebula | 0.033 | 0.105 | 0.5000 | 1.0000 | no clear difference | 0.550 |
+| T7 | vortex_arena | 0.036 | 0.143 | 0.2812 | 0.8359 | no clear difference | 0.535 |
+| T7 | et_legacy | 0.025 | 0.079 | 0.5000 | 1.0000 | no clear difference | 0.550 |
+| T7 | unvanquished | 0.000 | 0.314 | 0.7500 | 0.7500 | no clear difference | 0.500 |
+| T7 | theasis | -0.157 | 0.184 | 1.0000 | 0.0156 | fewer | 0.200 |
+| T8 | nazi_zombies_portable | 0.180 | 0.266 | 0.0391 | 0.9805 | more | 0.745 |
+| T8 | world_of_padman | 0.200 | 0.340 | 0.0703 | 0.9688 | no clear difference | 0.770 |
+| T8 | last_line | 0.040 | 0.227 | 0.3906 | 0.7969 | no clear difference | 0.605 |
+| T8 | survive_the_night | -0.036 | 0.298 | 0.6875 | 0.3906 | no clear difference | 0.450 |
+| T8 | dungeon_of_quake | 0.075 | 0.206 | 0.2266 | 0.9375 | no clear difference | 0.650 |
+| T8 | openfire | -0.050 | 0.105 | 1.0000 | 0.2500 | no clear difference | 0.400 |
+| T8 | xo_beta | 0.125 | 0.177 | 0.0625 | 1.0000 | no clear difference | 0.705 |
+| T8 | librequake | 0.300 | 0.246 | 0.0039 | 1.0000 | more | 0.795 |
+| T8 | chaosesque_anthology | 0.080 | 0.343 | 0.2949 | 0.8184 | no clear difference | 0.585 |
+| T8 | cube_2_sauerbraten | -0.100 | 0.403 | 0.8203 | 0.2734 | no clear difference | 0.435 |
+| T8 | nquake | 0.243 | 0.270 | 0.0156 | 0.9961 | more | 0.840 |
+| T8 | audioquake | -0.125 | 0.295 | 0.9375 | 0.1562 | no clear difference | 0.295 |
+| T8 | ashworth_station | 0.154 | 0.150 | 0.0127 | 0.9951 | more | 0.750 |
+| T8 | warsow | 0.100 | 0.376 | 0.2812 | 0.8438 | no clear difference | 0.620 |
+| T8 | astra_floor | 0.560 | 0.337 | 0.0039 | 1.0000 | more | 0.930 |
+| T8 | dead_signal_exclusion_zone | 0.015 | 0.135 | 0.4375 | 0.6875 | no clear difference | 0.680 |
+| T8 | inexor | 0.020 | 0.239 | 0.5000 | 0.7500 | no clear difference | 0.505 |
+| T8 | ballpoint_breach | 0.083 | 0.264 | 0.2500 | 0.7812 | no clear difference | 0.450 |
+| T8 | sandstorm_cla_go | 0.250 | 0.425 | 0.0703 | 0.9688 | no clear difference | 0.760 |
+| T8 | nexuiz | 0.043 | 0.286 | 0.3789 | 0.7305 | no clear difference | 0.575 |
+| T8 | cube | 0.620 | 0.333 | 0.0020 | 1.0000 | more | 0.990 |
+| T8 | alien_arena | 0.200 | 0.429 | 0.1074 | 0.9316 | no clear difference | 0.705 |
+| T8 | xonotic | 0.175 | 0.334 | 0.1016 | 0.9609 | no clear difference | 0.625 |
+| T8 | openarena | 0.267 | 0.466 | 0.0938 | 0.9688 | no clear difference | 0.700 |
+| T8 | rexuiz_nexuiz_classic | 0.250 | 0.264 | 0.0195 | 0.9961 | more | 0.750 |
+| T8 | assaultcube | -0.022 | 0.126 | 0.7969 | 0.3906 | no clear difference | 0.470 |
+| T8 | red_eclipse | 0.180 | 0.585 | 0.2031 | 0.8516 | no clear difference | 0.625 |
+| T8 | blue_nebula | 0.167 | 0.451 | 0.1953 | 0.9102 | no clear difference | 0.670 |
+| T8 | vortex_arena | 0.318 | 0.243 | 0.0049 | 0.9990 | more | 0.845 |
+| T8 | et_legacy | -0.025 | 0.381 | 0.6562 | 0.5000 | no clear difference | 0.465 |
+| T8 | unvanquished | -0.200 | 0.322 | 0.9844 | 0.0781 | no clear difference | 0.290 |
+| T8 | theasis | 0.114 | 0.131 | 0.0156 | 1.0000 | more | 0.810 |
+| T9 | nazi_zombies_portable | -0.520 | 0.355 | 0.9990 | 0.0029 | fewer | 0.090 |
+| T9 | world_of_padman | -0.700 | 0.216 | 1.0000 | 0.0010 | fewer | 0.000 |
+| T9 | last_line | -0.160 | 0.386 | 0.9219 | 0.1562 | no clear difference | 0.355 |
+| T9 | survive_the_night | -0.400 | 0.215 | 1.0000 | 0.0020 | fewer | 0.075 |
+| T9 | dungeon_of_quake | -0.750 | 0.118 | 1.0000 | 0.0010 | fewer | 0.000 |
+| T9 | openfire | -0.725 | 0.142 | 1.0000 | 0.0010 | fewer | 0.000 |
+| T9 | xo_beta | -0.650 | 0.269 | 1.0000 | 0.0010 | fewer | 0.035 |
+| T9 | librequake | -0.400 | 0.225 | 1.0000 | 0.0020 | fewer | 0.055 |
+| T9 | chaosesque_anthology | -0.300 | 0.254 | 1.0000 | 0.0039 | fewer | 0.110 |
+| T9 | cube_2_sauerbraten | -0.540 | 0.284 | 1.0000 | 0.0010 | fewer | 0.010 |
+| T9 | nquake | -0.443 | 0.256 | 1.0000 | 0.0020 | fewer | 0.070 |
+| T9 | audioquake | -0.475 | 0.299 | 1.0000 | 0.0020 | fewer | 0.030 |
+| T9 | ashworth_station | -0.585 | 0.186 | 1.0000 | 0.0010 | fewer | 0.005 |
+| T9 | warsow | -0.450 | 0.307 | 1.0000 | 0.0039 | fewer | 0.135 |
+| T9 | astra_floor | -0.220 | 0.382 | 0.9648 | 0.0742 | no clear difference | 0.265 |
+| T9 | dead_signal_exclusion_zone | -0.854 | 0.138 | 1.0000 | 0.0010 | fewer | 0.000 |
+| T9 | inexor | -0.840 | 0.324 | 1.0000 | 0.0020 | fewer | 0.010 |
+| T9 | ballpoint_breach | -0.667 | 0.245 | 1.0000 | 0.0010 | fewer | 0.045 |
+| T9 | sandstorm_cla_go | -0.200 | 0.453 | 0.9297 | 0.1328 | no clear difference | 0.320 |
+| T9 | nexuiz | -0.386 | 0.261 | 0.9990 | 0.0039 | fewer | 0.105 |
+| T9 | cube | 0.020 | 0.199 | 0.5000 | 0.7344 | no clear difference | 0.540 |
+| T9 | alien_arena | -0.233 | 0.402 | 0.9629 | 0.0654 | no clear difference | 0.220 |
+| T9 | xonotic | -0.500 | 0.589 | 0.9893 | 0.0225 | fewer | 0.150 |
+| T9 | openarena | 0.000 | 0.544 | 0.5781 | 0.5781 | no clear difference | 0.500 |
+| T9 | rexuiz_nexuiz_classic | -0.300 | 0.350 | 0.9961 | 0.0195 | fewer | 0.220 |
+| T9 | assaultcube | -0.544 | 0.199 | 1.0000 | 0.0010 | fewer | 0.050 |
+| T9 | red_eclipse | -0.340 | 0.433 | 0.9844 | 0.0312 | fewer | 0.265 |
+| T9 | blue_nebula | -0.333 | 0.444 | 0.9883 | 0.0371 | fewer | 0.220 |
+| T9 | vortex_arena | -0.173 | 0.432 | 0.8965 | 0.1309 | no clear difference | 0.265 |
+| T9 | et_legacy | -0.400 | 0.242 | 1.0000 | 0.0039 | fewer | 0.090 |
+| T9 | unvanquished | -0.267 | 0.439 | 0.9746 | 0.0684 | no clear difference | 0.260 |
+| T9 | theasis | -0.814 | 0.096 | 1.0000 | 0.0010 | fewer | 0.000 |
+| T10 | nazi_zombies_portable | 0.030 | 0.157 | 0.3750 | 0.7500 | no clear difference | 0.560 |
+| T10 | world_of_padman | 0.080 | 0.169 | 0.2500 | 1.0000 | no clear difference | 0.600 |
+| T10 | last_line | 0.040 | 0.126 | 0.5000 | 1.0000 | no clear difference | 0.550 |
+| T10 | survive_the_night | -0.009 | 0.100 | 0.7188 | 0.5000 | no clear difference | 0.455 |
+| T10 | dungeon_of_quake | 0.425 | 0.290 | 0.0020 | 1.0000 | more | 0.940 |
+| T10 | openfire | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T10 | xo_beta | 0.100 | 0.269 | 0.2031 | 0.9219 | no clear difference | 0.600 |
+| T10 | librequake | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T10 | chaosesque_anthology | 0.160 | 0.126 | 0.0078 | 1.0000 | more | 0.795 |
+| T10 | cube_2_sauerbraten | 0.100 | 0.194 | 0.1250 | 1.0000 | no clear difference | 0.650 |
+| T10 | nquake | 0.271 | 0.384 | 0.0352 | 0.9824 | more | 0.735 |
+| T10 | audioquake | 0.075 | 0.169 | 0.2500 | 1.0000 | no clear difference | 0.600 |
+| T10 | ashworth_station | 0.000 | 0.154 | 0.5645 | 0.5645 | no clear difference | 0.505 |
+| T10 | warsow | 0.250 | 0.289 | 0.0156 | 1.0000 | more | 0.790 |
+| T10 | astra_floor | 0.120 | 0.235 | 0.1094 | 0.9609 | no clear difference | 0.650 |
+| T10 | dead_signal_exclusion_zone | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T10 | inexor | -0.060 | 0.190 | 1.0000 | 0.5000 | no clear difference | 0.450 |
+| T10 | ballpoint_breach | 0.042 | 0.132 | 0.5000 | 1.0000 | no clear difference | 0.550 |
+| T10 | sandstorm_cla_go | 0.025 | 0.219 | 0.5000 | 0.7500 | no clear difference | 0.510 |
+| T10 | nexuiz | 0.071 | 0.121 | 0.1250 | 1.0000 | no clear difference | 0.650 |
+| T10 | cube | 0.280 | 0.424 | 0.0469 | 0.9766 | more | 0.750 |
+| T10 | alien_arena | -0.000 | 0.208 | 0.5938 | 0.5938 | no clear difference | 0.485 |
+| T10 | xonotic | 0.075 | 0.237 | 0.2500 | 0.8750 | no clear difference | 0.560 |
+| T10 | openarena | -0.033 | 0.429 | 0.6875 | 0.5000 | no clear difference | 0.455 |
+| T10 | rexuiz_nexuiz_classic | 0.075 | 0.355 | 0.4375 | 0.7500 | no clear difference | 0.480 |
+| T10 | assaultcube | 0.011 | 0.082 | 0.5000 | 0.8125 | no clear difference | 0.550 |
+| T10 | red_eclipse | 0.320 | 0.434 | 0.0625 | 1.0000 | no clear difference | 0.700 |
+| T10 | blue_nebula | 0.067 | 0.211 | 0.5000 | 1.0000 | no clear difference | 0.550 |
+| T10 | vortex_arena | 0.045 | 0.262 | 0.3281 | 0.7344 | no clear difference | 0.585 |
+| T10 | et_legacy | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T10 | unvanquished | 0.000 | 0.000 | 1.0000 | 1.0000 | no clear difference | 0.500 |
+| T10 | theasis | 0.000 | 0.067 | 0.7500 | 0.7500 | no clear difference | 0.500 |
+
+## Kept bugs meeting the same kind by the strict reading (9.2)
+
+- P: 40 of 194
+- R: 68 of 197
+- RP: 60 of 194
+
+## Kind rule on the armed leg (report only)
+
+- P: 49 of 194 still meet their bounds
+- R: 83 of 197 still meet their bounds
+- RP: 181 of 194 still meet their bounds
+
+## Combined bugs by the whole gate alone (9.4 item 16, description)
+
+| game | bugs | arm | mean share |
+|---|---|---|---|
+| nazi_zombies_portable | 10 | coach5l_v3 | 0.210 |
+| nazi_zombies_portable | 10 | coach7_v3 | 0.150 |
+| nazi_zombies_portable | 10 | reflex_v3 | 0.000 |
+| nazi_zombies_portable | 10 | random | 0.000 |
+| nazi_zombies_portable | 10 | split_v3 | 0.270 |
+| nazi_zombies_portable | 10 | noisesplit_v3 | 0.210 |
+| nazi_zombies_portable | 10 | handover_v3 | 0.500 |
+| nazi_zombies_portable | 10 | noisehandover_v3 | 0.270 |
+| nazi_zombies_portable | 10 | handover8_v3 | 0.390 |
+| nazi_zombies_portable | 10 | noisehandover8_v3 | 0.250 |
+| world_of_padman | 10 | coach5l_v3 | 0.040 |
+| world_of_padman | 10 | coach7_v3 | 0.040 |
+| world_of_padman | 10 | reflex_v3 | 0.370 |
+| world_of_padman | 10 | random | 0.000 |
+| world_of_padman | 10 | split_v3 | 0.080 |
+| world_of_padman | 10 | noisesplit_v3 | 0.000 |
+| world_of_padman | 10 | handover_v3 | 0.450 |
+| world_of_padman | 10 | noisehandover_v3 | 0.000 |
+| world_of_padman | 10 | handover8_v3 | 0.350 |
+| world_of_padman | 10 | noisehandover8_v3 | 0.100 |
+| last_line | 5 | coach5l_v3 | 0.100 |
+| last_line | 5 | coach7_v3 | 0.100 |
+| last_line | 5 | reflex_v3 | 0.000 |
+| last_line | 5 | random | 0.000 |
+| last_line | 5 | split_v3 | 0.040 |
+| last_line | 5 | noisesplit_v3 | 0.000 |
+| last_line | 5 | handover_v3 | 0.180 |
+| last_line | 5 | noisehandover_v3 | 0.000 |
+| last_line | 5 | handover8_v3 | 0.180 |
+| last_line | 5 | noisehandover8_v3 | 0.020 |
+| survive_the_night | 18 | coach5l_v3 | 0.033 |
+| survive_the_night | 18 | coach7_v3 | 0.033 |
+| survive_the_night | 18 | reflex_v3 | 0.294 |
+| survive_the_night | 18 | random | 0.000 |
+| survive_the_night | 18 | split_v3 | 0.028 |
+| survive_the_night | 18 | noisesplit_v3 | 0.028 |
+| survive_the_night | 18 | handover_v3 | 0.089 |
+| survive_the_night | 18 | noisehandover_v3 | 0.000 |
+| survive_the_night | 18 | handover8_v3 | 0.056 |
+| survive_the_night | 18 | noisehandover8_v3 | 0.106 |
+| dungeon_of_quake | 9 | coach5l_v3 | 0.267 |
+| dungeon_of_quake | 9 | coach7_v3 | 0.278 |
+| dungeon_of_quake | 9 | reflex_v3 | 0.133 |
+| dungeon_of_quake | 9 | random | 0.000 |
+| dungeon_of_quake | 9 | split_v3 | 0.622 |
+| dungeon_of_quake | 9 | noisesplit_v3 | 0.200 |
+| dungeon_of_quake | 9 | handover_v3 | 0.333 |
+| dungeon_of_quake | 9 | noisehandover_v3 | 0.033 |
+| dungeon_of_quake | 9 | handover8_v3 | 0.267 |
+| dungeon_of_quake | 9 | noisehandover8_v3 | 0.200 |
+| openfire | 4 | coach5l_v3 | 0.050 |
+| openfire | 4 | coach7_v3 | 0.050 |
+| openfire | 4 | reflex_v3 | 0.225 |
+| openfire | 4 | random | 0.025 |
+| openfire | 4 | split_v3 | 0.000 |
+| openfire | 4 | noisesplit_v3 | 0.000 |
+| openfire | 4 | handover_v3 | 0.600 |
+| openfire | 4 | noisehandover_v3 | 0.050 |
+| openfire | 4 | handover8_v3 | 0.225 |
+| openfire | 4 | noisehandover8_v3 | 0.125 |
+| xo_beta | 10 | coach5l_v3 | 0.220 |
+| xo_beta | 10 | reflex_v3 | 0.000 |
+| xo_beta | 10 | random | 0.150 |
+| xo_beta | 10 | split_v3 | 0.180 |
+| xo_beta | 10 | noisesplit_v3 | 0.110 |
+| xo_beta | 10 | handover_v3 | 0.000 |
+| xo_beta | 10 | noisehandover_v3 | 0.280 |
+| xo_beta | 10 | handover8_v3 | 0.190 |
+| xo_beta | 10 | noisehandover8_v3 | 0.180 |
+| librequake | 5 | coach5l_v3 | 0.040 |
+| librequake | 5 | coach7_v3 | 0.080 |
+| librequake | 5 | reflex_v3 | 0.000 |
+| librequake | 5 | random | 0.000 |
+| librequake | 5 | split_v3 | 0.000 |
+| librequake | 5 | noisesplit_v3 | 0.000 |
+| librequake | 5 | handover_v3 | 0.000 |
+| librequake | 5 | noisehandover_v3 | 0.000 |
+| librequake | 5 | handover8_v3 | 0.000 |
+| librequake | 5 | noisehandover8_v3 | 0.040 |
+| chaosesque_anthology | 11 | coach5l_v3 | 0.100 |
+| chaosesque_anthology | 11 | coach7_v3 | 0.100 |
+| chaosesque_anthology | 11 | reflex_v3 | 0.236 |
+| chaosesque_anthology | 11 | random | 0.009 |
+| chaosesque_anthology | 11 | split_v3 | 0.255 |
+| chaosesque_anthology | 11 | noisesplit_v3 | 0.064 |
+| chaosesque_anthology | 11 | handover_v3 | 0.409 |
+| chaosesque_anthology | 11 | noisehandover_v3 | 0.073 |
+| chaosesque_anthology | 11 | handover8_v3 | 0.436 |
+| chaosesque_anthology | 11 | noisehandover8_v3 | 0.064 |
+| cube_2_sauerbraten | 10 | coach5l_v3 | 0.020 |
+| cube_2_sauerbraten | 10 | coach7_v3 | 0.000 |
+| cube_2_sauerbraten | 10 | reflex_v3 | 0.210 |
+| cube_2_sauerbraten | 10 | random | 0.000 |
+| cube_2_sauerbraten | 10 | split_v3 | 0.070 |
+| cube_2_sauerbraten | 10 | noisesplit_v3 | 0.000 |
+| cube_2_sauerbraten | 10 | handover_v3 | 0.160 |
+| cube_2_sauerbraten | 10 | noisehandover_v3 | 0.000 |
+| cube_2_sauerbraten | 10 | handover8_v3 | 0.090 |
+| cube_2_sauerbraten | 10 | noisehandover8_v3 | 0.010 |
+| nquake | 7 | coach5l_v3 | 0.414 |
+| nquake | 7 | coach7_v3 | 0.486 |
+| nquake | 7 | reflex_v3 | 0.000 |
+| nquake | 7 | random | 0.000 |
+| nquake | 7 | split_v3 | 0.414 |
+| nquake | 7 | noisesplit_v3 | 0.143 |
+| nquake | 7 | handover_v3 | 0.414 |
+| nquake | 7 | noisehandover_v3 | 0.029 |
+| nquake | 7 | handover8_v3 | 0.414 |
+| nquake | 7 | noisehandover8_v3 | 0.271 |
+| audioquake | 4 | coach5l_v3 | 0.150 |
+| audioquake | 4 | coach7_v3 | 0.150 |
+| audioquake | 4 | reflex_v3 | 0.125 |
+| audioquake | 4 | random | 0.000 |
+| audioquake | 4 | split_v3 | 0.075 |
+| audioquake | 4 | noisesplit_v3 | 0.000 |
+| audioquake | 4 | handover_v3 | 0.275 |
+| audioquake | 4 | noisehandover_v3 | 0.000 |
+| audioquake | 4 | handover8_v3 | 0.150 |
+| audioquake | 4 | noisehandover8_v3 | 0.050 |
+| ashworth_station | 25 | coach5l_v3 | 0.008 |
+| ashworth_station | 25 | coach7_v3 | 0.008 |
+| ashworth_station | 25 | reflex_v3 | 0.128 |
+| ashworth_station | 25 | random | 0.000 |
+| ashworth_station | 25 | split_v3 | 0.124 |
+| ashworth_station | 25 | noisesplit_v3 | 0.132 |
+| ashworth_station | 25 | handover_v3 | 0.252 |
+| ashworth_station | 25 | noisehandover_v3 | 0.000 |
+| ashworth_station | 25 | handover8_v3 | 0.180 |
+| ashworth_station | 25 | noisehandover8_v3 | 0.168 |
+| warsow | 4 | coach5l_v3 | 0.250 |
+| warsow | 4 | coach7_v3 | 0.275 |
+| warsow | 4 | reflex_v3 | 0.300 |
+| warsow | 4 | random | 0.000 |
+| warsow | 4 | split_v3 | 0.300 |
+| warsow | 4 | noisesplit_v3 | 0.050 |
+| warsow | 4 | handover_v3 | 0.800 |
+| warsow | 4 | noisehandover_v3 | 0.200 |
+| warsow | 4 | handover8_v3 | 0.450 |
+| warsow | 4 | noisehandover8_v3 | 0.400 |
+| astra_floor | 5 | coach5l_v3 | 0.240 |
+| astra_floor | 5 | coach7_v3 | 0.240 |
+| astra_floor | 5 | reflex_v3 | 0.140 |
+| astra_floor | 5 | random | 0.000 |
+| astra_floor | 5 | split_v3 | 0.240 |
+| astra_floor | 5 | noisesplit_v3 | 0.120 |
+| astra_floor | 5 | handover_v3 | 0.460 |
+| astra_floor | 5 | noisehandover_v3 | 0.000 |
+| astra_floor | 5 | handover8_v3 | 0.280 |
+| astra_floor | 5 | noisehandover8_v3 | 0.360 |
+| dead_signal_exclusion_zone | 20 | coach5l_v3 | 0.020 |
+| dead_signal_exclusion_zone | 20 | coach7_v3 | 0.020 |
+| dead_signal_exclusion_zone | 20 | reflex_v3 | 0.000 |
+| dead_signal_exclusion_zone | 20 | random | 0.000 |
+| dead_signal_exclusion_zone | 20 | split_v3 | 0.000 |
+| dead_signal_exclusion_zone | 20 | noisesplit_v3 | 0.000 |
+| dead_signal_exclusion_zone | 20 | handover_v3 | 0.660 |
+| dead_signal_exclusion_zone | 20 | noisehandover_v3 | 0.050 |
+| dead_signal_exclusion_zone | 20 | handover8_v3 | 0.820 |
+| dead_signal_exclusion_zone | 20 | noisehandover8_v3 | 0.005 |
+| inexor | 5 | coach5l_v3 | 0.000 |
+| inexor | 5 | coach7_v3 | 0.000 |
+| inexor | 5 | reflex_v3 | 0.000 |
+| inexor | 5 | random | 0.000 |
+| inexor | 5 | split_v3 | 0.000 |
+| inexor | 5 | noisesplit_v3 | 0.060 |
+| inexor | 5 | handover_v3 | 0.160 |
+| inexor | 5 | noisehandover_v3 | 0.000 |
+| inexor | 5 | handover8_v3 | 0.000 |
+| inexor | 5 | noisehandover8_v3 | 0.040 |
+| ballpoint_breach | 14 | coach5l_v3 | 0.000 |
+| ballpoint_breach | 14 | coach7_v3 | 0.000 |
+| ballpoint_breach | 14 | reflex_v3 | 0.129 |
+| ballpoint_breach | 14 | random | 0.000 |
+| ballpoint_breach | 14 | split_v3 | 0.036 |
+| ballpoint_breach | 14 | noisesplit_v3 | 0.000 |
+| ballpoint_breach | 14 | handover_v3 | 0.329 |
+| ballpoint_breach | 14 | noisehandover_v3 | 0.000 |
+| ballpoint_breach | 14 | handover8_v3 | 0.207 |
+| ballpoint_breach | 14 | noisehandover8_v3 | 0.100 |
+| sandstorm_cla_go | 7 | coach5l_v3 | 0.014 |
+| sandstorm_cla_go | 7 | coach7_v3 | 0.014 |
+| sandstorm_cla_go | 7 | reflex_v3 | 0.143 |
+| sandstorm_cla_go | 7 | random | 0.000 |
+| sandstorm_cla_go | 7 | split_v3 | 0.057 |
+| sandstorm_cla_go | 7 | noisesplit_v3 | 0.029 |
+| sandstorm_cla_go | 7 | handover_v3 | 0.071 |
+| sandstorm_cla_go | 7 | noisehandover_v3 | 0.014 |
+| sandstorm_cla_go | 7 | handover8_v3 | 0.114 |
+| sandstorm_cla_go | 7 | noisehandover8_v3 | 0.000 |
+| nexuiz | 11 | coach5l_v3 | 0.200 |
+| nexuiz | 11 | coach7_v3 | 0.136 |
+| nexuiz | 11 | reflex_v3 | 0.227 |
+| nexuiz | 11 | random | 0.000 |
+| nexuiz | 11 | split_v3 | 0.045 |
+| nexuiz | 11 | noisesplit_v3 | 0.000 |
+| nexuiz | 11 | handover_v3 | 0.318 |
+| nexuiz | 11 | noisehandover_v3 | 0.000 |
+| nexuiz | 11 | handover8_v3 | 0.045 |
+| nexuiz | 11 | noisehandover8_v3 | 0.045 |
+| cube | 5 | coach5l_v3 | 0.020 |
+| cube | 5 | coach7_v3 | 0.020 |
+| cube | 5 | reflex_v3 | 0.600 |
+| cube | 5 | random | 0.000 |
+| cube | 5 | split_v3 | 0.360 |
+| cube | 5 | noisesplit_v3 | 0.080 |
+| cube | 5 | handover_v3 | 0.380 |
+| cube | 5 | noisehandover_v3 | 0.120 |
+| cube | 5 | handover8_v3 | 0.280 |
+| cube | 5 | noisehandover8_v3 | 0.100 |
+| alien_arena | 25 | coach5l_v3 | 0.144 |
+| alien_arena | 25 | coach7_v3 | 0.132 |
+| alien_arena | 25 | reflex_v3 | 0.144 |
+| alien_arena | 25 | random | 0.008 |
+| alien_arena | 25 | split_v3 | 0.116 |
+| alien_arena | 25 | noisesplit_v3 | 0.088 |
+| alien_arena | 25 | handover_v3 | 0.112 |
+| alien_arena | 25 | noisehandover_v3 | 0.044 |
+| alien_arena | 25 | handover8_v3 | 0.120 |
+| alien_arena | 25 | noisehandover8_v3 | 0.132 |
+| xonotic | 4 | coach5l_v3 | 0.075 |
+| xonotic | 4 | coach7_v3 | 0.075 |
+| xonotic | 4 | reflex_v3 | 0.400 |
+| xonotic | 4 | random | 0.000 |
+| xonotic | 4 | split_v3 | 0.100 |
+| xonotic | 4 | noisesplit_v3 | 0.025 |
+| xonotic | 4 | handover_v3 | 0.450 |
+| xonotic | 4 | noisehandover_v3 | 0.075 |
+| xonotic | 4 | handover8_v3 | 0.075 |
+| xonotic | 4 | noisehandover8_v3 | 0.100 |
+| openarena | 6 | coach5l_v3 | 0.150 |
+| openarena | 6 | coach7_v3 | 0.167 |
+| openarena | 6 | reflex_v3 | 0.000 |
+| openarena | 6 | random | 0.000 |
+| openarena | 6 | split_v3 | 0.150 |
+| openarena | 6 | noisesplit_v3 | 0.150 |
+| openarena | 6 | handover_v3 | 0.450 |
+| openarena | 6 | noisehandover_v3 | 0.000 |
+| openarena | 6 | handover8_v3 | 0.117 |
+| openarena | 6 | noisehandover8_v3 | 0.200 |
+| rexuiz_nexuiz_classic | 7 | coach5l_v3 | 0.029 |
+| rexuiz_nexuiz_classic | 7 | coach7_v3 | 0.029 |
+| rexuiz_nexuiz_classic | 7 | reflex_v3 | 0.171 |
+| rexuiz_nexuiz_classic | 7 | random | 0.000 |
+| rexuiz_nexuiz_classic | 7 | split_v3 | 0.171 |
+| rexuiz_nexuiz_classic | 7 | noisesplit_v3 | 0.086 |
+| rexuiz_nexuiz_classic | 7 | handover_v3 | 0.257 |
+| rexuiz_nexuiz_classic | 7 | noisehandover_v3 | 0.043 |
+| rexuiz_nexuiz_classic | 7 | handover8_v3 | 0.200 |
+| rexuiz_nexuiz_classic | 7 | noisehandover8_v3 | 0.014 |
+| assaultcube | 13 | coach5l_v3 | 0.092 |
+| assaultcube | 13 | coach7_v3 | 0.085 |
+| assaultcube | 13 | reflex_v3 | 0.208 |
+| assaultcube | 13 | random | 0.000 |
+| assaultcube | 13 | split_v3 | 0.031 |
+| assaultcube | 13 | noisesplit_v3 | 0.031 |
+| assaultcube | 13 | handover_v3 | 0.269 |
+| assaultcube | 13 | noisehandover_v3 | 0.008 |
+| assaultcube | 13 | handover8_v3 | 0.277 |
+| assaultcube | 13 | noisehandover8_v3 | 0.054 |
+| red_eclipse | 5 | coach5l_v3 | 0.040 |
+| red_eclipse | 5 | reflex_v3 | 0.400 |
+| red_eclipse | 5 | random | 0.000 |
+| red_eclipse | 5 | split_v3 | 0.320 |
+| red_eclipse | 5 | noisesplit_v3 | 0.000 |
+| red_eclipse | 5 | handover_v3 | 0.180 |
+| red_eclipse | 5 | noisehandover_v3 | 0.000 |
+| red_eclipse | 5 | handover8_v3 | 0.080 |
+| red_eclipse | 5 | noisehandover8_v3 | 0.000 |
+| blue_nebula | 4 | coach5l_v3 | 0.050 |
+| blue_nebula | 4 | coach7_v3 | 0.050 |
+| blue_nebula | 4 | reflex_v3 | 0.125 |
+| blue_nebula | 4 | random | 0.000 |
+| blue_nebula | 4 | split_v3 | 0.200 |
+| blue_nebula | 4 | noisesplit_v3 | 0.025 |
+| blue_nebula | 4 | handover_v3 | 0.100 |
+| blue_nebula | 4 | noisehandover_v3 | 0.000 |
+| blue_nebula | 4 | handover8_v3 | 0.150 |
+| blue_nebula | 4 | noisehandover8_v3 | 0.075 |
+| vortex_arena | 12 | coach5l_v3 | 0.133 |
+| vortex_arena | 12 | coach7_v3 | 0.117 |
+| vortex_arena | 12 | reflex_v3 | 0.242 |
+| vortex_arena | 12 | random | 0.000 |
+| vortex_arena | 12 | split_v3 | 0.125 |
+| vortex_arena | 12 | noisesplit_v3 | 0.067 |
+| vortex_arena | 12 | handover_v3 | 0.200 |
+| vortex_arena | 12 | noisehandover_v3 | 0.075 |
+| vortex_arena | 12 | handover8_v3 | 0.075 |
+| vortex_arena | 12 | noisehandover8_v3 | 0.092 |
+| et_legacy | 6 | coach5l_v3 | 0.017 |
+| et_legacy | 6 | coach7_v3 | 0.017 |
+| et_legacy | 6 | reflex_v3 | 0.117 |
+| et_legacy | 6 | random | 0.000 |
+| et_legacy | 6 | split_v3 | 0.000 |
+| et_legacy | 6 | noisesplit_v3 | 0.000 |
+| et_legacy | 6 | handover_v3 | 0.283 |
+| et_legacy | 6 | noisehandover_v3 | 0.000 |
+| et_legacy | 6 | handover8_v3 | 0.183 |
+| et_legacy | 6 | noisehandover8_v3 | 0.033 |
+| unvanquished | 4 | coach5l_v3 | 0.000 |
+| unvanquished | 4 | coach7_v3 | 0.000 |
+| unvanquished | 4 | reflex_v3 | 0.000 |
+| unvanquished | 4 | random | 0.000 |
+| unvanquished | 4 | split_v3 | 0.025 |
+| unvanquished | 4 | noisesplit_v3 | 0.050 |
+| unvanquished | 4 | handover_v3 | 0.000 |
+| unvanquished | 4 | noisehandover_v3 | 0.000 |
+| unvanquished | 4 | handover8_v3 | 0.025 |
+| unvanquished | 4 | noisehandover8_v3 | 0.100 |
+| theasis | 7 | coach5l_v3 | 0.043 |
+| theasis | 7 | coach7_v3 | 0.043 |
+| theasis | 7 | reflex_v3 | 0.000 |
+| theasis | 7 | random | 0.000 |
+| theasis | 7 | split_v3 | 0.014 |
+| theasis | 7 | noisesplit_v3 | 0.014 |
+| theasis | 7 | handover_v3 | 0.071 |
+| theasis | 7 | noisehandover_v3 | 0.000 |
+| theasis | 7 | handover8_v3 | 0.043 |
+| theasis | 7 | noisehandover8_v3 | 0.014 |
+
+## sandstorm_cla_go, mean steps per episode per arm (9.4 item 17)
+
+- coach5l_v3: 815.8 over 30 episodes, 18 below 1000
+- coach7_v3: 815.8 over 30 episodes, 18 below 1000
+- reflex_v3: 783.3 over 30 episodes, 16 below 1000
+- random: 802.2 over 30 episodes, 18 below 1000
+- split_v3: 799.2 over 30 episodes, 19 below 1000
+- noisesplit_v3: 839.7 over 30 episodes, 16 below 1000
+- handover_v3: 749.0 over 30 episodes, 20 below 1000
+- noisehandover_v3: 743.7 over 30 episodes, 22 below 1000
+- handover8_v3: 710.5 over 30 episodes, 23 below 1000
+- noisehandover8_v3: 733.4 over 30 episodes, 20 below 1000
+
+Clean leg, bugs with a watcher discovery: none
+
+Machine time, total wall seconds over arms: 183518
+
+
+**FULL RUNS (reserved groups B+60070..79)**
