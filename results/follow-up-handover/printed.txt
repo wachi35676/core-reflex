@@ -1,0 +1,16 @@
+T1 handover_v3 coach5l_v3 all n 32 D 0.200 p 0.000001 shown
+T2 handover_v3 reflex_v3 all n 32 D 0.059 p 0.006125 shown
+T3 handover_v3 coach5l_v3 RP n 32 D 0.141 p 0.000322 shown
+T4 handover_v3 reflex_v3 RP n 32 D 0.085 p 0.009897 shown
+T5 handover_v3 noisehandover_v3 RP n 32 D 0.194 p 0.000002 shown
+D1 handover_v3 coach5l_v3 P n 32 D -0.116 p 0.999936 
+D2 handover_v3 coach5l_v3 R n 32 D 0.545 p 0.000001 
+D3 handover_v3 reflex_v3 P n 32 D 0.139 p 0.000095 
+D4 handover_v3 reflex_v3 R n 32 D -0.053 p 0.957189 
+D5 handover_v3 noisehandover_v3 all n 32 D 0.358 p 0.000001 
+D6 handover_v3 noisehandover_v3 P n 32 D 0.355 p 0.000001 
+D7 handover_v3 noisehandover_v3 R n 32 D 0.516 p 0.000001 
+D8 coach5l_v3 reflex_v3 all n 32 D -0.140 p 0.999990 
+D9 coach5l_v3 reflex_v3 P n 32 D 0.255 p 0.000002 
+D10 coach5l_v3 reflex_v3 R n 32 D -0.598 p 1.000000 
+D11 coach5l_v3 reflex_v3 RP n 32 D -0.056 p 0.959235 

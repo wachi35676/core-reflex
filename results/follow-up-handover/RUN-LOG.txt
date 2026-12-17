@@ -1,0 +1,136 @@
+2026-12-17 17:34:53 runnerF4-followup chain start pid 19264, 1 lanes, runner runner-f4.5b 2026-12-16
+2026-12-17 17:34:53 runnerF4-followup ashworth_station: lane6 taken
+2026-12-17 17:34:54 runnerF4-followup ashworth_station: START groups 531380..531389 launch 5313809, free commit 21.9 GB, free physical 14.4 GB
+2026-12-17 17:43:02 runnerF4-followup ashworth_station: DONE, play 7.8 min, crashed episodes 0
+2026-12-17 17:43:02 runnerF4-followup ashworth_station: lane6 released
+2026-12-17 17:43:02 runnerF4-followup CHAIN END {"theasis": null, "vortex_arena": null, "irr_chung": null, "cube": null, "xo_beta": null, "unvanquished": null, "alien_arena": null, "last_line": null, "dead_signal_exclusion_zone": null, "dungeon_of_quake": null, "nexuiz": null, "survive_the_night": null, "red_eclipse": null, "xonotic": null, "et_legacy": null, "ballpoint_breach": null, "warsow": null, "openfire": null, "sandstorm_cla_go": null, "nazi_zombies_portable": null, "openarena": null, "nquake": null, "chaosesque_anthology": null, "assaultcube": null, "world_of_padman": null, "inexor": null, "librequake": null, "blue_nebula": null, "astra_floor": null, "rexuiz_nexuiz_classic": null, "cube_2_sauerbraten": null, "ashworth_station": "DONE", "audioquake": null}
+2026-12-17 17:43:17 runnerF4-followup chain start pid 12568, 6 lanes, runner runner-f4.5b 2026-12-16
+2026-12-17 17:43:17 runnerF4-followup theasis: lane6 taken
+2026-12-17 17:43:17 runnerF4-followup vortex_arena: lane7 taken
+2026-12-17 17:43:17 runnerF4-followup irr_chung: lane8 taken
+2026-12-17 17:43:17 runnerF4-followup cube: lane9 taken
+2026-12-17 17:43:17 runnerF4-followup xo_beta: lane10 taken
+2026-12-17 17:43:17 runnerF4-followup unvanquished: lane11 taken
+2026-12-17 17:43:18 runnerF4-followup theasis: START groups 534580..534589 launch 5345809, free commit 21.4 GB, free physical 14.3 GB
+2026-12-17 17:44:19 runnerF4-followup vortex_arena: START groups 536280..536289 launch 5362809, free commit 18.8 GB, free physical 12.6 GB
+2026-12-17 17:45:20 runnerF4-followup irr_chung: START groups 535480..535489 launch 5354809, free commit 20.2 GB, free physical 13.3 GB
+2026-12-17 17:46:21 runnerF4-followup cube: START groups 530980..530989 launch 5309809, free commit 15.0 GB, free physical 8.8 GB
+2026-12-17 17:47:22 runnerF4-followup xo_beta: START groups 536480..536489 launch 5364809, free commit 13.9 GB, free physical 8.6 GB
+2026-12-17 17:48:23 runnerF4-followup unvanquished: START groups 533680..533689 launch 5336809, free commit 13.8 GB, free physical 7.2 GB
+2026-12-17 18:33:35 runnerF4-followup unvanquished: DONE, play 40.7 min, crashed episodes 0
+2026-12-17 18:33:35 runnerF4-followup unvanquished: lane11 released
+2026-12-17 18:33:35 runnerF4-followup alien_arena: lane11 taken
+2026-12-17 18:33:36 runnerF4-followup alien_arena: START groups 531080..531089 launch 5310809, free commit 13.9 GB, free physical 8.5 GB
+2026-12-17 18:47:36 runnerF4-followup cube: DONE, play 26.9 min, crashed episodes 0
+2026-12-17 18:47:36 runnerF4-followup cube: lane9 released
+2026-12-17 18:47:36 runnerF4-followup last_line: lane9 taken
+2026-12-17 18:47:38 runnerF4-followup last_line: START groups 532980..532989 launch 5329809, free commit 13.8 GB, free physical 7.2 GB
+2026-12-17 18:59:45 runnerF4-followup vortex_arena: DONE, play 74.8 min, crashed episodes 0
+2026-12-17 18:59:45 runnerF4-followup vortex_arena: lane7 released
+2026-12-17 18:59:45 runnerF4-followup dead_signal_exclusion_zone: lane7 taken
+2026-12-17 18:59:47 runnerF4-followup dead_signal_exclusion_zone: START groups 532580..532589 launch 5325809, free commit 18.0 GB, free physical 11.1 GB
+2026-12-17 19:00:17 runnerF4-followup irr_chung: DONE, play 71.7 min, crashed episodes 0
+2026-12-17 19:00:17 runnerF4-followup irr_chung: lane8 released
+2026-12-17 19:00:17 runnerF4-followup dungeon_of_quake: lane8 taken
+2026-12-17 19:00:48 runnerF4-followup dungeon_of_quake: START groups 533780..533789 launch 5337809, free commit 17.6 GB, free physical 11.3 GB
+2026-12-17 19:16:30 runnerF4-followup xo_beta: DONE, play 88.4 min, crashed episodes 0
+2026-12-17 19:16:30 runnerF4-followup xo_beta: lane10 released
+2026-12-17 19:16:30 runnerF4-followup nexuiz: lane10 taken
+2026-12-17 19:16:31 runnerF4-followup nexuiz: START groups 535580..535589 launch 5355809, free commit 18.1 GB, free physical 11.5 GB
+2026-12-17 19:19:42 runnerF4-followup dead_signal_exclusion_zone: DONE, play 18.5 min, crashed episodes 0
+2026-12-17 19:19:42 runnerF4-followup dead_signal_exclusion_zone: lane7 released
+2026-12-17 19:19:42 runnerF4-followup survive_the_night: lane7 taken
+2026-12-17 19:19:43 runnerF4-followup survive_the_night: START groups 533080..533089 launch 5330809, free commit 18.4 GB, free physical 10.8 GB
+2026-12-17 19:19:43 runnerF4-followup alien_arena: DONE, play 45.5 min, crashed episodes 0
+2026-12-17 19:19:43 runnerF4-followup alien_arena: lane11 released
+2026-12-17 19:19:43 runnerF4-followup red_eclipse: lane11 taken
+2026-12-17 19:20:44 runnerF4-followup red_eclipse: START groups 530780..530789 launch 5307809, free commit 17.3 GB, free physical 9.9 GB
+2026-12-17 19:26:41 runnerF4-followup theasis: DONE, play 102.2 min, crashed episodes 0
+2026-12-17 19:26:41 runnerF4-followup theasis: lane6 released
+2026-12-17 19:26:41 runnerF4-followup xonotic: lane6 taken
+2026-12-17 19:26:42 runnerF4-followup xonotic: START groups 530880..530889 launch 5308809, free commit 17.5 GB, free physical 10.3 GB
+2026-12-17 19:32:30 runnerF4-followup nexuiz: DONE, play 12.9 min, crashed episodes 0
+2026-12-17 19:32:30 runnerF4-followup nexuiz: lane10 released
+2026-12-17 19:32:30 runnerF4-followup et_legacy: lane10 taken
+2026-12-17 19:32:31 runnerF4-followup et_legacy: START groups 535180..535189 launch 5351809, free commit 18.1 GB, free physical 10.8 GB
+2026-12-17 19:36:19 runnerF4-followup dungeon_of_quake: DONE, play 34.9 min, crashed episodes 0
+2026-12-17 19:36:19 runnerF4-followup dungeon_of_quake: lane8 released
+2026-12-17 19:36:19 runnerF4-followup ballpoint_breach: lane8 taken
+2026-12-17 19:36:21 runnerF4-followup ballpoint_breach: START groups 531780..531789 launch 5317809, free commit 16.6 GB, free physical 9.4 GB
+2026-12-17 19:45:05 runnerF4-followup last_line: DONE, play 55.8 min, crashed episodes 0
+2026-12-17 19:45:05 runnerF4-followup last_line: lane9 released
+2026-12-17 19:45:05 runnerF4-followup warsow: lane9 taken
+2026-12-17 19:45:05 runnerF4-followup warsow: START groups 536380..536389 launch 5363809, free commit 18.2 GB, free physical 9.6 GB
+2026-12-17 19:51:05 runnerF4-followup xonotic: DONE, play 21.7 min, crashed episodes 0
+2026-12-17 19:51:05 runnerF4-followup xonotic: lane6 released
+2026-12-17 19:51:05 runnerF4-followup openfire: lane6 taken
+2026-12-17 19:51:06 runnerF4-followup openfire: START groups 535780..535789 launch 5357809, free commit 17.5 GB, free physical 9.5 GB
+2026-12-17 19:51:21 runnerF4-followup ballpoint_breach: DONE, play 11.5 min, crashed episodes 0
+2026-12-17 19:51:21 runnerF4-followup ballpoint_breach: lane8 released
+2026-12-17 19:51:21 runnerF4-followup sandstorm_cla_go: lane8 taken
+2026-12-17 19:52:07 runnerF4-followup sandstorm_cla_go: START groups 532780..532789 launch 5327809, free commit 14.9 GB, free physical 8.4 GB
+2026-12-17 19:54:14 runnerF4-followup et_legacy: DONE, play 20.4 min, crashed episodes 0
+2026-12-17 19:54:14 runnerF4-followup et_legacy: lane10 released
+2026-12-17 19:54:14 runnerF4-followup nazi_zombies_portable: lane10 taken
+2026-12-17 19:54:17 runnerF4-followup nazi_zombies_portable: START groups 532680..532689 launch 5326809, free commit 15.8 GB, free physical 8.7 GB
+2026-12-17 19:56:13 runnerF4-followup survive_the_night: DONE, play 28.3 min, crashed episodes 0
+2026-12-17 19:56:13 runnerF4-followup survive_the_night: lane7 released
+2026-12-17 19:56:13 runnerF4-followup openarena: lane7 taken
+2026-12-17 19:56:18 runnerF4-followup openarena: START groups 535680..535689 launch 5356809, free commit 15.0 GB, free physical 8.3 GB
+2026-12-17 20:00:41 runnerF4-followup red_eclipse: DONE, play 39.0 min, crashed episodes 0
+2026-12-17 20:00:41 runnerF4-followup red_eclipse: lane11 released
+2026-12-17 20:00:41 runnerF4-followup nquake: lane11 taken
+2026-12-17 20:00:42 runnerF4-followup nquake: START groups 534480..534489 launch 5344809, free commit 14.8 GB, free physical 6.3 GB
+2026-12-17 20:25:17 runnerF4-followup sandstorm_cla_go: DONE, play 31.9 min, crashed episodes 0
+2026-12-17 20:25:17 runnerF4-followup sandstorm_cla_go: lane8 released
+2026-12-17 20:25:17 runnerF4-followup chaosesque_anthology: lane8 taken
+2026-12-17 20:25:18 runnerF4-followup chaosesque_anthology: START groups 535080..535089 launch 5350809, free commit 17.1 GB, free physical 10.7 GB
+2026-12-17 20:26:49 runnerF4-followup warsow: DONE, play 39.6 min, crashed episodes 0
+2026-12-17 20:26:49 runnerF4-followup warsow: lane9 released
+2026-12-17 20:26:49 runnerF4-followup assaultcube: lane9 taken
+2026-12-17 20:26:50 runnerF4-followup assaultcube: START groups 531480..531489 launch 5314809, free commit 16.0 GB, free physical 9.6 GB
+2026-12-17 20:30:32 runnerF4-followup openarena: FAILED, unit rc 0, refused None, arms ['handover_v3'], DONE True
+2026-12-17 20:30:32 runnerF4-followup openarena: lane7 released
+2026-12-17 20:30:32 runnerF4-followup world_of_padman: lane7 taken
+2026-12-17 20:30:33 runnerF4-followup world_of_padman: START groups 530680..530689 launch 5306809, free commit 15.9 GB, free physical 9.6 GB
+2026-12-17 20:34:56 runnerF4-followup openfire: DONE, play 43.2 min, crashed episodes 0
+2026-12-17 20:34:56 runnerF4-followup openfire: lane6 released
+2026-12-17 20:34:56 runnerF4-followup inexor: lane6 taken
+2026-12-17 20:34:57 runnerF4-followup inexor: START groups 535380..535389 launch 5353809, free commit 16.1 GB, free physical 10.0 GB
+2026-12-17 20:35:39 runnerF4-followup nquake: DONE, play 29.1 min, crashed episodes 0
+2026-12-17 20:35:39 runnerF4-followup nquake: lane11 released
+2026-12-17 20:35:39 runnerF4-followup librequake: lane11 taken
+2026-12-17 20:35:58 runnerF4-followup librequake: START groups 532880..532889 launch 5328809, free commit 15.3 GB, free physical 9.5 GB
+2026-12-17 20:37:58 runnerF4-followup nazi_zombies_portable: DONE, play 42.4 min, crashed episodes 0
+2026-12-17 20:37:58 runnerF4-followup nazi_zombies_portable: lane10 released
+2026-12-17 20:37:58 runnerF4-followup blue_nebula: lane10 taken
+2026-12-17 20:37:58 runnerF4-followup blue_nebula: START groups 532280..532289 launch 5322809, free commit 15.9 GB, free physical 10.1 GB
+2026-12-17 20:41:52 runnerF4-followup chaosesque_anthology: DONE, play 15.0 min, crashed episodes 0
+2026-12-17 20:41:52 runnerF4-followup chaosesque_anthology: lane8 released
+2026-12-17 20:41:52 runnerF4-followup astra_floor: lane8 taken
+2026-12-17 20:41:53 runnerF4-followup astra_floor: START groups 531580..531589 launch 5315809, free commit 16.9 GB, free physical 10.0 GB
+2026-12-17 20:46:14 runnerF4-followup inexor: DONE, play 10.9 min, crashed episodes 0
+2026-12-17 20:46:14 runnerF4-followup inexor: lane6 released
+2026-12-17 20:46:14 runnerF4-followup rexuiz_nexuiz_classic: lane6 taken
+2026-12-17 20:46:15 runnerF4-followup rexuiz_nexuiz_classic: START groups 535980..535989 launch 5359809, free commit 13.8 GB, free physical 8.2 GB
+2026-12-17 20:49:53 runnerF4-followup blue_nebula: DONE, play 11.3 min, crashed episodes 0
+2026-12-17 20:49:53 runnerF4-followup blue_nebula: lane10 released
+2026-12-17 20:49:53 runnerF4-followup cube_2_sauerbraten: lane10 taken
+2026-12-17 20:49:53 runnerF4-followup cube_2_sauerbraten: START groups 530380..530389 launch 5303809, free commit 14.4 GB, free physical 8.3 GB
+2026-12-17 20:50:49 runnerF4-followup librequake: DONE, play 13.3 min, crashed episodes 0
+2026-12-17 20:50:49 runnerF4-followup librequake: lane11 released
+2026-12-17 20:50:49 runnerF4-followup audioquake: lane11 taken
+2026-12-17 20:50:54 runnerF4-followup audioquake: START groups 531680..531689 launch 5316809, free commit 14.7 GB, free physical 8.7 GB
+2026-12-17 20:55:23 runnerF4-followup astra_floor: DONE, play 13.1 min, crashed episodes 0
+2026-12-17 20:55:23 runnerF4-followup astra_floor: lane8 released
+2026-12-17 20:56:32 runnerF4-followup assaultcube: DONE, play 29.4 min, crashed episodes 0
+2026-12-17 20:56:32 runnerF4-followup assaultcube: lane9 released
+2026-12-17 20:59:02 runnerF4-followup audioquake: DONE, play 6.9 min, crashed episodes 0
+2026-12-17 20:59:02 runnerF4-followup audioquake: lane11 released
+2026-12-17 21:00:09 runnerF4-followup rexuiz_nexuiz_classic: DONE, play 12.1 min, crashed episodes 0
+2026-12-17 21:00:09 runnerF4-followup rexuiz_nexuiz_classic: lane6 released
+2026-12-17 21:02:25 runnerF4-followup world_of_padman: DONE, play 29.8 min, crashed episodes 0
+2026-12-17 21:02:25 runnerF4-followup world_of_padman: lane7 released
+2026-12-17 21:03:17 runnerF4-followup cube_2_sauerbraten: DONE, play 11.2 min, crashed episodes 0
+2026-12-17 21:03:17 runnerF4-followup cube_2_sauerbraten: lane10 released
+2026-12-17 21:03:17 runnerF4-followup CHAIN END {"theasis": "DONE", "vortex_arena": "DONE", "irr_chung": "DONE", "cube": "DONE", "xo_beta": "DONE", "unvanquished": "DONE", "alien_arena": "DONE", "last_line": "DONE", "dead_signal_exclusion_zone": "DONE", "dungeon_of_quake": "DONE", "nexuiz": "DONE", "survive_the_night": "DONE", "red_eclipse": "DONE", "xonotic": "DONE", "et_legacy": "DONE", "ballpoint_breach": "DONE", "warsow": "DONE", "openfire": "DONE", "sandstorm_cla_go": "DONE", "nazi_zombies_portable": "DONE", "openarena": "FAILED", "nquake": "DONE", "chaosesque_anthology": "DONE", "assaultcube": "DONE", "world_of_padman": "DONE", "inexor": "DONE", "librequake": "DONE", "blue_nebula": "DONE", "astra_floor": "DONE", "rexuiz_nexuiz_classic": "DONE", "cube_2_sauerbraten": "DONE", "ashworth_station": "DONE", "audioquake": "DONE"}

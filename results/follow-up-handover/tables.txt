@@ -1,0 +1,117 @@
+# Follow-up run of handover_v3, tables
+
+**FOLLOW-UP RUN (groups B+60080..89)**
+
+Made 2026-12-17 21:07:06, script sha256 8a598ac2f6d299dac73a1ef1245673b1fa201598886249cb2bdbdade7916da53.
+
+Analysed games (32): nazi_zombies_portable, world_of_padman, last_line, survive_the_night, dungeon_of_quake, openfire, xo_beta, librequake, chaosesque_anthology, cube_2_sauerbraten, nquake, audioquake, ashworth_station, warsow, astra_floor, dead_signal_exclusion_zone, inexor, ballpoint_breach, sandstorm_cla_go, nexuiz, cube, alien_arena, xonotic, rexuiz_nexuiz_classic, assaultcube, red_eclipse, blue_nebula, vortex_arena, et_legacy, unvanquished, theasis, irr_chung.
+
+Games that left: {"openarena": "run failed: unit rc 0, refused None, arms ['handover_v3'], DONE True"}.
+
+## Registered tests (one sided, Holm over the five)
+
+| test | a | b | bugs | n games | D | 95% CI | p | Holm adj p | shown |
+|---|---|---|---|---|---|---|---|---|---|
+| F1 | handover_v3 | coach5l_v3 | all | 32 | 0.200 | [0.158, 0.246] | 0.000001 | 0.000005 | yes |
+| F2 | handover_v3 | reflex_v3 | all | 32 | 0.059 | [0.016, 0.105] | 0.006125 | 0.012250 | yes |
+| F3 | handover_v3 | coach5l_v3 | RP | 32 | 0.141 | [0.068, 0.220] | 0.000322 | 0.000966 | yes |
+| F4 | handover_v3 | reflex_v3 | RP | 32 | 0.085 | [0.020, 0.157] | 0.009897 | 0.012250 | yes |
+| F5 | handover_v3 | noisehandover_v3 | RP | 32 | 0.194 | [0.129, 0.262] | 0.000002 | 0.000008 | yes |
+
+## Answers
+
+- handover_v3 finds more of all confirmed bugs than each part alone (F1 and F2): **yes**
+- handover_v3 finds more combined bugs than each part alone (F3 and F4): **yes**
+- handover_v3 finds more combined bugs than its noise control (F5): **yes**
+
+## Other differences (intervals only, no test verdict)
+
+| a | b | bugs | n games | D | 95% CI |
+|---|---|---|---|---|---|
+| handover_v3 | coach5l_v3 | P | 32 | -0.116 | [-0.187, -0.055] |
+| handover_v3 | coach5l_v3 | R | 32 | 0.545 | [0.468, 0.624] |
+| handover_v3 | reflex_v3 | P | 32 | 0.139 | [0.070, 0.220] |
+| handover_v3 | reflex_v3 | R | 32 | -0.053 | [-0.113, 0.003] |
+| handover_v3 | noisehandover_v3 | all | 32 | 0.358 | [0.303, 0.410] |
+| handover_v3 | noisehandover_v3 | P | 32 | 0.355 | [0.254, 0.456] |
+| handover_v3 | noisehandover_v3 | R | 32 | 0.516 | [0.435, 0.597] |
+| coach5l_v3 | reflex_v3 | all | 32 | -0.140 | [-0.188, -0.089] |
+| coach5l_v3 | reflex_v3 | P | 32 | 0.255 | [0.153, 0.367] |
+| coach5l_v3 | reflex_v3 | R | 32 | -0.598 | [-0.679, -0.510] |
+| coach5l_v3 | reflex_v3 | RP | 32 | -0.056 | [-0.115, 0.003] |
+
+## Check: Engine family as the unit (unadjusted)
+
+| test | n | D | 95% CI | p | shown |
+|---|---|---|---|---|---|
+| F1 | 7 | 0.171 | [0.116, 0.227] | 0.007812 | yes |
+| F2 | 7 | 0.087 | [0.051, 0.132] | 0.007812 | yes |
+| F3 | 7 | 0.111 | [-0.003, 0.224] | 0.062500 | no |
+| F4 | 7 | 0.064 | [-0.013, 0.120] | 0.078125 | no |
+| F5 | 7 | 0.164 | [0.107, 0.216] | 0.007812 | yes |
+
+## Check: Strict kinds (own Holm family)
+
+| test | n | D | 95% CI | p | shown |
+|---|---|---|---|---|---|
+| F1 | 32 | 0.200 | [0.158, 0.246] | 0.000001 | yes |
+| F2 | 32 | 0.059 | [0.016, 0.105] | 0.006125 | yes |
+| F3 | 11 | 0.190 | [0.055, 0.357] | 0.002930 | yes |
+| F4 | 11 | 0.235 | [0.120, 0.372] | 0.001465 | yes |
+| F5 | 11 | 0.226 | [0.113, 0.362] | 0.000488 | yes |
+
+## Mean share of bugs found per run, mean over games
+
+| arm | plan | reflex | combined | all confirmed |
+|---|---|---|---|---|
+| coach5l_v3 | 0.930 | 0.185 | 0.111 | 0.394 |
+| reflex_v3 | 0.675 | 0.783 | 0.166 | 0.535 |
+| handover_v3 | 0.814 | 0.730 | 0.252 | 0.594 |
+| noisehandover_v3 | 0.458 | 0.214 | 0.058 | 0.236 |
+
+## Per game, share of all confirmed bugs
+
+| game | coach5l_v3 | reflex_v3 | handover_v3 | noisehandover_v3 |
+|---|---|---|---|---|
+| nazi_zombies_portable | 0.354 | 0.323 | 0.531 | 0.266 |
+| world_of_padman | 0.257 | 0.613 | 0.626 | 0.191 |
+| last_line | 0.421 | 0.158 | 0.537 | 0.447 |
+| survive_the_night | 0.485 | 0.691 | 0.521 | 0.170 |
+| dungeon_of_quake | 0.523 | 0.495 | 0.600 | 0.423 |
+| openfire | 0.431 | 0.623 | 0.800 | 0.554 |
+| xo_beta | 0.175 | 0.436 | 0.229 | 0.161 |
+| librequake | 0.360 | 0.650 | 0.635 | 0.150 |
+| chaosesque_anthology | 0.375 | 0.546 | 0.658 | 0.300 |
+| cube_2_sauerbraten | 0.305 | 0.532 | 0.573 | 0.264 |
+| nquake | 0.491 | 0.639 | 0.726 | 0.257 |
+| audioquake | 0.438 | 0.688 | 0.694 | 0.169 |
+| ashworth_station | 0.273 | 0.583 | 0.637 | 0.237 |
+| warsow | 0.417 | 0.633 | 0.717 | 0.425 |
+| astra_floor | 0.494 | 0.639 | 0.711 | 0.167 |
+| dead_signal_exclusion_zone | 0.258 | 0.526 | 0.905 | 0.221 |
+| inexor | 0.335 | 0.424 | 0.559 | 0.012 |
+| ballpoint_breach | 0.238 | 0.498 | 0.468 | 0.090 |
+| sandstorm_cla_go | 0.383 | 0.333 | 0.456 | 0.072 |
+| nexuiz | 0.444 | 0.611 | 0.604 | 0.248 |
+| cube | 0.733 | 0.822 | 0.781 | 0.559 |
+| alien_arena | 0.274 | 0.372 | 0.356 | 0.136 |
+| xonotic | 0.500 | 0.579 | 0.714 | 0.471 |
+| rexuiz_nexuiz_classic | 0.382 | 0.688 | 0.665 | 0.194 |
+| assaultcube | 0.435 | 0.652 | 0.587 | 0.187 |
+| red_eclipse | 0.472 | 0.433 | 0.572 | 0.039 |
+| blue_nebula | 0.517 | 0.300 | 0.517 | 0.100 |
+| vortex_arena | 0.321 | 0.605 | 0.551 | 0.487 |
+| et_legacy | 0.400 | 0.562 | 0.537 | 0.025 |
+| unvanquished | 0.342 | 0.542 | 0.492 | 0.033 |
+| theasis | 0.392 | 0.532 | 0.576 | 0.496 |
+| irr_chung | 0.388 | 0.381 | 0.469 | 0.013 |
+
+## Found in any of the ten runs
+
+- bugs handover_v3 found and neither part found: 41 (combined: 32)
+- bugs a part found and handover_v3 did not: 55
+- of confirmed bugs: 803
+
+Noise control inside the likeness bounds in 0 of 32 games (description only).
+
+**FOLLOW-UP RUN (groups B+60080..89)**

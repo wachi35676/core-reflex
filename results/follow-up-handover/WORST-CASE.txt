@@ -1,0 +1,11 @@
+# Worst case check (Addendum 1)
+
+33 games. In openarena handover_v3 counts as having found nothing, because its arm did not finish.
+
+| test | b | bugs | n games | D | 95% CI | p | Holm adj p | shown |
+|---|---|---|---|---|---|---|---|---|
+| F1 | coach5l_v3 | all | 33 | 0.183 | [0.128, 0.236] | 0.000001 | 0.000005 | yes |
+| F2 | reflex_v3 | all | 33 | 0.052 | [0.006, 0.098] | 0.015567 | 0.019796 | yes |
+| F3 | coach5l_v3 | RP | 33 | 0.130 | [0.056, 0.211] | 0.000866 | 0.002598 | yes |
+| F4 | reflex_v3 | RP | 33 | 0.083 | [0.020, 0.154] | 0.009898 | 0.019796 | yes |
+| F5 | noisehandover_v3 | RP | 33 | 0.187 | [0.124, 0.254] | 0.000002 | 0.000008 | yes |
