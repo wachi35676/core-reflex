@@ -1,0 +1,43 @@
+{
+ "game": "inexor",
+ "confirmed": [
+  "IXN-DMG-R11",
+  "IXN-ARU-R15",
+  "IXN-MXU-R16",
+  "IXN-SGA-R17",
+  "IXN-HPD-P21",
+  "IXN-MXD-P22",
+  "IXN-GLA-P24",
+  "IXN-CGA-P25",
+  "IXN-DTH-P26",
+  "IXN-FRG-RP41",
+  "IXN-PSA-RP44",
+  "IXN-DTD-RP45",
+  "IXN-FRD-RP47",
+  "IXN-FST-RP48",
+  "IXN-RF-R01",
+  "IXN-RF-R02",
+  "IXN-RF-R03"
+ ],
+ "P": [
+  "IXN-CGA-P25",
+  "IXN-DTH-P26",
+  "IXN-GLA-P24",
+  "IXN-HPD-P21",
+  "IXN-MXD-P22"
+ ],
+ "R": [
+  "IXN-ARU-R15",
+  "IXN-DMG-R11",
+  "IXN-MXU-R16",
+  "IXN-RF-R01",
+  "IXN-RF-R02"
+ ],
+ "RP": [
+  "IXN-DTD-RP45",
+  "IXN-FRD-RP47",
+  "IXN-FRG-RP41",
+  "IXN-FST-RP48",
+  "IXN-PSA-RP44"
+ ]
+}

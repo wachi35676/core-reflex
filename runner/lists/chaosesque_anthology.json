@@ -1,0 +1,50 @@
+{
+ "game": "chaosesque_anthology",
+ "confirmed": [
+  "CE8-R08",
+  "CE8-R09",
+  "CE8-R10",
+  "CE8-R11",
+  "CE8-R12",
+  "CE8-P17",
+  "CE8-P18",
+  "CE8-RF-RP32",
+  "CE8-RF-RP33",
+  "CE8-RF-RP34",
+  "CE8-RF-RP35",
+  "CE8-RF-RP36",
+  "CE8-RF-RP37",
+  "CE8-RF-RP38",
+  "CE8-RF-RP39",
+  "CE8-RF-RP40",
+  "CE8-RF-RP41",
+  "CE8-RF-RP42",
+  "CE8-RF-P43",
+  "CE8-RF-P44",
+  "CE8-RF-P45",
+  "CE8-RF-P46",
+  "CE8-RF-P47",
+  "CE8-RF-P48"
+ ],
+ "P": [
+  "CE8-P17",
+  "CE8-P18",
+  "CE8-RF-P43",
+  "CE8-RF-P44",
+  "CE8-RF-P45"
+ ],
+ "R": [
+  "CE8-R08",
+  "CE8-R09",
+  "CE8-R10",
+  "CE8-R11",
+  "CE8-R12"
+ ],
+ "RP": [
+  "CE8-RF-RP32",
+  "CE8-RF-RP33",
+  "CE8-RF-RP35",
+  "CE8-RF-RP36",
+  "CE8-RF-RP37"
+ ]
+}

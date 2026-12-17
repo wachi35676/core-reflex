@@ -1,0 +1,27 @@
+{
+ "game": "openarena",
+ "confirmed": [
+  "OA8-R09",
+  "OA8-R10",
+  "OA8-R12",
+  "OA8-R15",
+  "OA8-R03",
+  "OA8-P13",
+  "OA8-RF-RP01",
+  "OA8-RF-RP02",
+  "OA8-RF-RP03",
+  "OA8-RF-RP04",
+  "OA8-RF-RP05",
+  "OA8-RF-RP06"
+ ],
+ "P": [],
+ "R": [],
+ "RP": [
+  "OA8-RF-RP01",
+  "OA8-RF-RP02",
+  "OA8-RF-RP03",
+  "OA8-RF-RP04",
+  "OA8-RF-RP05",
+  "OA8-RF-RP06"
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "game": "astra_floor",
+ "confirmed": [
+  "AF9-R02",
+  "AF9-R03",
+  "AF9-R04",
+  "AF9-R09",
+  "AF9-P14",
+  "AF9-P10",
+  "AF9-RP04",
+  "AF9-RP08",
+  "AF9-RP09",
+  "AF9-RP16",
+  "AF9-RP01",
+  "AF9-RF-R03",
+  "AF9-RF-R04",
+  "AF9-RF-R05",
+  "AF9-RF-R06",
+  "AF9-RF-P01",
+  "AF9-RF-P02",
+  "AF9-RF-P03"
+ ],
+ "P": [
+  "AF9-P10",
+  "AF9-P14",
+  "AF9-R03",
+  "AF9-R04",
+  "AF9-RF-P01"
+ ],
+ "R": [
+  "AF9-R02",
+  "AF9-R09",
+  "AF9-RF-R03",
+  "AF9-RF-R04",
+  "AF9-RF-R05"
+ ],
+ "RP": [
+  "AF9-RP01",
+  "AF9-RP04",
+  "AF9-RP09",
+  "AF9-RP16",
+  "AF9-RP08"
+ ]
+}

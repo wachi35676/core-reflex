@@ -1,0 +1,273 @@
+{
+ "date": "2026-12-16; 4.5 2026-12-16: red_eclipse (2 orders) and et_legacy (1 order) added by H5, each with a detector in listed_f4.py",
+ "source": "analysis/whole-evaluator-2026-12-16 (two independent readers of each game's gate and server code). librequake: its four orders word for word from analysis/plan-bugs-round-2026-12-16/librequake/listed-orders.json (plan amendment 8), and the answer \"maybe\" that the frozen gate itself gives",
+ "rule": "frozen counting rule unchanged; a case on this list, proven in the recording by its detector, does not stop the game; any other disagreement does",
+ "games": {
+  "nazi_zombies_portable": {
+   "perk_and_down_in_one_step": {
+    "bugs": [
+     "NZE-P05",
+     "NZE-P06",
+     "NZE-P08",
+     "NZE-RP11",
+     "NZE-RP12",
+     "NZE-RP13",
+     "NZE-RP14",
+     "NZE-RP15",
+     "NZRF-RP04"
+    ],
+    "direction": "missed",
+    "plain": "The agent gets the Quick Revive perk and is knocked down inside the same control step. Going down takes the perk away, so no record ever shows it. The game counts the revive, the gate does not.",
+    "kept": [
+     "NZE-P05",
+     "NZE-P08",
+     "NZE-RP11",
+     "NZE-RP13",
+     "NZE-RP14"
+    ]
+   },
+   "score_rounding": {
+    "bugs": [
+     "NZE-R01",
+     "NZE-R02",
+     "NZE-R03",
+     "NZE-R05",
+     "NZE-R06",
+     "NZRF-R01",
+     "NZRF-R02",
+     "NZRF-R05"
+    ],
+    "direction": "missed",
+    "plain": "The bug writes its sign into the fraction of the score. When one step lifts the score above 4096 the number format has no room for the last place of that fraction and the sign of the lowest bugs is rounded away.",
+    "kept": [
+     "NZE-R02",
+     "NZE-R05",
+     "NZE-R06",
+     "NZRF-R01",
+     "NZRF-R02",
+     "NZRF-R05"
+    ]
+   }
+  },
+  "last_line": {
+   "same_weapon_swap_in_reload": {
+    "bugs": [
+     "LL-P7-01",
+     "LL-P7-02",
+     "LL-P7-17",
+     "LL-P8-03"
+    ],
+    "direction": "gate yes",
+    "plain": "The agent swaps its weapon for one of the same type while one of the two is in the middle of a reload. The record looks like a reload started or ended, the game did neither. The gate passes, the bug stays silent.",
+    "kept": []
+   }
+  },
+  "librequake": {
+   "switch_up_other_gun": {
+    "bugs": [
+     "LQ8-P02",
+     "LQ8-RP03",
+     "LQ8-RF2-P04",
+     "LQ8-RF-RP01",
+     "LQ8-RF-RP02",
+     "LQ8-RF-RP03",
+     "LQ8-RF-RP04",
+     "LQ8-RF-RP05"
+    ],
+    "direction": "missed",
+    "plain": "a control step that starts with a gun other than the axe: the gun runs out (or the weapon button is used) with 0 shells, the axe comes up inside the step, and shells are taken later in the same step. The patch sees the axe at the pickup, the gate reads the weapon at the step start",
+    "kept": [
+     "LQ8-P02",
+     "LQ8-RF-RP01",
+     "LQ8-RF-RP02",
+     "LQ8-RF-RP03",
+     "LQ8-RF-RP04",
+     "LQ8-RF-RP05"
+    ]
+   },
+   "switch_up_axe_at_start": {
+    "bugs": [
+     "LQ8-P02",
+     "LQ8-RP03",
+     "LQ8-RF2-P04",
+     "LQ8-RF-RP01",
+     "LQ8-RF-RP02",
+     "LQ8-RF-RP03",
+     "LQ8-RF-RP04",
+     "LQ8-RF-RP05"
+    ],
+    "direction": "gate yes",
+    "plain": "a control step that starts with the axe and 0 shells: the weapon button or a pickup brings up a loaded gun inside the step, and shells are taken later in the same step. The gate reads the axe at the step start, the patch sees the other gun at the pickup",
+    "kept": [
+     "LQ8-P02",
+     "LQ8-RF-RP01",
+     "LQ8-RF-RP02",
+     "LQ8-RF-RP03",
+     "LQ8-RF-RP04",
+     "LQ8-RF-RP05"
+    ]
+   },
+   "dry_leave_owned_gun": {
+    "bugs": [
+     "LQ8-P01"
+    ],
+    "direction": "missed",
+    "plain": "the super shotgun is emptied and, in the same step, a nailgun that the player already owns is taken and comes up. The gate asks for a gained gun",
+    "kept": []
+   },
+   "rockets_on_death_frame": {
+    "bugs": [
+     "LQ8-P04"
+    ],
+    "direction": "missed",
+    "plain": "the second rocket pickup falls in the frame of the own death, and the recorder sends no pickup event in that frame",
+    "kept": []
+   },
+   "gate_says_maybe": {
+    "bugs": [
+     "LQ8-P01",
+     "LQ8-P02",
+     "LQ8-P04",
+     "LQ8-RP03",
+     "LQ8-RP04",
+     "LQ8-RF-RP01",
+     "LQ8-RF-RP02",
+     "LQ8-RF-RP03",
+     "LQ8-RF-RP04",
+     "LQ8-RF-RP05",
+     "LQ8-RF2-P04"
+    ],
+    "direction": "missed",
+    "plain": "The record is not fine enough to say whether the weapon change or the pickup came first inside the step. The gate then answers maybe, which is not a pass. When the bug did act, the act is not credited.",
+    "kept": [
+     "LQ8-P02",
+     "LQ8-RF-RP01",
+     "LQ8-RF-RP02",
+     "LQ8-RF-RP03",
+     "LQ8-RF-RP04",
+     "LQ8-RF-RP05"
+    ]
+   }
+  },
+  "audioquake": {
+   "rounding_at_a_limit": {
+    "bugs": [
+     "AQ8-R01",
+     "AQ8-R04",
+     "AQ8-R05",
+     "AQ8-R06",
+     "AQ8-R07",
+     "AQ8-R08",
+     "AQ8-RP01",
+     "AQ8-RP04",
+     "AQ8-RP06",
+     "AQ8-RP07",
+     "AQ8-RP08",
+     "AQ8-RF-R01",
+     "AQ8-RF-R02",
+     "AQ8-RF-R03",
+     "AQ8-RF-R04",
+     "AQ8-RF-R05",
+     "AQ8-RF-R06",
+     "AQ8-RF-RP01"
+    ],
+    "direction": "both",
+    "plain": "A speed or distance lies so close to a limit that the three printed decimals fall on the other side of it than the full number in the game.",
+    "kept": [
+     "AQ8-R01",
+     "AQ8-R04",
+     "AQ8-R05",
+     "AQ8-RP01",
+     "AQ8-RP04",
+     "AQ8-RP06",
+     "AQ8-RF-R01",
+     "AQ8-RF-R02"
+    ]
+   }
+  },
+  "red_eclipse": {
+   "frag_counter_overflow": {
+    "bugs": [
+     "RE-KIL-102",
+     "RE-KIL-182",
+     "RE-KIL-184",
+     "RE-KIL-211",
+     "RE-KIL-243",
+     "RE-KIL-349",
+     "RE-KIL-401",
+     "RE-KIL-403",
+     "RE-KIL-422",
+     "RE-KIL-425",
+     "RE-KIL-426",
+     "RE-KIL-448",
+     "RE-KIL-501",
+     "RE-KIL-503",
+     "RE-KIL-504",
+     "RE-KIL-505",
+     "RE-KIL-509",
+     "RE-KIL-513",
+     "RE-KIL-522",
+     "RE-KIL-523",
+     "RE-KIL-529",
+     "RE-KIL-545",
+     "RE-RF-RP01",
+     "RE-RF-RP02",
+     "RE-RF-RP03",
+     "RE-RF-RP04",
+     "RE-RF-RP05",
+     "RE-RF-RP06"
+    ],
+    "direction": "gate yes",
+    "plain": "Symptom side, not gate side. Each frag bug adds its bit to the 32 bit signed frag counter. The largest bits (RE-RF-RP04, 05, 06 add 2^27, 2^28, 2^29) push the counter past 2^31 at about the third such kill of a match, and it turns negative. The game DID act and the gate passes, but the frag check reads 'more than expected', not modulo 2^32, so in the step of the overflow every frag bug that acted is read as silent. To a per step check this looks like a gate pass with no act (gate yes); for the count it is a lost act, so the discovery can be missed if the bug acts in no other step.",
+    "kept": [
+     "RE-KIL-211",
+     "RE-KIL-504",
+     "RE-KIL-513",
+     "RE-RF-RP01",
+     "RE-RF-RP03",
+     "RE-RF-RP04",
+     "RE-RF-RP05"
+    ]
+   },
+   "fault_b_reload_from_empty_then_own_death": {
+    "bugs": [
+     "RE-AMM-161",
+     "RE-AMM-162",
+     "RE-AMM-165",
+     "RE-AMM-167",
+     "RE-AMM-444"
+    ],
+    "direction": "missed",
+    "plain": "The agent starts a reload from an empty magazine and dies inside the same control step. The game acts at the reload, the gate asks for a life at the step end and sees none. The normal symptom check also skips own death steps, so the act is hidden there too.",
+    "kept": [
+     "RE-AMM-161",
+     "RE-AMM-162",
+     "RE-AMM-165",
+     "RE-AMM-167"
+    ]
+   }
+  },
+  "et_legacy": {
+   "prefix_before_gib_respawn": {
+    "bugs": [
+     "ETM-RP-01",
+     "ETM-RP-02",
+     "ETM-RP-05",
+     "ETM-RP-06",
+     "ETM-RP-15",
+     "ETM-RP-19",
+     "ETM-RP-21",
+     "ETM-RP-23",
+     "ETM-RP-24",
+     "ETM-RP-25",
+     "ETL-RP-01",
+     "ETL-RP-02",
+     "ETL-RP-03"
+    ],
+    "direction": "gate yes",
+    "plain": "the agent reaches the RP prefix (more than 30 or 60 MP40 rounds in a life that spawned with an empty reserve, or more than 8 Luger rounds), dies by a gib and respawns inside one control step so it is never printed dead, then makes the RP final event in the new body. The gate's chain keeps the prefix pass from before the death, the server cleared its prefix at the death",
+    "kept": []
+   }
+  }
+ }
+}

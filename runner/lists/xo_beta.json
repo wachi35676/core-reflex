@@ -1,0 +1,51 @@
+{
+ "game": "xo_beta",
+ "confirmed": [
+  "XO2-R09",
+  "XO2-R11",
+  "XO2-RP02",
+  "XO2-RP08",
+  "XO2-RP11",
+  "XO2-RP15",
+  "XO2-RP16",
+  "XO2-RP18",
+  "XO2-RP19",
+  "XO2-RP20",
+  "XO2-RP21",
+  "XO2-RP22",
+  "XO2-RF-R01",
+  "XO2-RF-R02",
+  "XO2-RF-R03",
+  "XO2-RF-R04",
+  "XO2-RF-R05",
+  "XO2-RF-R06",
+  "XO2-RF-R07",
+  "XO2-RF-R08",
+  "XO2-RF-R09",
+  "XO2-RF-R11",
+  "XO2-RF-R12",
+  "XO2-RF-R13",
+  "XO2-RF-R14",
+  "XO2-RF-R15",
+  "XO2-RF-P02",
+  "XO2-RF-P09"
+ ],
+ "P": [
+  "XO2-R09",
+  "XO2-R11",
+  "XO2-RF-P02",
+  "XO2-RF-P09"
+ ],
+ "R": [
+  "XO2-RF-R01",
+  "XO2-RF-R02",
+  "XO2-RF-R03",
+  "XO2-RF-R04"
+ ],
+ "RP": [
+  "XO2-RP02",
+  "XO2-RP08",
+  "XO2-RP11",
+  "XO2-RP15"
+ ]
+}

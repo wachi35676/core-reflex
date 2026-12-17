@@ -1,0 +1,25 @@
+{
+ "game": "blue_nebula",
+ "confirmed": [
+  "BN7-R04",
+  "BN7-R07",
+  "BN7-R08",
+  "BN7-R14",
+  "BN7-RF-P01",
+  "BN7-RF-P02",
+  "BN7-RF-P03",
+  "BN7-RF-P04",
+  "BN7-RF-RP01",
+  "BN7-RF-RP03",
+  "BN7-RF-RP04",
+  "BN7-RF-RP07"
+ ],
+ "P": [
+  "BN7-RF-P01",
+  "BN7-RF-P02",
+  "BN7-RF-P03",
+  "BN7-RF-P04"
+ ],
+ "R": [],
+ "RP": []
+}

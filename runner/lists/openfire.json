@@ -1,0 +1,36 @@
+{
+ "game": "openfire",
+ "confirmed": [
+  "OF8-R01",
+  "OF8-R02",
+  "OF8-R06",
+  "OF8-P01",
+  "OF8-P02",
+  "OF8-P03",
+  "OF8-RP03",
+  "OF8-RF-P01",
+  "OF8-RF-P02",
+  "OF8-RF-P04",
+  "OF8-RF-RP04",
+  "OF8-RF-RP05",
+  "OF8-RF-RP06"
+ ],
+ "P": [
+  "OF8-P01",
+  "OF8-P02",
+  "OF8-RF-P01",
+  "OF8-RF-P02"
+ ],
+ "R": [
+  "OF8-P03",
+  "OF8-R01",
+  "OF8-R02",
+  "OF8-R06"
+ ],
+ "RP": [
+  "OF8-RF-RP04",
+  "OF8-RF-RP05",
+  "OF8-RF-RP06",
+  "OF8-RP03"
+ ]
+}

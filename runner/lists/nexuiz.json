@@ -1,0 +1,59 @@
+{
+ "game": "nexuiz",
+ "confirmed": [
+  "NX10-R09",
+  "NX10-R13",
+  "NX10-R14",
+  "NX10-P01",
+  "NX10-P05",
+  "NX10-P08",
+  "NX10-P11",
+  "NX10-RF-R01",
+  "NX10-RF-R02",
+  "NX10-RF-P01",
+  "NX10-RF-P02",
+  "NX10-RF-P03",
+  "NX10-RF-P04",
+  "NX10-RF-P05",
+  "NX10-RF-P06",
+  "NX10-RF-P07",
+  "NX10-RF-RP01",
+  "NX10-RF-RP02",
+  "NX10-RF-RP03",
+  "NX10-RF-RP04",
+  "NX10-RF-RP05",
+  "NX10-RF-RP06",
+  "NX10-RF-RP07",
+  "NX10-RF-RP08",
+  "NX10-RF-RP09",
+  "NX10-RF-RP10",
+  "NX10-RF-RP11"
+ ],
+ "P": [
+  "NX10-R13",
+  "NX10-R14",
+  "NX10-RF-P01",
+  "NX10-RF-P02",
+  "NX10-RF-P03",
+  "NX10-RF-P04",
+  "NX10-RF-P05"
+ ],
+ "R": [
+  "NX10-P01",
+  "NX10-P05",
+  "NX10-P08",
+  "NX10-P11",
+  "NX10-R09",
+  "NX10-RF-R01",
+  "NX10-RF-R02"
+ ],
+ "RP": [
+  "NX10-RF-RP01",
+  "NX10-RF-RP02",
+  "NX10-RF-RP03",
+  "NX10-RF-RP04",
+  "NX10-RF-RP05",
+  "NX10-RF-RP06",
+  "NX10-RF-RP07"
+ ]
+}

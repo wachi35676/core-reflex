@@ -1,0 +1,588 @@
+{
+ "what": "the 33 study rows, final and hashed, ready for the full runs (runner lead, 2026-12-16)",
+ "runner_version": "runner-f4.5b 2026-12-16",
+ "runner_commit_base": "1cb3c7d18ec59f89405c49786d22fe0b3805381c",
+ "registry_sha256": "1a4eda9c3580989906bfaa66b9a4df7cd0e443c566ddfeced3436a9f6be79118",
+ "pins_sha256": "b7037af7c8bac36c075bc62ef79223b27d46a2daa22c892178ee151d971fbe51",
+ "listed_sha256": "91883092bfa9549c29488cf7d360fa117c72ec2d683bacf55909ec43197b7dc8",
+ "dev_seeds_sha256": "4539db39279f623bd5d4bd0379da9cddd9d7b2fd4216d40257e98b0c38d39320",
+ "lists_index_sha256": "097e29dcaa46090a2fc9e519b528d929e568cdc296a843a57d14d9265a51dde3",
+ "evidence": {
+  "live_units": "D:\\wt\\core-reflex\\pool-status\\arm-final.txt, OUT\\dev\\<game>",
+  "c11_part2": "checks/c11-lead-4.5b.out (33 of 33 PASS)",
+  "crash_retry": "checks/crash-retry/CRASH-RETRY-33.md (33 of 33)",
+  "rescore": "tests/per-arm-official-d092417.out, tests/per-arm-result-4.5b.json (0 verdicts changed)",
+  "lists": "D281o: lists/ kept kinds primary, lists-strict/ every block second check; D287o: confirmed of the three v4 rows from their freezes (runner a26c202, LISTS-INDEX 097e29dc)",
+  "live_units_4.5b": "OUT\\dev\\<game>\\live-result-r45b.json and REPLAY-r45b-DONE, replays on play tree f46 (runner code equal to c3e51d3); openfire see checks/openfire-3way",
+  "c7": "checks/C7-FINAL-COLUMNS-2026-12-16.md (33 games, P 199 / R 202 / RP 199 / other confirmed 215, confirmed 815)"
+ },
+ "open_outside_runner": [
+  "N2 and N3 are in the registration (commit f400046, coordinator ruling 5)",
+  "two list orders without a proven case, fail safe: red_eclipse fault B reload, et_legacy prefix_before_gib_respawn",
+  "openfire per game live rule with disclosure (D295o), beside vortex_arena (D261o)"
+ ],
+ "games": {
+  "alien_arena": {
+   "row_sha256": "c0e62686aa4968c158b8d89e5d45358c906ad8136f208f9a5a926fe021b98302",
+   "build_tag": "bugs-alien_arena-freeze2",
+   "kept": {
+    "P": 6,
+    "R": 6,
+    "RP": 6
+   },
+   "list": "lists/alien_arena.json",
+   "list_sha256": "81d1f18341141fa2de4a42eafc65eb059c742fe461fe607babc32df8304666bc",
+   "list_strict": "../lists-strict/alien_arena.json",
+   "list_strict_sha256": "94cb9aaa86e64405f93bbd16052cf701240fb7684fc4a2211beb4f725e3e8ed2",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "ashworth_station": {
+   "row_sha256": "7704b985bf70d983c08c3587cdd3e91cc1c01455614ce73b5ab9ab9fc6a08297",
+   "build_tag": "bugs-ashworth_station-refill-v1-2026-12-14",
+   "kept": {
+    "P": 13,
+    "R": 13,
+    "RP": 13
+   },
+   "list": "lists/ashworth_station.json",
+   "list_sha256": "a44ec9474bbd93e7b9b3beb2616ce49a19b1ad0c904bacfcbef116ea84c40f3b",
+   "list_strict": "../lists-strict/ashworth_station.json",
+   "list_strict_sha256": "9699c40ed2b91b29a2e07c1fad9cb9429de4e6c3c915e3ebc07cea74110dc06d",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "assaultcube": {
+   "row_sha256": "d781da12eda463dff1f180e7c2787c96053059401f3b02293b637645003878e7",
+   "build_tag": "bugs-assaultcube-refill-v1-2026-12-14",
+   "kept": {
+    "P": 9,
+    "R": 9,
+    "RP": 9
+   },
+   "list": "lists/assaultcube.json",
+   "list_sha256": "188cd837aeb25a5509b24dad0925ba70f8415855023eb412e802c68ec013da8a",
+   "list_strict": "../lists-strict/assaultcube.json",
+   "list_strict_sha256": "e0a74b34d6fdb980fadd86bdf821a1ac5a1d7aaf20c79898ec9bde89144e2e85",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "24 of 24"
+  },
+  "astra_floor": {
+   "row_sha256": "c4623efa54a7b0b01308c25a9538b6c3b5d49fd325a1033fec34c2a234a65ad7",
+   "build_tag": "bugs-astra_floor-refill-v1-2026-12-14",
+   "kept": {
+    "P": 5,
+    "R": 5,
+    "RP": 5
+   },
+   "list": "lists/astra_floor.json",
+   "list_sha256": "3b18eefad989db9d7f6062d15178c1e9268e38c1c5b6c8400e2f6d9fc0d9a0fd",
+   "list_strict": "../lists-strict/astra_floor.json",
+   "list_strict_sha256": "22238af111785efb47e1fcefa07f48ae8b396a5ea7db7c9b89bc3a6f45e47f72",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "audioquake": {
+   "row_sha256": "94adaf420b8280e8e344cb7e53cb6cd3024869612eef88d472e49ce19fb04ad2",
+   "build_tag": "bugs-audioquake-refill-v1-2026-12-14",
+   "kept": {
+    "P": 4,
+    "R": 4,
+    "RP": 4
+   },
+   "list": "lists/audioquake.json",
+   "list_sha256": "9c5b2a5281093c988d6229c3c06707bdb63dda2db8882a67fb1ff12510026ba1",
+   "list_strict": "../lists-strict/audioquake.json",
+   "list_strict_sha256": "21b725f1f7179105e7a50e5d9c781f1c35b14a99b4966d20f2dff01877451c26",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "ballpoint_breach": {
+   "row_sha256": "0f4807e400686d732cdc8775790d43263dc56e31a3b101cfaa0eaf6d080bd56e",
+   "build_tag": "bugs-ballpoint_breach-freeze5",
+   "kept": {
+    "P": 12,
+    "R": 12,
+    "RP": 12
+   },
+   "list": "lists/ballpoint_breach.json",
+   "list_sha256": "d4eec513e1e3965bf3e7a8476dbe9614288c4915181f2eb619b5198f3bd37069",
+   "list_strict": "../lists-strict/ballpoint_breach.json",
+   "list_strict_sha256": "490d76032e2d7b5a650440a5cfb1187556ee209010eb53498f35b4e3a6f4b0cc",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "blue_nebula": {
+   "row_sha256": "38923c07e22fbc895f307635bd63340b1d18c5a967acde509722e23c6e9b07ab",
+   "build_tag": "bugs-blue_nebula-refill-v1-2026-12-14",
+   "kept": {
+    "P": 3,
+    "R": 3,
+    "RP": 3
+   },
+   "list": "lists/blue_nebula.json",
+   "list_sha256": "3c0680c9853fc961425f6c2d807532709f89546869c37bbcff0d3950d2071221",
+   "list_strict": "../lists-strict/blue_nebula.json",
+   "list_strict_sha256": "8423887276b5f296eb9bfa0851a6447c49168b586918e7364a7109434c3549bd",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "chaosesque_anthology": {
+   "row_sha256": "4ced61f6fec361daa2ecf88c3e0ff7d34bec9493b6cc535de50a006859277d7c",
+   "build_tag": "bugs-chaosesque_anthology-refill-v1-2026-12-14",
+   "kept": {
+    "P": 5,
+    "R": 5,
+    "RP": 5
+   },
+   "list": "lists/chaosesque_anthology.json",
+   "list_sha256": "047fc2d2f4debd1c03378ae92b746387b0964fe18602f6094fece7922814620a",
+   "list_strict": "../lists-strict/chaosesque_anthology.json",
+   "list_strict_sha256": "75c386ad918c8471470d1917e9d10b9d3a7c3740c3d90bbb3a63e07bad9e1351",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "cube": {
+   "row_sha256": "96eb41416de1db6c236b0936c249cfbf3b8a33919ee5e88599b35b876c2298b1",
+   "build_tag": "bugs-cube-freeze2",
+   "kept": {
+    "P": 5,
+    "R": 5,
+    "RP": 5
+   },
+   "list": "lists/cube.json",
+   "list_sha256": "57420290de82e900943c75e3579f150bd2e3d1d24a83538415c4e452e772f942",
+   "list_strict": "../lists-strict/cube.json",
+   "list_strict_sha256": "61888eb976c9dc96f1af7c6465357897c864afb44ee5d7ec171a69594407a78c",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "cube_2_sauerbraten": {
+   "row_sha256": "f8cd0765dbde2c92be704da1dd17a085a6aa2d69d945ad25b595eec96f053bd2",
+   "build_tag": "bugs-cube_2_sauerbraten-refill-v1-2026-12-14",
+   "kept": {
+    "P": 5,
+    "R": 5,
+    "RP": 5
+   },
+   "list": "lists/cube_2_sauerbraten.json",
+   "list_sha256": "c1e6d7d77d696acadf938bbb49b7568c22b5e914d169eeb79b8f3b9611e7bef9",
+   "list_strict": "../lists-strict/cube_2_sauerbraten.json",
+   "list_strict_sha256": "4020dc35ec0364c3266a77636d545f20ce3fe6c18883c54092986cc7855bed2a",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "dead_signal_exclusion_zone": {
+   "row_sha256": "db7a6192cd8bf0fcb54ee8e57ebc74498a2b68bc4ce9795db7d918bcc71159ee",
+   "build_tag": "bugs-dead_signal_exclusion_zone-planbugs-v1-2026-12-16",
+   "kept": {
+    "P": 11,
+    "R": 13,
+    "RP": 11
+   },
+   "list": "lists/dead_signal_exclusion_zone.json",
+   "list_sha256": "6bfb78b269604867f7deaf3215eafb2032b71050afeba595b3f9d494b0d25cb1",
+   "list_strict": "../lists-strict/dead_signal_exclusion_zone.json",
+   "list_strict_sha256": "c6cf587d2255eec1471c26b3a7c1ae3cdc3b554e34c1616dd8af5b2da86dc14a",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "12 of 12"
+  },
+  "dungeon_of_quake": {
+   "row_sha256": "15e102e24d720ae910a243b5217e3934be16837a04bd8e8062da502866a9a9b2",
+   "build_tag": "bugs-dungeon_of_quake-refill-v2-2026-12-15",
+   "kept": {
+    "P": 4,
+    "R": 4,
+    "RP": 4
+   },
+   "list": "lists/dungeon_of_quake.json",
+   "list_sha256": "2b93152a8f00d6cac28c7d1887f412e531e32569fcfdf72499d4ef7f460c1551",
+   "list_strict": "../lists-strict/dungeon_of_quake.json",
+   "list_strict_sha256": "ff24f91f3a3c7dace0b24fda6211acba34fab362d4bd453d22d8aa036d32cae5",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "et_legacy": {
+   "row_sha256": "eec3024d2550186dfe83f35cb4dd5fbe54442a58a2f575220fe93005a8ce28b2",
+   "build_tag": "bugs-et_legacy-refill-v1-2026-12-14",
+   "kept": {
+    "P": 4,
+    "R": 4,
+    "RP": 4
+   },
+   "list": "lists/et_legacy.json",
+   "list_sha256": "17ab1ede3169f2dc9b88ff52039246197b9a17a389ca502832d9f3481cf555f8",
+   "list_strict": "../lists-strict/et_legacy.json",
+   "list_strict_sha256": "635326a3cebc9d28aefa6597a6a8faca2a25edc7f2d2abb67d3641bc70d78805",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "inexor": {
+   "row_sha256": "c6f762defd24c5c954fa52c16890e68973acfbbe7ddc1b5e8bd99e1db5921741",
+   "build_tag": "bugs-inexor-refill-v1-2026-12-14",
+   "kept": {
+    "P": 5,
+    "R": 5,
+    "RP": 5
+   },
+   "list": "lists/inexor.json",
+   "list_sha256": "f85beec52301cf0eb5a1631e193a92d2aefa44975ed309d7117b2a3d15240bc8",
+   "list_strict": "../lists-strict/inexor.json",
+   "list_strict_sha256": "7d9f4d03203c2438ecd06ed54815664ac3557533209868fd5e3dc49853747543",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "irr_chung": {
+   "row_sha256": "a2b195ae4a795c0ffb8d64b878579871918c83f7d257a824619e3cd1df0566bb",
+   "build_tag": "bugs-irr_chung-refill-v1-2026-12-14",
+   "kept": {
+    "P": 5,
+    "R": 5,
+    "RP": 5
+   },
+   "list": "lists/irr_chung.json",
+   "list_sha256": "81aef7c916c4f99fad559b6a6df99cf5f6949bf77e9b26bd8e64ab006015171a",
+   "list_strict": "../lists-strict/irr_chung.json",
+   "list_strict_sha256": "cb8413f8738cfca3cd97cb577e013d4f1202816dce835846fa72506570095381",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "last_line": {
+   "row_sha256": "53af009e6d206b55f0edf8e8249c8574dacb4c91d7c7329de9d9d246d78db7dc",
+   "build_tag": "bugs-last_line-refill-v1-2026-12-14",
+   "kept": {
+    "P": 5,
+    "R": 5,
+    "RP": 5
+   },
+   "list": "lists/last_line.json",
+   "list_sha256": "6e1dc1b7e67b0b485e1950df07a77d08961f5cc54a1850bbeb3cb8fdceb11628",
+   "list_strict": "../lists-strict/last_line.json",
+   "list_strict_sha256": "cce6f0cc23bf2f37e9f8b07c478e9280ac739cb1d5052688ecc305554f3fe8a4",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "24 of 24"
+  },
+  "librequake": {
+   "row_sha256": "66dcb2aa90aef8cb6e9d7e365fec96adc4ef6b2ad53a59acd6b280120c7c9b0c",
+   "build_tag": "bugs-librequake-planbugs-v1-2026-12-16",
+   "kept": {
+    "P": 5,
+    "R": 6,
+    "RP": 5
+   },
+   "list": "lists/librequake.json",
+   "list_sha256": "a202d7851bc78106ca34fc9bd052ef9d584f3876d47d9d4b4d1475ee84391c60",
+   "list_strict": "../lists-strict/librequake.json",
+   "list_strict_sha256": "de7d994e44f42869787faf39fa90e38442d71f7e807d7f18e627653a42113304",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "12 of 12"
+  },
+  "nazi_zombies_portable": {
+   "row_sha256": "26af16905ddec79c0a05edeadb2228817556172ee779da8ae3192439f45cf804",
+   "build_tag": "bugs-nazi_zombies_portable-refill-v1-2026-12-14",
+   "kept": {
+    "P": 10,
+    "R": 10,
+    "RP": 10
+   },
+   "list": "lists/nazi_zombies_portable.json",
+   "list_sha256": "3f9c31b86eb39f1ed2af0c3f83f2ff20ea27db5db1788276727ca978494040fe",
+   "list_strict": "../lists-strict/nazi_zombies_portable.json",
+   "list_strict_sha256": "d53f1b0b9e866cc2a7828fb2a7617347ce558441effa973e1c54ffa918dbac70",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "24 of 24"
+  },
+  "nexuiz": {
+   "row_sha256": "4da57be4b6687737833b015763838301cb77df8b9905faa0b0e5c922e8bb06d2",
+   "build_tag": "bugs-nexuiz-refill-v1-2026-12-14",
+   "kept": {
+    "P": 7,
+    "R": 7,
+    "RP": 7
+   },
+   "list": "lists/nexuiz.json",
+   "list_sha256": "6063b6576ada3eb39ec7a926cd3505e6d8e52ad0e3837c6bd06cf9152550ba97",
+   "list_strict": "../lists-strict/nexuiz.json",
+   "list_strict_sha256": "c128f3695d7b9655ed461a8fc50e2804ddf13558c8366178769757db1b770faf",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "nquake": {
+   "row_sha256": "4cec58c6bf60d0c182471a1de01b9033d289cb50827cf52bc488d2eb0f876045",
+   "build_tag": "bugs-nquake-viewfix-v1-2026-12-16",
+   "kept": {
+    "P": 7,
+    "R": 7,
+    "RP": 7
+   },
+   "list": "lists/nquake.json",
+   "list_sha256": "3258d0db1669cb713d0ff75b7366ab35b50708ff233b8a5e61d5b9902a31eabb",
+   "list_strict": "../lists-strict/nquake.json",
+   "list_strict_sha256": "2e9e15f070671d83e76e2639dfb0b7be5e193825b79465aa948039a9de0b078b",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "openarena": {
+   "row_sha256": "2038e45c5d2d22258ad464ec1190f26775f301d442b8aa355d06cf32af7c28a9",
+   "build_tag": "bugs-openarena-refill-v1-2026-12-14",
+   "kept": {
+    "P": 3,
+    "R": 3,
+    "RP": 3
+   },
+   "list": "lists/openarena.json",
+   "list_sha256": "837100bdb546786feaf9158f4c1dd7dd707751e99217511d9fb87669aee81344",
+   "list_strict": "../lists-strict/openarena.json",
+   "list_strict_sha256": "684d1c8c79ff422fa04354364d489c4b320921e47133cd28eb066870c7186234",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "openfire": {
+   "row_sha256": "078332f89618492052c1e2c455571b55bf1fed61f5d6bba349a18cc0fbe29870",
+   "build_tag": "bugs-openfire-refill-v1-2026-12-14",
+   "kept": {
+    "P": 4,
+    "R": 4,
+    "RP": 4
+   },
+   "list": "lists/openfire.json",
+   "list_sha256": "f20b859878049188c8830bf1fbdfb7bf9049f6f1f172ed342dfc95ac8cf58634",
+   "list_strict": "../lists-strict/openfire.json",
+   "list_strict_sha256": "01d3d7297d1d94b13aca2945d98bbfcc1875de4e6f5f22ee244fbd6a34257d8a",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS under the vortex type per game rule (D295o): fourth play r45b3 identical to the 4.4 live unit and 4.4 replay on 30 of 30 episodes; r45b alone odd, reflex_v3 e2 step 86; disclosed",
+   "live_unit_4.5b_identical": "7 of 9"
+  },
+  "red_eclipse": {
+   "row_sha256": "3473c949e00546340df5ec4f13ae246325be4e0c83391b6e30a5bfd118612b44",
+   "build_tag": "bugs-red_eclipse-refill-v1-2026-12-14",
+   "kept": {
+    "P": 5,
+    "R": 5,
+    "RP": 5
+   },
+   "list": "lists/red_eclipse.json",
+   "list_sha256": "bc3259d631caf067958d399ed7bb94f765dab70e925ccf073616cc00614f0295",
+   "list_strict": "../lists-strict/red_eclipse.json",
+   "list_strict_sha256": "90f80d8e1f836bcb2c6ed803b76a9b056c8b498b45f5b90a781c2904dfd862b1",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "21 of 21"
+  },
+  "rexuiz_nexuiz_classic": {
+   "row_sha256": "8209af5301b144c8ccac4626be23d3f7b83bb9b91d0fe133cf733c36859a75d3",
+   "build_tag": "bugs-rexuiz_nexuiz_classic-refill-v1-2026-12-14",
+   "kept": {
+    "P": 4,
+    "R": 4,
+    "RP": 4
+   },
+   "list": "lists/rexuiz_nexuiz_classic.json",
+   "list_sha256": "7ed79c6be2bf4dc14672bb666b8d655396fa6d7ef568c32d54b308aa14dbf47f",
+   "list_strict": "../lists-strict/rexuiz_nexuiz_classic.json",
+   "list_strict_sha256": "ff1550842acb3badc5543664b86e527558e95a84ad9165b87eaa0f61e55d406d",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "sandstorm_cla_go": {
+   "row_sha256": "ce9329ca896286f1bdd446785cf8886845147d1b574f572dc8a8f823b10bfee9",
+   "build_tag": "bugs-sandstorm_cla_go-freeze6",
+   "kept": {
+    "P": 4,
+    "R": 4,
+    "RP": 4
+   },
+   "list": "lists/sandstorm_cla_go.json",
+   "list_sha256": "12a953a967a71cf3224c836b04f98451a0376e4e8bcdebaa6750c97a43d0a326",
+   "list_strict": "../lists-strict/sandstorm_cla_go.json",
+   "list_strict_sha256": "9bb1c00efd70adcae2b677e720e90fcc513e1a6b8a3ede36595419cda3272230",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "survive_the_night": {
+   "row_sha256": "09edf0cae15f550575cba86a04b7d219ff1c3cdf41704e1ee49888994d58933a",
+   "build_tag": "bugs-survive_the_night-refill-v1-2026-12-14",
+   "kept": {
+    "P": 11,
+    "R": 11,
+    "RP": 11
+   },
+   "list": "lists/survive_the_night.json",
+   "list_sha256": "0ad1e7a951529d02256ef88baa9e1420c2d9e98ffb4f81b125fc2d511c6b4179",
+   "list_strict": "../lists-strict/survive_the_night.json",
+   "list_strict_sha256": "7123bfd99fbe4c91908ad52018075f66b62680541bfebaaa0d9618ca727eceec",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "theasis": {
+   "row_sha256": "afe777c860b1ec9b54ce2829c2427b92dd1c4a73c86328d64aff6a236d1ac9ba",
+   "build_tag": "bugs-theasis-refill-v1-2026-12-14",
+   "kept": {
+    "P": 7,
+    "R": 7,
+    "RP": 7
+   },
+   "list": "lists/theasis.json",
+   "list_sha256": "af91e16dc12382247bb6c50a9d97c53a38280aa3ebe03b2ec8bd56f63efded30",
+   "list_strict": "../lists-strict/theasis.json",
+   "list_strict_sha256": "152218ed6089c91a8729eb7507934aac787e774914cdbde5a71d59284dba8fce",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "unvanquished": {
+   "row_sha256": "cdfd696db5a404f1d92f5d217549c80f7fab738d81344ba141e6630bc9de4e0a",
+   "build_tag": "bugs-unvanquished-refill-v1-2026-12-14",
+   "kept": {
+    "P": 3,
+    "R": 3,
+    "RP": 3
+   },
+   "list": "lists/unvanquished.json",
+   "list_sha256": "4b97a4723eb3aae51129cea6ecb236f9333329bd9fcc2fdb57e0adb77fb8c3de",
+   "list_strict": "../lists-strict/unvanquished.json",
+   "list_strict_sha256": "dae8f758ebc1d00d8317daa7c4e19d13c024ed4af62f3558eba8b32b7300da82",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "vortex_arena": {
+   "row_sha256": "58438422e911047d5aae65abad4d2c345f6a72180fa385d6b08e6d3ecb9fdacb",
+   "build_tag": "bugs-vortex_arena-refill-v1-2026-12-14",
+   "kept": {
+    "P": 11,
+    "R": 11,
+    "RP": 11
+   },
+   "list": "lists/vortex_arena.json",
+   "list_sha256": "e4208eaa9c8517f2253c1b15f0e81481b33c188c8723066a3bd6aa33e003e33f",
+   "list_strict": "../lists-strict/vortex_arena.json",
+   "list_strict_sha256": "64ee115485e1e1ed2632f88870fb66d78c2477b6b0a7703ba0ac3b48e3c7aaad",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS (per game rule D261o)",
+   "live_unit_4.5b_identical": "0 of 9"
+  },
+  "warsow": {
+   "row_sha256": "c1d90cf649e1606d8d9ae3bab2b1a81b6cbe12a4d14fca7852f2a7d0f28a83f3",
+   "build_tag": "bugs-warsow-refill-v1-2026-12-14",
+   "kept": {
+    "P": 4,
+    "R": 4,
+    "RP": 4
+   },
+   "list": "lists/warsow.json",
+   "list_sha256": "f1892e65703779a27d534fd15b07fcdf797ef07ca4618af0edbca9b4a5684e2d",
+   "list_strict": "../lists-strict/warsow.json",
+   "list_strict_sha256": "7246ea3a48b023c8fe8ceecd910a7f16c74f60a42e38b10310a750f4ff53bf8c",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "world_of_padman": {
+   "row_sha256": "a5c8ddcd43344c1b9ae10d0561fb73e212734c4c5ccfec48cb2971ed98ee6f18",
+   "build_tag": "bugs-world_of_padman-refill-v1-2026-12-14",
+   "kept": {
+    "P": 5,
+    "R": 5,
+    "RP": 5
+   },
+   "list": "lists/world_of_padman.json",
+   "list_sha256": "dc2332292601865bf202c8d5d9342a0114e0cecf8cdde124394c655e66656f88",
+   "list_strict": "../lists-strict/world_of_padman.json",
+   "list_strict_sha256": "c8fad76131307ab6b3f374fddd64ef2b4147ce95b8f385e907db87b4ddb01819",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  },
+  "xo_beta": {
+   "row_sha256": "fc4334dfade95c2f62730ec31489d9394268bb01803d5f51665c6aaa6ae4b5df",
+   "build_tag": "bugs-xo_beta-refill-v1-2026-12-14",
+   "kept": {
+    "P": 4,
+    "R": 4,
+    "RP": 4
+   },
+   "list": "lists/xo_beta.json",
+   "list_sha256": "9ac58eae5f749df067ce659f972b85b539fe9f08afc8da9c54584dff886b95c2",
+   "list_strict": "../lists-strict/xo_beta.json",
+   "list_strict_sha256": "a02d1cc520f39039a51e15a585ff08950cea876b8fbe89628f6eeec46756b9ef",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "21 of 21"
+  },
+  "xonotic": {
+   "row_sha256": "91f8ee9c02913697083f256b2fe067601b111c85c9217e19a009fadf24a70527",
+   "build_tag": "bugs-xonotic-refill-v1-2026-12-14",
+   "kept": {
+    "P": 4,
+    "R": 4,
+    "RP": 4
+   },
+   "list": "lists/xonotic.json",
+   "list_sha256": "147b90649d0b9840e8ef7b872e0c0caf0ed620372dda34d2ad195798783ade6e",
+   "list_strict": "../lists-strict/xonotic.json",
+   "list_strict_sha256": "b9a7d9953b201b726f41dc4b0cd5e80e7374c6c210a5216e5ab68d088f745864",
+   "live_unit": "PASS",
+   "rescore_4.5b_same_as_4.4": true,
+   "live_unit_4.5b": "PASS",
+   "live_unit_4.5b_identical": "9 of 9"
+  }
+ },
+ "regenerated": "2026-12-16 22:58 by the runner lead on the a26c202 lists and the 4.5b replays (r45b); earlier version at e759980"
+}

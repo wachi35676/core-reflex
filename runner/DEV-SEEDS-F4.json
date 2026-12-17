@@ -1,0 +1,625 @@
+{
+ "assaultcube": {
+  "groups": [
+   [
+    561430,
+    561430
+   ],
+   [
+    561436,
+    561436
+   ]
+  ],
+  "armed": [
+   561430,
+   5614309
+  ],
+  "proof": [
+   561436,
+   5614369
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE UNITS 2026-12-16 (replays of spent final mix choice units)"
+ },
+ "xo_beta": {
+  "groups": [
+   [
+    566430,
+    566430
+   ],
+   [
+    566436,
+    566436
+   ]
+  ],
+  "armed": [
+   566430,
+   5664309
+  ],
+  "proof": [
+   566436,
+   5664369
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE UNITS 2026-12-16 (replays of spent final mix choice units)"
+ },
+ "last_line": {
+  "groups": [
+   [
+    562930,
+    562930
+   ],
+   [
+    562936,
+    562936
+   ]
+  ],
+  "armed": [
+   562930,
+   5629309
+  ],
+  "proof": [
+   562936,
+   5629369
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE UNITS 2026-12-16 (replays of spent final mix choice units)"
+ },
+ "rind": {
+  "groups": [
+   [
+    563830,
+    563830
+   ],
+   [
+    563836,
+    563836
+   ]
+  ],
+  "armed": [
+   563830,
+   5638309
+  ],
+  "proof": [
+   563836,
+   5638369
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE UNITS 2026-12-16 (replays of spent final mix choice units)"
+ },
+ "nazi_zombies_portable": {
+  "groups": [
+   [
+    562630,
+    562630
+   ],
+   [
+    562636,
+    562636
+   ]
+  ],
+  "armed": [
+   562630,
+   5626309
+  ],
+  "proof": [
+   562636,
+   5626369
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE UNITS 2026-12-16 (replays of spent final mix choice units)"
+ },
+ "claude_of_duty": {
+  "groups": [
+   [
+    562430,
+    562430
+   ],
+   [
+    562436,
+    562436
+   ]
+  ],
+  "armed": [
+   562430,
+   5624309
+  ],
+  "proof": [
+   562436,
+   5624369
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE UNITS 2026-12-16 (replays of spent final mix choice units)"
+ },
+ "red_eclipse": {
+  "groups": [
+   [
+    560730,
+    560730
+   ],
+   [
+    560736,
+    560736
+   ]
+  ],
+  "armed": [
+   560730,
+   5607309
+  ],
+  "proof": [
+   560736,
+   5607369
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE UNITS 2026-12-16 (replays of spent final mix choice units)"
+ },
+ "world_of_padman": {
+  "groups": [
+   [
+    560606,
+    560606
+   ]
+  ],
+  "armed": [
+   560606,
+   5606069
+  ],
+  "proof": [
+   560606,
+   5606069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF 17 GAMES 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "survive_the_night": {
+  "groups": [
+   [
+    563006,
+    563006
+   ]
+  ],
+  "armed": [
+   563006,
+   5630069
+  ],
+  "proof": [
+   563006,
+   5630069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF 17 GAMES 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "dungeon_of_quake": {
+  "groups": [
+   [
+    563718,
+    563718
+   ]
+  ],
+  "armed": [
+   563718,
+   5637189
+  ],
+  "proof": [
+   563718,
+   5637189
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF 17 GAMES 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "openfire": {
+  "groups": [
+   [
+    565706,
+    565706
+   ]
+  ],
+  "armed": [
+   565706,
+   5657069
+  ],
+  "proof": [
+   565706,
+   5657069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF 17 GAMES 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "librequake": {
+  "groups": [
+   [
+    562844,
+    562844
+   ]
+  ],
+  "armed": [
+   562844,
+   5628449
+  ],
+  "proof": [
+   562844,
+   5628449
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 librequake v4 2026-12-16 (replay of the first group of the spent v4 class reading PB1C; replaces 562818)"
+ },
+ "chaosesque_anthology": {
+  "groups": [
+   [
+    565006,
+    565006
+   ]
+  ],
+  "armed": [
+   565006,
+   5650069
+  ],
+  "proof": [
+   565006,
+   5650069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF 17 GAMES 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "cube_2_sauerbraten": {
+  "groups": [
+   [
+    560306,
+    560306
+   ]
+  ],
+  "armed": [
+   560306,
+   5603069
+  ],
+  "proof": [
+   560306,
+   5603069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF 17 GAMES 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "nquake": {
+  "groups": [
+   [
+    564444,
+    564444
+   ]
+  ],
+  "armed": [
+   564444,
+   5644449
+  ],
+  "proof": [
+   564444,
+   5644449
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 nquake v4 2026-12-16 (replay of the first group of the spent view fix class reading)"
+ },
+ "audioquake": {
+  "groups": [
+   [
+    561606,
+    561606
+   ]
+  ],
+  "armed": [
+   561606,
+   5616069
+  ],
+  "proof": [
+   561606,
+   5616069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF 17 GAMES 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "ashworth_station": {
+  "groups": [
+   [
+    561306,
+    561306
+   ]
+  ],
+  "armed": [
+   561306,
+   5613069
+  ],
+  "proof": [
+   561306,
+   5613069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF 17 GAMES 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "warsow": {
+  "groups": [
+   [
+    566306,
+    566306
+   ]
+  ],
+  "armed": [
+   566306,
+   5663069
+  ],
+  "proof": [
+   566306,
+   5663069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF 17 GAMES 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "astra_floor": {
+  "groups": [
+   [
+    561506,
+    561506
+   ]
+  ],
+  "armed": [
+   561506,
+   5615069
+  ],
+  "proof": [
+   561506,
+   5615069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF 17 GAMES 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "dead_signal_exclusion_zone": {
+  "groups": [
+   [
+    562544,
+    562544
+   ]
+  ],
+  "armed": [
+   562544,
+   5625449
+  ],
+  "proof": [
+   562544,
+   5625449
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF THE 13 NEW GAMES AND dead_signal v4 2026-12-16 (replay of the first group of the spent v4 class reading PB1C; replaces 562506)"
+ },
+ "inexor": {
+  "groups": [
+   [
+    565306,
+    565306
+   ]
+  ],
+  "armed": [
+   565306,
+   5653069
+  ],
+  "proof": [
+   565306,
+   5653069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF 17 GAMES 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "ballpoint_breach": {
+  "groups": [
+   [
+    561706,
+    561706
+   ]
+  ],
+  "armed": [
+   561706,
+   5617069
+  ],
+  "proof": [
+   561706,
+   5617069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF 17 GAMES 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "sandstorm_cla_go": {
+  "groups": [
+   [
+    562706,
+    562706
+   ]
+  ],
+  "armed": [
+   562706,
+   5627069
+  ],
+  "proof": [
+   562706,
+   5627069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF 17 GAMES 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "nexuiz": {
+  "groups": [
+   [
+    565506,
+    565506
+   ]
+  ],
+  "armed": [
+   565506,
+   5655069
+  ],
+  "proof": [
+   565506,
+   5655069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF 17 GAMES 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "cube": {
+  "groups": [
+   [
+    560906,
+    560906
+   ]
+  ],
+  "armed": [
+   560906,
+   5609069
+  ],
+  "proof": [
+   560906,
+   5609069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF THE 13 NEW GAMES AND dead_signal v4 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "alien_arena": {
+  "groups": [
+   [
+    561006,
+    561006
+   ]
+  ],
+  "armed": [
+   561006,
+   5610069
+  ],
+  "proof": [
+   561006,
+   5610069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF THE 13 NEW GAMES AND dead_signal v4 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "xonotic": {
+  "groups": [
+   [
+    560806,
+    560806
+   ]
+  ],
+  "armed": [
+   560806,
+   5608069
+  ],
+  "proof": [
+   560806,
+   5608069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF THE 13 NEW GAMES AND dead_signal v4 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "openarena": {
+  "groups": [
+   [
+    565606,
+    565606
+   ]
+  ],
+  "armed": [
+   565606,
+   5656069
+  ],
+  "proof": [
+   565606,
+   5656069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF THE 13 NEW GAMES AND dead_signal v4 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "rexuiz_nexuiz_classic": {
+  "groups": [
+   [
+    565906,
+    565906
+   ]
+  ],
+  "armed": [
+   565906,
+   5659069
+  ],
+  "proof": [
+   565906,
+   5659069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF THE 13 NEW GAMES AND dead_signal v4 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "vortex_arena": {
+  "groups": [
+   [
+    566206,
+    566206
+   ]
+  ],
+  "armed": [
+   566206,
+   5662069
+  ],
+  "proof": [
+   566206,
+   5662069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF THE 13 NEW GAMES AND dead_signal v4 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "et_legacy": {
+  "groups": [
+   [
+    565106,
+    565106
+   ]
+  ],
+  "armed": [
+   565106,
+   5651069
+  ],
+  "proof": [
+   565106,
+   5651069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF THE 13 NEW GAMES AND dead_signal v4 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "unvanquished": {
+  "groups": [
+   [
+    563606,
+    563606
+   ]
+  ],
+  "armed": [
+   563606,
+   5636069
+  ],
+  "proof": [
+   563606,
+   5636069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF THE 13 NEW GAMES AND dead_signal v4 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "theasis": {
+  "groups": [
+   [
+    564506,
+    564506
+   ]
+  ],
+  "armed": [
+   564506,
+   5645069
+  ],
+  "proof": [
+   564506,
+   5645069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF THE 13 NEW GAMES AND dead_signal v4 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "irr_chung": {
+  "groups": [
+   [
+    565406,
+    565406
+   ]
+  ],
+  "armed": [
+   565406,
+   5654069
+  ],
+  "proof": [
+   565406,
+   5654069
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, RUNNER F4 LIVE CHECK OF THE 13 NEW GAMES AND dead_signal v4 2026-12-16 (replays of a spent v3 confirmation group)"
+ },
+ "blue_nebula": {
+  "groups": [
+   [
+    562270,
+    562270
+   ]
+  ],
+  "armed": [
+   562270,
+   5622709
+  ],
+  "proof": [
+   562270,
+   5622709
+  ],
+  "ledger": "SEED-LEDGER-CORE.md, blue_nebula v5 2026-12-16 (replay of the first group of the spent v5 confirmation leg)"
+ }
+}

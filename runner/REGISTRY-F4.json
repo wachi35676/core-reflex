@@ -1,0 +1,7006 @@
+{
+ "registry": "runner F4, v3 freezes of 2026-12-14",
+ "armed_list_rule": "The full armed list of the refill build is armed (D182m a). Only the kept causes of the v3 freeze are scored.",
+ "arm_files_lf": {
+  "__init__.py": "46bc0c8051ece4fe0ca2d4b4cc4f696e0813b17cd6e130a23cc76094a8de65df",
+  "arms_ext.py": "4e992f291a9ae43d1d03590981078c81183fdb76ae426ebbd54ea9203f03f419",
+  "coach_v4.py": "244ad8d48102cd115225c3d34dabb530b5b547b61b02f41a7007df0c9b011e63",
+  "coach_v5.py": "7556baeeb1b06405a6b1c400910321c01b1dc62432635c5d36eb23c999c9be87",
+  "coach_v6.py": "84831f22427ca9e736a9c0caa5e47989cbdaa19c3ac607ed3b7f0fa13c84942b",
+  "coach_v7.py": "baacf41248b77518b439f3f1297a35660c0d070cd5498e96f41b66880fd01e23",
+  "variants_improve10.py": "d1f4881f34bb9d0da40c57e7c486ea40fa39028d536e63c8cdfd60d20c671c80",
+  "variants_improve5.py": "dc924de9f1df4cc03d51dd29766a377b1607c5a8b491cfb95c13d6e53d0e140a",
+  "variants_improve6.py": "13875f4eefa27db299b84ad1695bd547891a392b3fb93de5f0a04a7e022283d9",
+  "variants_improve7.py": "81f233d1408d6e372f12248829061662efb3a3a16db07653c9e8a603516832d3",
+  "variants_improve8.py": "c02e551744daac509f61409c1b86b0561749356aa4c2a3f55ca18f50d647b35e",
+  "variants_improve9.py": "821e82ea23db813aa25d854bb90e3f01a6a4990e204b6e271e8d9d5d2fa37735",
+  "variants_split.py": "9385963e30c5de777b162853fb199ec102da9e3842c9b2beebd7171e69d6d607"
+ },
+ "never_arm": {
+  "dead_signal_exclusion_zone": [
+   "DS8-R10"
+  ]
+ },
+ "never_arm_evidence": "D:\\wt\\core-reflex\\analysis\\plan-bugs-round-2026-12-16\\dead_signal_exclusion_zone\\old-gates-compare.json",
+ "games": {
+  "alien_arena": {
+   "base": 471000,
+   "build": {
+    "tag": "bugs-alien_arena-freeze2",
+    "commit": "b54ad175a38af4460515443b0f4166f6c7bbc5f2",
+    "worktree": "D:\\wt\\bugs-alien_arena",
+    "spec": "ufa/adapters/alien_arena/bugs/armed_set_2026-12-10.json",
+    "spec_sha256_lf": "fa3dd5e6d56a6d3bfc6b763b9ce3197b839e389719defd59b08bba6d1366a776",
+    "played_commit": "b54ad175a38af4460515443b0f4166f6c7bbc5f2",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "AA9-R14",
+    "AA9-R15",
+    "AA9-R16",
+    "AA9-R17",
+    "AA9-R18",
+    "AA9-R19",
+    "AA9-R20",
+    "AA9-R21",
+    "AA9-R22",
+    "AA9-R23",
+    "AA9-R24",
+    "AA9-R01",
+    "AA9-R02",
+    "AA9-R03",
+    "AA9-R04",
+    "AA9-P32",
+    "AA9-P08",
+    "AA9-P09",
+    "AA9-P10",
+    "AA9-P11",
+    "AA9-P12",
+    "AA9-P13",
+    "AA9-P14",
+    "AA9-P22",
+    "AA9-P23",
+    "AA9-P24",
+    "AA9-P25",
+    "AA9-P27",
+    "AA9-P29",
+    "AA9-P30",
+    "AA9-RP53",
+    "AA9-RP01",
+    "AA9-RP03",
+    "AA9-RP04",
+    "AA9-RP05",
+    "AA9-RP07",
+    "AA9-RP08",
+    "AA9-RP11",
+    "AA9-RP12",
+    "AA9-RP18",
+    "AA9-RP22",
+    "AA9-RP24",
+    "AA9-RP25",
+    "AA9-RP26",
+    "AA9-RP28",
+    "AA9-R05",
+    "AA9-R06",
+    "AA9-R07",
+    "AA9-R09",
+    "AA9-RP29",
+    "AA9-RP33",
+    "AA9-RP36",
+    "AA9-RP38",
+    "AA9-RP39",
+    "AA9-RP40",
+    "AA9-RP42",
+    "AA9-RP57",
+    "AA9-RP59",
+    "AA9-RP60"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "AA9-R02",
+     "AA9-R03",
+     "AA9-R07",
+     "AA9-R14",
+     "AA9-R17",
+     "AA9-R18"
+    ],
+    "P": [
+     "AA9-R01",
+     "AA9-R04",
+     "AA9-R05",
+     "AA9-R06",
+     "AA9-R09",
+     "AA9-R16"
+    ],
+    "RP": [
+     "AA9-RP01",
+     "AA9-RP03",
+     "AA9-RP04",
+     "AA9-RP05",
+     "AA9-RP07",
+     "AA9-RP08"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "spare",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex-mix-alien_arena-8arms\\drivers\\mix_aam8_rf_batch.py",
+     "sha256": "0ed5b3bc13c565e72603bf4bc21af687a708059d77b811d81d826312a3a572ae"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex-mix-alien_arena-8arms\\drivers\\mix_aam8_rf_run.py",
+     "sha256": "efbfffe5f66d098270ff95cef0ca083e36f72fab440a8444dc283a660e561e85"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-alien_arena-8arms\\drivers\\arming_aam8.py",
+     "sha256": "0ea9085a26c3514bfeac593aafbae684f9373f8a22b45599d79c565a9e033ea0"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex-mix-alien_arena-8arms\\drivers\\mix_aam8_eval.py",
+     "sha256": "2048b5c1d6f05f29c10c84b4ca79cf9f89127de2a85f6bb8f5da63284e5ef568"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\alien_arena-refill-v3-2026-12-14.json",
+     "sha256": "35d07fdaca3db653705067a7c0fb8a61887c2a0549fa2fe4b9581e39e8bf18cb"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-alien_arena-8arms\\drivers\\defs_aam8.py",
+     "sha256": "baecaa957c2a47928898728f3e2b8bc1a42f8a39dadfb9f09c75fdbb8502dc29"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-alien_arena-8arms\\drivers\\defs_afm8.py",
+     "sha256": "6b37ac8ff799acc33b6071043869cf6ffcc5b9d4cef86793269b2017c5381e20"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-alien_arena-8arms\\drivers\\defs_ca8.py",
+     "sha256": "86ab37b18e777d6358f92192aac85d9cc61bf06f6d1b5eb410992520cb04d1d5"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-alien_arena-8arms\\drivers\\defs_g2m8.py",
+     "sha256": "52c7e45f29630d090b344575399dccf25d56fb50b7739503c865b15204c16e68"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-alien_arena-8arms\\drivers\\defs_im8.py",
+     "sha256": "2f4027d7106e86a70339345cf7efc245e15fc1f3302f59ff8e31be2465dbf581"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-alien_arena-8arms\\drivers\\defs_lk8.py",
+     "sha256": "9adaa381e344cafe45d6686678a3791c738d73c590e7c2ec642e52c8aa411926"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-alien_arena-8arms\\drivers\\defs_re7.py",
+     "sha256": "35968f503f6b7db4200136ff24a675ed9cc4fe887b8da8714b2d54caa5657bfa"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-alien_arena-8arms\\drivers\\defs_rz8.py",
+     "sha256": "bf6d937a8ca1a68d198928a868cd45658f5c029da388f573bcafa004a37e3401"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-alien_arena-8arms\\drivers\\defs_xn8.py",
+     "sha256": "ca470bd6d289946af9cd580247445895bc01406eb6234b4ed3490a0aa80e27ee"
+    }
+   ]
+  },
+  "arena": {
+   "base": 471100,
+   "build": {
+    "tag": "bugs-arena-refill-v1-2026-12-14",
+    "commit": "a054895cac8bb26e6a505947e541389eb31163e2",
+    "worktree": "D:\\wt\\bugs-arena-refill",
+    "spec": "ufa/adapters/arena/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "771406a257eef8ab543d328c5cc556496b56dadd5cb2c1691784180a13cf2d71",
+    "played_commit": "a054895cac8bb26e6a505947e541389eb31163e2",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "AR8-R11",
+    "AR8-R12",
+    "AR8-R14",
+    "AR8-R15",
+    "AR8-R16",
+    "AR8-R17",
+    "AR8-R01",
+    "AR8-R02",
+    "AR8-R03",
+    "AR8-RF-R01",
+    "AR8-RF-R02",
+    "AR8-RF-R03",
+    "AR8-RF-R04",
+    "AR8-RF-R05",
+    "AR8-RF-R06",
+    "AR8-RF-R07",
+    "AR8-RF-R08",
+    "AR8-RF-R09",
+    "AR8-RF-R10",
+    "AR8-RF-R11",
+    "AR8-RF-R12",
+    "AR8-RF-R13",
+    "AR8-RF-R14",
+    "AR8-P01",
+    "AR8-P02",
+    "AR8-P04",
+    "AR8-P05",
+    "AR8-P06",
+    "AR8-P07",
+    "AR8-P08",
+    "AR8-P09",
+    "AR8-P10",
+    "AR8-RP01",
+    "AR8-RP02",
+    "AR8-RP03",
+    "AR8-RP04",
+    "AR8-RP05",
+    "AR8-RP08",
+    "AR8-RP10",
+    "AR8-RP11",
+    "AR8-RP13",
+    "AR8-RF-RP01",
+    "AR8-RF-RP02",
+    "AR8-RF-RP03",
+    "AR8-RF-RP04",
+    "AR8-RF-RP05",
+    "AR8-RF-RP06",
+    "AR8-RF-RP07",
+    "AR8-RF-RP08",
+    "AR8-RF-RP09",
+    "AR8-RF-RP10",
+    "AR8-RF-RP11",
+    "AR8-RF-RP12",
+    "AR8-RF-RP13",
+    "AR8-RF-RP14",
+    "AR8-RF-RP15",
+    "AR8-RF-RP16",
+    "AR8-RF-RP17"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "AR8-R12",
+     "AR8-R17",
+     "AR8-RF-R01",
+     "AR8-RF-R02",
+     "AR8-RF-R03",
+     "AR8-RF-R04",
+     "AR8-RF-R05",
+     "AR8-RF-R06",
+     "AR8-RF-R07",
+     "AR8-RF-R08",
+     "AR8-RF-R09",
+     "AR8-RF-R10"
+    ],
+    "P": [
+     "AR8-P01",
+     "AR8-P02",
+     "AR8-P05",
+     "AR8-P08",
+     "AR8-P09",
+     "AR8-R01",
+     "AR8-R02",
+     "AR8-R03",
+     "AR8-R11",
+     "AR8-R14",
+     "AR8-R15",
+     "AR8-R16"
+    ],
+    "RP": [
+     "AR8-RF-RP01",
+     "AR8-RF-RP03",
+     "AR8-RF-RP04",
+     "AR8-RF-RP05",
+     "AR8-RF-RP06",
+     "AR8-RF-RP07",
+     "AR8-RF-RP10",
+     "AR8-RF-RP11",
+     "AR8-RF-RP14",
+     "AR8-RF-RP15",
+     "AR8-RF-RP16",
+     "AR8-RF-RP17"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\arena\\drivers\\mix_am8_rf_batch.py",
+     "sha256": "57c65f3089ea11115e8714a26f9e2d37f13a4affbe18b73270e87a889f1118dc"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\arena\\drivers\\mix_am8_rf_run.py",
+     "sha256": "453e8f548b572264beff0f45698d2fd990acdb8fb4517a68fc761e4a5a3b223f"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-arena-8arms\\drivers\\arming_am8.py",
+     "sha256": "5ae414ea393725100bad390b93c138c3c94f4c0017cc544bde3139c48537a630"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\arena\\drivers\\mix_am8_rf_eval.py",
+     "sha256": "6b87dc1401763b7189b0f1ab699649b122910a770bed3539b93f83b71ee587f5"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\arena-refill-v3-2026-12-14.json",
+     "sha256": "46a83477e2f750b477cd7a47bfc45399703e2b3754f5573c802db10be18bf257"
+    }
+   ]
+  },
+  "ashworth_station": {
+   "base": 471300,
+   "build": {
+    "tag": "bugs-ashworth_station-refill-v1-2026-12-14",
+    "commit": "3b1c99f7a8a712eaac2eada225b47d6fc11777ae",
+    "worktree": "D:\\wt\\bugs-ashworth_station-refill",
+    "spec": "ufa/adapters/ashworth_station/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "a42934a27c9f14cd462e3718c4f1f49938159c12043fb2e4519d281c44466d74",
+    "played_commit": "3b1c99f7a8a712eaac2eada225b47d6fc11777ae",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "AS8-R01",
+    "AS8-R02",
+    "AS8-R04",
+    "AS8-R05",
+    "AS8-R06",
+    "AS8-R07",
+    "AS8-R08",
+    "AS8-R09",
+    "AS8-R10",
+    "AS8-R11",
+    "AS8-P01",
+    "AS8-P02",
+    "AS8-P03",
+    "AS8-P04",
+    "AS8-P05",
+    "AS8-P06",
+    "AS8-P07",
+    "AS8-P08",
+    "AS8-P09",
+    "AS8-P10",
+    "AS8-RP01",
+    "AS8-RP02",
+    "AS8-RP03",
+    "AS8-RP04",
+    "AS8-RP05",
+    "AS8-RP06",
+    "AS8-RP07",
+    "AS8-RP08",
+    "AS8-RP10",
+    "AS8-RP11",
+    "AS8-RF-R01",
+    "AS8-RF-R02",
+    "AS8-RF-R03",
+    "AS8-RF-R04",
+    "AS8-RF-R05",
+    "AS8-RF-R06",
+    "AS8-RF-R07",
+    "AS8-RF-R08",
+    "AS8-RF-R09",
+    "AS8-RF-R10",
+    "AS8-RF-R11",
+    "AS8-RF-R12",
+    "AS8-RF-R13",
+    "AS8-RF-R14",
+    "AS8-RF-R15",
+    "AS8-RF-R16",
+    "AS8-RF-R17",
+    "AS8-RF-R18",
+    "AS8-RF-R19",
+    "AS8-RF-R20",
+    "AS8-RF-RP01",
+    "AS8-RF-RP02",
+    "AS8-RF-RP03",
+    "AS8-RF-RP04",
+    "AS8-RF-RP05",
+    "AS8-RF-RP06",
+    "AS8-RF-RP07",
+    "AS8-RF-RP08",
+    "AS8-RF-RP09",
+    "AS8-RF-RP10",
+    "AS8-RF-RP11",
+    "AS8-RF-RP12",
+    "AS8-RF-RP13",
+    "AS8-RF-RP14",
+    "AS8-RF-RP15",
+    "AS8-RF-RP16",
+    "AS8-RF-RP17",
+    "AS8-RF-RP18",
+    "AS8-RF-RP19",
+    "AS8-RF-RP20",
+    "AS8-RF-RP21",
+    "AS8-RF-RP22",
+    "AS8-RF-RP23",
+    "AS8-RF-RP24",
+    "AS8-RF-RP25",
+    "AS8-RF-RP26"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "AS8-P08",
+     "AS8-R06",
+     "AS8-R07",
+     "AS8-RF-R01",
+     "AS8-RF-R02",
+     "AS8-RF-R03",
+     "AS8-RF-R04",
+     "AS8-RF-R05",
+     "AS8-RF-R06",
+     "AS8-RF-R07",
+     "AS8-RF-R08",
+     "AS8-RF-R09",
+     "AS8-RF-R10"
+    ],
+    "P": [
+     "AS8-P01",
+     "AS8-P02",
+     "AS8-P03",
+     "AS8-P04",
+     "AS8-P05",
+     "AS8-P06",
+     "AS8-P07",
+     "AS8-P09",
+     "AS8-R01",
+     "AS8-R02",
+     "AS8-R04",
+     "AS8-R05",
+     "AS8-R08"
+    ],
+    "RP": [
+     "AS8-RF-RP01",
+     "AS8-RF-RP03",
+     "AS8-RF-RP07",
+     "AS8-RF-RP10",
+     "AS8-RF-RP11",
+     "AS8-RF-RP18",
+     "AS8-RF-RP20",
+     "AS8-RF-RP22",
+     "AS8-RF-RP24",
+     "AS8-RF-RP02",
+     "AS8-RF-RP04",
+     "AS8-RF-RP05",
+     "AS8-RF-RP08"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\ashworth_station\\drivers\\mix_asrf_rl_batch.py",
+     "sha256": "b03547c892aa8abaaee4d99f2c511598f0357137e99de3e4b904481e2f3d6981"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\ashworth_station\\drivers\\mix_asrf_rl_run.py",
+     "sha256": "3b9539b292f36b43fc56262fa6a3abbe54ccb78323f88d96ebe02243408633e0"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-ashworth_station-8arms\\drivers\\arming_as8.py",
+     "sha256": "d8b5a1d64f02875a99b55fa9fe2441896d8e8cb73833531fcc6e2242ea0cec54"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\ashworth_station\\drivers\\mix_asrf_eval.py",
+     "sha256": "5b09723b9f534c9651fcb537b00934fac10a2afd145b73da02493638be41bda8"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\ashworth_station-refill-v3-2026-12-14.json",
+     "sha256": "28c56cefc7ec1fa3d8a80fe5f85b9c82980517ad75024e70dd36fb95208d6940"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\ashworth_station\\drivers\\defs_asrf.py",
+     "sha256": "2c5c82615de58b8bcfb431d300ab03c3e7f86e40165727a2129b1170e8b5c6e4"
+    }
+   ]
+  },
+  "assaultcube": {
+   "base": 471400,
+   "build": {
+    "tag": "bugs-assaultcube-refill-v1-2026-12-14",
+    "commit": "f6d91ff643043216ca3f99ce9ccc2d007cfe9505",
+    "worktree": "D:\\wt\\bugs-assaultcube-refill",
+    "spec": "ufa/adapters/assaultcube/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "3544b392505bb055f717cd4f86b61219dae493033d68771bd2747f6b5fbf2426",
+    "played_commit": "f6d91ff643043216ca3f99ce9ccc2d007cfe9505",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "AC-R01",
+    "AC-R02",
+    "AC-R03",
+    "AC-R04",
+    "AC-R05",
+    "AC-R06",
+    "AC-R07",
+    "AC-R08",
+    "AC-R09",
+    "AC-R10",
+    "AC-R11",
+    "AC-R12",
+    "AC-R13",
+    "AC-R14",
+    "AC-R15",
+    "AC-R16",
+    "AC-R17",
+    "AC-R18",
+    "AC-R19",
+    "AC-R21",
+    "AC-RF-R01",
+    "AC-RF-R02",
+    "AC-RF-R03",
+    "AC-RF-R04",
+    "AC-RF-R05",
+    "AC-RF-R06",
+    "AC-RF-R07",
+    "AC-RF-R08",
+    "AC-RF-R09",
+    "AC-RF-R10",
+    "AC-RF-R11",
+    "AC-RF-R12",
+    "AC-P01",
+    "AC-P02",
+    "AC-P03",
+    "AC-P04",
+    "AC-P05",
+    "AC-P06",
+    "AC-P07",
+    "AC-P08",
+    "AC-P09",
+    "AC-P10",
+    "AC-P11",
+    "AC-P12",
+    "AC-P13",
+    "AC-P14",
+    "AC-P15",
+    "AC-P16",
+    "AC-P17",
+    "AC-P19",
+    "AC-P20",
+    "AC-P21",
+    "AC-RP01",
+    "AC-RP03",
+    "AC-RP04",
+    "AC-RP05",
+    "AC-RP06",
+    "AC-RP07",
+    "AC-RP08",
+    "AC-RP09",
+    "AC-RP10",
+    "AC-RP11",
+    "AC-RP12",
+    "AC-RP13",
+    "AC-RP14",
+    "AC-RP15",
+    "AC-RP16",
+    "AC-RP17",
+    "AC-RP18",
+    "AC-RP19",
+    "AC-RP20",
+    "AC-RP21",
+    "AC-RF-RP01",
+    "AC-RF-RP02",
+    "AC-RF-RP03",
+    "AC-RF-RP04",
+    "AC-RF-RP05",
+    "AC-RF-RP06",
+    "AC-RF-RP07",
+    "AC-RF-RP08",
+    "AC-RF-RP09",
+    "AC-RF-RP10",
+    "AC-RF-RP11",
+    "AC-RF-RP12",
+    "AC-RF-RP13",
+    "AC-RF-RP14"
+   ],
+   "armed_check": {
+    "function": "check_spec",
+    "path": [
+     "armed"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "AC-R06",
+     "AC-R14",
+     "AC-RF-R01",
+     "AC-RF-R02",
+     "AC-RF-R06",
+     "AC-RF-R07",
+     "AC-RF-R08",
+     "AC-RF-R09",
+     "AC-RF-R12"
+    ],
+    "P": [
+     "AC-P10",
+     "AC-R01",
+     "AC-R04",
+     "AC-R07",
+     "AC-R08",
+     "AC-R09",
+     "AC-R11",
+     "AC-R15",
+     "AC-R17"
+    ],
+    "RP": [
+     "AC-RF-RP01",
+     "AC-RF-RP02",
+     "AC-RF-RP04",
+     "AC-RF-RP05",
+     "AC-RF-RP07",
+     "AC-RF-RP08",
+     "AC-RF-RP09",
+     "AC-RF-RP10",
+     "AC-RF-RP11"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "8 of 48 episode pairs differ from coach5l_v3; arm v4 (2026-12-13) and final mix choice (2026-12-16) legs, coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\assaultcube\\drivers\\mix_ac8_rf_batch.py",
+     "sha256": "850b619c448b0586e296b3bc67faf36af44397d9bdc82485392b16cc0d44b6c9"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\assaultcube\\drivers\\mix_ac8_rf_run.py",
+     "sha256": "39ba4d877daaac18fa26e884acff905649691f31deaf485024650df01dfb86a7"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-assaultcube-8arms\\drivers\\arming_ac8.py",
+     "sha256": "d633a330f0771794c063f8fe49b22c0d74f64b92fc8c54f09d9b7eb3800e7426"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\assaultcube\\drivers\\mix_ac8_rf_eval.py",
+     "sha256": "d3fc1294ac56d43e7000654d52e7f168ee9a62f8662aa512d80e672c25de7aee"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\assaultcube-refill-v3-2026-12-14.json",
+     "sha256": "7bce179e0cf63de25a2114159790298fbaa72a26a51ae633ecdb7980ed054316"
+    }
+   ]
+  },
+  "astra_floor": {
+   "base": 471500,
+   "build": {
+    "tag": "bugs-astra_floor-refill-v1-2026-12-14",
+    "commit": "86ed39356756d5bebb527c83670ed7bfa20e227b",
+    "worktree": "D:\\wt\\bugs-astra_floor-refill",
+    "spec": "ufa/adapters/astra_floor/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "ab848d1f6d564860bef398677425105a74a19999ed0872a1630d7e6d5d345fbb",
+    "played_commit": "f3a9880f4c55dc81b9c3ec91b795b25b1f3b4e68",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "AF9-R02",
+    "AF9-R03",
+    "AF9-R04",
+    "AF9-R09",
+    "AF9-R12",
+    "AF9-R13",
+    "AF9-P07",
+    "AF9-P12",
+    "AF9-P14",
+    "AF9-P08",
+    "AF9-P10",
+    "AF9-P15",
+    "AF9-RP04",
+    "AF9-RP06",
+    "AF9-RP08",
+    "AF9-RP09",
+    "AF9-RP16",
+    "AF9-RP01",
+    "AF9-RF-R01",
+    "AF9-RF-R02",
+    "AF9-RF-R03",
+    "AF9-RF-R04",
+    "AF9-RF-R05",
+    "AF9-RF-R06",
+    "AF9-RF-P01",
+    "AF9-RF-P02",
+    "AF9-RF-P03"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "AF9-R02",
+     "AF9-R09",
+     "AF9-RF-R03",
+     "AF9-RF-R04",
+     "AF9-RF-R05"
+    ],
+    "P": [
+     "AF9-P10",
+     "AF9-P14",
+     "AF9-R03",
+     "AF9-R04",
+     "AF9-RF-P01"
+    ],
+    "RP": [
+     "AF9-RP01",
+     "AF9-RP04",
+     "AF9-RP09",
+     "AF9-RP16",
+     "AF9-RP08"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\astra_floor\\drivers\\mix_afm8_rf_batch.py",
+     "sha256": "0741ef098ce0801e8ca5fdaa7d5d4b191f271a2e59fb89b8e31f5932af9a72aa"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\astra_floor\\drivers\\mix_afm8_rf_run.py",
+     "sha256": "1522b7adf950082f28b0a0c92d7a2600893757b202b06694468710ae3d0b6953"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-astra_floor-8arms\\drivers\\arming_afm8.py",
+     "sha256": "4c55a33924000f364fb7ae92aa1b07b3f87b07df3429065410d7914247f4e238"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\astra_floor\\drivers\\mix_afm8_rf_eval.py",
+     "sha256": "e9068fee30556381aa5232a0d26813d8551da04a90ed2aa585016d13b575ebf9"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\astra_floor-refill-v3-2026-12-14.json",
+     "sha256": "f5e90b678bf76a1cb79c2e8bebab773ade02ac7202ec5fd672c6b68592e587df"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-astra_floor-8arms\\drivers\\defs_afm8.py",
+     "sha256": "5c131212335eb1a962a91134ef740209f6976e35ab96978754304bed5f7ed719"
+    }
+   ]
+  },
+  "audioquake": {
+   "base": 471600,
+   "build": {
+    "tag": "bugs-audioquake-refill-v1-2026-12-14",
+    "commit": "3d6edf6c49c99ad63919240cf6a87e3f3c1912ea",
+    "worktree": "D:\\wt\\bugs-audioquake-refill",
+    "spec": "ufa/adapters/audioquake/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "e8ac21d4d282ca7c1743e8c0bc45b3e606a73fdabd5374a0756385077e802473",
+    "played_commit": "d2f5e51175d33ab64d341631e1c284e2bcf49cef",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "AQ8-R01",
+    "AQ8-R02",
+    "AQ8-R03",
+    "AQ8-R04",
+    "AQ8-R05",
+    "AQ8-R06",
+    "AQ8-R07",
+    "AQ8-R08",
+    "AQ8-P01",
+    "AQ8-P02",
+    "AQ8-P03",
+    "AQ8-P04",
+    "AQ8-P05",
+    "AQ8-P06",
+    "AQ8-P07",
+    "AQ8-P08",
+    "AQ8-RP01",
+    "AQ8-RP02",
+    "AQ8-RP03",
+    "AQ8-RP04",
+    "AQ8-RP05",
+    "AQ8-RP06",
+    "AQ8-RP07",
+    "AQ8-RP08",
+    "AQ8-RF-R01",
+    "AQ8-RF-R02",
+    "AQ8-RF-R03",
+    "AQ8-RF-R04",
+    "AQ8-RF-R05",
+    "AQ8-RF-R06",
+    "AQ8-RF-RP01"
+   ],
+   "armed_check": {
+    "function": "check_spec",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "AQ8-P03",
+     "AQ8-R05",
+     "AQ8-RF-R01",
+     "AQ8-RF-R02"
+    ],
+    "P": [
+     "AQ8-R01",
+     "AQ8-R02",
+     "AQ8-R03",
+     "AQ8-R04"
+    ],
+    "RP": [
+     "AQ8-RP01",
+     "AQ8-RP02",
+     "AQ8-RP04",
+     "AQ8-RP06"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": false,
+    "why": "steps not compared, the evaluator's own zero totals are: the act is recorded one or more steps after its gate pass (queue in the game)"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex-mix-audioquake-8arms\\drivers\\mix_aqx8_rn_batch.py",
+     "sha256": "ed0ab1293d665d1be53c753bc2ac2743100d16085787882780ab04cdbe86e5e5"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex-mix-audioquake-8arms\\drivers\\mix_aqx8_rn_run.py",
+     "sha256": "26ae21f8d898aeec2995b49468fa3a1ad5cc7b717fca89920e00e451e57e39a2"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-audioquake-8arms\\drivers\\arming_aqx8.py",
+     "sha256": "3f9b20282e6f75adb8a7afcb55333c532ad5c5a7f448b2f0663c522bf85b2d30"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex-mix-audioquake-8arms\\drivers\\mix_aqx8_rn_eval.py",
+     "sha256": "d4355ea854143caa20a68e368935a8256a6edf871305371d44fea143014868a4"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\audioquake-refill-v3-2026-12-14.json",
+     "sha256": "1f7eb774d76e51d6303ace66015f4efdc527045c0d2ce4f8ac1966246957f481"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-audioquake-8arms\\drivers\\defs_as8.py",
+     "sha256": "e1e11cc6ef75cc235de5205fda1ca2b08614cc507a66ff5430154d85e2db64fb"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-audioquake-8arms\\drivers\\defs_ds8.py",
+     "sha256": "4f6f92658613d630f6c28287d2215ef3267ace104153f7288a41cd967162b736"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-audioquake-8arms\\drivers\\defs_el8.py",
+     "sha256": "d1e96d9068c3527d949e5e5f64bbc19302e71d0d84ad2d1e860b582e7696c3a9"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-audioquake-8arms\\drivers\\defs_re7.py",
+     "sha256": "35968f503f6b7db4200136ff24a675ed9cc4fe887b8da8714b2d54caa5657bfa"
+    }
+   ]
+  },
+  "ballpoint_breach": {
+   "base": 471700,
+   "build": {
+    "tag": "bugs-ballpoint_breach-freeze5",
+    "commit": "9258941a52444c7c3f93749e429dc775226146b1",
+    "worktree": "D:\\wt\\bugs-ballpoint_breach",
+    "spec": "ufa/adapters/ballpoint_breach/bugs/armed_set-2026-12-08-frozen5.json",
+    "spec_sha256_lf": "3e1c7eaf290300bc3d9855281b2b0a813102ccc9746349259a3c0e56b69eac55",
+    "played_commit": "9258941a52444c7c3f93749e429dc775226146b1",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "BB-STR-01",
+    "BB-STR-02",
+    "BB-STR-03",
+    "BB-STR-04",
+    "BB-STR-05",
+    "BB-STR-06",
+    "BB-STR-07",
+    "BB-STR-08",
+    "BB-STR-09",
+    "BB-TRK-02",
+    "BB-TRK-03",
+    "BB-TRK-04",
+    "BB-TRK-05",
+    "BB-TRK-06",
+    "BB-TRK-08",
+    "BB-TRK-09",
+    "BB-TRK-10",
+    "BB-TRK-11",
+    "BB-TRK-12",
+    "BB-KIL-08",
+    "BB-RLD-01",
+    "BB-RLD-03",
+    "BB-KIL-09",
+    "BB-RLD-05",
+    "BB-RLD-04",
+    "BB-RP-12",
+    "BB-RLD-11",
+    "BB-RLD-12",
+    "BB-RLD-13",
+    "BB-RLD-14",
+    "BB-RLD-15",
+    "BB-WAV-01",
+    "BB-WAV-02",
+    "BB-WAV-03",
+    "BB-WAV-04",
+    "BB-WAV-05",
+    "BB-KIL-10",
+    "BB-RP-31",
+    "BB-RP-32",
+    "BB-RP-33",
+    "BB-RP-34",
+    "BB-RP-35",
+    "BB-RP-36",
+    "BB-RP-37",
+    "BB-RP-38",
+    "BB-RP-08",
+    "BB-RP-41",
+    "BB-RP-42",
+    "BB-RP-43",
+    "BB-RP-44",
+    "BB-RP-46",
+    "BB-RP-47",
+    "BB-RP-48",
+    "BB-RP-49",
+    "BB-RP-51",
+    "BB-RLD-06",
+    "BB-TRK-07",
+    "BB-AMS-07",
+    "BB-AMS-08",
+    "BB-AMS-03",
+    "BB-TRK-13",
+    "BB-TRK-01",
+    "BB-CMB-01",
+    "BB-RP-07"
+   ],
+   "armed_check": {
+    "function": "_refill_add",
+    "path": [],
+    "adds_to_its_argument": true
+   },
+   "kept": {
+    "R": [
+     "BB-RP-12",
+     "BB-STR-01",
+     "BB-STR-02",
+     "BB-STR-03",
+     "BB-STR-04",
+     "BB-STR-05",
+     "BB-STR-06",
+     "BB-STR-07",
+     "BB-STR-08",
+     "BB-STR-09",
+     "BB-TRK-01",
+     "BB-TRK-02"
+    ],
+    "P": [
+     "BB-AMS-07",
+     "BB-AMS-08",
+     "BB-CMB-01",
+     "BB-KIL-08",
+     "BB-KIL-09",
+     "BB-RLD-01",
+     "BB-RLD-03",
+     "BB-RLD-04",
+     "BB-RLD-05",
+     "BB-RLD-11",
+     "BB-RLD-13",
+     "BB-TRK-13"
+    ],
+    "RP": [
+     "BB-RP-31",
+     "BB-RP-32",
+     "BB-RP-33",
+     "BB-RP-34",
+     "BB-RP-35",
+     "BB-RP-36",
+     "BB-RP-37",
+     "BB-RP-41",
+     "BB-RP-44",
+     "BB-RP-46",
+     "BB-RP-07",
+     "BB-RP-38"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "spare",
+   "eval_args": [
+    "{mode}"
+   ],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex-mix-ballpoint_breach-8arms\\drivers\\mix_bb8_rf_batch.py",
+     "sha256": "fd6aab00243f530413411ef6613f2f1fa8cfaff545f1031c61fb533745c2e1fb"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex-mix-ballpoint_breach-8arms\\drivers\\mix_bb8_rf_run.py",
+     "sha256": "2c7438f6e80443e59e95639076d66075d391010eac3b6ca73260e1b46c246520"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex-mix-ballpoint_breach-8arms\\drivers\\mix_bb8_eval.py",
+     "sha256": "bd8ef2f10b2e75ce346d695852308a3e24f333907daaad94a0f27f13793b35f4"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\ballpoint_breach-refill-v3-2026-12-14.json",
+     "sha256": "097f6009514e8834c07482579ea5cc396c4834cb5ab40055a95711185a0d88d1"
+    }
+   ]
+  },
+  "battle_of_bottles": {
+   "base": 471800,
+   "build": {
+    "tag": "bugs-battle_of_bottles-refill-v1-2026-12-14",
+    "commit": "90827dce43d11d06a6134a20166f4f1fa58ee795",
+    "worktree": "D:\\wt\\bugs-battle_of_bottles-refill",
+    "spec": "ufa/adapters/battle_of_bottles/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "72ace6b55d6162a3c076f23e9ebde7d169dc17a8ebec9a6984f8c242bb5ba658",
+    "played_commit": "8b666423ac7740cfecbfdda34bd423374afba654",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "BB-R02",
+    "BB-R05",
+    "BB-R01",
+    "BB-P03",
+    "BB-P05",
+    "BB-P07",
+    "BB-RP01",
+    "BB-RP04",
+    "BB-RP06",
+    "BB-RF-R01",
+    "BB-RF-R02",
+    "BB-RF-R03",
+    "BB-RF-R04",
+    "BB-RF-R05",
+    "BB-RF-R06",
+    "BB-RF-RP01",
+    "BB-RF-RP02",
+    "BB-RF-RP03",
+    "BB-RF-RP04",
+    "BB-RF-RP05",
+    "BB-RF-RP06"
+   ],
+   "armed_check": {
+    "function": "check_tree",
+    "path": [
+     "armed"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "BB-RF-R01",
+     "BB-RF-R02",
+     "BB-RF-R03"
+    ],
+    "P": [
+     "BB-P05",
+     "BB-R01",
+     "BB-R02"
+    ],
+    "RP": [
+     "BB-RF-RP01",
+     "BB-RF-RP02",
+     "BB-RF-RP03"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\battle_of_bottles\\drivers\\mix_bob8_rf_batch.py",
+     "sha256": "284124b69df9be50f0901f3899a105d721722f62432615c31455d077644a3284"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\battle_of_bottles\\drivers\\mix_bob8_rf_run.py",
+     "sha256": "2b95725be2d4e45e1fa2e6d5b123671f5794350e8d7b293c900b8a589b56465a"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\battle_of_bottles\\drivers\\arming_bob8_rf.py",
+     "sha256": "a11ec4fad0b9d5af57d03a2b9ac05c2aa0512394b7a01e0cdf8b5c06797aa9f5"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\battle_of_bottles\\drivers\\mix_bob8_rf_eval.py",
+     "sha256": "41ac25652e36d88deb240d4201b06f241bfa073af0b62671919750b7ed88d3e0"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\battle_of_bottles-refill-v3-2026-12-14.json",
+     "sha256": "859fdf1cd4423becada5739c9a2acbfd08b376337ec50b3455fe735be771c42b"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-battle_of_bottles-8arms\\drivers\\defs_bob8.py",
+     "sha256": "5abea07357f77284136571b0f50153db25887e65c3899cc24dde9dd895695914"
+    }
+   ]
+  },
+  "blue_nebula": {
+   "base": 472200,
+   "build": {
+    "tag": "bugs-blue_nebula-refill-v1-2026-12-14",
+    "commit": "4dd011a1024f9e8165f34749fa4c926b32f4d6b7",
+    "worktree": "D:\\wt\\bugs-blue_nebula-refill",
+    "spec": "ufa/adapters/blue_nebula/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "f137987f1bb291993cd5731d3971c301b839064f0d9f68fb5a3e0b73d4e7c156",
+    "played_commit": "4dd011a1024f9e8165f34749fa4c926b32f4d6b7",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "BN7-R01",
+    "BN7-R02",
+    "BN7-R04",
+    "BN7-R06",
+    "BN7-R07",
+    "BN7-R08",
+    "BN7-R09",
+    "BN7-R10",
+    "BN7-R11",
+    "BN7-R12",
+    "BN7-R13",
+    "BN7-R14",
+    "BN7-R15",
+    "BN7-R18",
+    "BN7-R19",
+    "BN7-P01",
+    "BN7-P02",
+    "BN7-P03",
+    "BN7-P04",
+    "BN7-P05",
+    "BN7-P06",
+    "BN7-P07",
+    "BN7-P08",
+    "BN7-P09",
+    "BN7-P10",
+    "BN7-P11",
+    "BN7-P12",
+    "BN7-P14",
+    "BN7-P16",
+    "BN7-P18",
+    "BN7-RP09",
+    "BN7-RP10",
+    "BN7-RP14",
+    "BN7-RP17",
+    "BN7-RP18",
+    "BN7-RP29",
+    "BN7-RP30",
+    "BN7-RP31",
+    "BN7-RP32",
+    "BN7-RP33",
+    "BN7-RP34",
+    "BN7-RP35",
+    "BN7-RP36",
+    "BN7-RP27",
+    "BN7-RP28",
+    "BN7-RF-P01",
+    "BN7-RF-P02",
+    "BN7-RF-P03",
+    "BN7-RF-P04",
+    "BN7-RF-RP01",
+    "BN7-RF-RP02",
+    "BN7-RF-RP03",
+    "BN7-RF-RP04",
+    "BN7-RF-RP05",
+    "BN7-RF-RP06",
+    "BN7-RF-RP07"
+   ],
+   "armed_check": {
+    "function": "check_spec",
+    "path": [
+     "armed"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "BN7-R07",
+     "BN7-R08",
+     "BN7-R14"
+    ],
+    "P": [
+     "BN7-R04",
+     "BN7-RF-P01",
+     "BN7-RF-P02"
+    ],
+    "RP": [
+     "BN7-RF-RP01",
+     "BN7-RF-RP03",
+     "BN7-RF-RP04"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "24 of 24 episode pairs identical to coach5l_v3, carried all the same: dropping needs 48 identical pairs (last_line differs in 1 of 48); the three game reading (2026-12-16), coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+   },
+   "notes": [
+    "v5 row 2026-12-16 (runner lead): only the evaluator gate changes (bn_v5_gate.py 769af884, spec armed_set-v5-2026-12-16.json, evaluator eval_v5.py by exact text replacement of mix_bn8_rf_eval.py, which loads the v4 bug worktree at 9a6effb6, a child of the refill tag that adds only spec and gate files). Build, patches, armed list (56, same order), oracles, drivers and kept set (3/3/3, equal to the v3 freeze) unchanged. Confirmation leg groups 562270..562275 and diagnostics 562276..562289 passed 2026-12-16 19:53 (standing PASS on all four legs, no gate and server disagreement). The candidate file waits for the coordinator's review; the freeze role still names the v3 freeze, whose kept set is equal."
+   ],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\blue_nebula\\drivers\\mix_bn8_rf_batch.py",
+     "sha256": "bae8e3bacf5c4deded5644bd148bc2f173db77b7314128ccf11c6762931d70e9"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\blue_nebula\\drivers\\mix_bn8_rf_run.py",
+     "sha256": "517bd635aad3b73926e1b48a0e6eeac1eeaed58bfedf6f6ff335c6004371a8f6"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-blue_nebula-8arms\\drivers\\arming_bn.py",
+     "sha256": "893f3bfd7739e3469e25cce3442474a79b1eb79d2e3fdfc50b3016ecd944166e"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex-runner-f4\\new13\\blue_nebula\\eval_v5.py",
+     "sha256": "2da5ef6b71e0078c0857ec95d778f6c891ea60886e399ed2503e3cc8776a5c3c"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\blue_nebula-refill-v3-2026-12-14.json",
+     "sha256": "e5b5042e9a590025ad7d7b477860c6428e74fb0a6f26e9b2ac7a41d08029469c"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-runner-f4\\new13\\blue_nebula\\bn_v5_gate.py",
+     "sha256": "769af884413d23cef6062c16e80a8a2721e6960ba8937100c3e21251007a5cda"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-runner-f4\\new13\\blue_nebula\\armed_set-v5-2026-12-16.json",
+     "sha256": "29c14ab834441b29fb62b840a4a75220c13609555ff554fe141c3e16ec6afb4a"
+    },
+    {
+     "role": "support",
+     "path": "D:\\fps-slr\\core-mix-2026-12-06\\bn-v5-2026-12-16\\blue_nebula\\blue_nebula-v5-candidate.json",
+     "sha256": "8b0b041b5ea3f1d612b0b80a399fb48e4d39818630b06df5b7bd3d83c3329ecc"
+    }
+   ]
+  },
+  "bserene_alifegames": {
+   "base": 472300,
+   "build": {
+    "tag": "bugs-bserene_alifegames-refill-v1-2026-12-14",
+    "commit": "8b2ea3191c7082f665a04821ffb76216217b9e98",
+    "worktree": "D:\\wt\\bugs-bserene_alifegames-refill",
+    "spec": "ufa/adapters/bserene_alifegames/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "08e8aa131b639856c09985cecb90c52268174a03c3ed162544ea021e90a98859",
+    "played_commit": "8b2ea3191c7082f665a04821ffb76216217b9e98",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "BS8-R01",
+    "BS8-R02",
+    "BS8-R03",
+    "BS8-P01",
+    "BS8-P02",
+    "BS8-P03",
+    "BS8-RP01",
+    "BS8-RP02",
+    "BS8-RP03",
+    "BS8-RF-R01",
+    "BS8-RF-R02",
+    "BS8-RF-P01",
+    "BS8-RF-P02",
+    "BS8-RF-P03",
+    "BS8-RF-P04",
+    "BS8-RF-P05",
+    "BS8-RF-RP01",
+    "BS8-RF-RP02",
+    "BS8-RF-RP03",
+    "BS8-RF-RP04"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "BS8-P03",
+     "BS8-R03",
+     "BS8-RF-R01"
+    ],
+    "P": [
+     "BS8-RF-P01",
+     "BS8-RF-P02",
+     "BS8-RF-P03"
+    ],
+    "RP": [
+     "BS8-RF-RP03",
+     "BS8-RP02",
+     "BS8-RP03"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\bserene_alifegames\\drivers\\mix_bsm8_rf_batch.py",
+     "sha256": "fb0f13ed710b17bef35aa8f8da4fb7eab32eda9956ce690ff5a223c3bbeab149"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\bserene_alifegames\\drivers\\mix_bsm8_rf_run.py",
+     "sha256": "90b9f67020e518894af247666aecaeb862e69b461f2316fa5f775e689dff826b"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-bserene_alifegames-8arms\\drivers\\arming_bsm8.py",
+     "sha256": "d310d5ed09368133e40c1d873f7db12dfc5e9c33306d433cb32a896ab00e757b"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\bserene_alifegames\\drivers\\mix_bsm8_rf_eval.py",
+     "sha256": "3570e186425f66b0956d9cd659150af28ab947808475b61c6d038dcec062aca2"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\bserene_alifegames-refill-v3-2026-12-14.json",
+     "sha256": "37fb90a7fc68b9a2661852d101f47c2d76c1866061dbf0d6e5a1812b6f07bc26"
+    }
+   ]
+  },
+  "chaosesque_anthology": {
+   "base": 475000,
+   "build": {
+    "tag": "bugs-chaosesque_anthology-refill-v1-2026-12-14",
+    "commit": "bc88d94974a244e9ef4093f18ba6edf3282b445f",
+    "worktree": "D:\\wt\\bugs-chaosesque_anthology-refill",
+    "spec": "ufa/adapters/chaosesque_anthology/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "d94b68ed7d234db7393e944572ec32c977b40277bfb83988e893ad1da0b7e3fb",
+    "played_commit": "bc88d94974a244e9ef4093f18ba6edf3282b445f",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "CE8-R08",
+    "CE8-R09",
+    "CE8-R10",
+    "CE8-R11",
+    "CE8-R12",
+    "CE8-P15",
+    "CE8-P17",
+    "CE8-P18",
+    "CE8-P20",
+    "CE8-RP22",
+    "CE8-RP23",
+    "CE8-RP24",
+    "CE8-RP25",
+    "CE8-RP26",
+    "CE8-P31",
+    "CE8-RF-RP32",
+    "CE8-RF-RP33",
+    "CE8-RF-RP34",
+    "CE8-RF-RP35",
+    "CE8-RF-RP36",
+    "CE8-RF-RP37",
+    "CE8-RF-RP38",
+    "CE8-RF-RP39",
+    "CE8-RF-RP40",
+    "CE8-RF-RP41",
+    "CE8-RF-RP42",
+    "CE8-RF-P43",
+    "CE8-RF-P44",
+    "CE8-RF-P45",
+    "CE8-RF-P46",
+    "CE8-RF-P47",
+    "CE8-RF-P48"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "CE8-R08",
+     "CE8-R09",
+     "CE8-R10",
+     "CE8-R11",
+     "CE8-R12"
+    ],
+    "P": [
+     "CE8-P17",
+     "CE8-P18",
+     "CE8-RF-P43",
+     "CE8-RF-P44",
+     "CE8-RF-P45"
+    ],
+    "RP": [
+     "CE8-RF-RP32",
+     "CE8-RF-RP33",
+     "CE8-RF-RP35",
+     "CE8-RF-RP36",
+     "CE8-RF-RP37"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\chaosesque_anthology\\drivers\\mix_ca8_rf_batch.py",
+     "sha256": "30c2b80dfc355b6ceb03e23df597794dec2129cbf75395d7c7a0af3faea720c1"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\chaosesque_anthology\\drivers\\mix_ca8_rf_run.py",
+     "sha256": "b13bdb0c50892e951fd418cd243180b28577e5ad9c98775b3739c593332f471c"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-chaosesque_anthology-8arms\\drivers\\arming_ca8.py",
+     "sha256": "f7d52f2777b8108d38a58bab4da28e40d07d2717e5e33bf6689ada08876d093d"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\chaosesque_anthology\\drivers\\mix_ca8_rf_eval.py",
+     "sha256": "5dd69b14089cacacc6115aa2a4838d93cd8c2156be1535cfd0a2d92c0fa0ca6e"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\chaosesque_anthology-refill-v3-2026-12-14.json",
+     "sha256": "9f62616ea235fb0996fc9c59d0bebd8ec11b61e9c01aae25bb28f7046c91d06e"
+    }
+   ]
+  },
+  "claude_of_duty": {
+   "base": 472400,
+   "build": {
+    "tag": "bugs-claude_of_duty-refill-v2-2026-12-15",
+    "commit": "bab964777c431ca1f5dbb05f401bdcf38fad4364",
+    "worktree": "D:\\wt\\bugs-claude_of_duty-refill",
+    "spec": "ufa/adapters/claude_of_duty/bugs/armed_set-refill-2026-12-15-r2.json",
+    "spec_sha256_lf": "38a121dea2afe0335822ade7964e35d473c48355feb6f09d08cc1fbb66d3d780",
+    "played_commit": "f508a60aeae6423bf2e5d0b9d75206f46a1c32b1",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "COD-R-310",
+    "COD-R-314",
+    "COD-R-317",
+    "COD-R-313",
+    "COD-R-309",
+    "COD-R-311",
+    "COD-R-312",
+    "COD-R-315",
+    "COD-R-301",
+    "COD-R-318",
+    "COD-R-306",
+    "COD-R-308",
+    "COD-R-302",
+    "COD-R-305",
+    "COD-R-303",
+    "COD-RP-230",
+    "COD-RP-232",
+    "COD-RP-233",
+    "COD-RP-231",
+    "COD-RP-234",
+    "COD-RP-206",
+    "COD-RP-207",
+    "COD-RP-209",
+    "COD-RP-208",
+    "COD-RP-235",
+    "COD-RP-219",
+    "COD-RP-203",
+    "COD-RP-202",
+    "COD-RP-201",
+    "COD-RP-204",
+    "COD-P-107",
+    "COD-P-105",
+    "COD-P-115",
+    "COD-P-111",
+    "COD-P-104",
+    "COD-P-116",
+    "COD-P-106",
+    "COD-P-112",
+    "COD-P-108",
+    "COD-P-109",
+    "COD-P-103",
+    "COD-P-102",
+    "COD-P-110",
+    "COD-P-101",
+    "COD-P-113",
+    "COD-RF2-R01",
+    "COD-RF2-R02",
+    "COD-RF2-R03",
+    "COD-RF2-R04",
+    "COD-RF2-R05",
+    "COD-RF2-R06",
+    "COD-RF2-R07",
+    "COD-RF2-R08",
+    "COD-RF2-R09",
+    "COD-RF2-R10",
+    "COD-RF2-R11",
+    "COD-RF2-R12",
+    "COD-RF2-R13",
+    "COD-RF2-R14",
+    "COD-RF2-R15",
+    "COD-RF2-R16",
+    "COD-RF2-R17",
+    "COD-RF2-R18",
+    "COD-RF2-R19",
+    "COD-RF2-R20",
+    "COD-RF2-RP01",
+    "COD-RF2-RP02",
+    "COD-RF2-RP03",
+    "COD-RF2-RP04",
+    "COD-RF2-RP05",
+    "COD-RF2-RP06",
+    "COD-RF2-RP07",
+    "COD-RF2-RP08",
+    "COD-RF2-RP09",
+    "COD-RF2-RP10",
+    "COD-RF2-RP11",
+    "COD-RF2-RP12",
+    "COD-RF2-RP13",
+    "COD-RF2-RP14",
+    "COD-RF2-RP15",
+    "COD-RF2-RP16",
+    "COD-RF2-RP17",
+    "COD-RF2-RP18",
+    "COD-RF2-RP19",
+    "COD-RF2-RP20"
+   ],
+   "armed_check": {
+    "function": "check_spec",
+    "path": [
+     "armed"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "COD-RF2-R01",
+     "COD-RF2-R02",
+     "COD-RF2-R03",
+     "COD-RF2-R04",
+     "COD-RF2-R05",
+     "COD-RF2-R06",
+     "COD-RF2-R07",
+     "COD-RF2-R08",
+     "COD-RF2-R09",
+     "COD-RF2-R10",
+     "COD-RF2-R11",
+     "COD-RF2-R12",
+     "COD-RF2-R13",
+     "COD-RF2-R14"
+    ],
+    "P": [
+     "COD-P-101",
+     "COD-P-105",
+     "COD-P-106",
+     "COD-P-111",
+     "COD-P-113",
+     "COD-R-301",
+     "COD-R-302",
+     "COD-R-303",
+     "COD-R-305",
+     "COD-R-311",
+     "COD-R-312",
+     "COD-R-314",
+     "COD-R-315",
+     "COD-R-318"
+    ],
+    "RP": [
+     "COD-RF2-RP01",
+     "COD-RF2-RP03",
+     "COD-RF2-RP04",
+     "COD-RF2-RP05",
+     "COD-RF2-RP07",
+     "COD-RF2-RP08",
+     "COD-RF2-RP09",
+     "COD-RF2-RP10",
+     "COD-RF2-RP11",
+     "COD-RF2-RP12",
+     "COD-RF2-RP13",
+     "COD-RF2-RP14",
+     "COD-RF2-RP15",
+     "COD-RF2-RP16"
+    ]
+   },
+   "batch_args": [
+    "--lane",
+    "A"
+   ],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": false,
+    "evidence": "51 of 51 episode pairs identical to coach5l_v3; arm v4 (2026-12-13) and final mix choice (2026-12-16) legs, coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\claude_of_duty\\round2\\drivers\\rf2_batch.py",
+     "sha256": "693675e12e0b83ed6b96951b942803d295d51f79621fd93b80098d9ec8dc11be"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\claude_of_duty\\round2\\drivers\\rf2_run.py",
+     "sha256": "5d51e8258a566cedaa4e19e6fdd9bd12b16635f7f58a3380b6783e74ca39da7f"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-claude_of_duty-f3\\drivers\\arming_cod.py",
+     "sha256": "862cc4b0456b109b2e246a84503006ba23aa4002ccd6fb4325a63bd98f3768cf"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\claude_of_duty\\round2\\drivers\\rf2_eval.py",
+     "sha256": "65aed2fc3f113135fedf076d694dfd8e0e85757da1b2731f26e9e440da61ce34"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\claude_of_duty-refill-v3-2026-12-14.json",
+     "sha256": "d01ff6e9160d2d3c061a3993f9542afaefdf7e43b9842c51dbafa2f4e770f682"
+    }
+   ]
+  },
+  "cube": {
+   "base": 470900,
+   "build": {
+    "tag": "bugs-cube-freeze2",
+    "commit": "811d3e84ddcd08b313e27b8099de91ea6ea3ad02",
+    "worktree": "D:\\wt\\bugs-cube",
+    "spec": "ufa/adapters/cube/bugs/armed_set_2026-12-09.json",
+    "spec_sha256_lf": "7f64939d3bdf70182229d5f71d93ad838cfb795f91fffd2cde790fddb6fe6674",
+    "played_commit": "811d3e84ddcd08b313e27b8099de91ea6ea3ad02",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "CU9-R14",
+    "CU9-R21",
+    "CU9-R15",
+    "CU9-R22",
+    "CU9-R16",
+    "CU9-R26",
+    "CU9-P02",
+    "CU9-P05",
+    "CU9-P08",
+    "CU9-P03",
+    "CU9-P09",
+    "CU9-P10",
+    "CU9-RP21",
+    "CU9-RP26",
+    "CU9-RP37",
+    "CU9-RP22",
+    "CU9-RP27",
+    "CU9-RP23",
+    "CU9-R01",
+    "CU9-R02",
+    "CU9-R03",
+    "CU9-R04",
+    "CU9-R05",
+    "CU9-R06",
+    "CU9-R07",
+    "CU9-R08",
+    "CU9-R09",
+    "CU9-R10",
+    "CU9-R12",
+    "CU9-R13",
+    "CU9-R17",
+    "CU9-R18",
+    "CU9-R19",
+    "CU9-R23",
+    "CU9-R24",
+    "CU9-R28",
+    "CU9-R29",
+    "CU9-R31",
+    "CU9-RP35",
+    "CU9-RP36",
+    "CU9-RP38"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "CU9-R03",
+     "CU9-R12",
+     "CU9-R14",
+     "CU9-R15",
+     "CU9-R24"
+    ],
+    "P": [
+     "CU9-R01",
+     "CU9-R02",
+     "CU9-R04",
+     "CU9-R05",
+     "CU9-R06"
+    ],
+    "RP": [
+     "CU9-RP21",
+     "CU9-RP22",
+     "CU9-RP35",
+     "CU9-RP36",
+     "CU9-RP38"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "spare",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex-mix-cube-8arms\\drivers\\mix_cum8_rf_batch.py",
+     "sha256": "89046ef336b53b73cdc349fae7761393465e17e0bad79c1b25e0ee6d4199f1fe"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex-mix-cube-8arms\\drivers\\mix_cum8_rf_run.py",
+     "sha256": "9c88b930b6e55c4e86f7821ca1b00481ebc43b3d8328a272e17c7d02337dea18"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-cube-8arms\\drivers\\arming_cum8.py",
+     "sha256": "95e268de3be5cc1c83c5450952da284e0d99ee2ec5caa5f7f39bd5c461a71aa2"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex-mix-cube-8arms\\drivers\\mix_cum8_eval.py",
+     "sha256": "27d765344bed47bacb9342436d4f19482cd2f951a77aa8745e0e8740d5ab9513"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\cube-refill-v3-2026-12-14.json",
+     "sha256": "adb88cb08633dafa4b72d357cdd9452867218328d3973539e19de5863a48c6e6"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-cube-8arms\\drivers\\defs_cum8.py",
+     "sha256": "4a5323153b1bae2908860e6caf2b49e108cce3a65d36296881bfaacf0f2c5305"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-cube-8arms\\drivers\\defs_nqm8.py",
+     "sha256": "af725d0afe88b9c76c987b314cfbfefd155715502e8542544218e961c0a8f3cd"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-cube-8arms\\drivers\\defs_ofm8.py",
+     "sha256": "dcd8268df5db176a39247b6c1606c39f9c56b656f8171cc8b98e53754e38a7c7"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-cube-8arms\\drivers\\defs_om8.py",
+     "sha256": "95622e6f10c9a03f4e001874e2c94999f1441cde94e49bcd93b0da766177d3e8"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-cube-8arms\\drivers\\defs_re7.py",
+     "sha256": "35968f503f6b7db4200136ff24a675ed9cc4fe887b8da8714b2d54caa5657bfa"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-cube-8arms\\drivers\\defs_wm8.py",
+     "sha256": "0271307e5d6a84cdf8426107b16831d54da527d3d7be8172585de3811ba1242e"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-cube-8arms\\drivers\\defs_wpm8.py",
+     "sha256": "ac1b620270d224384fa23d0699b58673eed580f59c0f5be2cc345afe08416bbe"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-cube-8arms\\drivers\\defs_xn8.py",
+     "sha256": "ca470bd6d289946af9cd580247445895bc01406eb6234b4ed3490a0aa80e27ee"
+    }
+   ]
+  },
+  "cube_2_sauerbraten": {
+   "base": 470300,
+   "build": {
+    "tag": "bugs-cube_2_sauerbraten-refill-v1-2026-12-14",
+    "commit": "2ba27c8558ac0221ea20e1de12df691a79fe6f27",
+    "worktree": "D:\\wt\\bugs-cube_2_sauerbraten-refill",
+    "spec": "ufa/adapters/cube_2_sauerbraten/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "fb37cb7462d5a8d7b42d063e45bcc532e845d018f4c9983c86a8f84c20bed1f5",
+    "played_commit": "2ba27c8558ac0221ea20e1de12df691a79fe6f27",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "SB-R05",
+    "SB-R08",
+    "SB-R10",
+    "SB-R13",
+    "SB-R03",
+    "SB-R07",
+    "SB-R01",
+    "SB-R06",
+    "SB-R04",
+    "SB-R15",
+    "SB-R14",
+    "SB-R09",
+    "SB-P04",
+    "SB-P13",
+    "SB-P10",
+    "SB-P07",
+    "SB-P01",
+    "SB-P05",
+    "SB-P11",
+    "SB-P08",
+    "SB-P02",
+    "SB-P06",
+    "SB-P12",
+    "SB-P03",
+    "SB-RP05",
+    "SB-RP13",
+    "SB-RP10",
+    "SB-RP01",
+    "SB-RP06",
+    "SB-RP14",
+    "SB-RP12",
+    "SB-RP02",
+    "SB-RP08",
+    "SB-RP16",
+    "SB-RP04",
+    "SB-RP07",
+    "SB-RF-R01",
+    "SB-RF-R02",
+    "SB-RF-R03",
+    "SB-RF-R04",
+    "SB-RF-R05",
+    "SB-RF-R06",
+    "SB-RF-R07",
+    "SB-RF-RP01",
+    "SB-RF-RP02",
+    "SB-RF-RP03",
+    "SB-RF-RP04",
+    "SB-RF-RP05",
+    "SB-RF-RP06",
+    "SB-RF-RP07",
+    "SB-RF-RP08",
+    "SB-RF-RP09",
+    "SB-RF-RP10"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "SB-R04",
+     "SB-R07",
+     "SB-RF-R01",
+     "SB-RF-R02",
+     "SB-RF-R03"
+    ],
+    "P": [
+     "SB-R01",
+     "SB-R03",
+     "SB-R08",
+     "SB-R09",
+     "SB-R13"
+    ],
+    "RP": [
+     "SB-RF-RP01",
+     "SB-RF-RP02",
+     "SB-RF-RP03",
+     "SB-RF-RP06",
+     "SB-RF-RP08"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\cube_2_sauerbraten\\drivers\\mix_sbm8_rf_batch.py",
+     "sha256": "0e51a19eaa937ba8abe00f51a82f4930cc011e70e2d2f4b1b61ba6e24dda1fd3"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\cube_2_sauerbraten\\drivers\\mix_sbm8_rf_run.py",
+     "sha256": "da61f1f205ddc4f2a54430181603726818bea1f4362d6f18b5a322b9c7fbf1b2"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-cube_2_sauerbraten-8arms\\drivers\\arming_sbm8.py",
+     "sha256": "88c22715f2bc05682b9a39e4be5d0e0b2a0240e3cc182fb4a91a75740e3b6f40"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\cube_2_sauerbraten\\drivers\\mix_sbm8_rf_eval.py",
+     "sha256": "3fdc0fdfe070e163a2a45cbf5213047d4fcf71f20a51eb7f611c65b2b06f2dff"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\cube_2_sauerbraten-refill-v3-2026-12-14.json",
+     "sha256": "7488ebf79cf6c67e2b1e83f72502de003268a103a515b33efe3ae252abeec7c0"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-cube_2_sauerbraten-8arms\\drivers\\defs_sbm8.py",
+     "sha256": "4f14777dda5eecc6b046a7414240ae5283a3650863ce69bdac5e0dcd24f9d629"
+    }
+   ]
+  },
+  "dead_signal_exclusion_zone": {
+   "base": 472500,
+   "build": {
+    "tag": "bugs-dead_signal_exclusion_zone-planbugs-v1-2026-12-16",
+    "commit": "a6603d2b1288c0fc2b8906437bdf9bfa2dc71fd9",
+    "worktree": "D:\\wt\\bugs-dead_signal_exclusion_zone-pb",
+    "spec": "ufa/adapters/dead_signal_exclusion_zone/bugs/armed_set-planbugs-2026-12-16.json",
+    "spec_sha256_lf": "f87ebd858d5b3dd06613fde74266f1d55f1c112b181e3bbc166d168a33a81148",
+    "played_commit": "a6603d2b1288c0fc2b8906437bdf9bfa2dc71fd9",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "DS8-R02",
+    "DS8-R03",
+    "DS8-R04",
+    "DS8-R07",
+    "DS8-R08",
+    "DS8-R11",
+    "DS8-R12",
+    "DS8-R13",
+    "DS8-R14",
+    "DS8-P01",
+    "DS8-P02",
+    "DS8-P03",
+    "DS8-P04",
+    "DS8-P05",
+    "DS8-P06",
+    "DS8-P07",
+    "DS8-P08",
+    "DS8-P10",
+    "DS8-RP01",
+    "DS8-RP02",
+    "DS8-RP03",
+    "DS8-RP04",
+    "DS8-RP05",
+    "DS8-RP07",
+    "DS8-RP08",
+    "DS8-RP10",
+    "DS8-RP12",
+    "DS8-RF-R01",
+    "DS8-RF-R02",
+    "DS8-RF-R03",
+    "DS8-RF-R04",
+    "DS8-RF-R05",
+    "DS8-RF-R06",
+    "DS8-RF-R07",
+    "DS8-RF-R08",
+    "DS8-RF-R09",
+    "DS8-RF-R10",
+    "DS8-RF-R11",
+    "DS8-RF-R12",
+    "DS8-RF-R13",
+    "DS8-RF-R14",
+    "DS8-RF-R15",
+    "DS8-RF-R16",
+    "DS8-RF-RP01",
+    "DS8-RF-RP02",
+    "DS8-RF-RP03",
+    "DS8-RF-RP04",
+    "DS8-RF-RP05",
+    "DS8-RF-RP06",
+    "DS8-RF-RP07",
+    "DS8-RF-RP08",
+    "DS8-RF-RP09",
+    "DS8-RF-RP10",
+    "DS8-RF-RP11",
+    "DS8-RF-RP12",
+    "DS8-RF-RP13",
+    "DS8-RF-RP14",
+    "DS8-RF-RP15",
+    "DS8-RF-RP16",
+    "DS8-RF-RP17",
+    "DS8-RF-RP18",
+    "DS8-RF-RP19",
+    "DS8-RF-RP20",
+    "DS8-PB-R01",
+    "DS8-PB-R02",
+    "DS8-PB-R03",
+    "DS8-PB-R04"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "DS8-R12",
+     "DS8-RF-R01",
+     "DS8-RF-R02",
+     "DS8-RF-R03",
+     "DS8-RF-R04",
+     "DS8-RF-R05",
+     "DS8-RF-R06",
+     "DS8-RF-R07",
+     "DS8-RF-R08",
+     "DS8-RF-R09",
+     "DS8-RF-R10",
+     "DS8-PB-R01",
+     "DS8-PB-R03"
+    ],
+    "P": [
+     "DS8-P01",
+     "DS8-P02",
+     "DS8-P03",
+     "DS8-P04",
+     "DS8-P05",
+     "DS8-P07",
+     "DS8-P08",
+     "DS8-P10",
+     "DS8-R02",
+     "DS8-R03",
+     "DS8-R14"
+    ],
+    "RP": [
+     "DS8-RF-RP01",
+     "DS8-RF-RP02",
+     "DS8-RF-RP03",
+     "DS8-RF-RP04",
+     "DS8-RF-RP05",
+     "DS8-RF-RP06",
+     "DS8-RF-RP07",
+     "DS8-RF-RP08",
+     "DS8-RF-RP09",
+     "DS8-RF-RP10",
+     "DS8-RF-RP11"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill-pb.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [
+    "v4 row 2026-12-16 evening (runner lead, D255o): v3 plus DS8-PB-R01 and R03 (freeze 093f987). Evaluator is the runner's copy of mix_ds8_pb_eval.py with review points F1 and F2 applied; equal rows and decode on PB1C (rows/dead_signal_exclusion_zone-v4/check-PB1C/EQUAL.json). DS8-R10 stays never armed."
+   ],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\plan-bugs-round-2026-12-16\\dead_signal_exclusion_zone\\drivers\\mix_ds8_pb_batch.py",
+     "sha256": "0296b98659d27b2f3ebaa0303e038d7f47a3cdb49ed5051fe2751dc86e757e83"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\plan-bugs-round-2026-12-16\\dead_signal_exclusion_zone\\drivers\\mix_ds8_pb_run.py",
+     "sha256": "c485bcc0646a50c6c65080f6a0f0d9ffb192e086ccbfbdb43a6789732cd6e94a"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-dead_signal_exclusion_zone-8arms\\drivers\\arming_ds8.py",
+     "sha256": "2aedaa971c4815f46d2c62c604b1b016ea63806cf378aad69d36330778aab93e"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex-runner-f4\\rows\\dead_signal_exclusion_zone-v4\\mix_ds8_pb_eval_f4.py",
+     "sha256": "57cd87f02d1276e859ae4a238e751b2b41ca92176e1069520db9ff8211cbb81b"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\plan-bugs-round-2026-12-16\\freeze\\dead_signal_exclusion_zone-planbugs-v4-2026-12-16.json",
+     "sha256": "aa4001af0f9d6b3773c888c09b8ff654cb50f39e4bbfa0f13561ed3d66532447"
+    }
+   ]
+  },
+  "dungeon_of_quake": {
+   "base": 473700,
+   "build": {
+    "tag": "bugs-dungeon_of_quake-refill-v2-2026-12-15",
+    "commit": "6dc5252c072922cc633c8233c27fc908bb45b139",
+    "worktree": "D:\\wt\\bugs-dungeon_of_quake-refill",
+    "spec": "ufa/adapters/dungeon_of_quake/bugs/armed_set-refill2-2026-12-15.json",
+    "spec_sha256_lf": "98458eab9bd6cdb49cd540165811a7dc5f1dc8e0aa10a65b173b30335faa1434",
+    "played_commit": "6dc5252c072922cc633c8233c27fc908bb45b139",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "DQ8-R01",
+    "DQ8-R02",
+    "DQ8-R03",
+    "DQ8-R04",
+    "DQ8-P01",
+    "DQ8-P02",
+    "DQ8-P03",
+    "DQ8-P04",
+    "DQ8-RP02",
+    "DQ8-RP03",
+    "DQ8-RP04",
+    "DQ8-RP05",
+    "DQ8-RF-R01",
+    "DQ8-RF-R02",
+    "DQ8-RF-R03",
+    "DQ8-RF-P01",
+    "DQ8-RF-P02",
+    "DQ8-RF-P03",
+    "DQ8-RF-P04",
+    "DQ8-RF-RP01",
+    "DQ8-RF-RP02",
+    "DQ8-RF-RP03",
+    "DQ8-RF-RP04",
+    "DQ8-RF2-P01",
+    "DQ8-RF2-P02",
+    "DQ8-RF2-P03",
+    "DQ8-RF2-P04",
+    "DQ8-RF2-P05",
+    "DQ8-RF2-P06",
+    "DQ8-RF2-P07",
+    "DQ8-RF2-P08",
+    "DQ8-RF2-RP01",
+    "DQ8-RF2-RP02",
+    "DQ8-RF2-RP03",
+    "DQ8-RF2-RP04",
+    "DQ8-RF2-RP05",
+    "DQ8-RF2-RP06",
+    "DQ8-RF2-RP07",
+    "DQ8-RF2-RP08",
+    "DQ8-RF2-RP09"
+   ],
+   "armed_check": {
+    "function": "check_tree",
+    "path": [
+     "armed"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "DQ8-P01",
+     "DQ8-R01",
+     "DQ8-RF-R01",
+     "DQ8-RF-R02"
+    ],
+    "P": [
+     "DQ8-RF2-P01",
+     "DQ8-RF2-P02",
+     "DQ8-RF2-P03",
+     "DQ8-RF2-P04"
+    ],
+    "RP": [
+     "DQ8-RF2-RP01",
+     "DQ8-RF2-RP02",
+     "DQ8-RF2-RP03",
+     "DQ8-RF2-RP04"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\dungeon_of_quake\\round2\\drivers\\mix_dq8_rf2_batch.py",
+     "sha256": "b2b4234f163572712f3bebe926c99c998d1c9ee56d8c43e8a448bcfeca532d31"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\dungeon_of_quake\\round2\\drivers\\mix_dq8_rf2_run.py",
+     "sha256": "2e56db618fad86d56397020270e06895153bdafbea1ef14b1b06a8f8443ae5a0"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\dungeon_of_quake\\round2\\drivers\\arming_dq8_rf2.py",
+     "sha256": "c875e0dd25a84f3e4cfd494c739dd15c7e31beb0ab980d7c186a2ba6780f5a44"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\dungeon_of_quake\\round2\\drivers\\mix_dq8_rf2_eval.py",
+     "sha256": "bf7c2254a1b0d9be1c9aa8d603a6b02facdfa7023a329a4b00a904eb46d6cc74"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\dungeon_of_quake-refill-v3-2026-12-14.json",
+     "sha256": "fe12dc3059cfd28d458fb745643180b4106a831fa99c4acbe87ca93d7d954916"
+    }
+   ]
+  },
+  "dust_corridor": {
+   "base": 470400,
+   "build": {
+    "tag": "bugs-dust_corridor-freeze1",
+    "commit": "8acbfebb7ff16ac1c66e9dc929edd965ff390960",
+    "worktree": "D:\\wt\\bugs-dust_corridor",
+    "spec": "ufa/adapters/dust_corridor/bugs/armed_set_2026-12-10.json",
+    "spec_sha256_lf": "67dc60308a82f66d949aa1b50fa2ff770ddf64bb0f61119fc93801c2de2ed75e",
+    "played_commit": "8acbfebb7ff16ac1c66e9dc929edd965ff390960",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "DC-R02",
+    "DC-R03",
+    "DC-R04",
+    "DC-R05",
+    "DC-R06",
+    "DC-R07",
+    "DC-R10",
+    "DC-P02",
+    "DC-P05",
+    "DC-P06",
+    "DC-P07",
+    "DC-P01",
+    "DC-P03",
+    "DC-P04",
+    "DC-RP01",
+    "DC-RP03",
+    "DC-RP04",
+    "DC-RP06",
+    "DC-RP08",
+    "DC-RP10",
+    "DC-RP02",
+    "DC-R01",
+    "DC-R09",
+    "DC-R12",
+    "DC-R13",
+    "DC-RP11"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "DC-R07",
+     "DC-R09",
+     "DC-R13"
+    ],
+    "P": [
+     "DC-P01",
+     "DC-P02",
+     "DC-P03"
+    ],
+    "RP": [
+     "DC-RP04",
+     "DC-RP06",
+     "DC-RP11"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "spare",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex-mix-dust_corridor-8arms\\drivers\\mix_dcm8_rf_batch.py",
+     "sha256": "1f84defb7ee7ec7643c07bfcc2ea47f79db1e1a882982d18095cb058e70d3a8d"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex-mix-dust_corridor-8arms\\drivers\\mix_dcm8_rf_run.py",
+     "sha256": "85a10f4bf6607e412640c8cd0b76de7ed9bc6cd0d8ec4fb6e314811cfc857570"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-dust_corridor-8arms\\drivers\\arming_dcm8.py",
+     "sha256": "65b8132ca5624567054d49a4e6dae0ef1f508daf02c3ce33a1dc5f47de25abe6"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex-mix-dust_corridor-8arms\\drivers\\mix_dcm8_eval.py",
+     "sha256": "d1c08947ea08b56b166fa3350e301d54ce89e8854fb4ced0d5727c3e7a8591b7"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\dust_corridor-refill-v3-2026-12-14.json",
+     "sha256": "3727f231ae64c24540f1caecd1cb24e03fd513abb01b8a4b1607858290cdd4f6"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-dust_corridor-8arms\\drivers\\defs_aam8.py",
+     "sha256": "d29cb505783c48621d12761138f345728af252c985a898ec740c34b36d4ada39"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-dust_corridor-8arms\\drivers\\defs_afm8.py",
+     "sha256": "6b37ac8ff799acc33b6071043869cf6ffcc5b9d4cef86793269b2017c5381e20"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-dust_corridor-8arms\\drivers\\defs_ca8.py",
+     "sha256": "86ab37b18e777d6358f92192aac85d9cc61bf06f6d1b5eb410992520cb04d1d5"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-dust_corridor-8arms\\drivers\\defs_dcm8.py",
+     "sha256": "d30d79e06ab19e77c15b495364869041851dab1687b4ada7f2456f34a1145fc7"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-dust_corridor-8arms\\drivers\\defs_g2m8.py",
+     "sha256": "52c7e45f29630d090b344575399dccf25d56fb50b7739503c865b15204c16e68"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-dust_corridor-8arms\\drivers\\defs_im8.py",
+     "sha256": "2f4027d7106e86a70339345cf7efc245e15fc1f3302f59ff8e31be2465dbf581"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-dust_corridor-8arms\\drivers\\defs_lk8.py",
+     "sha256": "9adaa381e344cafe45d6686678a3791c738d73c590e7c2ec642e52c8aa411926"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-dust_corridor-8arms\\drivers\\defs_re7.py",
+     "sha256": "35968f503f6b7db4200136ff24a675ed9cc4fe887b8da8714b2d54caa5657bfa"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-dust_corridor-8arms\\drivers\\defs_rz8.py",
+     "sha256": "bf6d937a8ca1a68d198928a868cd45658f5c029da388f573bcafa004a37e3401"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-dust_corridor-8arms\\drivers\\defs_xn8.py",
+     "sha256": "ca470bd6d289946af9cd580247445895bc01406eb6234b4ed3490a0aa80e27ee"
+    }
+   ]
+  },
+  "enemy_lines_3": {
+   "base": 473500,
+   "build": {
+    "tag": "bugs-enemy_lines_3-refill-v1-2026-12-14",
+    "commit": "b839dfaa99e2cb6265e8ccc7a3c29b04b03f7b1f",
+    "worktree": "D:\\wt\\bugs-enemy_lines_3-refill",
+    "spec": "ufa/adapters/enemy_lines_3/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "129f545ee0602ba827787cbc5fd60eff397648e0a33549e42d5945ddeddd2d9e",
+    "played_commit": "b839dfaa99e2cb6265e8ccc7a3c29b04b03f7b1f",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "EL8-R01",
+    "EL8-R03",
+    "EL8-R04",
+    "EL8-R05",
+    "EL8-R06",
+    "EL8-R07",
+    "EL8-R11",
+    "EL8-R12",
+    "EL8-R14",
+    "EL8-P01",
+    "EL8-P02",
+    "EL8-P03",
+    "EL8-P05",
+    "EL8-P08",
+    "EL8-P10",
+    "EL8-P13",
+    "EL8-P15",
+    "EL8-P16",
+    "EL8-RP01",
+    "EL8-RP03",
+    "EL8-RP04",
+    "EL8-RP07",
+    "EL8-RP14",
+    "EL8-RP15",
+    "EL8-RP17",
+    "EL8-RP18",
+    "EL8-RP19",
+    "EL8-RF-R01",
+    "EL8-RF-R02",
+    "EL8-RF-R03",
+    "EL8-RF-R04",
+    "EL8-RF-R05",
+    "EL8-RF-R06",
+    "EL8-RF-RP01",
+    "EL8-RF-RP02",
+    "EL8-RF-RP03",
+    "EL8-RF-RP04",
+    "EL8-RF-RP05",
+    "EL8-RF-RP06",
+    "EL8-RF-RP07",
+    "EL8-RF-RP08"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "EL8-R12",
+     "EL8-RF-R01",
+     "EL8-RF-R02",
+     "EL8-RF-R03"
+    ],
+    "P": [
+     "EL8-R01",
+     "EL8-R03",
+     "EL8-R04",
+     "EL8-R06"
+    ],
+    "RP": [
+     "EL8-RF-RP02",
+     "EL8-RF-RP03",
+     "EL8-RF-RP04",
+     "EL8-RF-RP05"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\enemy_lines_3\\drivers\\mix_el8_rf_batch.py",
+     "sha256": "237b723a36cd65206c5e6d2c20ff2f17ae353ad088958ded1df013e519cf8449"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\enemy_lines_3\\drivers\\mix_el8_rf_run.py",
+     "sha256": "71dad20399094a20f967c9c9d3ca1e3eb65728c4c349fe91306dd9762b2e0641"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-enemy_lines_3-8arms\\drivers\\arming_el8.py",
+     "sha256": "1df9b1925242cbd90072dd5fed88cca9e80f151a4ade919fba4f728c530b7f2e"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\enemy_lines_3\\drivers\\mix_el8_rf_eval.py",
+     "sha256": "6ddc406e8a2e3e7b06f6fa0f5d7eb568836d2bd93c3221ae6ce338a95fd09dae"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\enemy_lines_3-refill-v3-2026-12-14.json",
+     "sha256": "3ff0da0fdcc6e186b7d7c8684ab7e7d5456019d0c90efa30300196d4edb367fa"
+    }
+   ]
+  },
+  "et_legacy": {
+   "base": 475100,
+   "build": {
+    "tag": "bugs-et_legacy-refill-v1-2026-12-14",
+    "commit": "b91003165258b61826c8322798040407cbdb33b7",
+    "worktree": "D:\\wt\\bugs-et_legacy-refill",
+    "spec": "ufa/adapters/et_legacy/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "df9720a10c89afc8fe1cf02d043114785974c9fd716165e1e964bc84dbe04aa3",
+    "played_commit": "b91003165258b61826c8322798040407cbdb33b7",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "ETM-R-01",
+    "ETM-R-02",
+    "ETM-R-03",
+    "ETM-R-04",
+    "ETM-R-05",
+    "ETM-R-06",
+    "ETM-R-12",
+    "ETM-R-13",
+    "ETM-R-14",
+    "ETM-R-15",
+    "ETM-R-16",
+    "ETM-R-17",
+    "ETM-R-18",
+    "ETM-P-01",
+    "ETM-P-02",
+    "ETM-P-03",
+    "ETM-P-12",
+    "ETM-P-13",
+    "ETM-P-17",
+    "ETM-P-21",
+    "ETM-P-22",
+    "ETM-RP-01",
+    "ETM-RP-02",
+    "ETM-RP-05",
+    "ETM-RP-06",
+    "ETM-RP-15",
+    "ETM-RP-19",
+    "ETM-RP-21",
+    "ETM-RP-23",
+    "ETM-RP-24",
+    "ETM-RP-25",
+    "ETL-P-01",
+    "ETL-P-02",
+    "ETL-P-03",
+    "ETL-P-04",
+    "ETL-P-05",
+    "ETL-RP-01",
+    "ETL-RP-02",
+    "ETL-RP-03",
+    "ETM-RF-P01",
+    "ETM-RF-P02",
+    "ETM-RF-P03",
+    "ETM-RF-P04",
+    "ETM-RF-P05",
+    "ETM-RF-RP01",
+    "ETM-RF-RP02",
+    "ETM-RF-RP03",
+    "ETM-RF-RP04",
+    "ETM-RF-RP05",
+    "ETM-RF-RP06",
+    "ETM-RF-RP07",
+    "ETM-RF-RP08"
+   ],
+   "armed_check": {
+    "function": "check_spec",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "ETM-R-04",
+     "ETM-R-12",
+     "ETM-R-14",
+     "ETM-R-17"
+    ],
+    "P": [
+     "ETM-R-01",
+     "ETM-RF-P01",
+     "ETM-RF-P02",
+     "ETM-RF-P03"
+    ],
+    "RP": [
+     "ETM-RF-RP01",
+     "ETM-RF-RP03",
+     "ETM-RF-RP04",
+     "ETM-RF-RP05"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "24 of 24 episode pairs identical to coach5l_v3, carried all the same: dropping needs 48 identical pairs (last_line differs in 1 of 48); the three game reading (2026-12-16), coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\et_legacy\\drivers\\mix_et8_rf_batch.py",
+     "sha256": "1e4b790aeba768359225fa28173c5e5e824c877d285dd93fc79ae3b28a26c661"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\et_legacy\\drivers\\mix_et8_rf_run.py",
+     "sha256": "fbe1d9ca9a4cff93831973149af0b8fa0cfcb27515d08d1065cc40fb21113b2b"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-et_legacy-8arms\\drivers\\arming_et8.py",
+     "sha256": "d11af5b17dee96dbe9c290fefd7a654e467892131b20344d9a5e087569eba098"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\et_legacy\\drivers\\mix_et8_rf_eval.py",
+     "sha256": "5ce4e3db5e131a79060082461ff0475d715f4efb0dfd6c89fdbfb609fd5509d3"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\et_legacy-refill-v3-2026-12-14.json",
+     "sha256": "199d0fab96492f762cbf9973f787004290f92a3fe92b1fe96cca635589370c32"
+    }
+   ]
+  },
+  "ex_astris": {
+   "base": 473300,
+   "build": {
+    "tag": "bugs-ex_astris-refill-v1-2026-12-14",
+    "commit": "d4ab731fd3a0d5fcc88ad4da09a2aac5f1ee204f",
+    "worktree": "D:\\wt\\bugs-ex_astris-refill",
+    "spec": "ufa/adapters/ex_astris/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "22f33c7912f6ef454e4158d8bc001c1c1754708bc52e8a9285503d90b7b4626d",
+    "played_commit": "d4ab731fd3a0d5fcc88ad4da09a2aac5f1ee204f",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "EX8-R01",
+    "EX8-R02",
+    "EX8-R03",
+    "EX8-R04",
+    "EX8-R07",
+    "EX8-R08",
+    "EX8-R09",
+    "EX8-R11",
+    "EX8-RF-R01",
+    "EX8-RF-R02",
+    "EX8-RF-R03",
+    "EX8-RF-R04",
+    "EX8-RF-R05",
+    "EX8-RF-R06",
+    "EX8-RF-R07",
+    "EX8-RF-R08",
+    "EX8-RF-R09",
+    "EX8-P01",
+    "EX8-P02",
+    "EX8-P03",
+    "EX8-P05",
+    "EX8-P06",
+    "EX8-P07",
+    "EX8-P08",
+    "EX8-P09",
+    "EX8-RP01",
+    "EX8-RP02",
+    "EX8-RP03",
+    "EX8-RP04",
+    "EX8-RP05",
+    "EX8-RP07",
+    "EX8-RP08",
+    "EX8-RP09",
+    "EX8-RF-RP01",
+    "EX8-RF-RP02",
+    "EX8-RF-RP03",
+    "EX8-RF-RP04",
+    "EX8-RF-RP05",
+    "EX8-RF-RP06",
+    "EX8-RF-RP07",
+    "EX8-RF-RP08"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "EX8-RF-R01",
+     "EX8-RF-R02",
+     "EX8-RF-R03",
+     "EX8-RF-R04",
+     "EX8-RF-R05"
+    ],
+    "P": [
+     "EX8-P05",
+     "EX8-P06",
+     "EX8-P07",
+     "EX8-P08",
+     "EX8-P09"
+    ],
+    "RP": [
+     "EX8-RF-RP02",
+     "EX8-RF-RP03",
+     "EX8-RF-RP07",
+     "EX8-RP07",
+     "EX8-RF-RP01"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\ex_astris\\drivers\\mix_ea8_rf_batch.py",
+     "sha256": "bd43c44494bcdb8cdad5d207776181a7f1b7d66f9ae90211e4411e5187a7f70e"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\ex_astris\\drivers\\mix_ea8_rf_run.py",
+     "sha256": "49d1068a8c42f4df8fc119e81833b4152a33713ea1b64c857b07e7b47433ce65"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-ex_astris-8arms\\drivers\\arming_ea8.py",
+     "sha256": "e3ef97ba7987e7b9292095248e2f204d0c8b50bd03c04f9f8d2a450f2abd3c22"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\ex_astris\\drivers\\mix_ea8_rf_eval.py",
+     "sha256": "33bafbe500c5097221bf9d4a9ba37a82c173c22cde5dad8799636b92204f7329"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\ex_astris-refill-v3-2026-12-14.json",
+     "sha256": "837846f83b26dd6bcb5ab692d00c7579f6fccc9583d0ef241376862d6947cfdf"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-ex_astris-8arms\\drivers\\defs_ea8.py",
+     "sha256": "2000f303607dd315283ebcef3cf329707988b0566495ea1d8dcf3177bffdca01"
+    }
+   ]
+  },
+  "g_2_slowa_do_ojca_dyr": {
+   "base": 474200,
+   "build": {
+    "tag": "bugs-g_2_slowa_do_ojca_dyr-refill-v1-2026-12-14",
+    "commit": "3bf44549275272df7e3095405de94345b6734f3e",
+    "worktree": "D:\\wt\\bugs-g_2_slowa_do_ojca_dyr-refill",
+    "spec": "ufa/adapters/g_2_slowa_do_ojca_dyr/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "cd3268bc16269611ddd2ec298fd4d27e0c9b6307f3a7f05bdc15b10558f7df9d",
+    "played_commit": "3bf44549275272df7e3095405de94345b6734f3e",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "S9-R02",
+    "S9-R04",
+    "S9-R05",
+    "S9-R10",
+    "S9-RP06",
+    "S9-R01",
+    "S9-R03",
+    "S9-P02",
+    "S9-P04",
+    "S9-P01",
+    "S9-P03",
+    "S9-P06",
+    "S9-P07",
+    "S9-P05",
+    "S9-RP02",
+    "S9-RP07",
+    "S9-RP01",
+    "S9-RP03",
+    "S9-RP08",
+    "S9-RP09",
+    "S9-RP11",
+    "S9-RF-R01",
+    "S9-RF-R02",
+    "S9-RF-R03",
+    "S9-RF-R04",
+    "S9-RF-R05",
+    "S9-RF-R06",
+    "S9-RF-P01",
+    "S9-RF-P02",
+    "S9-RF-P03",
+    "S9-RF-P04",
+    "S9-RF-P05",
+    "S9-RF-RP01",
+    "S9-RF-RP02",
+    "S9-RF-RP03",
+    "S9-RF-RP04",
+    "S9-RF-RP05",
+    "S9-RF-RP06",
+    "S9-RF-RP07"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "S9-RF-R01",
+     "S9-RF-R02",
+     "S9-RF-R03",
+     "S9-RF-R04"
+    ],
+    "P": [
+     "S9-R01",
+     "S9-RF-P01",
+     "S9-RF-P03",
+     "S9-RF-P04"
+    ],
+    "RP": [
+     "S9-RF-RP03",
+     "S9-RF-RP05",
+     "S9-RF-RP06",
+     "S9-RF-RP04"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\g_2_slowa_do_ojca_dyr\\drivers\\mix_g2m8_rf_batch.py",
+     "sha256": "117f45b4752bd65d9a6ae84e82e890551ff7320413bb7ddf5810901a2b4095b3"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\g_2_slowa_do_ojca_dyr\\drivers\\mix_g2m8_rf_run.py",
+     "sha256": "fc4c7234924b97e9bf1c2a4b2bce914e1993117e45d2af272fc26aea854750c4"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\g_2_slowa_do_ojca_dyr\\drivers\\arming_rf.py",
+     "sha256": "b5485649c4784dd2b745bbfaccc6bebbe3fdad2258cbfa14958aa4b715f29cdb"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\g_2_slowa_do_ojca_dyr\\drivers\\mix_g2m8_rf_eval.py",
+     "sha256": "d37b7264606881c327aa8ccf34b0e2e253607ce946aa387a4c8e1952fce844e8"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\g_2_slowa_do_ojca_dyr-refill-v3-2026-12-14.json",
+     "sha256": "0497fd6092214a6bce5baf5f64d9216139afa782ac7e551f7d759765b83997ee"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-g_2_slowa_do_ojca_dyr-8arms\\drivers\\defs_g2m8.py",
+     "sha256": "f13a26f68ffeb4106f13c43db909aed54aedb95b5e40d6ad08b086d260af21a6"
+    }
+   ]
+  },
+  "godot_small_fps": {
+   "base": 478300,
+   "build": {
+    "tag": "bugs-godot_small_fps-refill-v1-2026-12-14",
+    "commit": "8cec765d4f4d823f3f01a73e742d92b442631208",
+    "worktree": "D:\\wt\\bugs-godot_small_fps-refill",
+    "spec": "ufa/adapters/godot_small_fps/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "b7892e4d044cdbb0526788dc46248092a7d6292cc1054f1391fe1864b7d15339",
+    "played_commit": "8cec765d4f4d823f3f01a73e742d92b442631208",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "GS8-R01",
+    "GS8-R02",
+    "GS8-R03",
+    "GS8-R04",
+    "GS8-R05",
+    "GS8-P01",
+    "GS8-P02",
+    "GS8-P03",
+    "GS8-P04",
+    "GS8-P05",
+    "GS8-RP01",
+    "GS8-RP02",
+    "GS8-RP03",
+    "GS8-RP04",
+    "GS8-RP05",
+    "GS8-RF-R01",
+    "GS8-RF-R02",
+    "GS8-RF-R03",
+    "GS8-RF-R04",
+    "GS8-RF-R05",
+    "GS8-RF-R06",
+    "GS8-RF-RP01",
+    "GS8-RF-RP02",
+    "GS8-RF-RP03",
+    "GS8-RF-RP04",
+    "GS8-RF-RP05",
+    "GS8-RF-RP06",
+    "GS8-RF-RP07",
+    "GS8-RF-RP08"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "GS8-R02",
+     "GS8-RF-R01",
+     "GS8-RF-R02",
+     "GS8-RF-R03"
+    ],
+    "P": [
+     "GS8-P01",
+     "GS8-P03",
+     "GS8-R01",
+     "GS8-R03"
+    ],
+    "RP": [
+     "GS8-RF-RP04",
+     "GS8-RF-RP05",
+     "GS8-RF-RP07",
+     "GS8-RF-RP08"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\godot_small_fps\\drivers\\mix_gsf8_rf_batch.py",
+     "sha256": "8811558b083faf1ad90159c4a89ebe74e2f7e53ea2703ac5d6505edf75da0886"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\godot_small_fps\\drivers\\mix_gsf8_rf_run.py",
+     "sha256": "5277a195f6998c0050dcaae899c15e5efa2936dff3ceb74d0c9c8a9d43e3f2be"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-godot_small_fps-8arms\\drivers\\arming_gsf8.py",
+     "sha256": "ac900c61174c29b90186867d67c4c39d5907d6c67e9520c6bf8afd61b4bd570d"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\godot_small_fps\\drivers\\mix_gsf8_rf_eval.py",
+     "sha256": "f38a1499957aad4812d0d1bbd53fc7e3b27fe095a3d8f747076532a696aad5f5"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\godot_small_fps-refill-v3-2026-12-14.json",
+     "sha256": "b037d40be4c710bd8f723b1c00b19a91ce21a22cbf00625dba282c7e50245f3a"
+    }
+   ]
+  },
+  "inexor": {
+   "base": 475300,
+   "build": {
+    "tag": "bugs-inexor-refill-v1-2026-12-14",
+    "commit": "8331d8294816fe65b779ccaf7ea410aed0008998",
+    "worktree": "D:\\wt\\bugs-inexor-refill",
+    "spec": "ufa/adapters/inexor/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "bb6a7e9149e8b96c7b63fb6a192a116ba605b57ae0bbdb74c48d35a480475c5d",
+    "played_commit": "4bb6f44bf3235431aab20c417d64d90a154bb37d",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "IXN-DMG-R11",
+    "IXN-RFA-R13",
+    "IXN-ARU-R15",
+    "IXN-MXU-R16",
+    "IXN-SGA-R17",
+    "IXN-HPD-P21",
+    "IXN-MXD-P22",
+    "IXN-GLA-P24",
+    "IXN-CGA-P25",
+    "IXN-DTH-P26",
+    "IXN-FRG-RP41",
+    "IXN-PSA-RP44",
+    "IXN-DTD-RP45",
+    "IXN-FRD-RP47",
+    "IXN-FST-RP48",
+    "IXN-RF-R01",
+    "IXN-RF-R02",
+    "IXN-RF-R03"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "IXN-ARU-R15",
+     "IXN-DMG-R11",
+     "IXN-MXU-R16",
+     "IXN-RF-R01",
+     "IXN-RF-R02"
+    ],
+    "P": [
+     "IXN-CGA-P25",
+     "IXN-DTH-P26",
+     "IXN-GLA-P24",
+     "IXN-HPD-P21",
+     "IXN-MXD-P22"
+    ],
+    "RP": [
+     "IXN-DTD-RP45",
+     "IXN-FRD-RP47",
+     "IXN-FRG-RP41",
+     "IXN-FST-RP48",
+     "IXN-PSA-RP44"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex-mix-inexor-8arms\\drivers\\mix_ixm8_rn_batch.py",
+     "sha256": "1827462e89a00ded5383d8faed062d681337cc21db2d0d52e2c5c853a76b1e0e"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex-mix-inexor-8arms\\drivers\\mix_ixm8_rn_run.py",
+     "sha256": "e7c8ce9e3f5ef98fc31ad2e0fecfdae0858e0a14c772d0f3d75483c4d9c55003"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-inexor-8arms\\drivers\\arming_ixm8.py",
+     "sha256": "29982704b712ec4e477ab80d033808bc1d3c2626985fe9cf9ab3ae6de8aa6207"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex-mix-inexor-8arms\\drivers\\mix_ixm8_rn_eval.py",
+     "sha256": "1c7a11e4b77c2247cb8c89d33e81e0b2e170b2f6f356ab626220c813bcf8c032"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\inexor-refill-v3-2026-12-14.json",
+     "sha256": "dab2cb458bcd7b55a0cd9a05083c66a579ef4c210b081ca42c1e8c1871b242b4"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-inexor-8arms\\drivers\\defs_cum8.py",
+     "sha256": "45ae96d2b2085246121286f075174c4980673b4e3f214c311d3c1a67737f45c2"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-inexor-8arms\\drivers\\defs_ixm8.py",
+     "sha256": "9564de7a8cd29c9ec2cf7d94137460d3bad22e8a17b9a30f37c862771d1874f2"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-inexor-8arms\\drivers\\defs_ixm8_rn.py",
+     "sha256": "b6060b14c827377767c7893dcc415c2640a9aedb09045b618ecdb5ebff57357f"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-inexor-8arms\\drivers\\defs_nqm8.py",
+     "sha256": "af725d0afe88b9c76c987b314cfbfefd155715502e8542544218e961c0a8f3cd"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-inexor-8arms\\drivers\\defs_ofm8.py",
+     "sha256": "dcd8268df5db176a39247b6c1606c39f9c56b656f8171cc8b98e53754e38a7c7"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-inexor-8arms\\drivers\\defs_om8.py",
+     "sha256": "95622e6f10c9a03f4e001874e2c94999f1441cde94e49bcd93b0da766177d3e8"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-inexor-8arms\\drivers\\defs_re7.py",
+     "sha256": "35968f503f6b7db4200136ff24a675ed9cc4fe887b8da8714b2d54caa5657bfa"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-inexor-8arms\\drivers\\defs_wm8.py",
+     "sha256": "0271307e5d6a84cdf8426107b16831d54da527d3d7be8172585de3811ba1242e"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-inexor-8arms\\drivers\\defs_wpm8.py",
+     "sha256": "ac1b620270d224384fa23d0699b58673eed580f59c0f5be2cc345afe08416bbe"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-inexor-8arms\\drivers\\defs_xn8.py",
+     "sha256": "ca470bd6d289946af9cd580247445895bc01406eb6234b4ed3490a0aa80e27ee"
+    }
+   ]
+  },
+  "ironsight": {
+   "base": 473200,
+   "build": {
+    "tag": "bugs-ironsight-refill-v2-2026-12-15",
+    "commit": "ab440017694b2265552076d052d2ef53d174f181",
+    "worktree": "D:\\wt\\bugs-ironsight-refill",
+    "spec": "ufa/adapters/ironsight/bugs/armed_set-refill2-2026-12-15.json",
+    "spec_sha256_lf": "7612fa6d54cfb78948c4954b86e99c8507c7d58ea2fc0d49c307e13776f2e981",
+    "played_commit": "ab440017694b2265552076d052d2ef53d174f181",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "IS8-R09",
+    "IS8-R10",
+    "IS8-R11",
+    "IS8-R12",
+    "IS8-P06",
+    "IS8-P02",
+    "IS8-P10",
+    "IS8-P11",
+    "IS8-RP10",
+    "IS8-RP07",
+    "IS8-RP11",
+    "IS8-RP09",
+    "IS8-RF-R01",
+    "IS8-RF-R02",
+    "IS8-RF-R03",
+    "IS8-RF-R04",
+    "IS8-RF-R05",
+    "IS8-RF-R06",
+    "IS8-RF-P01",
+    "IS8-RF-P02",
+    "IS8-RF-RP01",
+    "IS8-RF-RP02",
+    "IS8-RF-RP03",
+    "IS8-RF-RP04",
+    "IS8-RF-RP05",
+    "IS8-RF-RP06",
+    "IS8-RF2-R01",
+    "IS8-RF2-R02",
+    "IS8-RF2-R03",
+    "IS8-RF2-R04",
+    "IS8-RF2-R05",
+    "IS8-RF2-R06",
+    "IS8-RF2-R07",
+    "IS8-RF2-R08",
+    "IS8-RF2-P01",
+    "IS8-RF2-P02",
+    "IS8-RF2-P03",
+    "IS8-RF2-P04"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "IS8-RF2-R01",
+     "IS8-RF2-R02",
+     "IS8-RF2-R03",
+     "IS8-RF2-R04",
+     "IS8-RF2-R05",
+     "IS8-RF2-R06"
+    ],
+    "P": [
+     "IS8-P02",
+     "IS8-P10",
+     "IS8-RF2-P01",
+     "IS8-RF2-P02",
+     "IS8-RF2-P03",
+     "IS8-RF2-P04"
+    ],
+    "RP": [
+     "IS8-RF-RP01",
+     "IS8-RF-RP02",
+     "IS8-RF-RP03",
+     "IS8-RF-RP04",
+     "IS8-RF-RP05",
+     "IS8-RF-RP06"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\ironsight\\round2\\drivers\\mix_im8_rf2_batch.py",
+     "sha256": "a0516357e8c82e748ef1870c20ea7e2d297f32bc7366163ab5cefc6e2208b8f5"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\ironsight\\round2\\drivers\\mix_im8_rf2_run.py",
+     "sha256": "5004e5c273e8eaebe26363178c55abc652781c3435744910567f3c688215ed33"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-ironsight-8arms\\drivers\\arming_im8.py",
+     "sha256": "821d0849f7f66029ec68f62df8dad6d91d66e08f83befe3111eb3d0f5b586b1b"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\ironsight\\round2\\drivers\\mix_im8_rf2_eval.py",
+     "sha256": "0db7d04e79f966b6d6d0fff5fbe5a0ac02ff6440210f852aa7db16ebcef7ce11"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\ironsight-refill-v3-2026-12-14.json",
+     "sha256": "c833cc63b1c2d7e0adc143579f0bb349b5c1eac4e07328c965bc145df08b83ac"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-ironsight-8arms\\drivers\\defs_im8.py",
+     "sha256": "cd3e4b852d4785d88e1a33673c8a8c87f0f7d7bafeaafae022d8bdf7bd0a4f2d"
+    }
+   ]
+  },
+  "irr_chung": {
+   "base": 475400,
+   "build": {
+    "tag": "bugs-irr_chung-refill-v1-2026-12-14",
+    "commit": "44024d758626ffefa5aa621c1b8d9821cd09cd53",
+    "worktree": "D:\\wt\\bugs-irr_chung-refill",
+    "spec": "ufa/adapters/irr_chung/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "d61ef301a286cc49c40dab3bcff13b4365bafde7afd2058d030539e714ec834f",
+    "played_commit": "44024d758626ffefa5aa621c1b8d9821cd09cd53",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "IC-R02",
+    "IC-R04",
+    "IC-R01",
+    "IC-R05",
+    "IC-P02",
+    "IC-P06",
+    "IC-P08",
+    "IC-P09",
+    "IC-RP01",
+    "IC-RP05",
+    "IC-RP07",
+    "IC-RP09",
+    "IC-RF-R01",
+    "IC-RF-R02",
+    "IC-RF-R03",
+    "IC-RF-R04",
+    "IC-RF-R05",
+    "IC-RF-P01",
+    "IC-RF-P02",
+    "IC-RF-P03",
+    "IC-RF-P04",
+    "IC-RF-P05",
+    "IC-RF-RP01",
+    "IC-RF-RP02",
+    "IC-RF-RP03",
+    "IC-RF-RP04",
+    "IC-RF-RP05",
+    "IC-RF-RP06",
+    "IC-RF-RP07"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "IC-R02",
+     "IC-RF-R01",
+     "IC-RF-R02",
+     "IC-RF-R03",
+     "IC-RF-R04"
+    ],
+    "P": [
+     "IC-R05",
+     "IC-RF-P01",
+     "IC-RF-P02",
+     "IC-RF-P03",
+     "IC-RF-P05"
+    ],
+    "RP": [
+     "IC-RF-RP07",
+     "IC-RF-RP01",
+     "IC-RF-RP02",
+     "IC-RF-RP03",
+     "IC-RF-RP04"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\irr_chung\\drivers\\mix_icm8_rf_batch.py",
+     "sha256": "039ea7f871876affe70d116c00a3c5540c7e3d668f1b07f2867c57a0553ed991"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\irr_chung\\drivers\\mix_icm8_rf_run.py",
+     "sha256": "515eb95e66d81ea5f7e2b20da9003f2d17f5803e15af4281a826d8ef141c8d23"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-irr_chung-8arms\\drivers\\arming_icm8.py",
+     "sha256": "804846ba60542a876012038b177d0cd78dbc90ee3c68b1b6a2c4b132ddcf9139"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\irr_chung\\drivers\\mix_icm8_rf_eval.py",
+     "sha256": "64d7739e9ceb5f941585185d48a299cc31616766816e5046ee50940a93e11fef"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\irr_chung-refill-v3-2026-12-14.json",
+     "sha256": "5cae941c6ad7d8b162e265f17fa649246f69539dc351d2d60501baaee57c5c55"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-irr_chung-8arms\\drivers\\defs_icm8.py",
+     "sha256": "cd765ae11beaf88fee415d64fd3ed50a88f65e88938e90327f6bb1a05400b046"
+    }
+   ]
+  },
+  "last_line": {
+   "base": 472900,
+   "build": {
+    "tag": "bugs-last_line-refill-v1-2026-12-14",
+    "commit": "66c3a33e95842f93942c3de7f01a2b888afb7cf5",
+    "worktree": "D:\\wt\\bugs-last_line-refill",
+    "spec": "ufa/adapters/last_line/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "97dafa7389ab9c148d43c71a179279b501c4bdbec32ec249252679dcaa99d24b",
+    "played_commit": "66c3a33e95842f93942c3de7f01a2b888afb7cf5",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "LL-R7-02",
+    "LL-R7-04",
+    "LL-R7-07",
+    "LL-R7-08",
+    "LL-R7-09",
+    "LL-R7-13",
+    "LL-R7-14",
+    "LL-R7-18",
+    "LL-R7-19",
+    "LL-R7-20",
+    "LL-P7-01",
+    "LL-P7-02",
+    "LL-P7-04",
+    "LL-P7-06",
+    "LL-P7-07",
+    "LL-P7-08",
+    "LL-P7-12",
+    "LL-P7-14",
+    "LL-P7-17",
+    "LL-P7-18",
+    "LL-P7-19",
+    "LL-RP7-02",
+    "LL-RP7-04",
+    "LL-RP7-06",
+    "LL-RP7-12",
+    "LL-RP7-13",
+    "LL-R8-01",
+    "LL-R8-02",
+    "LL-R8-03",
+    "LL-R8-04",
+    "LL-R8-05",
+    "LL-P8-01",
+    "LL-P8-02",
+    "LL-P8-03",
+    "LL-P8-04",
+    "LL-RP8-01",
+    "LL-RP8-02",
+    "LL-RP8-03",
+    "LL-RP8-04",
+    "LL-RP8-05",
+    "LL-RP8-06",
+    "LL-RP8-07",
+    "LL-RP8-08",
+    "LL-RP8-09",
+    "LL-RP8-10",
+    "LL-RF-P01",
+    "LL-RF-P02",
+    "LL-RF-P03",
+    "LL-RF-P04",
+    "LL-RF-P05",
+    "LL-RF-P06",
+    "LL-RF-P07",
+    "LL-RF-P08"
+   ],
+   "armed_check": {
+    "function": "check_spec",
+    "path": [
+     "armed"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "LL-R7-04",
+     "LL-R7-18",
+     "LL-R8-01",
+     "LL-R8-02",
+     "LL-R8-03"
+    ],
+    "P": [
+     "LL-P7-14",
+     "LL-RF-P01",
+     "LL-RF-P02",
+     "LL-RF-P03",
+     "LL-RF-P04"
+    ],
+    "RP": [
+     "LL-RP7-13",
+     "LL-RP8-02",
+     "LL-RP8-03",
+     "LL-RP7-06",
+     "LL-RP8-04"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "1 of 48 episode pairs differ from coach5l_v3; arm v4 (2026-12-13) and final mix choice (2026-12-16) legs, coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\last_line\\drivers\\mix_ll8_rf_batch.py",
+     "sha256": "c6d71be78cf7ce3fc24dd427bd1bb29b0f219b2923ba570ea439f8fb7b8c6f7e"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\last_line\\drivers\\mix_ll8_rf_run.py",
+     "sha256": "c604a82a0d095caf29c6182bab405d7bc29f53ae05f6ed3f2ac1ba6797faae19"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-last_line-8arms\\drivers\\arming_ll.py",
+     "sha256": "474bda7607248e8b262ed24f294cd904e9d10b4207b0753d2c34ee760e426cdb"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\last_line\\drivers\\mix_ll8_rf_eval.py",
+     "sha256": "d56d9ca3a862a171d8036eb674908b23155ddf48587e5f4f4a52ddfe17b4c491"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\last_line-refill-v3-2026-12-14.json",
+     "sha256": "70800c32210ea3537bf46037f9328716be69bb7b1b6c123387107b14a2db8950"
+    }
+   ]
+  },
+  "librequake": {
+   "base": 472800,
+   "build": {
+    "tag": "bugs-librequake-planbugs-v1-2026-12-16",
+    "commit": "6b6cbe830192dd785998dded716f9d42f5c02512",
+    "worktree": "D:\\wt\\bugs-librequake-pb",
+    "spec": "ufa/adapters/librequake/bugs/armed_set-planbugs-2026-12-16.json",
+    "spec_sha256_lf": "d9b741e112534fd1f3706130021591e200160cd34487a82aa03ea000fb0ad941",
+    "played_commit": "6b6cbe830192dd785998dded716f9d42f5c02512",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "LQ8-R01",
+    "LQ8-R02",
+    "LQ8-R03",
+    "LQ8-R04",
+    "LQ8-P01",
+    "LQ8-P02",
+    "LQ8-P04",
+    "LQ8-P05",
+    "LQ8-RP01",
+    "LQ8-RP02",
+    "LQ8-RP03",
+    "LQ8-RP04",
+    "LQ8-RF-R01",
+    "LQ8-RF-R02",
+    "LQ8-RF-R03",
+    "LQ8-RF-R04",
+    "LQ8-RF-R05",
+    "LQ8-RF-RP01",
+    "LQ8-RF-RP02",
+    "LQ8-RF-RP03",
+    "LQ8-RF-RP04",
+    "LQ8-RF-RP05",
+    "LQ8-RF2-R01",
+    "LQ8-RF2-R02",
+    "LQ8-RF2-R03",
+    "LQ8-RF2-R04",
+    "LQ8-RF2-R05",
+    "LQ8-RF2-R06",
+    "LQ8-RF2-R07",
+    "LQ8-RF2-P01",
+    "LQ8-RF2-P02",
+    "LQ8-RF2-P03",
+    "LQ8-RF2-P04",
+    "LQ8-RF2-P05",
+    "LQ8-PB-R01",
+    "LQ8-PB-R02",
+    "LQ8-PB-R03"
+   ],
+   "armed_check": {
+    "function": "check_spec",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "LQ8-R02",
+     "LQ8-RF2-R01",
+     "LQ8-RF2-R02",
+     "LQ8-RF2-R03",
+     "LQ8-RF2-R04",
+     "LQ8-PB-R03"
+    ],
+    "P": [
+     "LQ8-P02",
+     "LQ8-R01",
+     "LQ8-R04",
+     "LQ8-RF2-P01",
+     "LQ8-RF2-P02"
+    ],
+    "RP": [
+     "LQ8-RF-RP04",
+     "LQ8-RF-RP01",
+     "LQ8-RF-RP02",
+     "LQ8-RF-RP03",
+     "LQ8-RF-RP05"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill2.json",
+   "standing": {
+    "compare_steps": false,
+    "why": "steps not compared, the evaluator's own zero totals are: the act can show one step after its gate pass"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [
+    "v4 row 2026-12-16 evening (runner lead, D256o): plan bug round v4 (freeze 666d47e). Evaluator = runner copy of mix_lq8a_pb_eval.py (every player folder; round 2 output names read by standing and the published list detector); equal rows and decode on PB1C (rows/librequake-v4/check-PB1C/EQUAL.json). Published list unchanged (the freeze names the same four orders).",
+    "2026-12-16 18:58: driver = runner copy lqpb_run_f4.py (arm whitelist = round 2 list plus coach7_v3; the PB copy's in place narrowing of ALLOWED removed); the batch still names its own lqpb_run.py, recorded as batch_driver, as for nazi_zombies_portable. The first live attempt of the v4 row stopped at split_v3 with 'refused: arm split_v3 is not one of the eight arms of this check' (kept as armed.pb-whitelist-1844)."
+   ],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\plan-bugs-round-2026-12-16\\librequake\\drivers\\lqpb_batch.py",
+     "sha256": "aca8abe2cd24eb74898a678e2b69eb8c31984a60e9ac237319065e50e1b8ac38"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex-runner-f4\\rows\\librequake-v4\\lqpb_run_f4.py",
+     "sha256": "52ce620214b9d3b0d55c9e0708f786a864d7f7b016b169279bd5483b512887ce"
+    },
+    {
+     "role": "batch_driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\plan-bugs-round-2026-12-16\\librequake\\drivers\\lqpb_run.py",
+     "sha256": "be5e72c6e87619c3e380fe376270ad44fe14a8d9c9d2b72cb98e9d8e288de9d8"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-librequake-8arms\\drivers\\arming_lq8a.py",
+     "sha256": "4d252ccfcb5b6ed8adbe12c47465ad3f8d1dea2a5ec92a04381fd77950e65cd2"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex-runner-f4\\rows\\librequake-v4\\mix_lq8a_pb_eval_f4.py",
+     "sha256": "320a2554799730036a5b0c98ea761f952373323acac0a1faf58819aca4a92655"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\plan-bugs-round-2026-12-16\\freeze\\librequake-planbugs-v4-2026-12-16.json",
+     "sha256": "7b5b95d51116acea056739cbeff869d1b1dc227ecd931314d7c448f793365589"
+    }
+   ]
+  },
+  "linkinland": {
+   "base": 478000,
+   "build": {
+    "tag": "bugs-linkinland-refill-v1-2026-12-14",
+    "commit": "4eebc89fefbe5f806532a3de087e8088bb9ae543",
+    "worktree": "D:\\wt\\bugs-linkinland-refill",
+    "spec": "ufa/adapters/linkinland/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "774f1c580482f4b88cfbceb37ba63119d7710f652a79169ef9a5cec6a54c9bb1",
+    "played_commit": "4eebc89fefbe5f806532a3de087e8088bb9ae543",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "LL8-R01",
+    "LL8-R02",
+    "LL8-R03",
+    "LL8-R04",
+    "LL8-R05",
+    "LL8-R06",
+    "LL8-P01",
+    "LL8-P02",
+    "LL8-P03",
+    "LL8-P04",
+    "LL8-P06",
+    "LL8-P07",
+    "LL8-RP01",
+    "LL8-RP02",
+    "LL8-RP03",
+    "LL8-RP04",
+    "LL8-RP05",
+    "LL8-RP06",
+    "LL8-RF-R01",
+    "LL8-RF-R02",
+    "LL8-RF-R03",
+    "LL8-RF-R04",
+    "LL8-RF-R05",
+    "LL8-RF-R06",
+    "LL8-RF-R07",
+    "LL8-RF-R08",
+    "LL8-RF-R09",
+    "LL8-RF-R10",
+    "LL8-RF-RP01",
+    "LL8-RF-RP02",
+    "LL8-RF-RP03",
+    "LL8-RF-RP04",
+    "LL8-RF-RP05",
+    "LL8-RF-RP06",
+    "LL8-RF-RP07",
+    "LL8-RF-RP08",
+    "LL8-RF-RP09",
+    "LL8-RF-RP10",
+    "LL8-RF-RP11"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "LL8-R02",
+     "LL8-RF-R01",
+     "LL8-RF-R02",
+     "LL8-RF-R03",
+     "LL8-RF-R04",
+     "LL8-RF-R05",
+     "LL8-RF-R06",
+     "LL8-RF-R07"
+    ],
+    "P": [
+     "LL8-P01",
+     "LL8-P02",
+     "LL8-P03",
+     "LL8-P04",
+     "LL8-P06",
+     "LL8-P07",
+     "LL8-R01",
+     "LL8-R04"
+    ],
+    "RP": [
+     "LL8-RF-RP06",
+     "LL8-RF-RP07",
+     "LL8-RF-RP08",
+     "LL8-RF-RP09",
+     "LL8-RF-RP01",
+     "LL8-RF-RP02",
+     "LL8-RF-RP03",
+     "LL8-RF-RP04"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\linkinland\\drivers\\mix_lk8_rf_batch.py",
+     "sha256": "755a84d9f03d6e247e98d9b6e08eb2fb49c1ce0b91a3504f9a407b8c53d48fd0"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\linkinland\\drivers\\mix_lk8_rf_run.py",
+     "sha256": "ec57550e1f70a73631887cd9f104231aa5d0964f309c42d769415f72af87978b"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-linkinland-8arms\\drivers\\arming_lk8.py",
+     "sha256": "9cb5434cd6240561330e93c16fea90106e7cb786eae49eb9b58a62f25f32809c"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\linkinland\\drivers\\mix_lk8_rf_eval.py",
+     "sha256": "4e34be1ea667d3eb298c5e704b2ae8790816eae1b7705e4c0a213e2d3d1cd1cb"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\linkinland-refill-v3-2026-12-14.json",
+     "sha256": "3db70f5e52a42f76c583d2707c372e37240d2234c9b6fb6e013c2a58f07376d1"
+    }
+   ]
+  },
+  "nazi_zombies_portable": {
+   "base": 472600,
+   "build": {
+    "tag": "bugs-nazi_zombies_portable-refill-v1-2026-12-14",
+    "commit": "bf137cc71ed1ebff318eed1fcc699864df280b81",
+    "worktree": "D:\\wt\\bugs-nazi_zombies_portable-refill",
+    "spec": "ufa/adapters/nazi_zombies_portable/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "aa51cd471fc9026866ef1e286a568e8ca10e2121e420ea60da857e3431990899",
+    "played_commit": "c05b83b3c6b0e8bf6c2717eb8c2a723e9b43057e",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "NZE-R01",
+    "NZE-R02",
+    "NZE-R03",
+    "NZE-R04",
+    "NZE-R05",
+    "NZE-R06",
+    "NZE-R07",
+    "NZE-R08",
+    "NZE-R09",
+    "NZE-R10",
+    "NZE-R11",
+    "NZE-R12",
+    "NZE-R13",
+    "NZE-R14",
+    "NZE-R15",
+    "NZE-R16",
+    "NZE-P01",
+    "NZE-P02",
+    "NZE-P03",
+    "NZE-P04",
+    "NZE-P05",
+    "NZE-P06",
+    "NZE-P07",
+    "NZE-P08",
+    "NZE-P09",
+    "NZE-P10",
+    "NZE-P11",
+    "NZE-P12",
+    "NZE-P13",
+    "NZE-P14",
+    "NZE-P15",
+    "NZE-P16",
+    "NZE-RP01",
+    "NZE-RP02",
+    "NZE-RP03",
+    "NZE-RP04",
+    "NZE-RP05",
+    "NZE-RP06",
+    "NZE-RP07",
+    "NZE-RP08",
+    "NZE-RP09",
+    "NZE-RP10",
+    "NZE-RP11",
+    "NZE-RP12",
+    "NZE-RP13",
+    "NZE-RP14",
+    "NZE-RP15",
+    "NZE-RP16",
+    "NZRF-R01",
+    "NZRF-R02",
+    "NZRF-R03",
+    "NZRF-R04",
+    "NZRF-R05",
+    "NZRF-R06",
+    "NZRF-R07",
+    "NZRF-R08",
+    "NZRF-R09",
+    "NZRF-R10",
+    "NZRF-R11",
+    "NZRF-R12",
+    "NZRF-RP01",
+    "NZRF-RP02",
+    "NZRF-RP03",
+    "NZRF-RP04"
+   ],
+   "armed_check": {
+    "function": "check_tree",
+    "path": [
+     "armed"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "NZE-R05",
+     "NZE-R06",
+     "NZE-R07",
+     "NZRF-R01",
+     "NZRF-R02",
+     "NZRF-R03",
+     "NZRF-R05",
+     "NZRF-R06",
+     "NZRF-R07",
+     "NZRF-R08"
+    ],
+    "P": [
+     "NZE-P01",
+     "NZE-P02",
+     "NZE-P03",
+     "NZE-P04",
+     "NZE-P05",
+     "NZE-P08",
+     "NZE-P12",
+     "NZE-P13",
+     "NZE-R02",
+     "NZE-R12"
+    ],
+    "RP": [
+     "NZE-RP02",
+     "NZE-RP03",
+     "NZE-RP04",
+     "NZE-RP06",
+     "NZE-RP11",
+     "NZE-RP13",
+     "NZE-RP14",
+     "NZE-RP16",
+     "NZRF-RP01",
+     "NZRF-RP02"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": false,
+    "why": "steps not compared, the evaluator's own zero totals are: the act shows one step after its gate pass"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "35 of 48 episode pairs differ from coach5l_v3; arm v4 (2026-12-13) and final mix choice (2026-12-16) legs, coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\nazi_zombies_portable\\drivers\\mix_nz8_rf_batch.py",
+     "sha256": "0598e88bc26bdce2d6a94f8506acee202f057b99e58c87711765d63bd78e2167"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex-mix-improve\\armv4\\final-2026-12-16\\drivers\\fin_nz8_run.py",
+     "sha256": "742f0603961a12d3ec300941cb40cb8cad476cf176502cccfdddeb0f4ec97c3a"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-runner-f4\\runner_f4\\arming_nz_f4.py",
+     "sha256": "7fa93a6cc85a7d4f48f4eff9e9d7eb111a387ccbc418f47eac7b32f2008fa807"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\nazi_zombies_portable\\drivers\\mix_nz8_rf_eval.py",
+     "sha256": "0c28dd1e6ecf2262672e433f468da1a352e26fe02949427e1cef9f66baba5c7d"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\nazi_zombies_portable-refill-v3-2026-12-14.json",
+     "sha256": "e6e659b217575e513ed755879f9596b9c19bea94e4d777a5818da8ac9da16a34"
+    },
+    {
+     "role": "batch_driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\nazi_zombies_portable\\drivers\\mix_nz8_rf_run.py",
+     "sha256": "983817428942afc73361cce66f7b63aa6cbeb6c16e27bf5730494c893e57e102"
+    },
+    {
+     "role": "batch_arming",
+     "path": "D:\\wt\\core-reflex-mix-nazi_zombies_portable-f4-8arms\\drivers\\arming_nz8.py",
+     "sha256": "74762e58bdbd38bbb1980df97f88e32f0bad3b6779dff3c4d85aaa8bc231d495"
+    },
+    {
+     "role": "batch_clean",
+     "path": "D:\\wt\\core-reflex-mix-nazi_zombies_portable-f4-8arms\\drivers\\mix_nz8_batch.py",
+     "sha256": "6524aa0a6c216ac2a9a3c490eeb3228b8b3b7d7a8957a1f048f530b27b152435"
+    },
+    {
+     "role": "driver_clean",
+     "path": "D:\\wt\\core-reflex-mix-nazi_zombies_portable-f4-8arms\\drivers\\mix_nz8_run.py",
+     "sha256": "8635dae42b827bba4dc912d3d659a3215041f48e6cabce7a98e18e148903278c"
+    },
+    {
+     "role": "arming_clean",
+     "path": "D:\\wt\\core-reflex-runner-f4\\runner_f4\\arming_nz_f4.py",
+     "sha256": "7fa93a6cc85a7d4f48f4eff9e9d7eb111a387ccbc418f47eac7b32f2008fa807"
+    },
+    {
+     "role": "batch_arming_clean",
+     "path": "D:\\wt\\core-reflex-mix-nazi_zombies_portable-f4-8arms\\drivers\\arming_nz8.py",
+     "sha256": "74762e58bdbd38bbb1980df97f88e32f0bad3b6779dff3c4d85aaa8bc231d495"
+    }
+   ]
+  },
+  "nexuiz": {
+   "base": 475500,
+   "build": {
+    "tag": "bugs-nexuiz-refill-v1-2026-12-14",
+    "commit": "c4b6e9ca1889d66d285dfd2adb0d3891dd6c4f92",
+    "worktree": "D:\\wt\\bugs-nexuiz-refill",
+    "spec": "ufa/adapters/nexuiz/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "626db0342c9a6d41482da0d9420d81646f162fbf8bed1d26930f5f3e830a2f79",
+    "played_commit": "c4b6e9ca1889d66d285dfd2adb0d3891dd6c4f92",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "NX10-R08",
+    "NX10-R09",
+    "NX10-R10",
+    "NX10-R11",
+    "NX10-R13",
+    "NX10-R14",
+    "NX10-P01",
+    "NX10-P03",
+    "NX10-P04",
+    "NX10-P05",
+    "NX10-P08",
+    "NX10-P11",
+    "NX10-RP02",
+    "NX10-RP04",
+    "NX10-RP06",
+    "NX10-RP07",
+    "NX10-RP10",
+    "NX10-RP11",
+    "NX10-RF-R01",
+    "NX10-RF-R02",
+    "NX10-RF-P01",
+    "NX10-RF-P02",
+    "NX10-RF-P03",
+    "NX10-RF-P04",
+    "NX10-RF-P05",
+    "NX10-RF-P06",
+    "NX10-RF-P07",
+    "NX10-RF-RP01",
+    "NX10-RF-RP02",
+    "NX10-RF-RP03",
+    "NX10-RF-RP04",
+    "NX10-RF-RP05",
+    "NX10-RF-RP06",
+    "NX10-RF-RP07",
+    "NX10-RF-RP08",
+    "NX10-RF-RP09",
+    "NX10-RF-RP10",
+    "NX10-RF-RP11"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "NX10-P01",
+     "NX10-P05",
+     "NX10-P08",
+     "NX10-P11",
+     "NX10-R09",
+     "NX10-RF-R01",
+     "NX10-RF-R02"
+    ],
+    "P": [
+     "NX10-R13",
+     "NX10-R14",
+     "NX10-RF-P01",
+     "NX10-RF-P02",
+     "NX10-RF-P03",
+     "NX10-RF-P04",
+     "NX10-RF-P05"
+    ],
+    "RP": [
+     "NX10-RF-RP01",
+     "NX10-RF-RP02",
+     "NX10-RF-RP03",
+     "NX10-RF-RP04",
+     "NX10-RF-RP05",
+     "NX10-RF-RP06",
+     "NX10-RF-RP07"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\nexuiz\\drivers\\mix_nxm8_rf_batch.py",
+     "sha256": "98bfccc184c905b81aed1f091f811d228d49a4dc4359a16d473daea6c83b75fd"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\nexuiz\\drivers\\mix_nxm8_rf_run.py",
+     "sha256": "a20015758e16138485a033d8df3fa30f4cd48504d4c5c25d1c6648114638037b"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\nexuiz\\drivers\\arming_rf.py",
+     "sha256": "0e44f85887e97bfa21fdeae518e892f6cb5b71ac048d7c52055c942b8af38574"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\nexuiz\\drivers\\mix_nxm8_rf_eval.py",
+     "sha256": "78f118a38924db6a5caf2b05d2f67530a478d7574fab7421ec0c0f4cc702a83f"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\nexuiz-refill-v3-2026-12-14.json",
+     "sha256": "e710783e47ee52b68faf612851a1f1b29e477499048aca8a941b95f5263f69fc"
+    }
+   ]
+  },
+  "nquake": {
+   "base": 474400,
+   "build": {
+    "tag": "bugs-nquake-viewfix-v1-2026-12-16",
+    "commit": "85f9c829fe0ee92a7995340fa47146216f743744",
+    "worktree": "D:\\wt\\bugs-nquake-viewfix",
+    "spec": "ufa/adapters/nquake/bugs/armed_set-viewfix-2026-12-16.json",
+    "spec_sha256_lf": "d5c1f1e2db19f07a71678548e637f8d27291b5cb009f148f7427ea4f82bb72b9",
+    "played_commit": "85f9c829fe0ee92a7995340fa47146216f743744",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "NQ9-R07",
+    "NQ9-R08",
+    "NQ9-R09",
+    "NQ9-R10",
+    "NQ9-R11",
+    "NQ9-R13",
+    "NQ9-R14",
+    "NQ9-R15",
+    "NQ9-R16",
+    "NQ9-R18",
+    "NQ9-P01",
+    "NQ9-P03",
+    "NQ9-P04",
+    "NQ9-P05",
+    "NQ9-P06",
+    "NQ9-P07",
+    "NQ9-P10",
+    "NQ9-P11",
+    "NQ9-P13",
+    "NQ9-P20",
+    "NQ9-RP18",
+    "NQ9-RP19",
+    "NQ9-RP20",
+    "NQ9-RP21",
+    "NQ9-RP23",
+    "NQ9-RP24",
+    "NQ9-RP01",
+    "NQ9-RP02",
+    "NQ9-RP03",
+    "NQ9-RP04",
+    "NQ9-R02",
+    "NQ9-RF2-R01",
+    "NQ9-RF2-R02",
+    "NQ9-RF2-R03",
+    "NQ9-RF2-R04",
+    "NQ9-RF2-R05",
+    "NQ9-RF2-R06",
+    "NQ9-RF2-P01",
+    "NQ9-RF2-P02",
+    "NQ9-RF2-P03",
+    "NQ9-RF2-P04",
+    "NQ9-RF2-P05",
+    "NQ9-RF2-P06",
+    "NQ9-RF2-P07",
+    "NQ9-RF2-P08",
+    "NQ9-RF2-P09",
+    "NQ9-RF2-P10",
+    "NQ9-RF2-P11",
+    "NQ9-RF2-P12"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "NQ9-R16",
+     "NQ9-R18",
+     "NQ9-RF2-R01",
+     "NQ9-RF2-R02",
+     "NQ9-RF2-R04",
+     "NQ9-RF2-R05",
+     "NQ9-RF2-R06"
+    ],
+    "P": [
+     "NQ9-R02",
+     "NQ9-R14",
+     "NQ9-RF2-P05",
+     "NQ9-RF2-P06",
+     "NQ9-R07",
+     "NQ9-RF2-P07",
+     "NQ9-RF2-P08"
+    ],
+    "RP": [
+     "NQ9-RP02",
+     "NQ9-RP03",
+     "NQ9-RP01",
+     "NQ9-RP04",
+     "NQ9-RP18",
+     "NQ9-RP19",
+     "NQ9-RP20"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [
+    "v4 row 2026-12-16 (runner lead): view fix build (freeze d2a21e0, tag bugfix-nquake-viewfix-v4-2026-12-16), replaces the refill v2 row. Drivers as frozen, unchanged; the driver's arm list is the round 2 one (no lone body narrowing; checked by diff against rf2_run.py). Live units on the old build do not count."
+   ],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\nquake-view-jump-2026-12-16\\viewfix\\drivers\\vf_batch.py",
+     "sha256": "9907f97f7156dc33edab777dd25ce27734a6557e4f6ba60c1b1bed2fe54a8f2f"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\nquake-view-jump-2026-12-16\\viewfix\\drivers\\vf_run.py",
+     "sha256": "d03a7c7081dc76fcd6e30a21726cbe7ed91dc132864c63b491ecf607178446b2"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-nquake-8arms\\drivers\\arming_nqm8.py",
+     "sha256": "84f3e451711b7a6c424292ce4efd06b754c8d2ff6b9791704d73ebf0834d5c42"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\nquake-view-jump-2026-12-16\\viewfix\\drivers\\vf_eval.py",
+     "sha256": "85e5deca7a2f554d8599b10d56b3bc3dce59b3f194452957086b50f51a405dc9"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\nquake-viewfix-v4-2026-12-16.json",
+     "sha256": "3a5a0ba0882a70b5e56ecb1b67b1ab08e21f99f2e020c5bb184c8fa4acb68dbc"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex\\analysis\\nquake-view-jump-2026-12-16\\viewfix\\drivers\\defs_vf.py",
+     "sha256": "0dbb102044020aa94ec5703f1250afb5088cdcfce88b4f56bf4ab41b42e5acc7"
+    }
+   ]
+  },
+  "openarena": {
+   "base": 475600,
+   "build": {
+    "tag": "bugs-openarena-refill-v1-2026-12-14",
+    "commit": "266af800598f744f8cee5e2bb6408cd0c058fb50",
+    "worktree": "D:\\wt\\bugs-openarena-refill",
+    "spec": "ufa/adapters/openarena/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "30a3fc394803ad8907ca1bafb97edc5f7a166a5c14602bd1ad6ef8a011469ba7",
+    "played_commit": "266af800598f744f8cee5e2bb6408cd0c058fb50",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "OA8-R09",
+    "OA8-R10",
+    "OA8-R11",
+    "OA8-R12",
+    "OA8-R13",
+    "OA8-R14",
+    "OA8-R15",
+    "OA8-R01",
+    "OA8-R02",
+    "OA8-R03",
+    "OA8-P01",
+    "OA8-P02",
+    "OA8-P07",
+    "OA8-P13",
+    "OA8-P04",
+    "OA8-P06",
+    "OA8-P08",
+    "OA8-P09",
+    "OA8-P11",
+    "OA8-P12",
+    "OA8-RP01",
+    "OA8-RP02",
+    "OA8-RP03",
+    "OA8-RP04",
+    "OA8-RP05",
+    "OA8-RP06",
+    "OA8-RP07",
+    "OA8-RP10",
+    "OA8-RP13",
+    "OA8-RP08",
+    "OA8-RF-RP01",
+    "OA8-RF-RP02",
+    "OA8-RF-RP03",
+    "OA8-RF-RP04",
+    "OA8-RF-RP05",
+    "OA8-RF-RP06"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "OA8-R03",
+     "OA8-R09",
+     "OA8-R10"
+    ],
+    "P": [
+     "OA8-P13",
+     "OA8-R12",
+     "OA8-R15"
+    ],
+    "RP": [
+     "OA8-RF-RP02",
+     "OA8-RF-RP03",
+     "OA8-RF-RP06"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex-mix-openarena-8arms\\drivers\\mix_om8_rn_batch.py",
+     "sha256": "ffb45b3077fa82aeaafd73226708be782cee9d9b0a38ea5e4d2468459f6731d6"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex-mix-openarena-8arms\\drivers\\mix_om8_rn_run.py",
+     "sha256": "1fef8e65f6455bdc270216efa2e920722d118c97c5ed223f1787d52dbd390077"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-openarena-8arms\\drivers\\arming_om8.py",
+     "sha256": "6370bd9026916ca2f118bdfd920507810b0d9bafe5a8b46cfddaf4e4b09e1b30"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex-mix-openarena-8arms\\drivers\\mix_om8_eval_rn.py",
+     "sha256": "c4d3de7b41a74e7970e193655083c8b9f67208fdb25c07f4a2e6038c76201716"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\openarena-refill-v3-2026-12-14.json",
+     "sha256": "7a47c4dd0bb4a0783032a735bfd307266f2b8c91572f153a91ca610a92a39989"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-openarena-8arms\\drivers\\defs_om8.py",
+     "sha256": "460adab05e67c9bffb254e1e453820a872be98b9598a0b0f53fb4030299a6ace"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-openarena-8arms\\drivers\\defs_om8_rn.py",
+     "sha256": "9d282447b8816990e4da80c595a86ee6445c1646ffd203068edae1b5a199ba4d"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-openarena-8arms\\drivers\\defs_re7.py",
+     "sha256": "35968f503f6b7db4200136ff24a675ed9cc4fe887b8da8714b2d54caa5657bfa"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-openarena-8arms\\drivers\\defs_wm8.py",
+     "sha256": "0271307e5d6a84cdf8426107b16831d54da527d3d7be8172585de3811ba1242e"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-openarena-8arms\\drivers\\defs_xn8.py",
+     "sha256": "ca470bd6d289946af9cd580247445895bc01406eb6234b4ed3490a0aa80e27ee"
+    }
+   ]
+  },
+  "openfire": {
+   "base": 475700,
+   "build": {
+    "tag": "bugs-openfire-refill-v1-2026-12-14",
+    "commit": "06c6e77911f621b27110facb6051104d3e2d44e2",
+    "worktree": "D:\\wt\\bugs-openfire-refill",
+    "spec": "ufa/adapters/openfire/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "b92ccff1b121b0caf88a864522ff3d8e0b55bff39bdc9af3e5653552eaa6ac59",
+    "played_commit": "693afee624d68d377e0d9ad2dd3d3ca1c89c3a1a",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "OF8-R01",
+    "OF8-R02",
+    "OF8-R06",
+    "OF8-R07",
+    "OF8-R08",
+    "OF8-P01",
+    "OF8-P02",
+    "OF8-P03",
+    "OF8-P04",
+    "OF8-P05",
+    "OF8-RP03",
+    "OF8-RP04",
+    "OF8-RP05",
+    "OF8-RP11",
+    "OF8-RP13",
+    "OF8-RF-P01",
+    "OF8-RF-P02",
+    "OF8-RF-P03",
+    "OF8-RF-P04",
+    "OF8-RF-RP01",
+    "OF8-RF-RP02",
+    "OF8-RF-RP03",
+    "OF8-RF-RP04",
+    "OF8-RF-RP05",
+    "OF8-RF-RP06"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "OF8-P03",
+     "OF8-R01",
+     "OF8-R02",
+     "OF8-R06"
+    ],
+    "P": [
+     "OF8-P01",
+     "OF8-P02",
+     "OF8-RF-P01",
+     "OF8-RF-P02"
+    ],
+    "RP": [
+     "OF8-RF-RP04",
+     "OF8-RF-RP05",
+     "OF8-RF-RP06",
+     "OF8-RP03"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\openfire\\drivers\\mix_ofm8_rf_batch.py",
+     "sha256": "ff13248afc8004f3911a298f1fb193c82302baa54fec27c55b9501d8d0a816a7"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\openfire\\drivers\\mix_ofm8_rf_run.py",
+     "sha256": "49b913b2be011d97ff1bf96c91e002aa6d9b2e2294e9c5d09edfef535cf85cef"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-openfire-8arms\\drivers\\arming_ofm8.py",
+     "sha256": "a742d147ba9facbe806a9900279db5b7cbe0faf2059bb5b5748c74414a42687c"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\openfire\\drivers\\mix_ofm8_rf_eval.py",
+     "sha256": "1d3bafc2c53ca8c2d4737a9ab7df207170fa9b3a0bd205071c1715bcdb547f91"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\openfire-refill-v3-2026-12-14.json",
+     "sha256": "a1a7bb0d769a04abd32224c9fa7afc2eb8ed4dd4a324676681f95e19c0db71fd"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-openfire-8arms\\drivers\\defs_ofm8.py",
+     "sha256": "0cb50c697a35f93d5ef5b4092695eac57027cfa5983581ab92cbed4f3bd9dc12"
+    }
+   ]
+  },
+  "operation_ironhold": {
+   "base": 474000,
+   "build": {
+    "tag": "bugs-operation_ironhold-refill-v1-2026-12-14",
+    "commit": "fee853d341fccc055cb41a47b99c77cf50ad5196",
+    "worktree": "D:\\wt\\bugs-operation_ironhold-refill",
+    "spec": "ufa/adapters/operation_ironhold/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "a2a4324306128a9db3c3d581ac83201fd9d3296ddd013e9f56343154e73ce1ba",
+    "played_commit": "2d936d233cebe714838ff452f8af81845ec345d4",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "OI8-R01",
+    "OI8-R02",
+    "OI8-R03",
+    "OI8-R04",
+    "OI8-R05",
+    "OI8-R06",
+    "OI8-P01",
+    "OI8-P02",
+    "OI8-P03",
+    "OI8-P04",
+    "OI8-P06",
+    "OI8-P07",
+    "OI8-RP02",
+    "OI8-RP03",
+    "OI8-RP04",
+    "OI8-RP06",
+    "OI8-RP07",
+    "OI8-RP08",
+    "OI8-RF-R01",
+    "OI8-RF-R02",
+    "OI8-RF-R03",
+    "OI8-RF-R04",
+    "OI8-RF-R05",
+    "OI8-RF-R06",
+    "OI8-RF-R07",
+    "OI8-RF-R08",
+    "OI8-RF-R09",
+    "OI8-RF-R10",
+    "OI8-RF-RP01",
+    "OI8-RF-RP02",
+    "OI8-RF-RP03",
+    "OI8-RF-RP04",
+    "OI8-RF-RP05",
+    "OI8-RF-RP06",
+    "OI8-RF-RP07",
+    "OI8-RF-RP08",
+    "OI8-RF-RP09"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "OI8-R03",
+     "OI8-RF-R01",
+     "OI8-RF-R02",
+     "OI8-RF-R03",
+     "OI8-RF-R04",
+     "OI8-RF-R05"
+    ],
+    "P": [
+     "OI8-P01",
+     "OI8-P03",
+     "OI8-R01",
+     "OI8-R02",
+     "OI8-R04",
+     "OI8-R06"
+    ],
+    "RP": [
+     "OI8-RF-RP02",
+     "OI8-RF-RP04",
+     "OI8-RF-RP05",
+     "OI8-RF-RP06",
+     "OI8-RF-RP08",
+     "OI8-RF-RP09"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\operation_ironhold\\drivers\\mix_oirf_rl_batch.py",
+     "sha256": "7031897cce89e9184ac1a43fa5e9e27607a10779f558c1e3564f5c2e4bf1de5c"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\operation_ironhold\\drivers\\mix_oirf_rl_run.py",
+     "sha256": "6fc5262a1b65fe7e4ecc869659770b6ae46d2bac85591ecc78149bae28617d24"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-operation_ironhold-8arms\\drivers\\arming_oi8.py",
+     "sha256": "2cf16be94edad1354b3d9f8bcad36802cc121c887bad158e66f6b1fc33f62c2e"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\operation_ironhold\\drivers\\mix_oirf_eval.py",
+     "sha256": "00cbdad9f8e9e7f66aeb991aa348cfc1367aa8d4f25ded1910316d7d654c4527"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\operation_ironhold-refill-v3-2026-12-14.json",
+     "sha256": "857574fed852cf557b41f1312895ea647cbabf26f970b09af5b954b3fe1790f0"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\operation_ironhold\\drivers\\defs_oirf.py",
+     "sha256": "66a13fe462598189a67dd1d8925e33cc3563ce6e1bab857e69d8c4520e61976c"
+    }
+   ]
+  },
+  "phantom_overload": {
+   "base": 474300,
+   "build": {
+    "tag": "bugs-phantom_overload-refill-v1-2026-12-14",
+    "commit": "fe959b8c62334402909d71c41b1d0e3a43994822",
+    "worktree": "D:\\wt\\bugs-phantom_overload-refill",
+    "spec": "ufa/adapters/phantom_overload/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "be5ce578bfa760204690e5dc5e580dc18cef45fb78cf6eb0e721780ff1e0d307",
+    "played_commit": "fe959b8c62334402909d71c41b1d0e3a43994822",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "PO8-R01",
+    "PO8-R02",
+    "PO8-R03",
+    "PO8-R04",
+    "PO8-R05",
+    "PO8-R06",
+    "PO8-P01",
+    "PO8-P02",
+    "PO8-P03",
+    "PO8-P04",
+    "PO8-P05",
+    "PO8-P06",
+    "PO8-RP01",
+    "PO8-RP02",
+    "PO8-RP03",
+    "PO8-RP04",
+    "PO8-RP05",
+    "PO8-RP06",
+    "PO8-RF-P01",
+    "PO8-RF-P02",
+    "PO8-RF-P03",
+    "PO8-RF-P04",
+    "PO8-RF-P05",
+    "PO8-RF-P06",
+    "PO8-RF-P07",
+    "PO8-RF-P08",
+    "PO8-RF-P09",
+    "PO8-RF-P10",
+    "PO8-RF-RP01",
+    "PO8-RF-RP02",
+    "PO8-RF-RP03",
+    "PO8-RF-RP04",
+    "PO8-RF-RP05",
+    "PO8-RF-RP06",
+    "PO8-RF-RP07",
+    "PO8-RF-RP08",
+    "PO8-RF-RP09",
+    "PO8-RF-RP10",
+    "PO8-RF-RP11",
+    "PO8-RF-RP12"
+   ],
+   "armed_check": {
+    "function": "check_tree",
+    "path": [
+     "armed"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "PO8-P02",
+     "PO8-P04",
+     "PO8-R02",
+     "PO8-R03",
+     "PO8-R04",
+     "PO8-R05"
+    ],
+    "P": [
+     "PO8-P01",
+     "PO8-RF-P01",
+     "PO8-RF-P02",
+     "PO8-RF-P03",
+     "PO8-RF-P04",
+     "PO8-RF-P05"
+    ],
+    "RP": [
+     "PO8-RF-RP01",
+     "PO8-RF-RP04",
+     "PO8-RF-RP05",
+     "PO8-RF-RP06",
+     "PO8-RF-RP07",
+     "PO8-RF-RP08"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\phantom_overload\\drivers\\mix_porf_rl_batch.py",
+     "sha256": "1c82436c77c2fe606bbf3adb8aa2e4be67596b664a6d2c0ddd7f8397a48010d8"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\phantom_overload\\drivers\\mix_porf_rl_run.py",
+     "sha256": "3210b0095a215110f70d3a58c8c3d30bde3e74387cd6de34817f28da50698f66"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\phantom_overload\\drivers\\arming_porf.py",
+     "sha256": "0a0c3bec439c1c0ff1593a6521a4e7f2a84aac820661a88efd72708f4f2d6281"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\phantom_overload\\drivers\\mix_porf_eval.py",
+     "sha256": "16596f8d729693d7c5ff0f7727d5528667c4bb49f729b26ced86e068a805b287"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\phantom_overload-refill-v3-2026-12-14.json",
+     "sha256": "7c4335ecaa8f886ff0bd563a08a65c41a28087a2af5c1d4b002147ed903dabc3"
+    }
+   ]
+  },
+  "quest_for_nothing": {
+   "base": 475800,
+   "build": {
+    "tag": "bugs-quest_for_nothing-refill-v1-2026-12-14",
+    "commit": "afa302bf89716f9565b49de718a049b3fed50bb7",
+    "worktree": "D:\\wt\\bugs-quest_for_nothing-refill",
+    "spec": "ufa/adapters/quest_for_nothing/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "29a2701915e98f193390eca6215d3dcb0954b3b6983bac50734c31db79e25af0",
+    "played_commit": "afa302bf89716f9565b49de718a049b3fed50bb7",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "Q9-R03",
+    "Q9-R04",
+    "Q9-R05",
+    "Q9-R06",
+    "Q9-R07",
+    "Q9-R08",
+    "Q9-R09",
+    "Q9-R10",
+    "Q9-R11",
+    "Q9-R12",
+    "Q9-R13",
+    "Q9-R14",
+    "Q9-R15",
+    "Q9-R16",
+    "Q9-P03",
+    "Q9-P04",
+    "Q9-P06",
+    "Q9-P08",
+    "Q9-P11",
+    "Q9-P12",
+    "Q9-P15",
+    "Q9-P01",
+    "Q9-P02",
+    "Q9-P05",
+    "Q9-P07",
+    "Q9-P09",
+    "Q9-P10",
+    "Q9-P13",
+    "Q9-RP02",
+    "Q9-RP05",
+    "Q9-RP06",
+    "Q9-RP10",
+    "Q9-RP12",
+    "Q9-RP01",
+    "Q9-RP03",
+    "Q9-RP07",
+    "Q9-RP08",
+    "Q9-RP11",
+    "Q9-RP13",
+    "Q9-RP14",
+    "Q9-RP15",
+    "Q9-RP16",
+    "Q9-RF-R01",
+    "Q9-RF-R02",
+    "Q9-RF-R03",
+    "Q9-RF-R04",
+    "Q9-RF-R05",
+    "Q9-RF-R06",
+    "Q9-RF-R07",
+    "Q9-RF-R08",
+    "Q9-RF-R09",
+    "Q9-RF-R10",
+    "Q9-RF-R11",
+    "Q9-RF-R12",
+    "Q9-RF-RP01",
+    "Q9-RF-RP02",
+    "Q9-RF-RP03",
+    "Q9-RF-RP04",
+    "Q9-RF-RP05",
+    "Q9-RF-RP06",
+    "Q9-RF-RP07",
+    "Q9-RF-RP08",
+    "Q9-RF-RP09",
+    "Q9-RF-RP10",
+    "Q9-RF-RP11",
+    "Q9-RF-RP12"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "Q9-RF-R01",
+     "Q9-RF-R02",
+     "Q9-RF-R03",
+     "Q9-RF-R04",
+     "Q9-RF-R05",
+     "Q9-RF-R07",
+     "Q9-RF-R08"
+    ],
+    "P": [
+     "Q9-P02",
+     "Q9-P03",
+     "Q9-P05",
+     "Q9-P06",
+     "Q9-P13",
+     "Q9-R03",
+     "Q9-R12"
+    ],
+    "RP": [
+     "Q9-RF-RP01",
+     "Q9-RF-RP05",
+     "Q9-RF-RP07",
+     "Q9-RF-RP08",
+     "Q9-RF-RP02",
+     "Q9-RF-RP03",
+     "Q9-RF-RP06"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\quest_for_nothing\\drivers\\mix_qfm8_rf_batch.py",
+     "sha256": "764945c0f29b5a20727f495d9285edeb8b8fb8cbbd1e8b7171fe200c15f93fdc"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\quest_for_nothing\\drivers\\mix_qfm8_rf_run.py",
+     "sha256": "dff834752dcbe2306f70878be507e4ac2cdf7c33761f512766037e943f2a1331"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-quest_for_nothing-8arms\\drivers\\arming_qfm8.py",
+     "sha256": "32f2eaed6cc2cdf5b9a75bfc61cf619dc6ba53ecee759bfbf752d7998ddd8e54"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\quest_for_nothing\\drivers\\mix_qfm8_rf_eval.py",
+     "sha256": "9a561280e155b16ad148671a950cee02d2601a2b61bbe213c83273f93a44864c"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\quest_for_nothing-refill-v3-2026-12-14.json",
+     "sha256": "2462340001d57d0c4615d25b9387b4219b7102095206df2d2f1e5d72e1741177"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-quest_for_nothing-8arms\\drivers\\defs_qfm8.py",
+     "sha256": "66ad4e3815758d70a8cfa4235244cd7986f6ef4f8f6c581759a570f12cdd068a"
+    }
+   ]
+  },
+  "red_eclipse": {
+   "base": 470700,
+   "build": {
+    "tag": "bugs-red_eclipse-refill-v1-2026-12-14",
+    "commit": "ca035cec3fcf9cc1de8d79ff555335d36c9e00fd",
+    "worktree": "D:\\wt\\bugs-red_eclipse-refill",
+    "spec": "ufa/adapters/red_eclipse/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "c6f85f8b9a1c58cc40456625fbec44c3c5a2d26b37f0542181f95206fab92bd8",
+    "played_commit": "ca035cec3fcf9cc1de8d79ff555335d36c9e00fd",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "RE-KIL-401",
+    "RE-KIL-403",
+    "RE-KIL-102",
+    "RE-KIL-501",
+    "RE-KIL-503",
+    "RE-KIL-504",
+    "RE-KIL-505",
+    "RE-HIT-508",
+    "RE-KIL-509",
+    "RE-HIT-510",
+    "RE-KIL-513",
+    "RE-RF-R01",
+    "RE-RF-R02",
+    "RE-RF-R03",
+    "RE-RF-R04",
+    "RE-RF-R05",
+    "RE-RF-R06",
+    "RE-RF-R07",
+    "RE-AMM-161",
+    "RE-AMM-162",
+    "RE-AMM-165",
+    "RE-AMM-167",
+    "RE-KIL-211",
+    "RE-KIL-243",
+    "RE-KIL-182",
+    "RE-KIL-349",
+    "RE-KIL-448",
+    "RE-AMM-444",
+    "RE-KIL-545",
+    "RE-KIL-425",
+    "RE-KIL-426",
+    "RE-KIL-184",
+    "RE-KIL-422",
+    "RE-KIL-522",
+    "RE-KIL-523",
+    "RE-HIT-525",
+    "RE-HIT-526",
+    "RE-HIT-527",
+    "RE-KIL-529",
+    "RE-HIT-531",
+    "RE-RF-RP01",
+    "RE-RF-RP02",
+    "RE-RF-RP03",
+    "RE-RF-RP04",
+    "RE-RF-RP05",
+    "RE-RF-RP06",
+    "RE-RF-RP07"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "RE-KIL-504",
+     "RE-KIL-513",
+     "RE-RF-R01",
+     "RE-RF-R03",
+     "RE-RF-R04"
+    ],
+    "P": [
+     "RE-AMM-161",
+     "RE-AMM-162",
+     "RE-AMM-165",
+     "RE-AMM-167",
+     "RE-KIL-211"
+    ],
+    "RP": [
+     "RE-RF-RP01",
+     "RE-RF-RP03",
+     "RE-RF-RP04",
+     "RE-RF-RP05",
+     "RE-RF-RP07"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": false,
+    "why": "steps not compared, the evaluator's own zero totals are: the act can show one step after its gate pass or stay unseen on a death step"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": false,
+    "evidence": "48 of 48 episode pairs identical to coach5l_v3; arm v4 (2026-12-13) and final mix choice (2026-12-16) legs, coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\red_eclipse\\drivers\\mix_re8_rf_batch.py",
+     "sha256": "c9478f271bf704dc7ecddaf30130c896b1216e561469c32d0422bdcfea2c7180"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\red_eclipse\\drivers\\mix_re8_rf_run.py",
+     "sha256": "ed09c795a407bb000b8316eedeaa1da86ea20f9fd6db1e8854c1f204a23213c4"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-red_eclipse-8arms\\drivers\\arming_re8.py",
+     "sha256": "d048c3ecaf099232da634babbd8b3b1f53d8937402bffd5daf36f4bd8dcd6d84"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\red_eclipse\\drivers\\mix_re8_rf_eval.py",
+     "sha256": "206c2c297d4338bc8c8ba5556a5f513bec6d9a869135e0eb6d5549a2d24d3ee9"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\red_eclipse-refill-v3-2026-12-14.json",
+     "sha256": "2bbc3cb5acd4a4b14b3990f3687c3d466d8d2301098fba284d493fcbfc0c336c"
+    }
+   ]
+  },
+  "rexuiz_nexuiz_classic": {
+   "base": 475900,
+   "build": {
+    "tag": "bugs-rexuiz_nexuiz_classic-refill-v1-2026-12-14",
+    "commit": "e8b1ed523c785ea59703d9cbc854b4e72847810a",
+    "worktree": "D:\\wt\\bugs-rexuiz_nexuiz_classic-refill",
+    "spec": "ufa/adapters/rexuiz_nexuiz_classic/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "c2d46aa17ba56e2f2c1adc79c2c2503f818db6228880edcb418c773394a55594",
+    "played_commit": "e8b1ed523c785ea59703d9cbc854b4e72847810a",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "RX8-R08",
+    "RX8-R09",
+    "RX8-R10",
+    "RX8-R11",
+    "RX8-R13",
+    "RX8-P01",
+    "RX8-P03",
+    "RX8-P04",
+    "RX8-P08",
+    "RX8-P11",
+    "RX8-RP02",
+    "RX8-RP04",
+    "RX8-RP06",
+    "RX8-RP07",
+    "RX8-RP10",
+    "RX8-RF-R01",
+    "RX8-RF-R02",
+    "RX8-RF-R03",
+    "RX8-RF-R04",
+    "RX8-RF-R05",
+    "RX8-RF-P01",
+    "RX8-RF-P02",
+    "RX8-RF-P03",
+    "RX8-RF-P04",
+    "RX8-RF-P05",
+    "RX8-RF-P06",
+    "RX8-RF-P07",
+    "RX8-RF-RP01",
+    "RX8-RF-RP02",
+    "RX8-RF-RP03",
+    "RX8-RF-RP04",
+    "RX8-RF-RP05",
+    "RX8-RF-RP06",
+    "RX8-RF-RP07",
+    "RX8-RF-RP08"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "RX8-P08",
+     "RX8-RF-R01",
+     "RX8-RF-R02",
+     "RX8-RF-R03"
+    ],
+    "P": [
+     "RX8-RF-P01",
+     "RX8-RF-P02",
+     "RX8-RF-P03",
+     "RX8-RF-P07"
+    ],
+    "RP": [
+     "RX8-RF-RP01",
+     "RX8-RF-RP03",
+     "RX8-RF-RP04",
+     "RX8-RF-RP05"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\rexuiz_nexuiz_classic\\drivers\\mix_rz8_rf_batch.py",
+     "sha256": "8e8eb4cc676fc966f3fe03fba924a4a75d3350fe1b417f80fe0815ac604a6bd4"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\rexuiz_nexuiz_classic\\drivers\\mix_rz8_rf_run.py",
+     "sha256": "73939e32530e77e1ed8b50192cba20ff8eb8b33398e380f3c2ce92a41ec9f468"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-rexuiz_nexuiz_classic-8arms\\drivers\\arming_rz8.py",
+     "sha256": "d85affd219bdba4031497683270f3b0fcef1e6fd6a3d9deff63b59ff2e1c1e4b"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\rexuiz_nexuiz_classic\\drivers\\mix_rz8_rf_eval.py",
+     "sha256": "4f4d8ead514f6769f69f07b1f4d47a5662a3cbe679a75248562ca66bcd0391bb"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\rexuiz_nexuiz_classic-refill-v3-2026-12-14.json",
+     "sha256": "9337e3abe7295814027c13195359217af481d9ca1f5aaac77a36cd591b30b710"
+    }
+   ]
+  },
+  "rind": {
+   "base": 473800,
+   "build": {
+    "tag": "bugs-rind-refill-v2-2026-12-15",
+    "commit": "1aa3fed4e51d52b929d3e304dc9b3dab8b953557",
+    "worktree": "D:\\wt\\bugs-rind-refill2",
+    "spec": "ufa/adapters/rind/bugs/armed_set-refill2-2026-12-15.json",
+    "spec_sha256_lf": "7a9fdf7c8567ef43bf2c11440142023bfc51c6d6500e5f23bdac6bf6b52982c0",
+    "played_commit": "1aa3fed4e51d52b929d3e304dc9b3dab8b953557",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "RD7-R01",
+    "RD7-R02",
+    "RD7-R05",
+    "RD7-R09",
+    "RD7-R10",
+    "RD7-R13",
+    "RD7-R14",
+    "RD7-R16",
+    "RD7-R18",
+    "RD7-R19",
+    "RD7-R21",
+    "RD7-P01",
+    "RD7-P02",
+    "RD7-P03",
+    "RD7-P06",
+    "RD7-P07",
+    "RD7-P08",
+    "RD7-P10",
+    "RD7-P11",
+    "RD7-P12",
+    "RD7-P15",
+    "RD7-P22",
+    "RD7-RP01",
+    "RD7-RP04",
+    "RD7-RP05",
+    "RD7-RP09",
+    "RD7-RP11",
+    "RD7-RP12",
+    "RD7-RP02",
+    "RD7-RP15",
+    "RD7-RP16",
+    "RD7-RP17",
+    "RD7-RP19",
+    "RD7-RF-R01",
+    "RD7-RF-R02",
+    "RD7-RF-R03",
+    "RD7-RF-R04",
+    "RD7-RF-R05",
+    "RD7-RF-R06",
+    "RD7-RF2-R01",
+    "RD7-RF2-R02",
+    "RD7-RF2-R03",
+    "RD7-RF2-R04",
+    "RD7-RF2-R05",
+    "RD7-RF2-R06"
+   ],
+   "armed_check": {
+    "function": "check_spec",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "RD7-RF2-R01",
+     "RD7-RF2-R02",
+     "RD7-RF2-R03"
+    ],
+    "P": [
+     "RD7-P01",
+     "RD7-R10",
+     "RD7-R19"
+    ],
+    "RP": [
+     "RD7-RP04",
+     "RD7-RP11",
+     "RD7-RP05"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": false,
+    "why": "steps not compared, the evaluator's own zero totals are: a pass whose target has left the view cannot show its mark"
+   },
+   "eval_env": {},
+   "eval_cwd": "D:\\wt\\core-verify-arch\\rind",
+   "coach7": {
+    "carry": false,
+    "evidence": "48 of 48 episode pairs identical to coach5l_v3; arm v4 (2026-12-13) and final mix choice (2026-12-16) legs, coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\rind\\round2\\drivers\\rf2_rn_batch.py",
+     "sha256": "6894ac202e7e6d09fab56d328125af0c3ab9754d3f32f598c6d4391bc732d3bf"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\rind\\round2\\drivers\\rf2_rn_run.py",
+     "sha256": "f808383505abfdb2086d74aaec77aa99b047850e5c96e067e36d81b7af81bcfe"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-rind-8arms\\drivers\\arming_rind.py",
+     "sha256": "f37aea1fe6bf56ffc0818e2a1cec16b590a5b508b0c95a4110d67f2ffab1fc43"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\rind\\round2\\drivers\\rf2_eval.py",
+     "sha256": "cd8f45b02a257fe9bfa118f9d68ef1824ff7e272d0c39702e726f10b480f958a"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\rind-refill-v3-2026-12-14.json",
+     "sha256": "b78002a36a4cc3a6079f10709d194d0ed7166a8ec2542ea805f08ce9dd9b76f8"
+    }
+   ]
+  },
+  "sandstorm_cla_go": {
+   "base": 472700,
+   "build": {
+    "tag": "bugs-sandstorm_cla_go-freeze6",
+    "commit": "8ef2a1b3199320967f65e7c00136b9f58cdaefae",
+    "worktree": "D:\\wt\\bugs-sandstorm_cla_go",
+    "spec": "ufa/adapters/sandstorm_cla_go/bugs/armed_set-2026-12-08.json",
+    "spec_sha256_lf": "24296d833def65c0a9e45eaba4ff48ed0eb27da896e199e7c696f004f90fea84",
+    "played_commit": "8ef2a1b3199320967f65e7c00136b9f58cdaefae",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "SS9-R-01",
+    "SS9-R-02",
+    "SS9-R-03",
+    "SS9-R-04",
+    "SS9-R-05",
+    "SS9-R-06",
+    "SS9-R-07",
+    "SS9-R-08",
+    "SS9-R-09",
+    "SS9-R-10",
+    "SS9-R-11",
+    "SS9-R-12",
+    "SS9-R-13",
+    "SS9-P-01",
+    "SS9-P-02",
+    "SS9-P-03",
+    "SS9-P-04",
+    "SS9-P-05",
+    "SS9-P-06",
+    "SS9-P-07",
+    "SS9-P-08",
+    "SS9-P-09",
+    "SS9-P-10",
+    "SS9-P-11",
+    "SS9-P-17",
+    "SS9-P-20",
+    "SS9-RP-01",
+    "SS9-RP-02",
+    "SS9-RP-03",
+    "SS9-RP-04",
+    "SS9-RP-05",
+    "SS9-RP-06",
+    "SS9-RP-10",
+    "SS9-RP-12",
+    "SS9-RP-13",
+    "SS9-RP-16",
+    "SS9-RP-20",
+    "SS9-RP-21",
+    "SS9-RP-18",
+    "SS9-R-14",
+    "SS9-RP-19"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "SS9-R-02",
+     "SS9-R-06",
+     "SS9-R-09",
+     "SS9-R-10"
+    ],
+    "P": [
+     "SS9-P-01",
+     "SS9-P-02",
+     "SS9-P-03",
+     "SS9-P-04"
+    ],
+    "RP": [
+     "SS9-RP-02",
+     "SS9-RP-06",
+     "SS9-RP-18",
+     "SS9-RP-20"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "spare",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex-mix-sandstorm_cla_go-8arms\\drivers\\mix_ss8_rf_batch.py",
+     "sha256": "0146308effa5b1acd0189ff4c092be5116973809ac3493c545a949ce4e2a6ffd"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex-mix-sandstorm_cla_go-8arms\\drivers\\mix_ss8_rf_run.py",
+     "sha256": "fb444ecae111a9f1b8c2433b93108fd5acdc96489e6ae4bb9cd5dbd8a10be935"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-sandstorm_cla_go-8arms\\drivers\\arming_ss8.py",
+     "sha256": "8e1f4a12f21f9c47aba8fad64aa05f4136b2515bc005178a3444273abd289554"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex-mix-sandstorm_cla_go-8arms\\drivers\\mix_ss8_eval.py",
+     "sha256": "5eb2891dead1fcecc8321af08d3b21bea04f9b9c22c846ac0c5c808d36324e4b"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\sandstorm_cla_go-refill-v3-2026-12-14.json",
+     "sha256": "054c37d756645412de513ccf855c1b53aaa173af74b3071788694526307b9a57"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-sandstorm_cla_go-8arms\\drivers\\defs_re7.py",
+     "sha256": "35968f503f6b7db4200136ff24a675ed9cc4fe887b8da8714b2d54caa5657bfa"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-sandstorm_cla_go-8arms\\drivers\\defs_ss8.py",
+     "sha256": "6c25f1f27056d8fc4386295dcdb3b23e67e199ca8ef7b305bb37c28cddf0b249"
+    }
+   ]
+  },
+  "survive_the_night": {
+   "base": 473000,
+   "build": {
+    "tag": "bugs-survive_the_night-refill-v1-2026-12-14",
+    "commit": "0705017e47efab21e08de82c3c068adc74a4e985",
+    "worktree": "D:\\wt\\bugs-survive_the_night-refill",
+    "spec": "ufa/adapters/survive_the_night/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "72b961fc9fe1b1854771d322324ba2c87e3aed5a807b3b2c878c8e3cbb53bd99",
+    "played_commit": "0705017e47efab21e08de82c3c068adc74a4e985",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "STN-N27",
+    "STN-N18",
+    "STN-N14",
+    "STN-N01",
+    "STN-N32",
+    "STN-N33",
+    "STN-N05",
+    "STN-N28",
+    "STN-N06",
+    "STN-N30",
+    "STN-N29",
+    "STN-N08",
+    "STN-N15",
+    "STN-N09",
+    "STN-AMM-13",
+    "STN-AMM-14",
+    "STN-AMM-01",
+    "STN-RP-15",
+    "STN-HAZ-02",
+    "STN-HAZ-04",
+    "STN-RP-22",
+    "STN-HAZ-05",
+    "STN-RP-30",
+    "STN-N23",
+    "STN-N20",
+    "STN-RP-32",
+    "STN-N22",
+    "STN-RP-36",
+    "STN-RP-24",
+    "STN-RP-20",
+    "STN-RP-26",
+    "STN-RP-27",
+    "STN-RP-17",
+    "STN-RP-19",
+    "STN-RP-29",
+    "STN-RP-35",
+    "STN-RP-28",
+    "STN-RP-21",
+    "STN-RP-34",
+    "STN-RP-16",
+    "STN-RP-18",
+    "STN-RP-25",
+    "STN-RF-P01",
+    "STN-RF-P02",
+    "STN-RF-P03",
+    "STN-RF-P04",
+    "STN-RF-P05",
+    "STN-RF-P06",
+    "STN-RF-P07",
+    "STN-RF-P08",
+    "STN-RF-P09",
+    "STN-RF-P10",
+    "STN-RF-P11",
+    "STN-RF-P12",
+    "STN-RF-P13",
+    "STN-RF-P14",
+    "STN-RF-P15",
+    "STN-RF-P16",
+    "STN-RF-RP01",
+    "STN-RF-RP02",
+    "STN-RF-RP03",
+    "STN-RF-RP04",
+    "STN-RF-RP05",
+    "STN-RF-RP06",
+    "STN-RF-RP07",
+    "STN-RF-RP08",
+    "STN-RF-RP09",
+    "STN-RF-RP10",
+    "STN-RF-RP11",
+    "STN-RF-RP12"
+   ],
+   "armed_check": {
+    "function": "check_spec",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "STN-HAZ-02",
+     "STN-HAZ-04",
+     "STN-HAZ-05",
+     "STN-N05",
+     "STN-N20",
+     "STN-N27",
+     "STN-N32",
+     "STN-RP-15",
+     "STN-RP-22",
+     "STN-RP-30",
+     "STN-RP-36"
+    ],
+    "P": [
+     "STN-AMM-01",
+     "STN-AMM-13",
+     "STN-AMM-14",
+     "STN-RF-P01",
+     "STN-RF-P02",
+     "STN-RF-P03",
+     "STN-RF-P04",
+     "STN-RF-P05",
+     "STN-RF-P06",
+     "STN-RF-P07",
+     "STN-RF-P08"
+    ],
+    "RP": [
+     "STN-RF-RP01",
+     "STN-RF-RP03",
+     "STN-RF-RP04",
+     "STN-RF-RP05",
+     "STN-RF-RP07",
+     "STN-RF-RP08",
+     "STN-RF-RP09",
+     "STN-RF-RP10",
+     "STN-RF-RP11",
+     "STN-RF-RP12",
+     "STN-RP-17"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\survive_the_night\\drivers\\mix_strf_rl_batch.py",
+     "sha256": "50d9c17aec3ccc3091760284d26faa0df040551d2af8c4d322b2b1400b574067"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\survive_the_night\\drivers\\mix_strf_rl_run.py",
+     "sha256": "5040fb95a69f0bf1920d096276390a8d9aaf11a48a16a02a8675d078b8ac581e"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-survive_the_night-8arms\\drivers\\arming_st8.py",
+     "sha256": "d27bffd4924d23f96f29371d478b96f88d343a945549bf0915cee1248be9746b"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\survive_the_night\\drivers\\mix_strf_eval.py",
+     "sha256": "633adaf12f339cb99bb837eeb47416abd2d129e9eae21215c93f125a2179a550"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\survive_the_night-refill-v3-2026-12-14.json",
+     "sha256": "93597f47de33540adb72cb13b7e421b6fc5d5b7f652231f0d4d7c24fe354eed7"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\survive_the_night\\drivers\\defs_strf.py",
+     "sha256": "de0f169168269af8289a1e611474b7b26677ef036c01c52fa784c98f0edcd393"
+    }
+   ]
+  },
+  "theasis": {
+   "base": 474500,
+   "build": {
+    "tag": "bugs-theasis-refill-v1-2026-12-14",
+    "commit": "3252cd00b2fc69fb91808822714b821f95dbafae",
+    "worktree": "D:\\wt\\bugs-theasis-refill",
+    "spec": "ufa/adapters/theasis/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "75733eec4c8858737377ff890552ef18cc26424b3ea470b3d13a86abc2e155b0",
+    "played_commit": "75efc52919f21b1a6a9b651065214acb3c70059c",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "TH10-R03",
+    "TH10-R04",
+    "TH10-R05",
+    "TH10-R08",
+    "TH10-R10",
+    "TH10-R13",
+    "TH10-R01",
+    "TH10-R02",
+    "TH10-R06",
+    "TH10-R07",
+    "TH10-P06",
+    "TH10-P07",
+    "TH10-P08",
+    "TH10-P09",
+    "TH10-P01",
+    "TH10-P02",
+    "TH10-P03",
+    "TH10-P04",
+    "TH10-P05",
+    "TH10-P10",
+    "TH10-RP04",
+    "TH10-RP05",
+    "TH10-RP06",
+    "TH10-RP07",
+    "TH10-RP10",
+    "TH10-RP11",
+    "TH10-RP01",
+    "TH10-RP02",
+    "TH10-RP03",
+    "TH10-RP08",
+    "TH10-RF-R01",
+    "TH10-RF-R02",
+    "TH10-RF-R03",
+    "TH10-RF-R04",
+    "TH10-RF-R05",
+    "TH10-RF-R06",
+    "TH10-RF-R07",
+    "TH10-RF-R08",
+    "TH10-RF-R09",
+    "TH10-RF-RP01",
+    "TH10-RF-RP02",
+    "TH10-RF-RP03",
+    "TH10-RF-RP04",
+    "TH10-RF-RP05",
+    "TH10-RF-RP06",
+    "TH10-RF-RP07"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "TH10-RF-R01",
+     "TH10-RF-R02",
+     "TH10-RF-R03",
+     "TH10-RF-R04",
+     "TH10-RF-R05",
+     "TH10-RF-R06",
+     "TH10-RF-R07"
+    ],
+    "P": [
+     "TH10-P01",
+     "TH10-R01",
+     "TH10-R02",
+     "TH10-R03",
+     "TH10-R04",
+     "TH10-R05",
+     "TH10-R06"
+    ],
+    "RP": [
+     "TH10-RF-RP01",
+     "TH10-RF-RP02",
+     "TH10-RF-RP03",
+     "TH10-RF-RP04",
+     "TH10-RF-RP05",
+     "TH10-RF-RP06",
+     "TH10-RF-RP07"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\theasis\\drivers\\mix_thm8_rf_batch.py",
+     "sha256": "0245f02980d74bfe06e8c9d3abdea3cfda01343a970e397e0a6ecf058e4fd8f2"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\theasis\\drivers\\mix_thm8_rf_run.py",
+     "sha256": "f677dab8f50fbb40d7777b1750ac56b32a4d99e3317c4dd84cad24676db78f8d"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-theasis-8arms\\drivers\\arming_thm8.py",
+     "sha256": "151221fc3c0a35112348927f5619d7086be3c4c6199a7f7a9fec193670899b5d"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\theasis\\drivers\\mix_thm8_rf_eval.py",
+     "sha256": "f6bb08d0eb5dbc6a96bb5f519be57e17e7d2272b8bd3ab47d1d57b0c489f01f5"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\theasis-refill-v3-2026-12-14.json",
+     "sha256": "fea50b131e194ea02c5ddbfc572b4fe013df9c183e6d048498860090fdde6fa4"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-theasis-8arms\\drivers\\defs_thm8.py",
+     "sha256": "1849c735b7d3868946422e5aa3702c0943d3a4d59011ac24c14bddaf8d0a736f"
+    }
+   ]
+  },
+  "unvanquished": {
+   "base": 473600,
+   "build": {
+    "tag": "bugs-unvanquished-refill-v1-2026-12-14",
+    "commit": "3431ffb34644de22211437d2dabe66aa9892de9f",
+    "worktree": "D:\\wt\\bugs-unvanquished-refill",
+    "spec": "ufa/adapters/unvanquished/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "a41b504f3d5a79843fa7a13c574ed940f00072ed46b19e8f26c413470bac1ece",
+    "played_commit": "3431ffb34644de22211437d2dabe66aa9892de9f",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "UN8-R11",
+    "UN8-R01",
+    "UN8-R14",
+    "UN8-R03",
+    "UN8-R08",
+    "UN8-R05",
+    "UN8-R10",
+    "UN8-R04",
+    "UN8-R13",
+    "UN8-R02",
+    "UN8-R09",
+    "UN8-P01",
+    "UN8-P06",
+    "UN8-P10",
+    "UN8-P08",
+    "UN8-P07",
+    "UN8-P12",
+    "UN8-P04",
+    "UN8-P09",
+    "UN8-P02",
+    "UN8-P05",
+    "UN8-P11",
+    "UN8-RP04",
+    "UN8-RP06",
+    "UN8-RP01",
+    "UN8-RP10",
+    "UN8-RP02",
+    "UN8-RP07",
+    "UN8-RP05",
+    "UN8-RP11",
+    "UN8-RP09",
+    "UN8-RP03",
+    "UN8-RP08",
+    "UN8-RF-R01",
+    "UN8-RF-R02",
+    "UN8-RF-R03",
+    "UN8-RF-RP01",
+    "UN8-RF-RP02",
+    "UN8-RF-RP03"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "UN8-P08",
+     "UN8-R08",
+     "UN8-RF-R01"
+    ],
+    "P": [
+     "UN8-R01",
+     "UN8-R02",
+     "UN8-R10"
+    ],
+    "RP": [
+     "UN8-RF-RP01",
+     "UN8-RF-RP02",
+     "UN8-RF-RP03"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\unvanquished\\drivers\\mix_uvm8_rf_batch.py",
+     "sha256": "5423071ecede4681806e6c0a2b8585cb83967a5b69d6e0aa2c9ad5f8d60dfac6"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\unvanquished\\drivers\\mix_uvm8_rf_run.py",
+     "sha256": "c16e327611cd96ea9a3622c301a66e29658ab4496c60f97e73059e3df633ae1c"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-unvanquished-8arms\\drivers\\arming_uvm8.py",
+     "sha256": "c1f1b6a33dc7050cce00c295ccb0755343a2754758ca2a85e08a7a3876ffe1f8"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\unvanquished\\drivers\\mix_uvm8_rf_eval.py",
+     "sha256": "eaf39a786323fc754ba7d11ea1909d607082d41c3bf59d72dccdaa5f62039464"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\unvanquished-refill-v3-2026-12-14.json",
+     "sha256": "35d7ae91a186d00c7fed966efae6612da67d3c8192a3c04cb811d8d34ed5e4e9"
+    }
+   ]
+  },
+  "vortex_arena": {
+   "base": 476200,
+   "build": {
+    "tag": "bugs-vortex_arena-refill-v1-2026-12-14",
+    "commit": "4e073d9d85fd0f29c885505e24f93bd563fc5b7d",
+    "worktree": "D:\\wt\\bugs-vortex_arena-refill",
+    "spec": "ufa/adapters/vortex_arena/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "dc91e66771ad7a047cf72dcd2a7cbe310aa1d8199a270b39c1707ef074f39dc5",
+    "played_commit": "4e073d9d85fd0f29c885505e24f93bd563fc5b7d",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "VA8-R01",
+    "VA8-R02",
+    "VA8-R03",
+    "VA8-R04",
+    "VA8-R05",
+    "VA8-R06",
+    "VA8-R07",
+    "VA8-R08",
+    "VA8-R09",
+    "VA8-R10",
+    "VA8-R11",
+    "VA8-R12",
+    "VA8-P01",
+    "VA8-P02",
+    "VA8-P03",
+    "VA8-P04",
+    "VA8-P05",
+    "VA8-P06",
+    "VA8-P07",
+    "VA8-P08",
+    "VA8-P09",
+    "VA8-P10",
+    "VA8-P11",
+    "VA8-P12",
+    "VA8-RP01",
+    "VA8-RP02",
+    "VA8-RP03",
+    "VA8-RP04",
+    "VA8-RP05",
+    "VA8-RP06",
+    "VA8-RP07",
+    "VA8-RP08",
+    "VA8-RP09",
+    "VA8-RP10",
+    "VA8-RP11",
+    "VA8-RP12",
+    "VA8-RF-R01",
+    "VA8-RF-R02",
+    "VA8-RF-R03",
+    "VA8-RF-R04",
+    "VA8-RF-R05",
+    "VA8-RF-R06",
+    "VA8-RF-R07",
+    "VA8-RF-R08",
+    "VA8-RF-R09",
+    "VA8-RF-R10",
+    "VA8-RF-R11",
+    "VA8-RF-R12",
+    "VA8-RF-R13",
+    "VA8-RF-R14",
+    "VA8-RF-R15",
+    "VA8-RF-R16",
+    "VA8-RF-R17",
+    "VA8-RF-R18",
+    "VA8-RF-RP01",
+    "VA8-RF-RP02",
+    "VA8-RF-RP03",
+    "VA8-RF-RP04",
+    "VA8-RF-RP05",
+    "VA8-RF-RP06",
+    "VA8-RF-RP07",
+    "VA8-RF-RP08",
+    "VA8-RF-RP09",
+    "VA8-RF-RP10",
+    "VA8-RF-RP11",
+    "VA8-RF-RP12",
+    "VA8-RF-RP13",
+    "VA8-RF-RP14",
+    "VA8-RF-RP15",
+    "VA8-RF-RP16",
+    "VA8-RF-RP17",
+    "VA8-RF-RP18"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "VA8-R02",
+     "VA8-R12",
+     "VA8-RF-R01",
+     "VA8-RF-R02",
+     "VA8-RF-R03",
+     "VA8-RF-R04",
+     "VA8-RF-R05",
+     "VA8-RF-R06",
+     "VA8-RF-R07",
+     "VA8-RF-R08",
+     "VA8-RF-R10"
+    ],
+    "P": [
+     "VA8-P01",
+     "VA8-P02",
+     "VA8-P03",
+     "VA8-P04",
+     "VA8-P09",
+     "VA8-R01",
+     "VA8-R03",
+     "VA8-R04",
+     "VA8-R05",
+     "VA8-R06",
+     "VA8-R08"
+    ],
+    "RP": [
+     "VA8-RF-RP03",
+     "VA8-RF-RP05",
+     "VA8-RF-RP06",
+     "VA8-RF-RP07",
+     "VA8-RF-RP09",
+     "VA8-RF-RP10",
+     "VA8-RF-RP11",
+     "VA8-RF-RP15",
+     "VA8-RF-RP16",
+     "VA8-RF-RP17",
+     "VA8-RF-RP18"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\vortex_arena\\drivers\\mix_varf_rl_batch.py",
+     "sha256": "81d4889e5c9cd34437025720909a0e88f06b6285545c218f1ee795e150ff1e62"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\vortex_arena\\drivers\\mix_varf_rl_run.py",
+     "sha256": "6bf261e95b91fa55dd6fd4e24afef94926122ec229dd147959108f5c9c29ee04"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\vortex_arena\\drivers\\arming_varf.py",
+     "sha256": "dca683646bb7dcfeedc92cd0134f7d0d5b4fb33558626e9215df424e48533f2f"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\vortex_arena\\drivers\\mix_varf_eval.py",
+     "sha256": "65f663686eccda47a620627e5749757821e92e662b11c58b25fff8e40c169607"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\vortex_arena-refill-v3-2026-12-14.json",
+     "sha256": "b11736762de2d2f0df165790ba3b32b67141c4624e984b4828bd0e5af71c3bb8"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\vortex_arena\\drivers\\defs_varf.py",
+     "sha256": "0da89cc9b34299e4a639918ce9bc662231daf6d3414d170d1cee6222cfee4418"
+    }
+   ]
+  },
+  "warsow": {
+   "base": 476300,
+   "build": {
+    "tag": "bugs-warsow-refill-v1-2026-12-14",
+    "commit": "5a6f60fd07fc4f4bdeb296ee26076067c3b3a65a",
+    "worktree": "D:\\wt\\bugs-warsow-refill",
+    "spec": "ufa/adapters/warsow/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "24ee9d5065074017d3372e283b42f63952a373a05f94dd5a0e771ee76829d00d",
+    "played_commit": "5a6f60fd07fc4f4bdeb296ee26076067c3b3a65a",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "WS8-R09",
+    "WS8-R10",
+    "WS8-R11",
+    "WS8-R12",
+    "WS8-R13",
+    "WS8-R01",
+    "WS8-R02",
+    "WS8-R03",
+    "WS8-P01",
+    "WS8-P02",
+    "WS8-P03",
+    "WS8-P04",
+    "WS8-P07",
+    "WS8-P08",
+    "WS8-P06",
+    "WS8-P09",
+    "WS8-RP01",
+    "WS8-RP02",
+    "WS8-RP03",
+    "WS8-RP04",
+    "WS8-RP05",
+    "WS8-RP06",
+    "WS8-RP07",
+    "WS8-RP08",
+    "WS8-RF-P01",
+    "WS8-RF-P02",
+    "WS8-RF-P03",
+    "WS8-RF-RP01",
+    "WS8-RF-RP02",
+    "WS8-RF-RP03",
+    "WS8-RF-RP04",
+    "WS8-RF-RP05",
+    "WS8-RF-RP06",
+    "WS8-RF-RP07",
+    "WS8-RF-RP08",
+    "WS8-RF-RP09",
+    "WS8-RF-RP10",
+    "WS8-RF-RP11"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "WS8-R03",
+     "WS8-R09",
+     "WS8-R10",
+     "WS8-R11"
+    ],
+    "P": [
+     "WS8-R01",
+     "WS8-R12",
+     "WS8-R13",
+     "WS8-RF-P01"
+    ],
+    "RP": [
+     "WS8-RF-RP02",
+     "WS8-RF-RP03",
+     "WS8-RF-RP05",
+     "WS8-RF-RP11"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "6 of 24 episode pairs differ from coach5l_v3; the three game reading (2026-12-16), coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\warsow\\drivers\\mix_wm8_rf_batch.py",
+     "sha256": "62fd9fffebd58fbc4c446b10cb3acc94544a3bd3fc07e264299a2c6a0c072168"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\warsow\\drivers\\mix_wm8_rf_run.py",
+     "sha256": "2d168893ad79421a755cf1e487883e1de886698d1e5180dba96b15a182d73573"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-warsow-8arms\\drivers\\arming_wm8.py",
+     "sha256": "9faf45cb4d53330a740c0d06060789085235bc6821975fd126cd1d3eee1e6be6"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\warsow\\drivers\\mix_wm8_rf_eval.py",
+     "sha256": "a7223fb92dc8b2007b80fb4f0a88afb17b5e77b7d3fbd2a46a2979e3b1050e44"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\warsow-refill-v3-2026-12-14.json",
+     "sha256": "e8852b273ffc6f188f8f123303eb325b3e03d80f913e8c936cce4df159717b35"
+    }
+   ]
+  },
+  "world_of_padman": {
+   "base": 470600,
+   "build": {
+    "tag": "bugs-world_of_padman-refill-v1-2026-12-14",
+    "commit": "68673a996037ddf1f2fec5dd0ab76959a88693ec",
+    "worktree": "D:\\wt\\bugs-world_of_padman-refill",
+    "spec": "ufa/adapters/world_of_padman/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "8e2cdf8515f81774f7feaf575ec1524eb9323b421194c6ea4dd53c6a36419850",
+    "played_commit": "e8f8365ae8af7b03fc058d39fa1bd1482f3e1755",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "W9-R09",
+    "W9-R10",
+    "W9-R11",
+    "W9-R12",
+    "W9-R13",
+    "W9-R14",
+    "W9-R15",
+    "W9-R17",
+    "W9-R01",
+    "W9-P01",
+    "W9-P02",
+    "W9-P03",
+    "W9-P06",
+    "W9-P08",
+    "W9-P10",
+    "W9-P04",
+    "W9-P05",
+    "W9-P07",
+    "W9-RP01",
+    "W9-RP02",
+    "W9-RP03",
+    "W9-RP04",
+    "W9-RP06",
+    "W9-RP07",
+    "W9-RP09",
+    "W9-RP10",
+    "W9-RP11",
+    "W9-RF-R01",
+    "W9-RF-R02",
+    "W9-RF-R03",
+    "W9-RF-R04",
+    "W9-RF-R05",
+    "W9-RF-R06",
+    "W9-RF-R07",
+    "W9-RF-R08",
+    "W9-RF-RP01",
+    "W9-RF-RP02",
+    "W9-RF-RP03",
+    "W9-RF-RP04",
+    "W9-RF-RP05",
+    "W9-RF-RP06",
+    "W9-RF-RP07",
+    "W9-RF-RP08",
+    "W9-RF-RP09",
+    "W9-RF-RP10"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "W9-R10",
+     "W9-RF-R01",
+     "W9-RF-R02",
+     "W9-RF-R03",
+     "W9-RF-R04"
+    ],
+    "P": [
+     "W9-R01",
+     "W9-R12",
+     "W9-R13",
+     "W9-R15",
+     "W9-R17"
+    ],
+    "RP": [
+     "W9-RF-RP02",
+     "W9-RF-RP03",
+     "W9-RF-RP04",
+     "W9-RF-RP05",
+     "W9-RF-RP06"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex-mix-world_of_padman-8arms\\drivers\\mix_wpm8_rn_batch.py",
+     "sha256": "29229e118e87799d93f4ed75c3f8c66f9d2fec16e514c407a47ab19391f0311e"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex-mix-world_of_padman-8arms\\drivers\\mix_wpm8_rn_run.py",
+     "sha256": "dab58acc9113a776f75039e7d091ed068e32183728a1737a622a8cb465a63f79"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-world_of_padman-8arms\\drivers\\arming_wpm8.py",
+     "sha256": "35471860c79f3c556b43f3888ca14d879ae8333813f23fdffb08d443bcf5847b"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex-mix-world_of_padman-8arms\\drivers\\mix_wpm8_eval_rn.py",
+     "sha256": "c8c916e021634901c688bf3879f8637d4074ca2a6968c6bd5006cc88c7209fa8"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\world_of_padman-refill-v3-2026-12-14.json",
+     "sha256": "8fa8f3673f2baa1895beab046aa059a0e11d42d80dd0657215e8f7aaafddf678"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-world_of_padman-8arms\\drivers\\defs_ofm8.py",
+     "sha256": "dcd8268df5db176a39247b6c1606c39f9c56b656f8171cc8b98e53754e38a7c7"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-world_of_padman-8arms\\drivers\\defs_om8.py",
+     "sha256": "95622e6f10c9a03f4e001874e2c94999f1441cde94e49bcd93b0da766177d3e8"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-world_of_padman-8arms\\drivers\\defs_re7.py",
+     "sha256": "35968f503f6b7db4200136ff24a675ed9cc4fe887b8da8714b2d54caa5657bfa"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-world_of_padman-8arms\\drivers\\defs_wm8.py",
+     "sha256": "0271307e5d6a84cdf8426107b16831d54da527d3d7be8172585de3811ba1242e"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-world_of_padman-8arms\\drivers\\defs_wpm8.py",
+     "sha256": "dca43f6e18171981ece16ecd2a099dede0e37a1cabf04889e9a438f3ed2ebc87"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-world_of_padman-8arms\\drivers\\defs_wpm8_rn.py",
+     "sha256": "396fddb778efd55b5e66710f1b5b740d3ee7415fd9a1cbd2813626df42b4b0e0"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-world_of_padman-8arms\\drivers\\defs_xn8.py",
+     "sha256": "ca470bd6d289946af9cd580247445895bc01406eb6234b4ed3490a0aa80e27ee"
+    }
+   ]
+  },
+  "xo_beta": {
+   "base": 476400,
+   "build": {
+    "tag": "bugs-xo_beta-refill-v1-2026-12-14",
+    "commit": "8f1b7b8a340945e651075c6defccbbf0bc553485",
+    "worktree": "D:\\wt\\bugs-xo_beta-refill",
+    "spec": "ufa/adapters/xo_beta/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "bc8676a190541aeb1b6d6370f6bcc19ae7066afe015e6d6b800db73a01b801de",
+    "played_commit": "1a46c47cf70045370982359d47c5dfc6555ae887",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "XO2-R03",
+    "XO2-R04",
+    "XO2-R06",
+    "XO2-R07",
+    "XO2-R09",
+    "XO2-R10",
+    "XO2-R11",
+    "XO2-R12",
+    "XO2-R15",
+    "XO2-R17",
+    "XO2-P02",
+    "XO2-P03",
+    "XO2-P04",
+    "XO2-P08",
+    "XO2-P09",
+    "XO2-P10",
+    "XO2-P11",
+    "XO2-P14",
+    "XO2-P15",
+    "XO2-P16",
+    "XO2-RP02",
+    "XO2-RP08",
+    "XO2-RP11",
+    "XO2-RP15",
+    "XO2-RP16",
+    "XO2-RP18",
+    "XO2-RP19",
+    "XO2-RP20",
+    "XO2-RP21",
+    "XO2-RP22",
+    "XO2-RF-R01",
+    "XO2-RF-R02",
+    "XO2-RF-R03",
+    "XO2-RF-R04",
+    "XO2-RF-R05",
+    "XO2-RF-R06",
+    "XO2-RF-R07",
+    "XO2-RF-R08",
+    "XO2-RF-R09",
+    "XO2-RF-R10",
+    "XO2-RF-R11",
+    "XO2-RF-R12",
+    "XO2-RF-R13",
+    "XO2-RF-R14",
+    "XO2-RF-R15",
+    "XO2-RF-P01",
+    "XO2-RF-P02",
+    "XO2-RF-P03",
+    "XO2-RF-P04",
+    "XO2-RF-P05",
+    "XO2-RF-P06",
+    "XO2-RF-P07",
+    "XO2-RF-P08",
+    "XO2-RF-P09",
+    "XO2-RF-P10",
+    "XO2-RF-P11",
+    "XO2-RF-P12",
+    "XO2-RF-P13"
+   ],
+   "armed_check": {
+    "function": "check_tree",
+    "path": [
+     "armed"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "XO2-RF-R01",
+     "XO2-RF-R02",
+     "XO2-RF-R03",
+     "XO2-RF-R04"
+    ],
+    "P": [
+     "XO2-R09",
+     "XO2-R11",
+     "XO2-RF-P02",
+     "XO2-RF-P09"
+    ],
+    "RP": [
+     "XO2-RP02",
+     "XO2-RP08",
+     "XO2-RP11",
+     "XO2-RP15"
+    ]
+   },
+   "batch_args": [
+    "--lane",
+    "B"
+   ],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {
+    "PYTHONPATH": "D:\\wt\\core-reflex\\_deps"
+   },
+   "eval_cwd": null,
+   "coach7": {
+    "carry": false,
+    "evidence": "48 of 48 episode pairs identical to coach5l_v3; arm v4 (2026-12-13) and final mix choice (2026-12-16) legs, coach7_v3 against coach5l_v3, same seeds, applied actions step for step (tools/coach7_compare.py)"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\xo_beta\\drivers\\mix_xorf_rl_batch.py",
+     "sha256": "2e726a820c22e2a4ff858593d7e29632419d11184397f1ae1c6184c8b16ddaa0"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\xo_beta\\drivers\\mix_xorf_rl_run.py",
+     "sha256": "185d5ff52f65d1a01dd665f2a4371bc65e14f105073dc1786e4ed5f50e96c2f7"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-xo_beta-8arms\\drivers\\arming_xo8.py",
+     "sha256": "55eafd30d1a1315605c5bdd11bea0d7f32783646e59bf23618190470cfc77bd3"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\xo_beta\\drivers\\mix_xorf_eval.py",
+     "sha256": "645de55a0e3fdadf146d5078f7ce4c9063896c5856b6699fd92d8e2e0cecd638"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\xo_beta-refill-v3-2026-12-14.json",
+     "sha256": "e00b60178f687e7be42c0cc3309080ee49662ccbfb00e24006acf35fe14926e7"
+    }
+   ]
+  },
+  "xonotic": {
+   "base": 470800,
+   "build": {
+    "tag": "bugs-xonotic-refill-v1-2026-12-14",
+    "commit": "12a0a32a4e0e870220b6669c9551691b3237da64",
+    "worktree": "D:\\wt\\bugs-xonotic-refill",
+    "spec": "ufa/adapters/xonotic/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "569a4bea9ec603809c48f709f8b8436ac17262da8288d4ac62c321eb93df870a",
+    "played_commit": "12a0a32a4e0e870220b6669c9551691b3237da64",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "XN8-R08",
+    "XN8-R09",
+    "XN8-R10",
+    "XN8-R11",
+    "XN8-R13",
+    "XN8-P01",
+    "XN8-P03",
+    "XN8-P04",
+    "XN8-P05",
+    "XN8-P11",
+    "XN8-RP02",
+    "XN8-RP04",
+    "XN8-RP06",
+    "XN8-RP07",
+    "XN8-RP10",
+    "XN8-RF-R01",
+    "XN8-RF-R02",
+    "XN8-RF-R03",
+    "XN8-RF-R04",
+    "XN8-RF-P01",
+    "XN8-RF-P02",
+    "XN8-RF-P03",
+    "XN8-RF-P04",
+    "XN8-RF-RP01",
+    "XN8-RF-RP02",
+    "XN8-RF-RP03",
+    "XN8-RF-RP04",
+    "XN8-RF-RP05",
+    "XN8-RF-RP06"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "XN8-R10",
+     "XN8-RF-R01",
+     "XN8-RF-R02",
+     "XN8-RF-R03"
+    ],
+    "P": [
+     "XN8-R13",
+     "XN8-RF-P01",
+     "XN8-RF-P02",
+     "XN8-RF-P03"
+    ],
+    "RP": [
+     "XN8-RF-RP02",
+     "XN8-RF-RP03",
+     "XN8-RF-RP04",
+     "XN8-RF-RP06"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\xonotic\\drivers\\mix_xn8_rf_batch.py",
+     "sha256": "3981709284a80ba99c534b9f299cd628f8cc3633eb7a3920229e9347d015d387"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\xonotic\\drivers\\mix_xn8_rf_run.py",
+     "sha256": "e46012ac128f45920ef0557a471bda65ab5f32fb11e9c37315d5aaf5e70e2b42"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-xonotic-8arms\\drivers\\arming_xn8.py",
+     "sha256": "8408dc837c49ae82166bc570ff899d71ff89239dca134848075def471768e0bb"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\xonotic\\drivers\\mix_xn8_rf_eval.py",
+     "sha256": "3c573074b5c7e8071a772df066615a6a06f339990fb44ee7ae353eac5eb7c004"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\xonotic-refill-v3-2026-12-14.json",
+     "sha256": "85377bea1a45686a91cad9b6f6d5176bf646df804d63ab54a0bde87ac4a59ddb"
+    }
+   ]
+  },
+  "zombie_survival_fps": {
+   "base": 474800,
+   "build": {
+    "tag": "bugs-zombie_survival_fps-refill-v1-2026-12-14",
+    "commit": "cae1f77a94e9a46bf33b92cbb5223495e0651cc1",
+    "worktree": "D:\\wt\\bugs-zombie_survival_fps-refill",
+    "spec": "ufa/adapters/zombie_survival_fps/bugs/armed_set-refill-2026-12-14.json",
+    "spec_sha256_lf": "a4ece97b86a73303453cf12ff0bbf31d434cefcb9e942c6fd464a679463b4e10",
+    "played_commit": "fed1aa6c5cac8c921dbea660e94c2969d6c5dcb1",
+    "ufa_files_changed_between_played_and_tag": []
+   },
+   "armed": [
+    "ZS-R01",
+    "ZS-R05",
+    "ZS-R09",
+    "ZS-R02",
+    "ZS-R04",
+    "ZS-R08",
+    "ZS-P01",
+    "ZS-P02",
+    "ZS-P03",
+    "ZS-P04",
+    "ZS-P05",
+    "ZS-P06",
+    "ZS-RP01",
+    "ZS-RP02",
+    "ZS-RP03",
+    "ZS-RP04",
+    "ZS-RP05",
+    "ZS-RP06",
+    "ZS-RF-R01",
+    "ZS-RF-R02",
+    "ZS-RF-R03",
+    "ZS-RF-R04",
+    "ZS-RF-R05",
+    "ZS-RF-R06",
+    "ZS-RF-RP01",
+    "ZS-RF-RP02",
+    "ZS-RF-RP03",
+    "ZS-RF-RP04",
+    "ZS-RF-RP05"
+   ],
+   "armed_check": {
+    "function": "check_armed",
+    "path": [
+     "kept"
+    ],
+    "adds_to_its_argument": false
+   },
+   "kept": {
+    "R": [
+     "ZS-R04",
+     "ZS-RF-R01",
+     "ZS-RF-R03",
+     "ZS-RF-R04"
+    ],
+    "P": [
+     "ZS-P02",
+     "ZS-P03",
+     "ZS-P05",
+     "ZS-R01"
+    ],
+    "RP": [
+     "ZS-RF-RP03",
+     "ZS-RF-RP05",
+     "ZS-RP05",
+     "ZS-RF-RP01"
+    ]
+   },
+   "batch_args": [],
+   "eval_kind": "refill",
+   "eval_args": [],
+   "eval_output": "eval-rows-refill.json",
+   "standing": {
+    "compare_steps": true,
+    "why": "on the confirmation leg every gate pass step of every armed bug is also a discovery step, and the other way round"
+   },
+   "eval_env": {},
+   "eval_cwd": null,
+   "coach7": {
+    "carry": true,
+    "evidence": "not compared on this game; carried"
+   },
+   "notes": [],
+   "files": [
+    {
+     "role": "batch",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\zombie_survival_fps\\drivers\\mix_zsm8_rf_batch.py",
+     "sha256": "2ba05e760895053a4573e55f76a27df40fad969bdf5a85918c67fb8599cb8a26"
+    },
+    {
+     "role": "driver",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\zombie_survival_fps\\drivers\\mix_zsm8_rf_run.py",
+     "sha256": "5d91054b9523f3fc045ff975bbf0983baf90d6b6a53b89ecabc0529a7b9235e2"
+    },
+    {
+     "role": "arming",
+     "path": "D:\\wt\\core-reflex-mix-zombie_survival_fps-8arms\\drivers\\arming_zsm8.py",
+     "sha256": "bae75924346aa77698e3e7b551258672c6257cb4e859cb1eb54ca454af73bd17"
+    },
+    {
+     "role": "evaluator",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\refill\\zombie_survival_fps\\drivers\\mix_zsm8_rf_eval.py",
+     "sha256": "d1fd953177c46381f557965349350061ea9e377ed8bc0204aae2471587849419"
+    },
+    {
+     "role": "freeze",
+     "path": "D:\\wt\\core-reflex\\analysis\\bugfix-2026-12-13\\freeze\\zombie_survival_fps-refill-v3-2026-12-14.json",
+     "sha256": "28d585323dd719edcccf93cd6f3b5c96d90f0d258f03bb5869633d0b2a137aa9"
+    },
+    {
+     "role": "support",
+     "path": "D:\\wt\\core-reflex-mix-zombie_survival_fps-8arms\\drivers\\defs_zsm8.py",
+     "sha256": "572048c205e1fbb41a8bae44bf9506778e034aef465257ecf57f3c835a3b051c"
+    }
+   ]
+  }
+ }
+}

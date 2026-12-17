@@ -1,0 +1,32 @@
+{
+ "game": "unvanquished",
+ "confirmed": [
+  "UN8-R01",
+  "UN8-R08",
+  "UN8-R10",
+  "UN8-R02",
+  "UN8-P08",
+  "UN8-RP04",
+  "UN8-RF-R01",
+  "UN8-RF-R02",
+  "UN8-RF-R03",
+  "UN8-RF-RP01",
+  "UN8-RF-RP02",
+  "UN8-RF-RP03"
+ ],
+ "P": [
+  "UN8-R01",
+  "UN8-R02",
+  "UN8-R10"
+ ],
+ "R": [
+  "UN8-P08",
+  "UN8-R08",
+  "UN8-RF-R01"
+ ],
+ "RP": [
+  "UN8-RF-RP01",
+  "UN8-RF-RP02",
+  "UN8-RF-RP03"
+ ]
+}

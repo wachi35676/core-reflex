@@ -1,0 +1,47 @@
+{
+ "game": "librequake",
+ "confirmed": [
+  "LQ8-R01",
+  "LQ8-R02",
+  "LQ8-R04",
+  "LQ8-P02",
+  "LQ8-RF-RP01",
+  "LQ8-RF-RP02",
+  "LQ8-RF-RP03",
+  "LQ8-RF-RP04",
+  "LQ8-RF-RP05",
+  "LQ8-RF2-R01",
+  "LQ8-RF2-R02",
+  "LQ8-RF2-R03",
+  "LQ8-RF2-R04",
+  "LQ8-RF2-R05",
+  "LQ8-RF2-R06",
+  "LQ8-RF2-P01",
+  "LQ8-RF2-P02",
+  "LQ8-PB-R01",
+  "LQ8-PB-R02",
+  "LQ8-PB-R03"
+ ],
+ "P": [
+  "LQ8-P02",
+  "LQ8-R01",
+  "LQ8-R04",
+  "LQ8-RF2-P01",
+  "LQ8-RF2-P02"
+ ],
+ "R": [
+  "LQ8-R02",
+  "LQ8-RF2-R01",
+  "LQ8-RF2-R02",
+  "LQ8-RF2-R03",
+  "LQ8-RF2-R04",
+  "LQ8-PB-R03"
+ ],
+ "RP": [
+  "LQ8-RF-RP04",
+  "LQ8-RF-RP01",
+  "LQ8-RF-RP02",
+  "LQ8-RF-RP03",
+  "LQ8-RF-RP05"
+ ]
+}
