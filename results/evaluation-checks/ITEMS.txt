@@ -1,0 +1,31 @@
+List of checks, written before any of them was computed (file time is the proof).
+
+None of these checks was planned before the runs. They were chosen after the results
+of the first runs and of the follow-up runs were known, to bring the reporting to the
+level of published papers on game testing. They are description. They change no planned
+test, threshold, bug list or game. Every item below is reported, whatever it shows.
+
+ 1. Effect size. For T1 to T10 and F1 to F5: the mean difference over games divided by
+    its standard deviation over games (paired, unit is the game), the number of games
+    ahead, behind and equal, and the Vargha and Delaney A12 per game over the ten runs,
+    with its median over games and the number of games per size (0.56, 0.64, 0.71).
+ 2. Variation between runs. For every agent and kind: the standard deviation over the ten
+    runs inside a game, averaged over games, and the smallest and largest of the ten run
+    means over all games. For F1 to F5: in how many of the ten runs the mean over games
+    is above zero.
+ 3. Time to find. Follow-up runs, all bugs and each kind: share found by step 250, 500, 750
+    and 1000, the differences of F1 and F2 at these steps, and the mean play time until a
+    bug is found, where a bug not found in a run counts as the full 3000 steps of the run.
+ 4. Leaving games out. F1 to F5 (with Holm) again without each game in turn and without each
+    engine family in turn. T1 to T10: the range of the mean difference without each game.
+ 5. Number of runs. F1 to F5 with the first five runs only and with the last five only.
+ 6. Part in control. Follow-up runs, fight handover mix: which part held control at the step
+    of the first find of each bug in each run, per kind, beside its share of all steps and
+    the same for the noise control.
+ 7. One rule for both mixes. The division of labour mix read by the rule of the follow-up
+    runs (more of all bugs than each part), and the fight handover mix read by the six
+    test rule of the first runs.
+
+Not computed. Map coverage: positions are recorded, but the size of a map cell would be
+chosen after the results and no research question asks about coverage. Code coverage was
+not recorded and needs new play.

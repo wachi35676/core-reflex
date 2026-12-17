@@ -1,0 +1,1498 @@
+{
+ "label": "not planned, made after the results were known, description only",
+ "follow_up_games": 33,
+ "first_run_games": 33,
+ "guards": "passed",
+ "1_effect_size": {
+  "T1": {
+   "a": "coach",
+   "b": "random player",
+   "kind": "all",
+   "n": 33,
+   "mean": 0.3365461625346727,
+   "sd": 0.10187046887391248,
+   "mean_over_sd": 3.303667552087386,
+   "ahead": 33,
+   "behind": 0,
+   "equal": 0,
+   "A12_median": 1.0,
+   "A12_mean": 0.9830303030303029,
+   "A12_sizes": {
+    "large for": 33
+   }
+  },
+  "T2": {
+   "a": "coach",
+   "b": "reflex policy",
+   "kind": "P",
+   "n": 33,
+   "mean": 0.2975322488958853,
+   "sd": 0.313745456494248,
+   "mean_over_sd": 0.9483236895937012,
+   "ahead": 27,
+   "behind": 1,
+   "equal": 5,
+   "A12_median": 0.735,
+   "A12_mean": 0.755,
+   "A12_sizes": {
+    "large for": 17,
+    "negligible": 9,
+    "medium for": 5,
+    "small for": 2
+   }
+  },
+  "T3": {
+   "a": "reflex policy",
+   "b": "coach",
+   "kind": "R",
+   "n": 33,
+   "mean": 0.5802722361813272,
+   "sd": 0.21481706602806822,
+   "mean_over_sd": 2.7012389979551634,
+   "ahead": 33,
+   "behind": 0,
+   "equal": 0,
+   "A12_median": 0.955,
+   "A12_mean": 0.9219696969696969,
+   "A12_sizes": {
+    "large for": 30,
+    "medium for": 2,
+    "small for": 1
+   }
+  },
+  "T4": {
+   "a": "division of labour",
+   "b": "coach",
+   "kind": "RP",
+   "n": 33,
+   "mean": 0.02983936938482393,
+   "sd": 0.10288133600563604,
+   "mean_over_sd": 0.2900367602456997,
+   "ahead": 15,
+   "behind": 11,
+   "equal": 7,
+   "A12_median": 0.5,
+   "A12_mean": 0.5233333333333333,
+   "A12_sizes": {
+    "small against": 6,
+    "negligible": 18,
+    "medium for": 2,
+    "large for": 3,
+    "small for": 3,
+    "medium against": 1
+   }
+  },
+  "T5": {
+   "a": "division of labour",
+   "b": "reflex policy",
+   "kind": "RP",
+   "n": 33,
+   "mean": -0.02385378930833476,
+   "sd": 0.17913725487167714,
+   "mean_over_sd": -0.13315928797402943,
+   "ahead": 9,
+   "behind": 17,
+   "equal": 7,
+   "A12_median": 0.495,
+   "A12_mean": 0.4712121212121212,
+   "A12_sizes": {
+    "large for": 4,
+    "large against": 6,
+    "negligible": 12,
+    "medium against": 5,
+    "small for": 1,
+    "medium for": 2,
+    "small against": 3
+   }
+  },
+  "T6": {
+   "a": "division of labour",
+   "b": "reflex policy",
+   "kind": "P",
+   "n": 33,
+   "mean": 0.20856387720024083,
+   "sd": 0.2836166830563565,
+   "mean_over_sd": 0.7353723869579203,
+   "ahead": 24,
+   "behind": 5,
+   "equal": 4,
+   "A12_median": 0.645,
+   "A12_mean": 0.6954545454545454,
+   "A12_sizes": {
+    "large for": 16,
+    "negligible": 8,
+    "large against": 1,
+    "small for": 6,
+    "medium against": 1,
+    "medium for": 1
+   }
+  },
+  "T7": {
+   "a": "division of labour",
+   "b": "coach",
+   "kind": "P",
+   "n": 33,
+   "mean": -0.08896837169564442,
+   "sd": 0.23360738913144793,
+   "mean_over_sd": -0.3808457088041125,
+   "ahead": 9,
+   "behind": 19,
+   "equal": 5,
+   "A12_median": 0.45,
+   "A12_mean": 0.4066666666666667,
+   "A12_sizes": {
+    "small against": 4,
+    "negligible": 18,
+    "large against": 7,
+    "medium against": 2,
+    "small for": 2
+   }
+  },
+  "T8": {
+   "a": "division of labour",
+   "b": "coach",
+   "kind": "R",
+   "n": 33,
+   "mean": 0.1533482847119211,
+   "sd": 0.21411730418410396,
+   "mean_over_sd": 0.7161881908435949,
+   "ahead": 26,
+   "behind": 7,
+   "equal": 0,
+   "A12_median": 0.67,
+   "A12_mean": 0.6512121212121212,
+   "A12_sizes": {
+    "large for": 12,
+    "small for": 6,
+    "negligible": 5,
+    "medium for": 6,
+    "small against": 2,
+    "medium against": 1,
+    "large against": 1
+   }
+  },
+  "T9": {
+   "a": "division of labour",
+   "b": "reflex policy",
+   "kind": "R",
+   "n": 33,
+   "mean": -0.426923951469406,
+   "sd": 0.24439908256140191,
+   "mean_over_sd": -1.7468312360057539,
+   "ahead": 2,
+   "behind": 30,
+   "equal": 1,
+   "A12_median": 0.09,
+   "A12_mean": 0.15318181818181817,
+   "A12_sizes": {
+    "large against": 28,
+    "medium against": 2,
+    "negligible": 2,
+    "small for": 1
+   }
+  },
+  "T10": {
+   "a": "division of labour",
+   "b": "noise control, division",
+   "kind": "RP",
+   "n": 33,
+   "mean": 0.07637369364642092,
+   "sd": 0.1133822817826844,
+   "mean_over_sd": 0.6735946079547379,
+   "ahead": 21,
+   "behind": 4,
+   "equal": 8,
+   "A12_median": 0.55,
+   "A12_mean": 0.5789393939393939,
+   "A12_sizes": {
+    "small for": 6,
+    "negligible": 17,
+    "large for": 5,
+    "medium for": 4,
+    "small against": 1
+   }
+  },
+  "F1": {
+   "a": "fight handover",
+   "b": "coach",
+   "kind": "all",
+   "n": 33,
+   "mean": 0.1981752480933295,
+   "sd": 0.12822205315832394,
+   "mean_over_sd": 1.545562898206207,
+   "ahead": 32,
+   "behind": 0,
+   "equal": 1,
+   "A12_median": 0.88,
+   "A12_mean": 0.8433333333333334,
+   "A12_sizes": {
+    "large for": 26,
+    "small for": 3,
+    "medium for": 3,
+    "small against": 1
+   }
+  },
+  "F2": {
+   "a": "fight handover",
+   "b": "reflex policy",
+   "kind": "all",
+   "n": 33,
+   "mean": 0.06724579319890271,
+   "sd": 0.1345964207669871,
+   "mean_over_sd": 0.49961056033814166,
+   "ahead": 21,
+   "behind": 12,
+   "equal": 0,
+   "A12_median": 0.62,
+   "A12_mean": 0.6031818181818182,
+   "A12_sizes": {
+    "large for": 8,
+    "small for": 5,
+    "large against": 3,
+    "medium for": 8,
+    "negligible": 6,
+    "medium against": 1,
+    "small against": 2
+   }
+  },
+  "F3": {
+   "a": "fight handover",
+   "b": "coach",
+   "kind": "RP",
+   "n": 33,
+   "mean": 0.13449328449328446,
+   "sd": 0.22402925917928032,
+   "mean_over_sd": 0.6003380316749415,
+   "ahead": 24,
+   "behind": 7,
+   "equal": 2,
+   "A12_median": 0.66,
+   "A12_mean": 0.6466666666666667,
+   "A12_sizes": {
+    "large for": 13,
+    "negligible": 6,
+    "small for": 5,
+    "small against": 2,
+    "large against": 1,
+    "medium against": 1,
+    "medium for": 5
+   }
+  },
+  "F4": {
+   "a": "fight handover",
+   "b": "reflex policy",
+   "kind": "RP",
+   "n": 33,
+   "mean": 0.08670444034080398,
+   "sd": 0.2007833437903097,
+   "mean_over_sd": 0.43183084166261676,
+   "ahead": 17,
+   "behind": 14,
+   "equal": 2,
+   "A12_median": 0.6,
+   "A12_mean": 0.5754545454545456,
+   "A12_sizes": {
+    "large for": 6,
+    "negligible": 8,
+    "small for": 4,
+    "large against": 2,
+    "small against": 5,
+    "medium for": 7,
+    "medium against": 1
+   }
+  },
+  "F5": {
+   "a": "fight handover",
+   "b": "noise control, fight",
+   "kind": "RP",
+   "n": 33,
+   "mean": 0.19082942310215034,
+   "sd": 0.18870206492308947,
+   "mean_over_sd": 1.0112736348694855,
+   "ahead": 30,
+   "behind": 1,
+   "equal": 2,
+   "A12_median": 0.7,
+   "A12_mean": 0.7209090909090908,
+   "A12_sizes": {
+    "medium for": 11,
+    "large for": 15,
+    "negligible": 4,
+    "large against": 1,
+    "small for": 2
+   }
+  }
+ },
+ "2_variation_between_runs": {
+  "first": {
+   "coach": {
+    "P": {
+     "mean": 0.96104316558862,
+     "sd_between_runs_in_a_game": 0.07825116956015332,
+     "run_mean_min": 0.9232192050373869,
+     "run_mean_max": 0.9976689976689975,
+     "sd_of_run_means": 0.025288256619372444
+    },
+    "R": {
+     "mean": 0.17520010292737564,
+     "sd_between_runs_in_a_game": 0.1785664151136167,
+     "run_mean_min": 0.14489735853372218,
+     "run_mean_max": 0.22749085930904112,
+     "sd_of_run_means": 0.02904897516462935
+    },
+    "RP": {
+     "mean": 0.10490598626962264,
+     "sd_between_runs_in_a_game": 0.13379015090623825,
+     "run_mean_min": 0.07150072150072151,
+     "run_mean_max": 0.1393283484192575,
+     "sd_of_run_means": 0.023249378495630097
+    },
+    "all": {
+     "mean": 0.3970535594028473,
+     "sd_between_runs_in_a_game": 0.09390819122147831,
+     "run_mean_min": 0.36760590805618115,
+     "run_mean_max": 0.421516932773188,
+     "sd_of_run_means": 0.018054572331756554
+    }
+   },
+   "reflex policy": {
+    "P": {
+     "mean": 0.6635109166927349,
+     "sd_between_runs_in_a_game": 0.1634148294598413,
+     "run_mean_min": 0.6115127296945477,
+     "run_mean_max": 0.7347253756344665,
+     "sd_of_run_means": 0.03761649529895603
+    },
+    "R": {
+     "mean": 0.7554723391087027,
+     "sd_between_runs_in_a_game": 0.202841425947317,
+     "run_mean_min": 0.6836574200210566,
+     "run_mean_max": 0.7966173557082651,
+     "sd_of_run_means": 0.042165485422762015
+    },
+    "RP": {
+     "mean": 0.15859914496278132,
+     "sd_between_runs_in_a_game": 0.17245755708191327,
+     "run_mean_min": 0.11455245091608728,
+     "run_mean_max": 0.23716620080256445,
+     "sd_of_run_means": 0.03942725569376851
+    },
+    "all": {
+     "mean": 0.5141965756429308,
+     "sd_between_runs_in_a_game": 0.13708575163841127,
+     "run_mean_min": 0.4778409218187342,
+     "run_mean_max": 0.5777562766762048,
+     "sd_of_run_means": 0.03294603963317314
+    }
+   },
+   "random player": {
+    "P": {
+     "mean": 0.11372074053892235,
+     "sd_between_runs_in_a_game": 0.13214810376919364,
+     "run_mean_min": 0.054493990857627225,
+     "run_mean_max": 0.16400468218650036,
+     "sd_of_run_means": 0.03879241925224817
+    },
+    "R": {
+     "mean": 0.08625660534751443,
+     "sd_between_runs_in_a_game": 0.09626466682874975,
+     "run_mean_min": 0.06908512363057817,
+     "run_mean_max": 0.10668842941570214,
+     "sd_of_run_means": 0.011880333856123632
+    },
+    "RP": {
+     "mean": 0.008585858585858586,
+     "sd_between_runs_in_a_game": 0.01465972565992793,
+     "run_mean_min": 0.0,
+     "run_mean_max": 0.032828282828282825,
+     "sd_of_run_means": 0.010987992506451664
+    },
+    "all": {
+     "mean": 0.060507396868174655,
+     "sd_between_runs_in_a_game": 0.0612818401852803,
+     "run_mean_min": 0.039179808456878795,
+     "run_mean_max": 0.07504341121269835,
+     "sd_of_run_means": 0.01494959405845623
+    }
+   },
+   "division of labour": {
+    "P": {
+     "mean": 0.8720747938929757,
+     "sd_between_runs_in_a_game": 0.10851253790348442,
+     "run_mean_min": 0.8195304695304696,
+     "run_mean_max": 0.8995726495726495,
+     "sd_of_run_means": 0.027567028051334333
+    },
+    "R": {
+     "mean": 0.3285483876392967,
+     "sd_between_runs_in_a_game": 0.2083912736058153,
+     "run_mean_min": 0.28078503987594894,
+     "run_mean_max": 0.4017871017871018,
+     "sd_of_run_means": 0.042573040526864725
+    },
+    "RP": {
+     "mean": 0.13474535565444656,
+     "sd_between_runs_in_a_game": 0.16157716930095622,
+     "run_mean_min": 0.08800156072883346,
+     "run_mean_max": 0.2258963258963259,
+     "sd_of_run_means": 0.04676320897511538
+    },
+    "all": {
+     "mean": 0.42938521334611013,
+     "sd_between_runs_in_a_game": 0.10996082626194892,
+     "run_mean_min": 0.3991274480033603,
+     "run_mean_max": 0.4626564335862194,
+     "sd_of_run_means": 0.021849664986969913
+    }
+   },
+   "noise control, division": {
+    "P": {
+     "mean": 0.8035728749365112,
+     "sd_between_runs_in_a_game": 0.1801969211989147,
+     "run_mean_min": 0.7523656478201932,
+     "run_mean_max": 0.850495968677787,
+     "sd_of_run_means": 0.032323573313126706
+    },
+    "R": {
+     "mean": 0.18195985832349468,
+     "sd_between_runs_in_a_game": 0.1567545975714133,
+     "run_mean_min": 0.14213480122571032,
+     "run_mean_max": 0.22048507048507046,
+     "sd_of_run_means": 0.026406691288456286
+    },
+    "RP": {
+     "mean": 0.05837166200802565,
+     "sd_between_runs_in_a_game": 0.08141407524796203,
+     "run_mean_min": 0.04020979020979021,
+     "run_mean_max": 0.10430125430125431,
+     "sd_of_run_means": 0.019977496711524274
+    },
+    "all": {
+     "mean": 0.33176471990862544,
+     "sd_between_runs_in_a_game": 0.08978265139970604,
+     "run_mean_min": 0.3176144982150264,
+     "run_mean_max": 0.35413540262283544,
+     "sd_of_run_means": 0.012774577479850668
+    }
+   },
+   "fight handover": {
+    "P": {
+     "mean": 0.8322249635886,
+     "sd_between_runs_in_a_game": 0.13779833226348076,
+     "run_mean_min": 0.7904777041140678,
+     "run_mean_max": 0.8792444928808565,
+     "sd_of_run_means": 0.029786267210393725
+    },
+    "R": {
+     "mean": 0.7333578879033424,
+     "sd_between_runs_in_a_game": 0.18900209524742542,
+     "run_mean_min": 0.6980334480334481,
+     "run_mean_max": 0.7591146227509864,
+     "sd_of_run_means": 0.02098780104698702
+    },
+    "RP": {
+     "mean": 0.291996891996892,
+     "sd_between_runs_in_a_game": 0.229018809989699,
+     "run_mean_min": 0.22009421554876105,
+     "run_mean_max": 0.3431408658681386,
+     "sd_of_run_means": 0.03448045853146427
+    },
+    "all": {
+     "mean": 0.6097333367014635,
+     "sd_between_runs_in_a_game": 0.12671599177050982,
+     "run_mean_min": 0.5682582454278837,
+     "run_mean_max": 0.6390652450673362,
+     "sd_of_run_means": 0.02116830212828367
+    }
+   },
+   "noise control, fight": {
+    "P": {
+     "mean": 0.4506651933924662,
+     "sd_between_runs_in_a_game": 0.1726768110496949,
+     "run_mean_min": 0.364149655058746,
+     "run_mean_max": 0.5174142355960538,
+     "sd_of_run_means": 0.04257048930010867
+    },
+    "R": {
+     "mean": 0.19399060535424173,
+     "sd_between_runs_in_a_game": 0.1478130557612327,
+     "run_mean_min": 0.15624291533382442,
+     "run_mean_max": 0.244294930658567,
+     "sd_of_run_means": 0.029266689021981845
+    },
+    "RP": {
+     "mean": 0.046496348769076046,
+     "sd_between_runs_in_a_game": 0.05507079413368117,
+     "run_mean_min": 0.01919191919191919,
+     "run_mean_max": 0.07424242424242425,
+     "sd_of_run_means": 0.014671960202006165
+    },
+    "all": {
+     "mean": 0.22112469954556013,
+     "sd_between_runs_in_a_game": 0.08763345649573752,
+     "run_mean_min": 0.19370472442482808,
+     "run_mean_max": 0.25407817381103076,
+     "sd_of_run_means": 0.020812865574232644
+    }
+   },
+   "guarded handover": {
+    "P": {
+     "mean": 0.9040989986444532,
+     "sd_between_runs_in_a_game": 0.1263540477591512,
+     "run_mean_min": 0.8723902360265996,
+     "run_mean_max": 0.9804972804972805,
+     "sd_of_run_means": 0.03244421218829096
+    },
+    "R": {
+     "mean": 0.5712102543920726,
+     "sd_between_runs_in_a_game": 0.2230188491588012,
+     "run_mean_min": 0.5159740932468204,
+     "run_mean_max": 0.628295610113792,
+     "sd_of_run_means": 0.03182459108527163
+    },
+    "RP": {
+     "mean": 0.2067709394982122,
+     "sd_between_runs_in_a_game": 0.22099248947962272,
+     "run_mean_min": 0.1356831720468084,
+     "run_mean_max": 0.3023859978405433,
+     "sd_of_run_means": 0.04802459731515657
+    },
+    "all": {
+     "mean": 0.5494978357069087,
+     "sd_between_runs_in_a_game": 0.13179360615408994,
+     "run_mean_min": 0.5154090028231618,
+     "run_mean_max": 0.590953886433501,
+     "sd_of_run_means": 0.02503965231116654
+    }
+   },
+   "noise control, guarded": {
+    "P": {
+     "mean": 0.7800335018516837,
+     "sd_between_runs_in_a_game": 0.1877677950996194,
+     "run_mean_min": 0.7175551721006267,
+     "run_mean_max": 0.8432565750747569,
+     "sd_of_run_means": 0.037324830870852296
+    },
+    "R": {
+     "mean": 0.264796583887493,
+     "sd_between_runs_in_a_game": 0.1836843407195539,
+     "run_mean_min": 0.21413805050168686,
+     "run_mean_max": 0.3010721601630692,
+     "sd_of_run_means": 0.025764605415802916
+    },
+    "RP": {
+     "mean": 0.10388434797525707,
+     "sd_between_runs_in_a_game": 0.13980860307915277,
+     "run_mean_min": 0.07190082644628097,
+     "run_mean_max": 0.1768332677423587,
+     "sd_of_run_means": 0.029365857205034394
+    },
+    "all": {
+     "mean": 0.37159558143931887,
+     "sd_between_runs_in_a_game": 0.11384401400755266,
+     "run_mean_min": 0.34155307623143055,
+     "run_mean_max": 0.4102179632787475,
+     "sd_of_run_means": 0.02309879513164304
+    }
+   }
+  },
+  "follow_up": {
+   "coach": {
+    "P": {
+     "mean": 0.9297439429257611,
+     "sd_between_runs_in_a_game": 0.10103951291646637,
+     "run_mean_min": 0.8665923302286938,
+     "run_mean_max": 0.9674340810704447,
+     "sd_of_run_means": 0.030986880700257687
+    },
+    "R": {
+     "mean": 0.18568581250399432,
+     "sd_between_runs_in_a_game": 0.19230155118855338,
+     "run_mean_min": 0.11005543278270549,
+     "run_mean_max": 0.22449604267786089,
+     "sd_of_run_means": 0.03295525020106188
+    },
+    "RP": {
+     "mean": 0.11355923537741722,
+     "sd_between_runs_in_a_game": 0.14617300831286875,
+     "run_mean_min": 0.08670033670033671,
+     "run_mean_max": 0.15737242555424372,
+     "sd_of_run_means": 0.02289689685772425
+    },
+    "all": {
+     "mean": 0.39308786296463927,
+     "sd_between_runs_in_a_game": 0.09934658425093365,
+     "run_mean_min": 0.35467097538104614,
+     "run_mean_max": 0.41041336180499355,
+     "sd_of_run_means": 0.017127790123555586
+    }
+   },
+   "reflex policy": {
+    "P": {
+     "mean": 0.6663158558613104,
+     "sd_between_runs_in_a_game": 0.1449119824700462,
+     "run_mean_min": 0.6203871885690067,
+     "run_mean_max": 0.7131353494989857,
+     "sd_of_run_means": 0.02717931016234255
+    },
+    "R": {
+     "mean": 0.7695403586312676,
+     "sd_between_runs_in_a_game": 0.18962179165213855,
+     "run_mean_min": 0.6816057679694043,
+     "run_mean_max": 0.8592698547244004,
+     "sd_of_run_means": 0.05294094910550737
+    },
+    "RP": {
+     "mean": 0.16134807952989771,
+     "sd_between_runs_in_a_game": 0.16752348176622836,
+     "run_mean_min": 0.0950719314355678,
+     "run_mean_max": 0.21633013451195265,
+     "sd_of_run_means": 0.036364871029824136
+    },
+    "all": {
+     "mean": 0.5240173178590661,
+     "sd_between_runs_in_a_game": 0.12514708423919868,
+     "run_mean_min": 0.48343581023282817,
+     "run_mean_max": 0.5806986482723565,
+     "sd_of_run_means": 0.028476550305088028
+    }
+   },
+   "fight handover": {
+    "P": {
+     "mean": 0.8133422133422133,
+     "sd_between_runs_in_a_game": 0.1504401739786186,
+     "run_mean_min": 0.7331905468269104,
+     "run_mean_max": 0.8768675768675769,
+     "sd_of_run_means": 0.03941770263313815
+    },
+    "R": {
+     "mean": 0.7298963998964,
+     "sd_between_runs_in_a_game": 0.21359365330251476,
+     "run_mean_min": 0.5660213523849886,
+     "run_mean_max": 0.8068276841004113,
+     "sd_of_run_means": 0.07939147073126966
+    },
+    "RP": {
+     "mean": 0.24805251987070165,
+     "sd_between_runs_in_a_game": 0.2064949119900334,
+     "run_mean_min": 0.16812194539467265,
+     "run_mean_max": 0.3328099509917691,
+     "sd_of_run_means": 0.04856798024599089
+    },
+    "all": {
+     "mean": 0.5912631110579689,
+     "sd_between_runs_in_a_game": 0.1403321825873702,
+     "run_mean_min": 0.5105270941449647,
+     "run_mean_max": 0.6397761790402564,
+     "sd_of_run_means": 0.041025252460525
+    }
+   },
+   "noise control, fight": {
+    "P": {
+     "mean": 0.4545837159473523,
+     "sd_between_runs_in_a_game": 0.17598277810894056,
+     "run_mean_min": 0.39642815097360556,
+     "run_mean_max": 0.5079874670783762,
+     "sd_of_run_means": 0.038758225477111594
+    },
+    "R": {
+     "mean": 0.20725569043750866,
+     "sd_between_runs_in_a_game": 0.1528609513710886,
+     "run_mean_min": 0.17127031217940306,
+     "run_mean_max": 0.24908441726623543,
+     "sd_of_run_means": 0.024744171542367025
+    },
+    "RP": {
+     "mean": 0.05722309676855131,
+     "sd_between_runs_in_a_game": 0.07251563596845721,
+     "run_mean_min": 0.03686868686868687,
+     "run_mean_max": 0.08879706152433427,
+     "sd_of_run_means": 0.017623075221071805
+    },
+    "all": {
+     "mean": 0.23195643459561133,
+     "sd_between_runs_in_a_game": 0.08981502445477957,
+     "run_mean_min": 0.2188617858202295,
+     "run_mean_max": 0.2432464942065853,
+     "sd_of_run_means": 0.009730061561774885
+    }
+   }
+  },
+  "follow_up_mean_difference_per_run": {
+   "F1": {
+    "runs_above_zero": 10,
+    "of": 10,
+    "min": 0.13930638911470708,
+    "max": 0.24289093279273838
+   },
+   "F2": {
+    "runs_above_zero": 10,
+    "of": 10,
+    "min": 0.007370060658940224,
+    "max": 0.12061371573351676
+   },
+   "F3": {
+    "runs_above_zero": 10,
+    "of": 10,
+    "min": 0.053124316760680405,
+    "max": 0.24180465998647815
+   },
+   "F4": {
+    "runs_above_zero": 9,
+    "of": 10,
+    "min": -0.04820818911728002,
+    "max": 0.16153762062852972
+   },
+   "F5": {
+    "runs_above_zero": 10,
+    "of": 10,
+    "min": 0.11591808864536136,
+    "max": 0.2883655065473247
+   }
+  }
+ },
+ "3_time_to_find": {
+  "coach": {
+   "P": {
+    "share_by_step": {
+     "250": 0.5731402099583918,
+     "500": 0.7948608125880855,
+     "750": 0.8665267728904092,
+     "1000": 0.9297439429257611
+    },
+    "mean_steps_to_find_missing_is_3000": 843.2714503341776,
+    "seconds": 112.43619337789035
+   },
+   "R": {
+    "share_by_step": {
+     "250": 0.05542326360508179,
+     "500": 0.10544796953887864,
+     "750": 0.1513347090619818,
+     "1000": 0.18568581250399432
+    },
+    "mean_steps_to_find_missing_is_3000": 2675.3919024746297,
+    "seconds": 356.7189203299506
+   },
+   "RP": {
+    "share_by_step": {
+     "250": 0.014833180287725744,
+     "500": 0.059664392846211035,
+     "750": 0.08161079661079662,
+     "1000": 0.1135592353774172
+    },
+    "mean_steps_to_find_missing_is_3000": 2825.6932965351143,
+    "seconds": 376.7591062046819
+   },
+   "all": {
+    "share_by_step": {
+     "250": 0.2091377542425102,
+     "500": 0.30904944791025263,
+     "750": 0.3534549035123569,
+     "1000": 0.3930878629646392
+    },
+    "mean_steps_to_find_missing_is_3000": 2148.013951540955,
+    "seconds": 286.40186020546065
+   }
+  },
+  "reflex policy": {
+   "P": {
+    "share_by_step": {
+     "250": 0.37544332771605493,
+     "500": 0.531353612717249,
+     "750": 0.6272448258811896,
+     "1000": 0.6663158558613105
+    },
+    "mean_steps_to_find_missing_is_3000": 1537.7717249417249,
+    "seconds": 205.03622999222998
+   },
+   "R": {
+    "share_by_step": {
+     "250": 0.4026214189850554,
+     "500": 0.5894467653558563,
+     "750": 0.7176334271788817,
+     "1000": 0.7695403586312678
+    },
+    "mean_steps_to_find_missing_is_3000": 1400.4139256871074,
+    "seconds": 186.72185675828098
+   },
+   "RP": {
+    "share_by_step": {
+     "250": 0.026120075210984306,
+     "500": 0.0765064060518606,
+     "750": 0.12942520442520442,
+     "1000": 0.16134807952989771
+    },
+    "mean_steps_to_find_missing_is_3000": 2748.1214754605667,
+    "seconds": 366.41619672807553
+   },
+   "all": {
+    "share_by_step": {
+     "250": 0.2632726844456744,
+     "500": 0.390397510247078,
+     "750": 0.48173452108252807,
+     "1000": 0.5240173178590661
+    },
+    "mean_steps_to_find_missing_is_3000": 1917.5966778865936,
+    "seconds": 255.67955705154583
+   }
+  },
+  "fight handover": {
+   "P": {
+    "share_by_step": {
+     "250": 0.49501964365600726,
+     "500": 0.6872650749923478,
+     "750": 0.7628782833328288,
+     "1000": 0.8133422133422132
+    },
+    "mean_steps_to_find_missing_is_3000": 1177.8724682388317,
+    "seconds": 157.04966243184424
+   },
+   "R": {
+    "share_by_step": {
+     "250": 0.40385311658038936,
+     "500": 0.5787391901028266,
+     "750": 0.6782687682687683,
+     "1000": 0.7298963998964
+    },
+    "mean_steps_to_find_missing_is_3000": 1450.2860814438086,
+    "seconds": 193.37147752584116
+   },
+   "RP": {
+    "share_by_step": {
+     "250": 0.038921903012812106,
+     "500": 0.1246718264900083,
+     "750": 0.1713607772698682,
+     "1000": 0.24805251987070173
+    },
+    "mean_steps_to_find_missing_is_3000": 2609.7194495571766,
+    "seconds": 347.9625932742902
+   },
+   "all": {
+    "share_by_step": {
+     "250": 0.30946874887849923,
+     "500": 0.457534240668691,
+     "750": 0.5310014303709402,
+     "1000": 0.5912631110579688
+    },
+    "mean_steps_to_find_missing_is_3000": 1759.8317041662676,
+    "seconds": 234.644227222169
+   }
+  },
+  "noise control, fight": {
+   "P": {
+    "share_by_step": {
+     "250": 0.21050817868999688,
+     "500": 0.3276783149510422,
+     "750": 0.397365799183981,
+     "1000": 0.4545837159473523
+    },
+    "mean_steps_to_find_missing_is_3000": 2103.2703650390013,
+    "seconds": 280.43604867186684
+   },
+   "R": {
+    "share_by_step": {
+     "250": 0.07773014863923956,
+     "500": 0.12899354853900308,
+     "750": 0.17049726367908186,
+     "1000": 0.2072556904375086
+    },
+    "mean_steps_to_find_missing_is_3000": 2606.707099180281,
+    "seconds": 347.5609465573708
+   },
+   "RP": {
+    "share_by_step": {
+     "250": 0.01014692378328742,
+     "500": 0.029077134986225894,
+     "750": 0.04408107044470681,
+     "1000": 0.057223096768551314
+    },
+    "mean_steps_to_find_missing_is_3000": 2898.0476188289826,
+    "seconds": 386.4063491771977
+   },
+   "all": {
+    "share_by_step": {
+     "250": 0.09289253665442639,
+     "500": 0.15613471765690085,
+     "750": 0.19810155908217097,
+     "1000": 0.2319564345956113
+    },
+    "mean_steps_to_find_missing_is_3000": 2558.241979909724,
+    "seconds": 341.09893065462984
+   }
+  },
+  "differences": {
+   "F1": {
+    "250": 0.100330994635989,
+    "500": 0.1484847927584384,
+    "750": 0.17754652685858313,
+    "1000": 0.1981752480933295
+   },
+   "F2": {
+    "250": 0.04619606443282475,
+    "500": 0.06713673042161308,
+    "750": 0.04926690928841204,
+    "1000": 0.06724579319890271
+   }
+  },
+  "finds_without_a_step": 0
+ },
+ "4_leaving_out": {
+  "follow_up": {
+   "one_game": {
+    "F1": {
+     "D_min": 0.18416473622415305,
+     "without": "dead_signal_exclusion_zone",
+     "D_max": 0.20436822459624607,
+     "largest_holm_p": 4.9999500004999955e-05,
+     "shown_in": 33,
+     "of": 33,
+     "not_shown_without": []
+    },
+    "F2": {
+     "D_min": 0.057501294003810294,
+     "without": "dead_signal_exclusion_zone",
+     "D_max": 0.07582043852208271,
+     "largest_holm_p": 0.013419865801341987,
+     "shown_in": 33,
+     "of": 33,
+     "not_shown_without": []
+    },
+    "F3": {
+     "D_min": 0.11454847236097238,
+     "without": "dead_signal_exclusion_zone",
+     "D_max": 0.14807119963369964,
+     "largest_holm_p": 0.003089969100308997,
+     "shown_in": 33,
+     "of": 33,
+     "not_shown_without": []
+    },
+    "F4": {
+     "D_min": 0.06526622682872683,
+     "without": "dead_signal_exclusion_zone",
+     "D_max": 0.09793668137418138,
+     "largest_holm_p": 0.014589854101458985,
+     "shown_in": 33,
+     "of": 33,
+     "not_shown_without": []
+    },
+    "F5": {
+     "D_min": 0.17378147893772894,
+     "without": "dead_signal_exclusion_zone",
+     "D_max": 0.20616784257409254,
+     "largest_holm_p": 4.9999500004999955e-05,
+     "shown_in": 33,
+     "of": 33,
+     "not_shown_without": []
+    }
+   },
+   "one_family": {
+    "F1": {
+     "D_min": 0.18253999861810535,
+     "without": "Quake",
+     "D_max": 0.21290040391701467,
+     "largest_holm_p": 4.9999500004999955e-05,
+     "shown_in": 7,
+     "of": 7,
+     "not_shown_without": []
+    },
+    "F2": {
+     "D_min": 0.05794076797234636,
+     "without": "Browser, Babylon.js",
+     "D_max": 0.07690843282478675,
+     "largest_holm_p": 0.05397796630859375,
+     "shown_in": 6,
+     "of": 7,
+     "not_shown_without": [
+      "Quake"
+     ]
+    },
+    "F3": {
+     "D_min": 0.11926997733449346,
+     "without": "Godot",
+     "D_max": 0.14416494963369964,
+     "largest_holm_p": 0.0275115966796875,
+     "shown_in": 7,
+     "of": 7,
+     "not_shown_without": []
+    },
+    "F4": {
+     "D_min": 0.07350455100455101,
+     "without": "Browser, three.js",
+     "D_max": 0.0941014541014541,
+     "largest_holm_p": 0.055755615234375,
+     "shown_in": 6,
+     "of": 7,
+     "not_shown_without": [
+      "Quake"
+     ]
+    },
+    "F5": {
+     "D_min": 0.18039645539645535,
+     "without": "Cube",
+     "D_max": 0.20028385592901723,
+     "largest_holm_p": 0.0016937255859375,
+     "shown_in": 7,
+     "of": 7,
+     "not_shown_without": []
+    }
+   }
+  },
+  "first_runs_one_game": {
+   "T1": {
+    "D": 0.3365461625346727,
+    "D_min": 0.33097526715091824,
+    "without_min": "cube",
+    "D_max": 0.3435215634472145,
+    "without_max": "ashworth_station"
+   },
+   "T2": {
+    "D": 0.2975322488958853,
+    "D_min": 0.2762051316738817,
+    "without_min": "irr_chung",
+    "D_max": 0.30711422258297266,
+    "without_max": "survive_the_night"
+   },
+   "T3": {
+    "D": 0.5802722361813272,
+    "D_min": 0.5693878864191365,
+    "without_min": "theasis",
+    "D_max": 0.5963224102286603,
+    "without_max": "unvanquished"
+   },
+   "T4": {
+    "D": 0.02983936938482393,
+    "D_min": 0.02014684967809968,
+    "without_min": "cube",
+    "D_max": 0.03434327824952825,
+    "without_max": "nexuiz"
+   },
+   "T5": {
+    "D": -0.02385378930833476,
+    "D_min": -0.0375456487956488,
+    "without_min": "nquake",
+    "D_max": -0.015224220224220224,
+    "without_max": "world_of_padman"
+   },
+   "T6": {
+    "D": 0.20856387720024083,
+    "D_min": 0.18726899836274838,
+    "without_min": "nazi_zombies_portable",
+    "D_max": 0.22601899836274836,
+    "without_max": "openfire"
+   },
+   "T7": {
+    "D": -0.08896837169564442,
+    "D_min": -0.09383196664446665,
+    "without_min": "openarena",
+    "D_max": -0.06049863331113331,
+    "without_max": "irr_chung"
+   },
+   "T8": {
+    "D": 0.1533482847119211,
+    "D_min": 0.13126541860916863,
+    "without_min": "irr_chung",
+    "D_max": 0.16439041860916864,
+    "without_max": "unvanquished"
+   },
+   "T9": {
+    "D": -0.426923951469406,
+    "D_min": -0.44214032495282496,
+    "without_min": "irr_chung",
+    "D_max": -0.4135826326451326,
+    "without_max": "dead_signal_exclusion_zone"
+   },
+   "T10": {
+    "D": 0.07637369364642092,
+    "D_min": 0.06547912157287158,
+    "without_min": "dungeon_of_quake",
+    "D_max": 0.08063537157287158,
+    "without_max": "inexor"
+   }
+  }
+ },
+ "5_number_of_runs": {
+  "first_five": {
+   "F1": {
+    "D": 0.19274355079844221,
+    "p": 9.99990000099999e-06,
+    "holm_p": 4.9999500004999955e-05,
+    "shown": true
+   },
+   "F2": {
+    "D": 0.060157394167512465,
+    "p": 0.01028989710102899,
+    "holm_p": 0.02057979420205798,
+    "shown": true
+   },
+   "F3": {
+    "D": 0.11910735728917549,
+    "p": 0.0011099889001109989,
+    "holm_p": 0.0033299667003329966,
+    "shown": true
+   },
+   "F4": {
+    "D": 0.06483156574065665,
+    "p": 0.04249957500424996,
+    "holm_p": 0.04249957500424996,
+    "shown": true
+   },
+   "F5": {
+    "D": 0.1730236766600403,
+    "p": 9.99990000099999e-06,
+    "holm_p": 4.9999500004999955e-05,
+    "shown": true
+   }
+  },
+  "last_five": {
+   "F1": {
+    "D": 0.2036069453882168,
+    "p": 9.99990000099999e-06,
+    "holm_p": 4.9999500004999955e-05,
+    "shown": true
+   },
+   "F2": {
+    "D": 0.07433419223029299,
+    "p": 0.002979970200297997,
+    "holm_p": 0.005959940400595994,
+    "shown": true
+   },
+   "F3": {
+    "D": 0.14987921169739352,
+    "p": 0.0008199918000819992,
+    "holm_p": 0.0024599754002459975,
+    "shown": true
+   },
+   "F4": {
+    "D": 0.10857731494095131,
+    "p": 0.004259957400425996,
+    "holm_p": 0.005959940400595994,
+    "shown": true
+   },
+   "F5": {
+    "D": 0.20863516954426048,
+    "p": 9.99990000099999e-06,
+    "holm_p": 4.9999500004999955e-05,
+    "shown": true
+   }
+  }
+ },
+ "6_part_in_control": {
+  "fight handover": {
+   "share_of_living_steps_reflex_side": 0.3117456097396609,
+   "finds_outside_the_record": 0,
+   "same part over the 8 steps before": 3475,
+   "finds": {
+    "P": {
+     "reflex": 1271,
+     "coach": 378
+    },
+    "R": {
+     "reflex": 1427,
+     "coach": 73
+    },
+    "RP": {
+     "reflex": 495,
+     "coach": 12
+    },
+    "all": {
+     "reflex": 4143,
+     "coach": 632
+    }
+   },
+   "finds_one_step_earlier": {
+    "P": {
+     "reflex": 1257,
+     "coach": 392
+    },
+    "R": {
+     "reflex": 1426,
+     "coach": 74
+    },
+    "RP": {
+     "reflex": 493,
+     "coach": 14
+    },
+    "all": {
+     "reflex": 4112,
+     "coach": 663
+    }
+   },
+   "share_of_finds_reflex_side_mean_over_games": {
+    "P": 0.7880324065044333,
+    "R": 0.944907538762082,
+    "RP": 0.9516666666666667,
+    "all": 0.8727439000546718
+   },
+   "games": {
+    "P": 33,
+    "R": 33,
+    "RP": 30,
+    "all": 33
+   }
+  },
+  "noise control, fight": {
+   "share_of_living_steps_reflex_side": 0.31263888973079984,
+   "finds_outside_the_record": 0,
+   "same part over the 8 steps before": 1310,
+   "finds": {
+    "P": {
+     "reflex": 504,
+     "coach": 417
+    },
+    "R": {
+     "reflex": 313,
+     "coach": 136
+    },
+    "RP": {
+     "reflex": 102,
+     "coach": 11
+    },
+    "all": {
+     "reflex": 1207,
+     "coach": 711
+    }
+   },
+   "finds_one_step_earlier": {
+    "P": {
+     "reflex": 460,
+     "coach": 461
+    },
+    "R": {
+     "reflex": 281,
+     "coach": 168
+    },
+    "RP": {
+     "reflex": 89,
+     "coach": 24
+    },
+    "all": {
+     "reflex": 1082,
+     "coach": 836
+    }
+   },
+   "share_of_finds_reflex_side_mean_over_games": {
+    "P": 0.5718645672448048,
+    "R": 0.6201571338404598,
+    "RP": 0.7994301994301993,
+    "all": 0.6274015759548603
+   },
+   "games": {
+    "P": 32,
+    "R": 27,
+    "RP": 18,
+    "all": 33
+   }
+  },
+  "note": "core row s-1 is control step s. In the noise control the reflex side is the random actions. The part in control at the find is not proof that it alone met the trigger."
+ },
+ "7_one_rule_for_both": {
+  "division_of_labour_by_the_follow_up_rule": {
+   "more than the coach, all": {
+    "D": 0.032331653943262866,
+    "ci95": [
+     -0.005930708100766215,
+     0.0648299045718333
+    ],
+    "p": 0.04269957300426996
+   },
+   "more than the coach, RP": {
+    "D": 0.02983936938482393,
+    "ci95": [
+     -0.002515490401854035,
+     0.0662760997420088
+    ],
+    "p": 0.05322946770532295
+   },
+   "more than the reflex policy, all": {
+    "D": -0.08481136229682061,
+    "ci95": [
+     -0.1391574873929219,
+     -0.027388274681767768
+    ],
+    "p": 0.996970030299697
+   },
+   "more than the reflex policy, RP": {
+    "D": -0.02385378930833476,
+    "ci95": [
+     -0.08194169761215216,
+     0.03896836118427023
+    ],
+    "p": 0.7737122628773713
+   }
+  },
+  "fight_handover_by_the_six_test_rule": {
+   "first_runs": {
+    "T4": {
+     "against": "coach",
+     "kind": "RP",
+     "margin": 0,
+     "D": 0.18709090572726936,
+     "ci95": [
+      0.12019612458248821,
+      0.25572370348506707
+     ],
+     "p": 9.99990000099999e-06,
+     "holm_p": 5.999940000599994e-05,
+     "shown": true,
+     "contradicted": false
+    },
+    "T5": {
+     "against": "reflex policy",
+     "kind": "RP",
+     "margin": 0,
+     "D": 0.1333977470341107,
+     "ci95": [
+      0.06438383291792382,
+      0.2079411157024792
+     ],
+     "p": 0.0004199958000419996,
+     "holm_p": 0.001259987400125999,
+     "shown": true,
+     "contradicted": false
+    },
+    "T6": {
+     "against": "reflex policy",
+     "kind": "P",
+     "margin": 0,
+     "D": 0.16871404689586508,
+     "ci95": [
+      0.10626442076442078,
+      0.23798341641523452
+     ],
+     "p": 9.99990000099999e-06,
+     "holm_p": 5.999940000599994e-05,
+     "shown": true,
+     "contradicted": false
+    },
+    "T7": {
+     "against": "coach",
+     "kind": "P",
+     "margin": 0.1,
+     "D": -0.1288182020000202,
+     "ci95": [
+      -0.20362487260214532,
+      -0.06643648270920997
+     ],
+     "p": 0.7720022799772003,
+     "holm_p": 0.7720022799772003,
+     "shown": false,
+     "contradicted": false
+    },
+    "T8": {
+     "against": "coach",
+     "kind": "R",
+     "margin": 0,
+     "D": 0.5581577849759668,
+     "ci95": [
+      0.4776846007527826,
+      0.6387422993672994
+     ],
+     "p": 9.99990000099999e-06,
+     "holm_p": 5.999940000599994e-05,
+     "shown": true,
+     "contradicted": false
+    },
+    "T9": {
+     "against": "reflex policy",
+     "kind": "R",
+     "margin": 0.1,
+     "D": -0.022114451205360295,
+     "ci95": [
+      -0.07928658210476391,
+      0.025746672519399785
+     ],
+     "p": 0.003169968300316997,
+     "holm_p": 0.006339936600633994,
+     "shown": true,
+     "contradicted": false
+    }
+   },
+   "follow_up": {
+    "T4": {
+     "against": "coach",
+     "kind": "RP",
+     "margin": 0,
+     "D": 0.13449328449328446,
+     "ci95": [
+      0.062042871270144,
+      0.21264628300991936
+     ],
+     "p": 0.0004899951000489995,
+     "holm_p": 0.001959980400195998,
+     "shown": true,
+     "contradicted": false
+    },
+    "T5": {
+     "against": "reflex policy",
+     "kind": "RP",
+     "margin": 0,
+     "D": 0.08670444034080398,
+     "ci95": [
+      0.023210336801245898,
+      0.15919183468047102
+     ],
+     "p": 0.007489925100748992,
+     "holm_p": 0.022469775302246975,
+     "shown": true,
+     "contradicted": false
+    },
+    "T6": {
+     "against": "reflex policy",
+     "kind": "P",
+     "margin": 0,
+     "D": 0.14702635748090293,
+     "ci95": [
+      0.07675937950937951,
+      0.2281780794962613
+     ],
+     "p": 4.999950000499995e-05,
+     "holm_p": 0.00024999750002499977,
+     "shown": true,
+     "contradicted": false
+    },
+    "T7": {
+     "against": "coach",
+     "kind": "P",
+     "margin": 0.1,
+     "D": -0.11640172958354776,
+     "ci95": [
+      -0.18720359438541256,
+      -0.05719449363767546
+     ],
+     "p": 0.6764032359676403,
+     "holm_p": 0.6764032359676403,
+     "shown": false,
+     "contradicted": false
+    },
+    "T8": {
+     "against": "coach",
+     "kind": "R",
+     "margin": 0,
+     "D": 0.5442105873924055,
+     "ci95": [
+      0.4713169393737576,
+      0.6181334561902744
+     ],
+     "p": 9.99990000099999e-06,
+     "holm_p": 5.999940000599994e-05,
+     "shown": true,
+     "contradicted": false
+    },
+    "T9": {
+     "against": "reflex policy",
+     "kind": "R",
+     "margin": 0.1,
+     "D": -0.039643958734867826,
+     "ci95": [
+      -0.10282962828417373,
+      0.022598470973470973
+     ],
+     "p": 0.03540964590354097,
+     "holm_p": 0.07081929180708194,
+     "shown": false,
+     "contradicted": false
+    }
+   }
+  }
+ }
+}
