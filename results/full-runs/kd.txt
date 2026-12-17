@@ -1,0 +1,13 @@
+coach5l_v3 {'games': 32, 'kills': 5.78, 'deaths': 3.07, 'kd': 1.89}
+reflex_v3 {'games': 32, 'kills': 4.99, 'deaths': 3.71, 'kd': 1.34}
+random {'games': 32, 'kills': 0.85, 'deaths': 3.81, 'kd': 0.22}
+split_v3 {'games': 32, 'kills': 5.72, 'deaths': 3.06, 'kd': 1.87}
+noisesplit_v3 {'games': 32, 'kills': 3.99, 'deaths': 3.28, 'kd': 1.22}
+handover_v3 {'games': 32, 'kills': 5.71, 'deaths': 3.55, 'kd': 1.61}
+noisehandover_v3 {'games': 32, 'kills': 1.89, 'deaths': 3.68, 'kd': 0.51}
+handover8_v3 {'games': 32, 'kills': 5.63, 'deaths': 3.08, 'kd': 1.83}
+noisehandover8_v3 {'games': 32, 'kills': 3.37, 'deaths': 3.32, 'kd': 1.02}
+coach7_v3 {'games': 30, 'kills': 6.02, 'deaths': 3.05, 'kd': 1.97}
+games used 32 flags []
+coach K/D above reflex K/D in 24 of 32
+best K/D per game {'coach5l_v3': 7, 'reflex_v3': 3, 'random': 0, 'split_v3': 8, 'noisesplit_v3': 1, 'handover_v3': 3, 'noisehandover_v3': 0, 'handover8_v3': 10, 'noisehandover8_v3': 0, 'coach7_v3': 0}
