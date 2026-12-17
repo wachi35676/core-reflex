@@ -1,0 +1,344 @@
+"""Shared launch gate for CORE game processes, version GATE_VERSION (H481 and the student's per game memory decision, H482, 2026-11-26).
+
+Every CORE driver that starts a game process takes a slot here first and holds it until the driver process exits. The gate lives at ONE
+absolute folder outside every worktree (env CORE_GATE_DIR, default D:/fps-slr/core-gate), so the workers of every game worktree share it.
+
+Rules (H482, the student's words: "switch to the per game memory check so we can run multiple games together instead of just 2 or 3, even if
+a lot of RAM is free"):
+* each game has a measured peak memory in the GAME-MEMORY ledger (<gate>/game-memory.json): the largest drop of free physical memory over a
+  full development episode run ALONE (its Windows processes, the WSL VM growth, Xvfb and helpers, all inside that drop). A game with no
+  measured peak uses DEFAULT_PEAK_GIB (4) until measured. A peak is void when the game's config hash changes;
+* a slot is granted only if free physical >= peak + 3 GiB AND free virtual (commit headroom) >= peak + 4 GiB AND the total CPU load over the
+  last 30 s is below 85 percent;
+* no fixed cap on how many games run at once. A game whose speed fell more than 30 percent under its solo rate while others ran gets a
+  max_concurrent in the ledger, and is then launched only while at most max_concurrent games (itself included) run, and nothing joins it
+  beyond that;
+* guard: below 3 GiB free physical or 4 GiB commit, new launches pause (acquire waits). A running unit is never killed for memory;
+* after any grant, new grants wait SETTLE_S seconds, so the next reading sees the memory the last game took;
+* a slot file names its holder by pid AND process creation time. A slot whose holder is gone, or whose pid now belongs to another process,
+  is stale and is removed;
+* the check and the grant happen under one mutex (an O_EXCL lock file), so two workers never both read enough memory and launch together.
+
+Nothing here touches a game, a seed or an arm, so it cannot change any measured number (only when a unit runs and beside what).
+"""
+from __future__ import annotations
+
+import atexit
+import ctypes
+import json
+import os
+import socket
+import time
+from pathlib import Path
+from typing import Callable
+
+GATE_VERSION = "gate-2.1-per-game-2026-11-26"
+GIB = 1024 ** 3
+GATE_DIR = Path(os.environ.get("CORE_GATE_DIR", r"D:\fps-slr\core-gate"))
+DEFAULT_PEAK_GIB = 4.0
+PHYS_MARGIN_GIB = 3.0
+VIRT_MARGIN_GIB = 4.0
+GUARD_PHYS_GIB = 3.0
+GUARD_VIRT_GIB = 4.0
+CPU_MAX = 0.85
+CPU_WINDOW_S = 30.0
+SLOW_FRAC = 0.30
+SETTLE_S = 90.0
+LOCK_STALE_S = 120.0
+
+_held: Path | None = None
+_held_game: str | None = None
+
+
+# ---------------------------------------------------------------- machine readings (Windows)
+
+def _creation_time(pid: int) -> int | None:
+    """Windows process creation time (FILETIME as an int), None when the pid is not running."""
+    k = ctypes.windll.kernel32
+    h = k.OpenProcess(0x1000, False, int(pid))         # PROCESS_QUERY_LIMITED_INFORMATION
+    if not h:
+        return None
+    try:
+        code = ctypes.c_ulong()
+        k.GetExitCodeProcess(h, ctypes.byref(code))
+        if code.value != 259:                           # STILL_ACTIVE
+            return None
+        c, e, kt, ut = (ctypes.c_ulonglong() for _ in range(4))
+        if not k.GetProcessTimes(h, ctypes.byref(c), ctypes.byref(e), ctypes.byref(kt), ctypes.byref(ut)):
+            return None
+        return int(c.value)
+    finally:
+        k.CloseHandle(h)
+
+
+class _MemStatus(ctypes.Structure):
+    _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong), ("ullTotalPhys", ctypes.c_ulonglong),
+                ("ullAvailPhys", ctypes.c_ulonglong), ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong), ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+
+
+def memory_gib() -> tuple[float, float]:
+    """(free virtual, free physical) in GiB. Free virtual is the commit headroom (as Win32_OperatingSystem FreeVirtualMemory), free physical is
+    available physical memory."""
+    m = _MemStatus()
+    m.dwLength = ctypes.sizeof(_MemStatus)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+    return m.ullAvailPageFile / GIB, m.ullAvailPhys / GIB
+
+
+def _system_times() -> tuple[int, int]:
+    idle, kern, user = (ctypes.c_ulonglong() for _ in range(3))
+    ctypes.windll.kernel32.GetSystemTimes(ctypes.byref(idle), ctypes.byref(kern), ctypes.byref(user))
+    return int(idle.value), int(kern.value) + int(user.value)      # kernel time includes idle time
+
+
+def cpu_load(window_s: float = CPU_WINDOW_S) -> float:
+    """Total CPU load (0..1, all logical CPUs) over the next window_s seconds."""
+    i0, t0 = _system_times()
+    time.sleep(window_s)
+    i1, t1 = _system_times()
+    dt = t1 - t0
+    return 0.0 if dt <= 0 else max(0.0, min(1.0, 1.0 - (i1 - i0) / dt))
+
+
+# ---------------------------------------------------------------- the GAME-MEMORY ledger
+
+def ledger_path() -> Path:
+    return GATE_DIR / "game-memory.json"
+
+
+def load_ledger() -> dict:
+    try:
+        return json.loads(ledger_path().read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def save_ledger(led: dict) -> None:
+    GATE_DIR.mkdir(parents=True, exist_ok=True)
+    tmp = ledger_path().with_suffix(".tmp")
+    tmp.write_text(json.dumps(led, indent=1, sort_keys=True))
+    os.replace(tmp, ledger_path())
+
+
+def game_peak_gib(game: str, config_hash: str | None = None) -> tuple[float, str]:
+    """(peak GiB, source). The measured peak when the ledger has one for this config hash, else DEFAULT_PEAK_GIB."""
+    e = load_ledger().get(game) or {}
+    pk = e.get("peak_gib")
+    if pk is None:
+        return DEFAULT_PEAK_GIB, "default (not measured)"
+    if config_hash and e.get("config_hash") and e["config_hash"] != config_hash:
+        return DEFAULT_PEAK_GIB, f"default (measured peak void: config {e['config_hash'][:8]} is not {config_hash[:8]})"
+    return float(pk), f"measured {e.get('measured_at', '?')}"
+
+
+def record_peak(game: str, peak_gib: float, solo_sps: float | None, config_hash: str | None, note: str = "") -> None:
+    """Written only by drivers/measure_game_memory.py (a full development episode run alone)."""
+    with _Mutex():
+        led = load_ledger()
+        e = led.get(game) or {}
+        e.update(peak_gib=round(float(peak_gib), 3), solo_sps=None if solo_sps is None else round(float(solo_sps), 2),
+                 config_hash=config_hash, measured_at=time.strftime("%F %T"), note=note, gate_version=GATE_VERSION)
+        led[game] = e
+        save_ledger(led)
+
+
+def report_speed(game: str, steps: int, wall_s: float, log: Callable[[str], None] = print) -> dict | None:
+    """Called after each episode. Appends to <gate>/speed.jsonl. When others ran beside this unit and its steps per second fell more than
+    SLOW_FRAC under the game's solo rate, lowers the game's max_concurrent in the ledger (never raises it) and says so."""
+    if not wall_s or wall_s <= 0 or not steps:
+        return None
+    sps = steps / wall_s
+    live = [r for _, r in _slots() if _live(r)]
+    conc = max(1, len(live))
+    rec = {"at": time.strftime("%F %T"), "game": game, "sps": round(sps, 2), "concurrent": conc, "pid": os.getpid(),
+           "others": sorted({r.get("game", "?") for r in live if r.get("pid") != os.getpid()})}
+    with _Mutex():
+        led = load_ledger()
+        e = led.get(game) or {}
+        solo = e.get("solo_sps")
+        rec["solo_sps"] = solo
+        if solo and conc > 1 and sps < (1.0 - SLOW_FRAC) * float(solo):
+            new = max(1, min(int(e.get("max_concurrent") or 99), conc - 1))
+            if new != e.get("max_concurrent"):
+                e["max_concurrent"] = new
+                e.setdefault("slowdowns", []).append({**rec, "set_max_concurrent": new})
+                led[game] = e
+                save_ledger(led)
+                log(f"gate: {game} ran at {sps:.1f} steps/s beside {conc - 1} other games, more than {SLOW_FRAC:.0%} under its solo "
+                    f"{solo} steps/s: max_concurrent {new}")
+            rec["slow"] = True
+        with open(GATE_DIR / "speed.jsonl", "a") as f:
+            f.write(json.dumps(rec) + "\n")
+    return rec
+
+
+# ---------------------------------------------------------------- slots
+
+def _slots() -> list[tuple[Path, dict]]:
+    out = []
+    for p in sorted(GATE_DIR.glob("slot-*.json")):
+        try:
+            out.append((p, json.loads(p.read_text())))
+        except (OSError, ValueError):
+            continue
+    return out
+
+
+def _live(rec: dict) -> bool:
+    ct = _creation_time(int(rec.get("pid", 0)))
+    return ct is not None and ct == rec.get("created")
+
+
+class _Mutex:
+    def __init__(self):
+        self.path = GATE_DIR / "gate.lock"
+
+    def __enter__(self):
+        GATE_DIR.mkdir(parents=True, exist_ok=True)
+        while True:
+            try:
+                fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.write(fd, str(os.getpid()).encode())
+                os.close(fd)
+                return self
+            except FileExistsError:
+                try:
+                    if time.time() - self.path.stat().st_mtime > LOCK_STALE_S:
+                        self.path.unlink()
+                        continue
+                except OSError:
+                    pass
+                time.sleep(0.5)
+
+    def __exit__(self, *exc):
+        try:
+            self.path.unlink()
+        except OSError:
+            pass
+
+
+def status() -> dict:
+    """What the gate sees now (for a watch command or a resume note). Read only, takes no slot, no CPU window."""
+    GATE_DIR.mkdir(parents=True, exist_ok=True)
+    v, p = memory_gib()
+    live = [r for _, r in _slots() if _live(r)]
+    return {"gate_version": GATE_VERSION, "held": len(live), "holders": live, "free_virtual_gib": round(v, 2),
+            "free_physical_gib": round(p, 2), "ledger": load_ledger()}
+
+
+def _pending_exclusive() -> list[tuple[Path, dict]]:
+    """Live waiting memory measurements (pending-*.json). While one waits, no ordinary slot is granted, so the machine drains for it."""
+    out = []
+    for p in sorted(GATE_DIR.glob("pending-*.json")):
+        try:
+            rec = json.loads(p.read_text())
+        except (OSError, ValueError):
+            continue
+        if _live(rec):
+            out.append((p, rec))
+        else:
+            try:
+                p.unlink()
+            except OSError:
+                pass
+    return out
+
+
+def _refusal(game: str, peak: float, live: list[dict], newest: float, exclusive: bool, v: float, p: float,
+             pending: int = 0) -> str | None:
+    if exclusive and live:
+        return f"exclusive measurement needs the machine alone, {len(live)} games run"
+    if any(r.get("exclusive") for r in live):
+        return "a game memory measurement holds the machine alone"
+    if pending and not exclusive:
+        return "a game memory measurement is waiting for the machine to drain"
+    led = load_ledger()
+    caps = [int((led.get(game) or {}).get("max_concurrent") or 0)] + [int((led.get(r.get("game")) or {}).get("max_concurrent") or 0) for r in live]
+    caps = [c for c in caps if c > 0]
+    if caps and len(live) + 1 > min(caps):
+        return f"max_concurrent {min(caps)} (slowdown ledger) with {len(live)} games running"
+    if time.time() - newest < SETTLE_S:
+        return f"last grant {time.time() - newest:.0f} s ago (settle {SETTLE_S:.0f} s)"
+    if p < GUARD_PHYS_GIB or v < GUARD_VIRT_GIB:
+        return f"guard: physical {p:.2f} GiB or commit {v:.2f} GiB under {GUARD_PHYS_GIB}/{GUARD_VIRT_GIB}, new launches paused"
+    if p < peak + PHYS_MARGIN_GIB or v < peak + VIRT_MARGIN_GIB:
+        return (f"memory: physical {p:.2f} GiB (needs {peak + PHYS_MARGIN_GIB:.2f}), commit {v:.2f} GiB (needs {peak + VIRT_MARGIN_GIB:.2f}), "
+                f"{game} peak {peak:.2f}")
+    return None
+
+
+def acquire(log: Callable[[str], None] = print, game: str = "?", config_hash: str | None = None, tag: str = "",
+            limit_s: float = 1800.0, poll_s: float = 30.0, exclusive: bool = False, cpu_window_s: float = CPU_WINDOW_S) -> dict:
+    """Take a slot for this process (idempotent: a process that holds one keeps it). Waits at most limit_s, then raises SystemExit so a
+    detached driver stops cleanly. exclusive=True (memory measurement only) needs the machine free of other CORE games and keeps it so."""
+    global _held, _held_game
+    GATE_DIR.mkdir(parents=True, exist_ok=True)
+    if _held is not None and _held.exists():
+        rec = json.loads(_held.read_text())
+        v, p = memory_gib()
+        return {**rec, "free_virtual_gib": round(v, 2), "free_physical_gib": round(p, 2), "reused": True}
+    me = os.getpid()
+    created = _creation_time(me)
+    peak, src = game_peak_gib(game, config_hash)
+    t0 = time.time()
+    last = ""
+    pend = None
+    if exclusive:                                       # announce the wait, so ordinary grants stop and the machine drains (no starvation)
+        pend = GATE_DIR / f"pending-{me}-{created}.json"
+        pend.write_text(json.dumps({"pid": me, "created": created, "game": game, "at_text": time.strftime("%F %T")}))
+        atexit.register(lambda: pend.exists() and pend.unlink())
+    while True:
+        why = None
+        # CPU first, outside the mutex (it takes a window of seconds), then the memory and slot check under the mutex
+        load = cpu_load(cpu_window_s) if cpu_window_s > 0 else 0.0
+        if load >= CPU_MAX:
+            why = f"CPU load {load:.0%} over the last {cpu_window_s:.0f} s (max {CPU_MAX:.0%})"
+        else:
+            with _Mutex():
+                live, newest = [], 0.0
+                for path, rec in _slots():
+                    if _live(rec):
+                        live.append(rec)
+                        newest = max(newest, float(rec.get("at", 0)))
+                    else:
+                        try:
+                            path.unlink()
+                        except OSError:
+                            pass
+                v, p = memory_gib()
+                why = _refusal(game, peak, live, newest, exclusive, v, p, pending=len(_pending_exclusive()))
+                if why is None:
+                    if pend is not None and pend.exists():
+                        pend.unlink()
+                    rec = {"pid": me, "created": created, "host": socket.gethostname(), "game": game, "tag": tag, "at": time.time(),
+                           "at_text": time.strftime("%F %T"), "others_held": len(live), "others": sorted({r.get("game", "?") for r in live}),
+                           "peak_gib": peak, "peak_source": src, "cpu_load": round(load, 3), "exclusive": exclusive,
+                           "free_virtual_gib": round(v, 2), "free_physical_gib": round(p, 2), "gate_version": GATE_VERSION}
+                    path = GATE_DIR / f"slot-{me}-{created}.json"
+                    path.write_text(json.dumps(rec))
+                    _held, _held_game = path, game
+                    atexit.register(release)
+                    log(f"gate {GATE_VERSION}: slot granted to {game} beside {len(live)} games, physical {p:.2f} GiB, commit {v:.2f} GiB, "
+                        f"peak {peak:.2f} ({src}), CPU {load:.0%}")
+                    return rec
+        if why != last:
+            log(f"gate: {game} waiting, {why}")
+            last = why
+        if time.time() - t0 > limit_s:
+            raise SystemExit(f"gate: no slot for {game} in {limit_s / 60:.0f} minutes ({why}); stopping")
+        time.sleep(poll_s)
+
+
+def release() -> None:
+    global _held, _held_game
+    if _held is not None:
+        try:
+            _held.unlink()
+        except OSError:
+            pass
+        _held, _held_game = None, None
+
+
+if __name__ == "__main__":
+    print(json.dumps(status(), indent=1))
