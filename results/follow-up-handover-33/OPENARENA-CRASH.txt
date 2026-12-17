@@ -29,11 +29,15 @@ The published source of this engine code (`code/botlib/be_aas_route.c`) shows th
 
 - **(a) Our bug patches: no.** The crash is the same without them.
 - **(b) Our hook: no.** The hook changes seven files of the game module (31 lines) and adds one. None of them is a bot file, and the fault is in the server file, which is the shipped one, unchanged, as is the bot route file of the map (`maps/oa_dm1.aas` from the shipped `pak6-misc.pk3`).
-- **(c) The shipped game: yes.** The shipped server with its own shipped game module and bots only, with none of our code, makes the same misplaced tables (see below).
+- **(c) The shipped game: yes.** The shipped server with its own shipped game module and bots only, with none of our code, crashes in the same function for the same reason (see below).
 
 ## Shipped game alone
 
-Still running when this file was first committed. The result is added below.
+Server, game module (`vm/qagame.qvm`) and data exactly as shipped in OpenArena 0.8.8, map oa_dm1, 3 to 5 of the game's own bots, no player, no file of ours (`stock.sh`). Fixed time steps were used to run fast, with the game's normal 20 frames per second.
+
+- **It crashes the same way.** With 4 bots (Major, Grism, Angelyss, Arachna, skill 4) a run under the debugger ended with signal 11 in `AAS_PredictRoute` after 37 kills: goal area 2 again, route number 995 in a list of 993. In the same run the engine handed out a table that belongs to another part of the map 444 times.
+- The same setup without the debugger ended with signal 11 in one of three runs, after 19 kills.
+- It is rare. Nine other runs of 100 to 900 seconds, with up to 11,115 kills, did not crash. In the two of them that were watched with the debugger the misplaced tables were also there (90 requests for a goal without a part in one, 35 wrong tables handed out in the other).
 
 ## What may be said
 

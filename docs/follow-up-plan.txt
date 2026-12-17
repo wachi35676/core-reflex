@@ -89,3 +89,20 @@ This addendum was made **after the results of the 32 game reading and of the wor
 5. **Reading.** openarena is then included **whatever it shows**, and the five tests are computed for 33 games with the same script rules, seeds and Holm correction. The 32 game reading stays the planned one. Both are reported side by side, together with the worst case check of Addendum 1.
 6. **If a check fails or the arm does not finish again**, nothing is changed, openarena stays out, and the reason is reported.
 7. **For the record, already computed:** the five tests with openarena in, where handover_v3 counts with what it found up to the crash and the rest counts as not found (`results/CRASH-COUNTED.md`). It was made after the results were known and it has no verdict of its own.
+
+### Outcome of the checks of Addendum 2, 2026-12-17 22:15
+
+**The checks of point 3 did not all hold as they are written, so under point 6 openarena was not played again and stays out.** No bug count of any new play exists. Files: `CHECK-PLAY.json`, `CHECK-PLAY-2-pinned-home.json`, `CONTROL-shipped-4.json`, `CONTROL-shipped-4b.json`, `DIAG-HOME.json`, `CHECK-C-PAIRS-1.json` and `CHECK-C-PAIRS-2.json` in `follow-up-handover\openarena-crash\` of the runner tree.
+
+| check | first run | second run, replay tool corrected |
+|---|---|---|
+| a. armed episodes equal to the record on the repaired server | 232 of 234 | 234 of 234 |
+| b. the crashed episode equal up to step 743 and on to step 1000 | yes | yes |
+| c. bugs off, equal on all three builds | 29 of 30 | 28 of 30 |
+| c, only the repaired against the shipped server | 30 of 30 | 30 of 30 |
+| d. bugs on against bugs off, only the symptom suffix differs | 30 of 30 | 30 of 30 |
+| e. the bug module is the same file | yes | yes |
+
+1. **Why a failed in the first run.** The fault was in the replay tool. It gave the server a home folder path of another length than the run has. The game's bots depend on the memory layout, a known trait of the shipped game, and the path length moves it. The **shipped** server fails the same check in the same way (231 of 234, twice). Four episodes were replayed on both servers with five path lengths: in all 20 pairs both servers gave the same result, and with the length of the run every replay was equal to the record.
+2. **Why c cannot hold.** The build without bug patches lies in another folder and is another file, so its memory layout differs too. It differs from the shipped patched build at the same steps of the same episodes as from the repaired one. The repair has no part in it.
+3. The second run was made after the first had failed. It is therefore reported as a diagnosis and does not open the play by itself. Opening it needs a dated decision that replaces check c by its comparison of the repaired with the shipped server and accepts check a with the corrected tool.
