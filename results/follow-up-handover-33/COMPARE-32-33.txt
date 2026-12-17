@@ -1,0 +1,65 @@
+# Follow-up run of handover_v3: 32 games (as planned) against 33 games (Addendum 3)
+
+Made 2026-12-17 22:45:28. The 32 game reading is the planned one. The other columns were added after its results were known. In the 33 game reading one range check in a copy of the openarena server file differs from the shipped game, and all four arms of openarena come from the play on that server.
+
+Each cell: difference, 95 percent interval, p after Holm, verdict.
+
+| test | 32 games, planned | 33 games, openarena on the repaired server | 33, openarena counted up to the crash | 33, worst case (handover_v3 found nothing in openarena) |
+|---|---|---|---|---|
+| F1: handover_v3 against coach5l_v3, all | 0.200 [0.158, 0.246], p 0.000005, shown | 0.198 [0.157, 0.245], p 0.000005, shown | 0.196 [0.154, 0.243], p 0.000005, shown | 0.183 [0.128, 0.236], p 0.000005, shown |
+| F2: handover_v3 against reflex_v3, all | 0.059 [0.016, 0.105], p 0.012250, shown | 0.067 [0.023, 0.114], p 0.006116, shown | 0.065 [0.022, 0.111], p 0.006390, shown | 0.052 [0.006, 0.098], p 0.019796, shown |
+| F3: handover_v3 against coach5l_v3, RP | 0.141 [0.068, 0.220], p 0.000966, shown | 0.134 [0.062, 0.214], p 0.001410, shown | 0.133 [0.060, 0.214], p 0.001626, shown | 0.130 [0.056, 0.211], p 0.002598, shown |
+| F4: handover_v3 against reflex_v3, RP | 0.085 [0.020, 0.157], p 0.012250, shown | 0.087 [0.024, 0.158], p 0.007152, shown | 0.086 [0.023, 0.156], p 0.007689, shown | 0.083 [0.020, 0.154], p 0.019796, shown |
+| F5: handover_v3 against noisehandover_v3, RP | 0.194 [0.129, 0.262], p 0.000008, shown | 0.191 [0.128, 0.257], p 0.000008, shown | 0.190 [0.127, 0.256], p 0.000008, shown | 0.187 [0.124, 0.254], p 0.000008, shown |
+
+Verdicts of 32 and 33 games are the same in all five tests. Answers: the same.
+
+## Other differences (intervals only)
+
+| a | b | bugs | 32 games | 33 games |
+|---|---|---|---|---|
+| handover_v3 | coach5l_v3 | P | -0.116 [-0.187, -0.055] | -0.116 [-0.186, -0.058] |
+| handover_v3 | coach5l_v3 | R | 0.545 [0.468, 0.624] | 0.544 [0.469, 0.619] |
+| handover_v3 | reflex_v3 | P | 0.139 [0.070, 0.220] | 0.147 [0.077, 0.227] |
+| handover_v3 | reflex_v3 | R | -0.053 [-0.113, 0.003] | -0.040 [-0.103, 0.022] |
+| handover_v3 | noisehandover_v3 | all | 0.358 [0.303, 0.410] | 0.359 [0.308, 0.411] |
+| handover_v3 | noisehandover_v3 | P | 0.355 [0.254, 0.456] | 0.359 [0.259, 0.457] |
+| handover_v3 | noisehandover_v3 | R | 0.516 [0.435, 0.597] | 0.523 [0.441, 0.603] |
+| coach5l_v3 | reflex_v3 | all | -0.140 [-0.188, -0.089] | -0.131 [-0.181, -0.077] |
+| coach5l_v3 | reflex_v3 | P | 0.255 [0.153, 0.367] | 0.263 [0.163, 0.373] |
+| coach5l_v3 | reflex_v3 | R | -0.598 [-0.679, -0.510] | -0.584 [-0.667, -0.494] |
+| coach5l_v3 | reflex_v3 | RP | -0.056 [-0.115, 0.003] | -0.048 [-0.106, 0.012] |
+
+## Checks
+
+| check | test | 32 games | 33 games |
+|---|---|---|---|
+| engine family as the unit | F1 | 0.171 [0.116, 0.227], shown | 0.170 [0.115, 0.226], shown |
+| engine family as the unit | F2 | 0.087 [0.051, 0.132], shown | 0.090 [0.056, 0.134], shown |
+| engine family as the unit | F3 | 0.111 [-0.003, 0.224], not shown | 0.109 [-0.005, 0.222], not shown |
+| engine family as the unit | F4 | 0.064 [-0.013, 0.120], not shown | 0.064 [-0.013, 0.121], not shown |
+| engine family as the unit | F5 | 0.164 [0.107, 0.216], shown | 0.163 [0.106, 0.215], shown |
+| strict kinds | F1 | 0.200 [0.158, 0.246], shown | 0.198 [0.157, 0.245], shown |
+| strict kinds | F2 | 0.059 [0.016, 0.105], shown | 0.067 [0.023, 0.114], shown |
+| strict kinds | F3 | 0.190 [0.055, 0.357], shown | 0.182 [0.058, 0.339], shown |
+| strict kinds | F4 | 0.235 [0.120, 0.372], shown | 0.236 [0.127, 0.362], shown |
+| strict kinds | F5 | 0.226 [0.113, 0.362], shown | 0.227 [0.124, 0.353], shown |
+
+## Mean share of bugs found per run, all confirmed bugs
+
+| arm | 32 games | 33 games | openarena alone |
+|---|---|---|---|
+| coach5l_v3 | 0.394 | 0.393 | 0.358 |
+| reflex_v3 | 0.535 | 0.524 | 0.183 |
+| handover_v3 | 0.594 | 0.591 | 0.508 |
+| noisehandover_v3 | 0.236 | 0.232 | 0.092 |
+
+## Games where handover_v3 finds more or fewer of all confirmed bugs
+
+| against | 32 games, more / fewer | 33 games, more / fewer |
+|---|---|---|
+| coach5l_v3 | 31 / 0 | 32 / 0 |
+| reflex_v3 | 20 / 12 | 21 / 12 |
+| noisehandover_v3 | 32 / 0 | 33 / 0 |
+
+The shares of the 32 games are equal in both readings.

@@ -122,3 +122,8 @@ Ruling of the lead, on the student's standing instruction of 2026-12-17 ("keep i
 7. The 32 game reading stays the planned one. All readings are reported: 32 games as planned, 33 games with openarena from the repaired server, 33 games with the crash counted, and the worst case.
 8. Before this play the copied runner was started once on the spent development group 565606, to find start-up faults. No fault was found. All 12 streams and all 12 score rows are equal to the ones of the shipped server on that group (`SMOKE-DEV.json` in `follow-up-handover\openarena-fixed\` of the runner tree). No reserved seed was used for it. The scripts of the pair comparison were tested on the 32 games and give the same numbers as the earlier file.
 9. The comparison at equal play time (`pairs_check.py`, not planned) is made again for the 33 games with the same method. It stays a description outside the five tests.
+
+### Outcome of Addendum 3, 2026-12-17 22:48
+
+1. The play on the repaired server ended without a crash and without a second try: 120 of 120 episodes, all scored, no evaluator error (about 13 minutes).
+2. All 114 episodes already recorded on the shipped server came out identical, step by step (`COMPARE-STREAMS.json` in `follow-up-handover\openarena-fixed\ (results.json, TABLES.md, COMPARE-32-33.md, pairs-follow-up.json).
