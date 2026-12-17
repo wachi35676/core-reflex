@@ -35,9 +35,9 @@
    "A12_median": 0.735,
    "A12_mean": 0.755,
    "A12_sizes": {
-    "large for": 17,
+    "large for": 18,
     "negligible": 9,
-    "medium for": 5,
+    "medium for": 4,
     "small for": 2
    }
   },
@@ -55,8 +55,8 @@
    "A12_median": 0.955,
    "A12_mean": 0.9219696969696969,
    "A12_sizes": {
-    "large for": 30,
-    "medium for": 2,
+    "large for": 31,
+    "medium for": 1,
     "small for": 1
    }
   },
@@ -246,11 +246,11 @@
    "A12_median": 0.62,
    "A12_mean": 0.6031818181818182,
    "A12_sizes": {
-    "large for": 8,
+    "large for": 9,
     "small for": 5,
     "large against": 3,
-    "medium for": 8,
     "negligible": 6,
+    "medium for": 7,
     "medium against": 1,
     "small against": 2
    }

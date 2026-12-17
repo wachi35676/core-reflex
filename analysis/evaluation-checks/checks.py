@@ -54,7 +54,7 @@ def per_game(games, a, b, K):
 
 
 def size(x):
-    d = abs(x - 0.5)
+    d = abs(x - 0.5) + 1e-9      # the limits belong to the larger size, also after rounding
     return "negligible" if d < 0.06 else "small" if d < 0.14 else "medium" if d < 0.21 else "large"
 
 
