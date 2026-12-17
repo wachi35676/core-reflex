@@ -1,0 +1,98 @@
+# 32 games against 33 games
+
+Amendment 2 (`AMENDMENT-IRR-CHUNG-2026-12-17.md`): irr_chung is in with its one crashed episode played again. The 32 game reading is the registered result under the rules as first written, the 33 game reading stands beside it.
+
+33 games analysed: 33, left: none.
+
+| test | a | b | bugs | n 32 | D 32 | 95% CI 32 | verdict 32 | n 33 | D 33 | 95% CI 33 | p 33 | Holm p 33 | verdict 33 | changed |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T1 | coach5l_v3 | random | all | 32 | 0.337 | [0.301, 0.372] | shown | 33 | 0.337 | [0.301, 0.370] | 0.000001 | 0.000010 | shown | no |
+| T2 | coach5l_v3 | reflex_v3 | P | 32 | 0.276 | [0.180, 0.381] | shown | 33 | 0.298 | [0.197, 0.408] | 0.000001 | 0.000010 | shown | no |
+| T3 | reflex_v3 | coach5l_v3 | R | 32 | 0.573 | [0.500, 0.646] | shown | 33 | 0.580 | [0.507, 0.652] | 0.000001 | 0.000010 | shown | no |
+| T4 | split_v3 | coach5l_v3 | RP | 32 | 0.031 | [-0.002, 0.070] | not shown | 33 | 0.030 | [-0.002, 0.067] | 0.053413 | 0.213652 | not shown | no |
+| T5 | split_v3 | reflex_v3 | RP | 32 | -0.025 | [-0.085, 0.039] | not shown | 33 | -0.024 | [-0.082, 0.038] | 0.775752 | 1.000000 | not shown | no |
+| T6 | split_v3 | reflex_v3 | P | 32 | 0.216 | [0.122, 0.317] | shown | 33 | 0.209 | [0.116, 0.308] | 0.000022 | 0.000147 | shown | no |
+| T7 | split_v3 | coach5l_v3 | P (margin 0.10) | 32 | -0.060 | [-0.128, -0.016] | not shown | 33 | -0.089 | [-0.179, -0.023] | 0.377126 | 1.000000 | not shown | no |
+| T8 | split_v3 | coach5l_v3 | R | 32 | 0.131 | [0.073, 0.195] | shown | 33 | 0.153 | [0.087, 0.230] | 0.000025 | 0.000147 | shown | no |
+| T9 | split_v3 | reflex_v3 | R (margin 0.10) | 32 | -0.442 | [-0.522, -0.363] | contradicted | 33 | -0.427 | [-0.508, -0.345] | 1.000000 | 1.000000 | contradicted | no |
+| T10 | split_v3 | noisesplit_v3 | RP | 32 | 0.080 | [0.044, 0.122] | shown | 33 | 0.076 | [0.040, 0.117] | 0.000021 | 0.000147 | shown | no |
+
+| question | 32 games | 33 games |
+|---|---|---|
+| RQ1 | yes | yes |
+| RQ2 | yes | yes |
+| RQ3 | no | no |
+| RQ4 | yes | yes |
+
+## irr_chung alone (difference of mean run shares)
+
+- T1: 0.325
+- T2: 0.980
+- T3: 0.800
+- T4: -0.020
+- T5: 0.000
+- T6: -0.020
+- T7: -1.000
+- T8: 0.860
+- T9: 0.060
+- T10: -0.040
+
+## Mean share of bugs found per run, mean over games (32 / 33)
+
+| arm | plan | reflex | combined | all confirmed |
+|---|---|---|---|---|
+| handover_v3 | 0.855 / 0.832 | 0.727 / 0.733 | 0.296 / 0.292 | 0.615 / 0.610 |
+| handover8_v3 | 0.904 / 0.904 | 0.583 / 0.571 | 0.210 / 0.207 | 0.554 / 0.549 |
+| reflex_v3 | 0.684 / 0.664 | 0.751 / 0.755 | 0.164 / 0.159 | 0.520 / 0.514 |
+| split_v3 | 0.899 / 0.872 | 0.309 / 0.329 | 0.139 / 0.135 | 0.431 / 0.429 |
+| coach7_v3 | 0.956 / 0.957 | 0.176 / 0.174 | 0.103 / 0.100 | 0.399 / 0.398 |
+| coach5l_v3 | 0.960 / 0.961 | 0.178 / 0.175 | 0.108 / 0.105 | 0.398 / 0.397 |
+| noisehandover8_v3 | 0.776 / 0.780 | 0.269 / 0.265 | 0.107 / 0.104 | 0.372 / 0.372 |
+| noisesplit_v3 | 0.816 / 0.804 | 0.181 / 0.182 | 0.059 / 0.058 | 0.335 / 0.332 |
+| noisehandover_v3 | 0.465 / 0.451 | 0.199 / 0.194 | 0.048 / 0.046 | 0.228 / 0.221 |
+| random | 0.117 / 0.114 | 0.085 / 0.086 | 0.009 / 0.009 | 0.061 / 0.061 |
+
+## handover mixes (descriptive there, 32 / 33)
+
+| mix | as test | b | bugs | D 32 | 95% CI 32 | D 33 | 95% CI 33 |
+|---|---|---|---|---|---|---|---|
+| handover_v3 | T4 | coach5l_v3 | RP | 0.189 | [0.118, 0.259] | 0.187 | [0.121, 0.257] |
+| handover_v3 | T5 | reflex_v3 | RP | 0.133 | [0.062, 0.209] | 0.133 | [0.063, 0.208] |
+| handover_v3 | T6 | reflex_v3 | P | 0.171 | [0.107, 0.244] | 0.169 | [0.106, 0.240] |
+| handover_v3 | T7 | coach5l_v3 | P | -0.105 | [-0.162, -0.056] | -0.129 | [-0.203, -0.067] |
+| handover_v3 | T8 | coach5l_v3 | R | 0.549 | [0.468, 0.631] | 0.558 | [0.477, 0.637] |
+| handover_v3 | T9 | reflex_v3 | R | -0.024 | [-0.082, 0.027] | -0.022 | [-0.078, 0.028] |
+| handover_v3 | T10 | noisehandover_v3 | RP | 0.248 | [0.176, 0.315] | 0.246 | [0.178, 0.311] |
+| handover8_v3 | T4 | coach5l_v3 | RP | 0.103 | [0.044, 0.170] | 0.102 | [0.046, 0.168] |
+| handover8_v3 | T5 | reflex_v3 | RP | 0.047 | [-0.030, 0.131] | 0.048 | [-0.026, 0.128] |
+| handover8_v3 | T6 | reflex_v3 | P | 0.221 | [0.137, 0.312] | 0.241 | [0.152, 0.339] |
+| handover8_v3 | T7 | coach5l_v3 | P | -0.056 | [-0.091, -0.024] | -0.057 | [-0.092, -0.026] |
+| handover8_v3 | T8 | coach5l_v3 | R | 0.405 | [0.322, 0.492] | 0.396 | [0.311, 0.482] |
+| handover8_v3 | T9 | reflex_v3 | R | -0.168 | [-0.254, -0.090] | -0.184 | [-0.275, -0.104] |
+| handover8_v3 | T10 | noisehandover8_v3 | RP | 0.103 | [0.049, 0.172] | 0.103 | [0.050, 0.169] |
+
+## Kills and deaths (kd.py, 32 / 33)
+
+Games used 32 / 33.
+
+| arm | kills | deaths | K/D |
+|---|---|---|---|
+| coach5l_v3 | 5.78 / 6.11 | 3.07 / 2.97 | 1.89 / 2.06 |
+| reflex_v3 | 4.99 / 5.22 | 3.71 / 3.6 | 1.34 / 1.45 |
+| random | 0.85 / 0.91 | 3.81 / 3.7 | 0.22 / 0.25 |
+| split_v3 | 5.72 / 5.97 | 3.06 / 2.97 | 1.87 / 2.01 |
+| noisesplit_v3 | 3.99 / 4.2 | 3.28 / 3.18 | 1.22 / 1.32 |
+| handover_v3 | 5.71 / 6.02 | 3.55 / 3.44 | 1.61 / 1.75 |
+| noisehandover_v3 | 1.89 / 1.92 | 3.68 / 3.57 | 0.51 / 0.54 |
+| handover8_v3 | 5.63 / 5.98 | 3.08 / 2.99 | 1.83 / 2.0 |
+| noisehandover8_v3 | 3.37 / 3.76 | 3.32 / 3.22 | 1.02 / 1.17 |
+| coach7_v3 | 6.02 / 6.36 | 3.05 / 2.95 | 1.97 / 2.16 |
+
+## Checks of the readings
+
+| reading | T1 | T2 | T3 | T4 | T5 | T6 | T7 | T8 | T9 | T10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| engine family as unit, 32 | shown | shown | shown | not shown | not shown | shown | not shown | shown | contradicted | shown |
+| engine family as unit, 33 | shown | shown | shown | not shown | not shown | shown | not shown | shown | contradicted | shown |
+| strict kinds, 32 |  | shown | shown | not shown | not shown | shown | not shown | shown | contradicted | not shown |
+| strict kinds, 33 |  | shown | shown | not shown | not shown | shown | contradicted | shown | contradicted | not shown |

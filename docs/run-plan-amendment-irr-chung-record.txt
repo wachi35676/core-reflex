@@ -1,0 +1,9 @@
+# Record of the irr_chung replay (Amendment 2), 2026-12-17
+
+1. Try 2 (`full\irr_chung\armed-crash-replay-2`, 17:17, rc 0) was complete: all three episodes of group 535475 reached 1,000 steps. No third try was needed.
+2. Episodes 0 and 1 gave the same actions and the same evaluator rows as the original play. Episode 2 gave the same actions and observations as the original up to the crash at step 649, and went on without a crash. In all three the stored observations differ only in the running counters of the human limits record (`humanlike`), which count from the start of the process, and the evaluator rows do not depend on them.
+3. The crash therefore does not follow from the seed and the actions alone. Its cause in the game is not known and was not searched.
+4. The spliced copy `armed-spliced` was scored by the unchanged evaluator: 300 rows, 299 equal to the original unit (`CHECK-ROWS.txt`), complete, no evaluator error, no standing fault.
+5. The original unit is unchanged: 1,010 files, every sha256 as before.
+6. The 33 game reading is in `analysis/full-runs-33-2026-12-17/` (`TABLES.md`, `results.json`, `COMPARISON-32-33.md`, `kd.json`). No test verdict T1 to T10 and no answer RQ1 to RQ4 changes.
+7. One secondary reading changes. On the strict kinds T7 goes from not shown to contradicted. In irr_chung split_v3 found none of the plan bugs the coach found (difference minus 1.000), which also moves the main T7 from minus 0.060 to minus 0.089.
